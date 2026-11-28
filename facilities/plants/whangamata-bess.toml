@@ -1,0 +1,69 @@
+# Plant page facts for Whangamatā BESS. How to check a plant: facilities/PLANTS.md.
+
+slug = "whangamata-bess"
+name = "Whangamatā BESS"
+register = ["B007"]
+osm = ["way/1441816402"]
+reviewed = ""
+to_check = [
+  "For the Elenz team: a network company's backup battery (with diesel) for Whangamatā's town centre, not a market station. Keep it as a plant file or drop it?",
+  "Rating: Powerco's Table 12.82 gives 4.0 MW for \"BESS and diesel\" together; the battery's own MW and MWh (OSM tags 2 MW) from a public source.",
+  "Elenz data: the registry has no battery of this size at WKO0331; how is it registered?",
+  "Location: read from the LINZ aerial (the containers in the substation yard); for the Elenz team to confirm.",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
+]
+notes = [
+  "Station leads round, OpenStreetMap leads (29 Nov 2026): lead B007 (Whangamatā BESS, 2 MW battery, OSM tag). Not in the EA register or metered_plants.csv under any code; embedded in a local network, not dispatched.",
+  "Powerco: the battery south of Whangamatā began operating in early 2020 (built Oct–Dec 2019, opened late February 2020) and can supply almost 1,400 customers in the town centre during an outage. Powerco's 2026 AMP (§8.3.2.2, PDF p. 186): commissioned in FY20 for supply security; partly feeds the commercial area when supply to Whangamatā substation is lost at peak times.",
+  "Powerco's 2026 AMP, Table 12.82 (PDF p. 309): Waikino GXP, 4.0 MW at 11 kV, Powerco Whangamatā BESS, BESS and diesel.",
+  "Point read from the LINZ aerial (Thames-Coromandel 0.1m Urban Aerial Photos (2025)), 29 Nov 2026: the containers in the fenced yard beside Whangamatā substation, Waihi–Whangamatā Road.",
+  "District and region from the point in Stats NZ's boundaries, 29 Nov 2026: Thames-Coromandel District, Waikato Region; no other district within 500 m.",
+]
+
+[location]
+value = [-37.2271, 175.8548]
+basis = "station"
+source = "linz-aerial"
+grade = "B"
+checked = "2026-11-29"
+note = "read from the LINZ aerial (Thames-Coromandel 0.1m Urban Aerial Photos (2025)), 29 Nov 2026: the battery containers beside the substation; for the Elenz team to confirm"
+
+[grid_connection]
+value = [-37.4159, 175.77472]
+code = "WKO0331 WAIKINO"
+source = ["ea-nsp", "powerco-amp-2026"]
+grade = "A"
+checked = "2026-11-29"
+note = "Powerco's 2026 AMP, Table 12.82 (PDF p. 309): the Whangamatā BESS (and diesel), 4.0 MW at 11 kV, at Waikino GXP; code and point from the EA's network supply points table of 24 Nov 2026"
+
+[facts.commissioned]
+value = "2020"
+source = ["powerco-whangamata-bess", "powerco-amp-2026"]
+grade = "A"
+checked = "2026-11-29"
+note = "operating from early 2020 (Powerco's FY20)"
+
+[facts.region]
+value = "Waikato"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = "2026-11-29"
+
+[facts.territorial_authority]
+value = "Thames-Coromandel"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = "2026-11-29"
+
+[facts.owner]
+value = "Powerco"
+source = ["powerco-whangamata-bess", "powerco-amp-2026"]
+grade = "A"
+checked = "2026-11-29"
+
+[[ratings]]
+value = 4.0
+basis = "Powerco's 2026 AMP, Table 12.82: 4.0 MW of BESS and diesel together"
+source = "powerco-amp-2026"
+grade = "A"
+checked = "2026-11-29"

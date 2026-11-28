@@ -1,0 +1,68 @@
+# Plant page facts for Redvale Landfill Gas. How to check a plant: facilities/PLANTS.md.
+
+slug = "redvale-landfill-gas"
+name = "Redvale Landfill Gas"
+register = ["E027"]
+osm = ["way/1339362692"]
+reviewed = ""
+to_check = [
+  "Capacity: 14 generators of about 1 MW each (WM, 2022; an older WM page says 14 one-megawatt generators); Te Ara gave 9 MW in 2009. A current rating from WM or Vector.",
+  "Grid exit point: embedded_points.csv infers Silverdale (SVL0331, grade B), but the EA's registry (GUEHMT, Oct 2026) has no bio-mass at SVL0331 or any other Vector GXP big enough (ALB0331 2.78 MW on 3 ICPs). How is Redvale registered? Vector's 2026 AMP (the team's copy) may name its planning area.",
+  "Commissioned: the landfill opened in 1993 (Te Ara); WM's oldest Redvale generator retired in 2022 after 15 years. A dated source for first generation.",
+  "Location: read from the LINZ aerial; for the Elenz team to confirm.",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
+]
+notes = [
+  "Station leads round, OpenStreetMap leads (29 Nov 2026): lead E027 (Redvale Landfill Energy Park, bioenergy, OSM way/1339362692; in embedded_points.csv at SVL0331, grade B). Not in the EA register or metered_plants.csv under any code; embedded in a local network, not dispatched.",
+  "WM (25 Feb 2022): Redvale's oldest generator retired after 15 years and 144,840 MWh, replaced by a new unit from Austria; Redvale keeps 14 generators, Whitford 5. WM's landfill total page: Redvale 1,660,852 MWh to date, Auckland's largest renewable generator.",
+  "Te Ara: the landfill at Dairy Flat opened in 1993 and by 2009 had 9 MW of generation; landfill gas also heats a neighbouring greenhouse complex (WM, 2021).",
+  "The EA's distributed generation registry (GUEHMT, Oct 2026) lists no bio-mass at SVL0331; the nearest is 2.78 MW on 3 ICPs at ALB0331 (likely Rosedale's wastewater biogas among others). So Redvale's registration is unclear.",
+  "Point read from the LINZ aerial (Auckland 0.075m Urban Aerial Photos (2024-2025)), 29 Nov 2026: the row of containerised generator sets south of the site office, below the landfill face.",
+  "District and region from the point in Stats NZ's boundaries, 29 Nov 2026: Auckland; no other district within 500 m.",
+]
+
+[location]
+value = [-36.6643, 174.6289]
+basis = "station"
+source = "linz-aerial"
+grade = "B"
+checked = "2026-11-29"
+note = "read from the LINZ aerial (Auckland 0.075m Urban Aerial Photos (2024-2025)), 29 Nov 2026: the row of containerised generator sets; for the Elenz team to confirm"
+
+[facts.other_names]
+value = "Redvale Landfill & Energy Park"
+source = ["wm-whitford-generators-2022", "wm-landfill-total"]
+grade = "A"
+checked = "2026-11-29"
+
+[facts.units]
+value = "14 landfill gas generator sets"
+source = "wm-whitford-generators-2022"
+grade = "A"
+checked = "2026-11-29"
+
+[facts.region]
+value = "Auckland"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = "2026-11-29"
+
+[facts.territorial_authority]
+value = "Auckland"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = "2026-11-29"
+
+[facts.owner]
+value = "Waste Management NZ"
+source = ["wm-whitford-generators-2022", "wm-landfill-total"]
+grade = "A"
+checked = "2026-11-29"
+
+
+[[ratings]]
+value = 9
+basis = "Te Ara: 9 MW of generation by 2009"
+source = "teara-redvale"
+grade = "B"
+checked = "2026-11-29"

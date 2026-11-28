@@ -1,0 +1,60 @@
+# Plant page facts for Rosedale Floating Solar Array. How to check a plant: facilities/PLANTS.md.
+
+slug = "rosedale-floating-solar-array"
+name = "Rosedale Floating Solar Array"
+register = ["S025"]
+osm = ["way/929005360"]
+reviewed = ""
+to_check = [
+  "Rating basis: one megawatt (Watercare); OSM tags 1,039 kW. MWp?",
+  "Grid exit point: Vector's Albany (ALB0331) area by location; mostly used on site by the wastewater plant. Vector's 2026 AMP (the team's copy) may say.",
+  "Elenz data: behind the treatment plant's meter, so likely little export; in the embedded solar estimate?",
+  "Location: read from the LINZ aerial; for the Elenz team to confirm.",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
+]
+notes = [
+  "Station leads round, OpenStreetMap leads (29 Nov 2026): lead S025 (Rosedale Solar Array, 1.039 MW, Watercare). Not in the EA register or metered_plants.csv under any code; embedded in a local network, not dispatched.",
+  "Watercare (2 Oct 2020): New Zealand's first floating solar array officially opened at Rosedale Wastewater Treatment Plant, Albany; one megawatt, covering one hectare, more than 2,700 panels on 4,000 pontoons; 1,486 MWh a year; built by Vector Powersmart. Its power is used alongside the plant's biogas cogeneration.",
+  "Point read from the LINZ aerial (Auckland 0.075m Urban Aerial Photos (2024-2025)), 29 Nov 2026: the middle of the array on the treated wastewater pond.",
+  "District and region from the point in Stats NZ's boundaries, 29 Nov 2026: Auckland; no other district within 500 m.",
+]
+
+[location]
+value = [-36.7459, 174.7163]
+basis = "station"
+source = "linz-aerial"
+grade = "B"
+checked = "2026-11-29"
+note = "read from the LINZ aerial (Auckland 0.075m Urban Aerial Photos (2024-2025)), 29 Nov 2026: the middle of the floating array; for the Elenz team to confirm"
+
+[facts.commissioned]
+value = "2020"
+source = "watercare-rosedale-2020"
+grade = "A"
+checked = "2026-11-29"
+note = "officially opened 2 October 2020"
+
+[facts.region]
+value = "Auckland"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = "2026-11-29"
+
+[facts.territorial_authority]
+value = "Auckland"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = "2026-11-29"
+
+[facts.owner]
+value = "Watercare"
+source = "watercare-rosedale-2020"
+grade = "A"
+checked = "2026-11-29"
+
+[[ratings]]
+value = 1
+basis = "Watercare: one megawatt"
+source = "watercare-rosedale-2020"
+grade = "A"
+checked = "2026-11-29"
