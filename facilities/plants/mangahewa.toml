@@ -1,0 +1,98 @@
+# Plant page facts for Mangahewa. How to check a plant: facilities/PLANTS.md.
+
+slug = "mangahewa"
+name = "Mangahewa"
+register = ["E003"]
+reviewed = ""
+to_check = [
+  "Location: the point is the McKee Mangahewa Production Station as a whole, read from the LINZ aerial; the gas engines' own building isn't clear on it. For the Elenz team to confirm or give the engines' point.",
+  "Owner: MBIE's 2020 report names Nova Energy; Todd Energy built the units (2008 release); Powerco calls them McKee (Mangahewa). All Todd companies: which one owns them now?",
+  "Commissioned: the three 9 MW units were due in December 2008 (Todd's release); MBIE's table says 2008, its text 2009. A first output date from embedded meters at HUI0331 would settle it.",
+  "Elenz data: the registry puts 9 MW of gas (one ICP) at HUI0331, as Powerco's 33 kV row; embedded_points.csv's HUI0331 row (hydro, \"likely Motukawa\", grade B) could cite Powerco's Table 12.82 for gas instead (on next-rebuild if fingerprinted).",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
+]
+notes = [
+  "Station leads round, batch G (29 Nov 2026): lead E003 (Mangahewa, 9 MW gas, Todd Corporation, HUI0331). Not in the EA register or metered_plants.csv under any code; embedded in Powerco's network, not dispatched, so in Elenz's other embedded generation at Huirangi.",
+  "Powerco's 2026 AMP, Table 12.82 (PDF p. 308): McKee (Mangahewa), gas, at Huirangi GXP, 9 MW at 33 kV and 2 MW at 11 kV. §12.8.3 (Taranaki, major customers, PDF p. 258): the McKee gas production station moved its 11 kV supply to its Mangahewa site substation in March 2023; Mangahewa takes its 33 kV supply from Powerco's line that also supplies McKee and Inglewood substations.",
+  "Todd Energy's release of 16 June 2008: two waste-gas cogeneration units at the McKee plant opening then (2 MW, exported to the local grid), and three more units due in December 2008 generating 9 MW from Mangahewa field gas. So Powerco's two rows are the two groups of units.",
+  "MBIE's 2020 thermal stack report, Table 3-2: Mangahewa, 9 MW, natural gas reciprocating engine, 2008, Nova Energy, peaking (its text says established 2009).",
+  "Separate from McKee (the 100 MW OCGT peaker at MKE1101, south of the production station). McKee's file already notes the 2 MW units as Todd's 2008 waste-gas cogeneration, not part of Elenz's McKee.",
+  "The EA's distributed generation registry (GUEHMT, Oct 2026) has one 9.0 MW natural gas ICP at HUI0331, and one 4.8 MW fresh water ICP (Motukawa's rating in Powerco's table, though Powerco puts Motukawa at Stratford).",
+  "Point read from the LINZ aerial (Taranaki 0.25m Rural Aerial Photos (2021-2022)), 29 Nov 2026: the middle of the production station's plant area, about 1 km north of the McKee peaker; OpenStreetMap marks the area \"Natural gas plant\" (way/419359193) and Powerco's Mangahewa Substation beside it (way/406047200).",
+  "District and region from the point in Stats NZ's boundaries, 29 Nov 2026: New Plymouth District, Taranaki Region; no other district within 2 km.",
+]
+osm = ["way/419359193", "way/406047200"]
+
+[location]
+value = [-39.0894, 174.3336]
+basis = "whole site"
+source = "linz-aerial"
+grade = "B"
+checked = "2026-11-29"
+note = "read from the LINZ aerial, 29 Nov 2026: the middle of the McKee Mangahewa Production Station; for the Elenz team to confirm"
+
+[grid_connection]
+value = [-39.04342, 174.23703]
+code = "HUI0331 HUIRANGI"
+source = ["ea-nsp", "powerco-amp-2026"]
+grade = "A"
+checked = "2026-11-29"
+note = "embedded in Powerco's network: its 2026 AMP, Table 12.82 (PDF p. 308), lists McKee (Mangahewa), gas, at Huirangi GXP (9 MW at 33 kV, 2 MW at 11 kV); code and point from the EA's network supply points table of 24 Nov 2026"
+
+[facts.other_names]
+value = "McKee (Mangahewa)"
+source = "powerco-amp-2026"
+grade = "A"
+checked = "2026-11-29"
+
+[facts.commissioned]
+value = "2008"
+source = ["mbie-thermal-stack-2020", "scoop-todd-mckee-2008"]
+grade = "B"
+checked = "2026-11-29"
+note = "the three 9 MW units were due in December 2008 (Todd's release of June 2008); MBIE's table says 2008, its text 2009"
+
+[facts.units]
+value = "Gas engines: three (9 MW, December 2008) and two waste-gas units (2 MW, June 2008)"
+source = ["scoop-todd-mckee-2008", "powerco-amp-2026"]
+grade = "B"
+checked = "2026-11-29"
+
+[facts.field]
+value = "Mangahewa"
+source = ["scoop-todd-mckee-2008", "mbie-thermal-stack-2020"]
+grade = "B"
+checked = "2026-11-29"
+
+[facts.region]
+value = "Taranaki"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = "2026-11-29"
+
+[facts.territorial_authority]
+value = "New Plymouth"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = "2026-11-29"
+
+[facts.owner]
+value = "Nova Energy"
+source = "mbie-thermal-stack-2020"
+grade = "B"
+checked = ""
+note = "MBIE 2020; Todd Energy built the units; both Todd companies (see to_check)"
+
+[[ratings]]
+value = 9
+basis = "MBIE's 2020 thermal stack report: 9 MW (three units from Mangahewa field gas, Todd 2008)"
+source = ["mbie-thermal-stack-2020", "scoop-todd-mckee-2008"]
+grade = "B"
+checked = "2026-11-29"
+
+[[ratings]]
+value = 11
+basis = "Powerco's 2026 AMP: 9 MW at 33 kV plus 2 MW at 11 kV (network AMPs round to the MW)"
+source = "powerco-amp-2026"
+grade = "A"
+checked = "2026-11-29"

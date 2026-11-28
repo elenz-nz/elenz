@@ -1,0 +1,46 @@
+# Plant page facts for Wairau Solar Farm. How to check a plant: facilities/PLANTS.md.
+
+slug = "wairau-solar-farm"
+name = "Wairau Solar Farm"
+register = ["S045"]
+reviewed = ""
+to_check = [
+  "Location: the farm's point, for the Elenz team (east of Wairau Valley township; LINZ's Marlborough imagery, 2021-2022, predates it; not in OpenStreetMap); then test district and region against Stats NZ.",
+  "Rating basis: 6 MW (Energy Marlborough; MWp or MWac?). Marlborough Lines' 2026 AMP (p. 21, the team's copy) may list it.",
+  "First output: August 2026 (Energy Marlborough). An embedded meter or release with the day.",
+  "Elenz data: is it in the embedded solar estimate at BLN0331?",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
+]
+notes = [
+  "Station leads round, batch G (29 Nov 2026): lead S045 (Wairau Solar Farm, 6 MW, Energy Marlborough), added in batch F. Not in the EA register or metered_plants.csv under any code; a solar farm on a local network, not dispatched, so in the embedded solar estimate.",
+  "Energy Marlborough's page (Marlborough Lines): a 6 MW ground-mounted solar farm east of Wairau Valley township, generating since August 2026. Its other farms: Taylor Pass (853 kW, 2023), Seaview (2024), Ward (9 MW, two sites, 2025).",
+  "Not Kea Energy's Wairau Valley Solar Farm (S032, 1.85 MWac, 2021), nor Contact's proposed Argyle solar farm beside the Branch River scheme's Wairau power station.",
+]
+
+[grid_connection]
+value = [-41.49842, 173.93253]
+code = "BLN0331 BLENHEIM"
+source = ["ea-nsp", "mll-energy-marlborough", "mll-amp-2023"]
+grade = "A"
+checked = "2026-11-29"
+note = "on Marlborough Lines' network (Energy Marlborough is its subsidiary); Blenheim is its only GXP (2023 AMP, p. 37); code and point from the EA's network supply points table of 24 Nov 2026"
+
+[facts.commissioned]
+value = "2026"
+source = "mll-energy-marlborough"
+grade = "A"
+checked = "2026-11-29"
+note = "generating since August 2026"
+
+[facts.owner]
+value = "Energy Marlborough"
+source = "mll-energy-marlborough"
+grade = "A"
+checked = "2026-11-29"
+
+[[ratings]]
+value = 6
+basis = "Energy Marlborough: 6 MW (basis not stated)"
+source = "mll-energy-marlborough"
+grade = "A"
+checked = "2026-11-29"

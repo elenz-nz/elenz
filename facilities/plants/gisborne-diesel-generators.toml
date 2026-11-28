@@ -1,0 +1,61 @@
+# Plant page facts for Gisborne diesel generators. How to check a plant: facilities/PLANTS.md.
+
+slug = "gisborne-diesel-generators"
+name = "Gisborne diesel generators"
+register = ["E008"]
+reviewed = ""
+to_check = [
+  "For the Elenz team: a fleet of transportable diesel sets at several zone substations, not one station. Keep it as one file, or drop it as not a power station (it is real generation in TUI1101's other embedded generation)?",
+  "Owner now: Eastland Generation owned the sets in 2013; the lead says Firstlight Network. Did they pass to the network company, and to Powerco with Firstlight?",
+  "How many now: five 1 MW and one 0.5 MW (2013, §3.6), or six 1 MW and one 0.5 MW (§3.4); the EA's registry has 4 MW on 4 ICPs at TUI1101 (Oct 2026). Firstlight's 2023 AMP (the team's copy) may list them.",
+  "Page name: a better name from Firstlight's or Eastland's documents.",
+  "Location: none (the sets sit at Matawhero, Puha, Ruatoria, Te Araroa, Tolaga Bay and Māhia zone substations); a [[stations]] list if the file is kept.",
+]
+notes = [
+  "Station leads round, batch G (29 Nov 2026): lead E008 (Gisborne, 5 MW diesel, Firstlight Networks, Gisborne area). Not in the EA register or metered_plants.csv under any code; embedded in Firstlight's network, not dispatched, so in Elenz's other embedded generation at TUI1101 (the registry split: 39% diesel).",
+  "Strata Energy Consulting's 2013 report for the Commerce Commission (§3.6, paras 42–45): Eastland Network used five 1 MW and one 0.5 MW diesel generators owned by Eastland Generation, installed 2002–2003; each in a shipping container (about 23 tonnes), injecting up to 1 MW at 11 kV wherever a crane can place it; the 1 MW sets semi-permanently at Matawhero, Puha, Ruatoria, Te Araroa, Tolaga and Mahia, the 0.5 MW set as needed. Used to cut the GXP's peak demand by up to 5 MW, for backup and emergency supply in outages, and for seasonal peaks (Māhia in summer); energy sold to Contact. §3.4 (para 36) counts 6 x 1 MW and 1 x 0.5 MW.",
+  "The EA's distributed generation registry (GUEHMT, Oct 2026): 4.000 MW of liquid fuel on 4 ICPs at TUI1101 (1 MW each), the only liquid fuel there; also 7.1 MW of fresh water on 3 ICPs (Waihi's 5 MW and Mātāwai's 2 MW, batch D's question).",
+  "Firstlight (Gisborne and Wairoa) has one GXP, Tuai (TUI1101), by four 110 kV circuits (Firstlight's 2023 AMP, p. 36).",
+]
+
+[grid_connection]
+value = [-38.80535, 177.1514]
+code = "TUI1101 TUAI"
+source = ["ea-nsp", "firstlight-amp-2023", "ea-guehmt-2026-10"]
+grade = "A"
+checked = "2026-11-29"
+note = "Firstlight's network has one GXP, Tuai (2023 AMP, p. 36); the EA's registry has 4 MW of liquid fuel on 4 ICPs there; code and point from the EA's network supply points table of 24 Nov 2026"
+
+[facts.commissioned]
+value = "2002"
+source = "stratas-eastland-2013"
+grade = "B"
+checked = "2026-11-29"
+note = "installed between 2002 and 2003"
+
+[facts.units]
+value = "Transportable diesel sets: five of 1 MW and one of 0.5 MW (2013)"
+source = "stratas-eastland-2013"
+grade = "B"
+checked = "2026-11-29"
+
+[facts.owner]
+value = "Eastland Generation (2013)"
+source = "stratas-eastland-2013"
+grade = "B"
+checked = ""
+note = "the owner in 2013; see to_check"
+
+[[ratings]]
+value = 4.0
+basis = "the EA's distributed generation registry: 4.000 MW of liquid fuel on 4 ICPs at TUI1101 (Oct 2026); the registry doesn't name the sets"
+source = "ea-guehmt-2026-10"
+grade = "B"
+checked = "2026-11-29"
+
+[[ratings]]
+value = 5.5
+basis = "Strata's 2013 report: five 1 MW and one 0.5 MW sets"
+source = "stratas-eastland-2013"
+grade = "B"
+checked = "2026-11-29"

@@ -1,0 +1,76 @@
+# Plant page facts for Wairau Valley Solar Farm. How to check a plant: facilities/PLANTS.md.
+
+slug = "wairau-valley-solar-farm"
+name = "Wairau Valley Solar Farm"
+register = ["S032"]
+osm = ["way/992990464"]
+reviewed = ""
+to_check = [
+  "Rating basis: 1.85 MWac (Marlborough Lines' 2026 AMP; pv magazine's 1.85 MW) against Kea Energy's own 2.2 MW AC (Wikipedia: a potential 2.2 MW, built to 1.85 MW). Has it grown to 2.2 MW, or is 2.2 the inverter limit?",
+  "Commissioned: 2021 (Wikipedia's solar list: Kea commissioned it in 2021; a solar quotes site says it opened in March 2021). An owner's or network's dated source.",
+  "Location: read from the LINZ aerial; for the Elenz team to confirm.",
+  "Elenz data: is it in the embedded solar estimate at BLN0331?",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
+]
+notes = [
+  "Station leads round, batch G (29 Nov 2026): lead S032 (Wairau Valley solar farm, 1.85 MW, Kea Energy), confirmed in batch F. Not in the EA register or metered_plants.csv under any code; a solar farm on a local network, not dispatched, so in the embedded solar estimate.",
+  "Marlborough Lines' 2026 AMP (p. 21): Kea Energy's 1.85 MWac solar farm in the Wairau Valley. pv magazine (Power Electronics' release): Kea Energy building a 1.85 MW farm connecting directly to Marlborough Lines' 11 kV network through a 2.25 MVA inverter skid. Kea Energy's page: 2.2 MW AC, S-Rack tracking, Yingli bifacial panels, \"NZ first multi MW solar farm\".",
+  "Not Energy Marlborough's Wairau Solar Farm (S045, 6 MW, 2026), also east of the township.",
+  "Point read from the LINZ aerial (Marlborough 0.25m Rural Aerial Photos (2021-2022)), 29 Nov 2026: the middle of the array of tracker rows; OpenStreetMap's Wairau Valley solar farm (way/992990464) marks the same rows.",
+  "District and region from the point in Stats NZ's boundaries, 29 Nov 2026: Marlborough District, Marlborough Region.",
+]
+
+[location]
+value = [-41.6089, 173.4305]
+basis = "whole site"
+source = "linz-aerial"
+grade = "B"
+checked = "2026-11-29"
+note = "read from the LINZ aerial, 29 Nov 2026: the middle of the array; for the Elenz team to confirm"
+
+[grid_connection]
+value = [-41.49842, 173.93253]
+code = "BLN0331 BLENHEIM"
+source = ["ea-nsp", "mll-amp-2026", "mll-amp-2023"]
+grade = "A"
+checked = "2026-11-29"
+note = "embedded in Marlborough Lines' 11 kV network (2026 AMP, p. 21); Blenheim is its only GXP (2023 AMP, p. 37); code and point from the EA's network supply points table of 24 Nov 2026"
+
+[facts.commissioned]
+value = "2021"
+source = "wp-solar-power-nz"
+grade = "B"
+checked = ""
+note = "see to_check"
+
+[facts.region]
+value = "Marlborough"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = "2026-11-29"
+
+[facts.territorial_authority]
+value = "Marlborough"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = "2026-11-29"
+
+[facts.owner]
+value = "Kea Energy"
+source = ["mll-amp-2026", "kea-wairau-valley"]
+grade = "A"
+checked = "2026-11-29"
+
+[[ratings]]
+value = 1.85
+basis = "Marlborough Lines' 2026 AMP: 1.85 MWac"
+source = ["mll-amp-2026", "pvmag-kea-wairau"]
+grade = "A"
+checked = "2026-11-29"
+
+[[ratings]]
+value = 2.2
+basis = "Kea Energy: 2.2 MW AC"
+source = "kea-wairau-valley"
+grade = "A"
+checked = "2026-11-29"
