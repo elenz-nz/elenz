@@ -1,0 +1,83 @@
+# Plant page facts for Whitford Landfill Gas. How to check a plant: facilities/PLANTS.md.
+
+slug = "whitford-landfill-gas"
+name = "Whitford Landfill Gas"
+register = ["E006"]
+osm = ["way/1339362415"]
+reviewed = ""
+to_check = [
+  "Capacity: 3.16 MWe from three engines in Clarke Energy's case study (about 2011); five generators now (WM, 2022) and 5.0 MW of bio-mass at TAK0331 in the EA's registry. A current rating from WM.",
+  "Commissioned: WM's oldest generator had run 18 years when it retired in February 2022 (so about 2004); Manukau City Council announced the plans in March 2001. A dated source for first generation.",
+  "Grid exit point: Takanini rests on the EA's registry (5.0 MW of bio-mass, 3 ICPs, at TAK0331) and Vector's AMP (a landfill generator in the Takanini planning area); no document names the station at the GXP.",
+  "Page name: WM calls the site Whitford Landfill & Energy Park; Clarke Energy, Whitford Landfill Gas Power Station.",
+  "Location: read from the LINZ aerial; for the Elenz team to confirm.",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
+]
+notes = [
+  "Station leads round, batch G (29 Nov 2026): lead E006 (Whitford, 3 MW bioenergy, Waste Management, TAK0331, grade B, landfill gas). Not in the EA register or metered_plants.csv under any code; embedded in Vector's network, not dispatched. embedded_points.csv already gives TAK0331 as bio (grade B, WM's 2022 news item; grid exit point inferred).",
+  "Clarke Energy's case study: 3.16 MWe from three GE Jenbacher JGC 320 engines (two of 1,048 kWe, one of 1,065 kWe), each through a 415 V panel to an 11 kV step-up transformer, exporting to the network; Clarke maintains them for Waste Management.",
+  "WM (25 Feb 2022): one of Whitford's five generators retired after 18 years and 128,815 MWh (\"megawatts\" in the article), replaced by a new unit from Austria. WM (undated): five generators, three replaced in recent years; record exports of 3,290 MWh in June and 3,444 MWh in July (about 4.6 MW on average); WM's landfill total page gives Whitford 644,334 MWh to date.",
+  "The EA's distributed generation registry (GUEHMT, Oct 2026): 5.015 MW of bio-mass on 3 ICPs at TAK0331. analysis/embedded_split.py doesn't ask the registry for its bio-mass fuel (its FUELS list has no bio-mass entry), so TAK0331's split shows only the 0.45 MW of \"other\"; the fuel at TAK0331 comes from embedded_points.csv anyway.",
+  "Point read from the LINZ aerial (Auckland 0.075m Urban Aerial Photos (2024-2025)), 29 Nov 2026: a row of five containerised generator sets in a yard beside the landfill's leachate pond, west of the site road; OpenStreetMap's Whitford Landfill Gas Power Station (way/1339362415) marks the same yard.",
+  "District and region from the point in Stats NZ's boundaries, 29 Nov 2026: Auckland.",
+]
+
+[location]
+value = [-36.9357, 174.9924]
+basis = "station"
+source = "linz-aerial"
+grade = "B"
+checked = "2026-11-29"
+note = "read from the LINZ aerial, 29 Nov 2026: the containerised generator sets; for the Elenz team to confirm"
+
+[grid_connection]
+value = [-37.03899, 174.93361]
+code = "TAK0331 TAKANINI"
+source = ["ea-nsp", "ea-guehmt-2026-10", "vector-amp-2026"]
+grade = "B"
+checked = "2026-11-29"
+note = "inferred: the EA's distributed generation registry has 5.0 MW of bio-mass at TAK0331, and Vector's 2026 AMP (§10.6.12) a landfill generator in the Takanini planning area; code and point from the EA's network supply points table of 24 Nov 2026"
+
+[facts.other_names]
+value = "Whitford Landfill & Energy Park"
+source = ["wm-whitford-generators-2022", "wm-whitford-record"]
+grade = "A"
+checked = "2026-11-29"
+
+[facts.units]
+value = "Five landfill gas generator sets"
+source = ["wm-whitford-generators-2022", "wm-whitford-record"]
+grade = "A"
+checked = "2026-11-29"
+
+[facts.region]
+value = "Auckland"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = "2026-11-29"
+
+[facts.territorial_authority]
+value = "Auckland"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = "2026-11-29"
+
+[facts.owner]
+value = "Waste Management NZ"
+source = ["wm-whitford-generators-2022", "clarke-whitford"]
+grade = "A"
+checked = "2026-11-29"
+
+[[ratings]]
+value = 5.0
+basis = "the EA's distributed generation registry: 5.015 MW of bio-mass on 3 ICPs at TAK0331 (Oct 2026); the registry doesn't name the station"
+source = "ea-guehmt-2026-10"
+grade = "B"
+checked = "2026-11-29"
+
+[[ratings]]
+value = 3.16
+basis = "Clarke Energy: 3.16 MWe from three Jenbacher engines (about 2011; five sets since)"
+source = "clarke-whitford"
+grade = "B"
+checked = "2026-11-29"

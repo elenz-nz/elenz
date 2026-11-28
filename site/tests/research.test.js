@@ -154,7 +154,7 @@ test('station leads: groups, filters, note keys and the download', () => {
   const n = leadCounts(leads);
   assert.equal(n[''], leads.length);
   assert.equal(LEAD_GROUPS.filter(([k]) => k).reduce((a, [k]) => a + n[k], 0), leads.length, 'every lead is in one group');
-  assert.ok(n.todo > 0);
+  assert.ok(Number.isInteger(n.todo), 'the To research group may be empty (all done after batch G, 29 Nov 2026)');
   for (const r of leads.filter((x) => x.on_page)) {
     assert.equal(r.group, 'page');
     assert.ok(RESEARCH.plants.some((p) => p.slug === r.on_page), `${r.id}: ${r.on_page} is a plant`);
