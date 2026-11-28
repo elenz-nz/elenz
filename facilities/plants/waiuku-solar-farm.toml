@@ -1,0 +1,61 @@
+# Plant page facts for Waiuku Solar Farm. How to check a plant: facilities/PLANTS.md.
+
+slug = "waiuku-solar-farm"
+name = "Waiuku Solar Farm"
+register = ["S033"]
+osm = ["way/1350498391"]
+reviewed = ""
+to_check = [
+  "Rating: 2.4 MW (Lightyears, NZ Herald); the builder's partner gives 2.3 MW. Basis?",
+  "Grid exit point: Counties Energy's network from Glenbrook (GLN0332) by location; Counties' 2026 AMP (the team's copy) may list it.",
+  "First output: commissioning expected by the end of September 2023 (NZ Herald); a firmer date.",
+  "Location: read from the LINZ aerial (the larger, western group); for the Elenz team to confirm.",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
+]
+notes = [
+  "Station leads round, OpenStreetMap leads (29 Nov 2026): lead S033 (Waiuku Solar Farm, 2.4 MW). Not in the EA register or metered_plants.csv under any code; embedded in a local network, not dispatched.",
+  "NZ Herald (Sep 2023): Lightyears Solar's first farm, at Waiuku, about 3,700 panels over 3 ha of farmland, 2.4 MW to the local grid; construction and testing complete, commissioning expected by the end of September. Agrivoltaic and tracked; output bought by Prime Energy.",
+  "Lightyears (Apr 2025) lists the 2.4 MW Waiuku farm among those it built and operates.",
+  "Point read from the LINZ aerial (Auckland 0.075m Urban Aerial Photos (2024-2025)), 29 Nov 2026: the larger, western of the farm's two groups of arrays.",
+  "District and region from the point in Stats NZ's boundaries, 29 Nov 2026: Auckland; no other district within 500 m.",
+]
+
+[location]
+value = [-37.2209, 174.764]
+basis = "western array group"
+source = "linz-aerial"
+grade = "B"
+checked = "2026-11-29"
+note = "read from the LINZ aerial (Auckland 0.075m Urban Aerial Photos (2024-2025)), 29 Nov 2026: the larger, western group of arrays; for the Elenz team to confirm"
+
+[facts.commissioned]
+value = "2023"
+source = "nzh-lightyears-2023"
+grade = "B"
+checked = "2026-11-29"
+note = "commissioning expected by the end of September 2023"
+
+[facts.region]
+value = "Auckland"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = "2026-11-29"
+
+[facts.territorial_authority]
+value = "Auckland"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = "2026-11-29"
+
+[facts.owner]
+value = "Lightyears Solar"
+source = "nzh-lightyears-2023"
+grade = "B"
+checked = "2026-11-29"
+
+[[ratings]]
+value = 2.4
+basis = "NZ Herald: 2.4 MW"
+source = "nzh-lightyears-2023"
+grade = "B"
+checked = "2026-11-29"

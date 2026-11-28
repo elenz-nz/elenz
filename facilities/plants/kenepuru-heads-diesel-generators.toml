@@ -1,0 +1,68 @@
+# Plant page facts for Kenepuru Heads diesel generators. How to check a plant: facilities/PLANTS.md.
+
+slug = "kenepuru-heads-diesel-generators"
+name = "Kenepuru Heads diesel generators"
+register = ["T025"]
+osm = ["way/807069135"]
+reviewed = ""
+to_check = [
+  "For the Elenz team: Marlborough Lines' fixed standby sets for restoring supply on a long Sounds feeder, not a market station (as the Gisborne diesel sets). Keep it, or drop it as network backup? Elaine Bay has one more 440 kW set.",
+  "Commissioned: when the sets were installed (the 2023 AMP's age profile may say).",
+  "Location: read from the LINZ aerial; for the Elenz team to confirm.",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
+]
+notes = [
+  "Station leads round, OpenStreetMap leads (29 Nov 2026): lead T025 (Kenepuru Heads diesel generators, 1.32 MW, Marlborough Lines). Not in the EA register or metered_plants.csv under any code; embedded in a local network, not dispatched.",
+  "Marlborough Lines' 2023 AMP: two remotely controlled fixed generation sites in the Marlborough Sounds, Elaine Bay and Kenepuru Heads, midway along two of its longest feeders, restore supply to the remote ends in faults. Table 46 (PDF p. 182): Gens 4, 5 and 6, each 440 kW standby at 0.8 pf, 11 kV and 400 V, fixed at Kenepuru Heads (1.32 MW together).",
+  "Marlborough Lines has one GXP, Blenheim (2023 AMP, p. 37). The EA's registry (GUEHMT, Oct 2026): 8.588 MW of liquid fuel on 10 ICPs at BLN0331.",
+  "Point read from the LINZ aerial (Marlborough 0.25m Rural Aerial Photos (2023-2024)), 29 Nov 2026: three containerised sets in a fenced gravel yard off Kenepuru Road.",
+  "District and region from the point in Stats NZ's boundaries, 29 Nov 2026: Marlborough District, Marlborough Region; no other district within 500 m.",
+]
+
+[location]
+value = [-41.1635, 174.1225]
+basis = "station"
+source = "linz-aerial"
+grade = "B"
+checked = "2026-11-29"
+note = "read from the LINZ aerial (Marlborough 0.25m Rural Aerial Photos (2023-2024)), 29 Nov 2026: three containerised sets in a fenced yard; for the Elenz team to confirm"
+
+[grid_connection]
+value = [-41.49842, 173.93253]
+code = "BLN0331 BLENHEIM"
+source = ["ea-nsp", "mll-amp-2023"]
+grade = "A"
+checked = "2026-11-29"
+note = "Marlborough Lines has one GXP, Blenheim (2023 AMP, p. 37); code and point from the EA's network supply points table of 24 Nov 2026"
+
+[facts.units]
+value = "Three 440 kW diesel sets"
+source = "mll-amp-2023"
+grade = "A"
+checked = "2026-11-29"
+note = "Table 46: standby rating at 0.8 pf"
+
+[facts.region]
+value = "Marlborough"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = "2026-11-29"
+
+[facts.territorial_authority]
+value = "Marlborough"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = "2026-11-29"
+
+[facts.owner]
+value = "Marlborough Lines"
+source = "mll-amp-2023"
+grade = "A"
+checked = "2026-11-29"
+
+[[ratings]]
+value = 1.32
+basis = "Marlborough Lines' 2023 AMP, Table 46: three 440 kW standby sets"
+source = "mll-amp-2023"
+grade = "A"
+checked = "2026-11-29"
