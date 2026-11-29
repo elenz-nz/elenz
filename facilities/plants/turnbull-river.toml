@@ -1,0 +1,69 @@
+# Plant page facts for Turnbull River. How to check a plant: facilities/PLANTS.md.
+
+slug = "turnbull-river"
+name = "Turnbull River"
+register = ["H064"]
+osm = ["way/986070615"]
+reviewed = ""
+to_check = [
+  "Location: the station's point (the powerhouse below the surge tank, below the Venture Gorge intake), from the Elenz team or read from the LINZ aerial. District and region now come from Wikipedia's point for the river mouth: test them again once the point is in.",
+  "Owner: NZ Energy runs the Haast network and the station (ODT, Wikipedia); an owner's source (NZ Energy's own page or annual report) that names it as the station's owner.",
+  "Units and rating basis: 800 kW (Wikipedia, citing the West Coast Lifelines assessment, Supplement 8: Energy, Aug 2017); OpenStreetMap's tag says 0.9 MW. How many machines, and is 800 kW the generator rating? The lifelines PDF (westcoastemergency.govt.nz) didn't open from this workspace.",
+  "For the history round: who built it in 1972 and who owned it before NZ Energy. The 1999 Gazette (issue 180) mentions a Haast Electricity Limited beside Westpower's distribution assets: Westpower's subsidiary then?",
+  "Turnbull No 2 (700 kW, proposed; MfE fast-track application, West Coast Renewable Energy Project): a [[stations]] entry here once construction starts (design decision, 27 Nov 2026).",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published. Under 1 MW: a page as an exception, as Haast's only supply (the team, 30 Nov 2026).",
+]
+notes = [
+  "Station leads round, Under 1 MW exceptions (30 Nov 2026): lead H064 (Turnbull River, 0.9 MW, from an OpenStreetMap tag, unverified until now). Kept as an exception because it is the only supply for Haast and South Westland south of Paringa (the Elenz team, 30 Nov 2026).",
+  "Not grid-connected: Westpower's network runs from Lyell to Paringa (Westpower), and the national grid does not extend beyond Paringa, so Haast relies on Turnbull (ODT, 9 Aug 2023). Not in the EA register or the EA's reconciliation data.",
+  "ODT (9 Aug 2023): the scheme was built in 1972; it diverts a small share of the river into a settling basin in the Venture Gorge, then 1.4 km to a surge tank just above the station. Diesel back-up has limited capacity; Wikipedia gives a 375 kW diesel generator.",
+  "NZ Energy (Motueka) is the private company that powers Haast (ODT); it applied in 2023 to vary its water permits and build a second station on the existing station's discharge, and in the fast-track list as Turnbull No 2, 700 kW (MfE).",
+  "District and region from Wikipedia's point for the Turnbull River mouth (43.9042°S, 168.9039°E) in Stats NZ's boundaries, 30 Nov 2026: Westland District, West Coast Region. The station is a few kilometres up the river from there.",
+]
+
+[facts.commissioned]
+value = "1972"
+source = ["odt-turnbull-2023", "wp-turnbull-river"]
+grade = "B"
+checked = "2026-11-30"
+
+[facts.river]
+value = "Turnbull River"
+source = ["odt-turnbull-2023", "wp-turnbull-river"]
+grade = "B"
+checked = "2026-11-30"
+note = "run of river: an intake in the Venture Gorge, a settling basin and a 1.4 km pipeline to a surge tank above the station"
+
+[facts.owner]
+value = "NZ Energy"
+source = ["odt-turnbull-2023", "wp-turnbull-river"]
+grade = "B"
+checked = "2026-11-30"
+note = "the private company that powers Haast and runs its network"
+
+[facts.region]
+value = "West Coast"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = "2026-11-30"
+note = "from the river mouth's point; see notes"
+
+[facts.territorial_authority]
+value = "Westland"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = "2026-11-30"
+note = "from the river mouth's point; see notes"
+
+[facts.about]
+value = "Turnbull River is a small run-of-river hydro station near Haast in South Westland, built in 1972. The national grid ends at Paringa, to the north, so the station is the main supply for Haast and its surrounding community, with diesel back-up. NZ Energy, which runs the local network, has applied to build a second station on the same river to make the supply more secure."
+source = ["odt-turnbull-2023", "wp-turnbull-river", "westpower-about"]
+grade = "B"
+checked = "2026-11-30"
+
+[[ratings]]
+value = 0.8
+basis = "Wikipedia: an 800 kW scheme (citing the West Coast Lifelines assessment, 2017)"
+source = "wp-turnbull-river"
+grade = "B"
+checked = "2026-11-30"

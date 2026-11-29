@@ -1,0 +1,84 @@
+# Plant page facts for Dawson Falls. How to check a plant: facilities/PLANTS.md.
+
+slug = "dawson-falls"
+name = "Dawson Falls"
+register = ["H040"]
+reviewed = ""
+to_check = [
+  "Location: Engineering New Zealand's geo-reference (-39.323, 174.104, three decimal places) is near the powerhouse behind the Dawson Falls lodge, off the top of Manaia Road; confirm the powerhouse on the LINZ aerial or take the Elenz team's point.",
+  "Commissioned: 1934 (Engineering New Zealand; opened 30 June 1934, Stratford District Council's heritage inventory, a lead); re-sited after floods and running at the new site from 1935 (DOC: installed 1935). Which year should the page show, with the other in the note?",
+  "Units: the Pelton wheel's maker and rating, and the generator's (74.8 kW potential, about 30 kW in use: Engineering New Zealand's 2022 report, per the lead), from the report's pages.",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published. Under 1 MW and not exporting to a network: a page as an exception, for its generator, the oldest in continuous operation in New Zealand (the team, 30 Nov 2026).",
+]
+notes = [
+  "Station leads round, Under 1 MW exceptions (30 Nov 2026): lead H040 (Dawson Falls, 0.075 MW). Kept as an exception: DOC says its generator is the oldest in continuous operation in New Zealand and among the oldest in the world (the Elenz team, 30 Nov 2026).",
+  "A stand-alone scheme on the Kapuni Stream on Mount Taranaki's southern slope, designed by T. R. Overton for the Egmont National Park Board's South Committee (Engineering New Zealand's 2022 register report). The board bought mostly second-hand plant; the station was built by a team of unemployed men (DOC).",
+  "DOC: the generator was built by General Electric of Schenectady around 1899–1901. The lodge (now Dawson Falls Mountain Lodge) has been on the national grid since 1982, but still takes power from the station for heating and lighting. Not grid-exporting, so not in the EA's data.",
+  "District and region from Engineering New Zealand's geo-reference in Stats NZ's boundaries, 30 Nov 2026: Stratford District (the report says so too), Taranaki Region; no other district within 2 km.",
+]
+
+[location]
+value = [-39.323, 174.104]
+basis = "station"
+source = "engnz-dawson-falls-2022"
+grade = "B"
+checked = ""
+note = "Engineering New Zealand's geo-reference (three decimal places); not yet confirmed on the LINZ aerial"
+
+[facts.commissioned]
+value = "1934"
+source = "engnz-dawson-falls-2022"
+grade = "B"
+checked = "2026-11-30"
+note = "re-sited after floods; running at the present site from 1935 (DOC)"
+
+[facts.units]
+value = "One General Electric generator, built about 1899–1901, driven by a Pelton wheel"
+source = ["doc-dawson-falls", "engnz-dawson-falls-2022"]
+grade = "A"
+checked = "2026-11-30"
+
+[facts.river]
+value = "Kapuni Stream"
+source = "engnz-dawson-falls-2022"
+grade = "B"
+checked = "2026-11-30"
+
+[facts.owner]
+value = "Department of Conservation"
+source = ["doc-dawson-falls", "doc-heritage-topics-power-generation"]
+grade = "A"
+checked = "2026-11-30"
+note = "managed as a heritage site; built by the Egmont National Park Board"
+
+[facts.previous_owners]
+value = "Egmont National Park Board, 1934–87"
+source = ["doc-dawson-falls", "engnz-dawson-falls-2022"]
+grade = "B"
+checked = ""
+note = "the board's end date is DOC's founding (1987), inferred: confirm"
+
+[facts.region]
+value = "Taranaki"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = "2026-11-30"
+
+[facts.territorial_authority]
+value = "Stratford"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = "2026-11-30"
+
+[facts.about]
+value = "Dawson Falls is a small stand-alone hydro station on the Kapuni Stream, behind the Dawson Falls lodge on Mount Taranaki. The Egmont National Park Board built it in the 1930s, largely from second-hand plant, to bring lighting and heating to the lodge. Its General Electric generator, made around 1900, is the oldest in continuous operation in New Zealand. The lodge has been on the grid since 1982 but still draws on the station."
+source = ["doc-dawson-falls", "engnz-dawson-falls-2022"]
+grade = "A"
+checked = "2026-11-30"
+
+[[ratings]]
+value = 0.075
+basis = "Engineering New Zealand (2022): the generator's potential output, 74.8 kW; it runs at about 30 kW"
+source = "engnz-dawson-falls-2022"
+grade = "B"
+checked = ""

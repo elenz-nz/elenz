@@ -1,0 +1,99 @@
+# Plant page facts for Ōkere Falls. How to check a plant: facilities/PLANTS.md.
+
+slug = "okere-falls"
+name = "Ōkere Falls"
+register = ["H041"]
+wikidata = "Q18356653"
+reviewed = ""
+to_check = [
+  "Location: Wikipedia's point (38.01433°S, 176.34550°E) is not yet confirmed on the LINZ aerial; the dynamo house's remains are beside the viewing platform over the falls. Wikidata's point is coarser (-38.0143, 176.346).",
+  "Capacity: Wikipedia's infobox gives 200 kW, its text two 50 kW generators (the lead's 0.1 MW). A primary source (the Tourist Department's reports, or the Engineering New Zealand record's sources) for the installed rating and any later additions.",
+  "Closed: DOC gives 30 September 1939; Wikipedia's text says it ran until 1936, citing a site panel. Engineering New Zealand and Te Ara: dismantled in the early 1940s (1941).",
+  "For the history round: retired, so its page waits for the retired stations (the round's second half).",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published. Under 1 MW: a page as an exception, as the government's first hydro station (the team, 30 Nov 2026).",
+]
+notes = [
+  "Station leads round, Under 1 MW exceptions (30 Nov 2026): lead H041 (Ōkere Falls, 0.1 MW, retired). Kept as an exception as New Zealand's first government-built hydro station (DOC; Engineering New Zealand) (the Elenz team, 30 Nov 2026).",
+  "Engineering New Zealand: built 1899–1901 on the Kaituna River to power Rotorua's sewerage pumps and lighting; the railway station, post office, public baths, sanatorium grounds and Whakarewarewa's Geyser Hotel were lit for the first time just before the royal visit of May 1901. The Department of Tourism and Health Resorts took over the town's administration in 1901. Te Ara calls it the Kaituna power station.",
+  "DOC: the fourth place in the country with a public electricity supply; demand outgrew it by the end of 1901; larger stations nearby sealed its fate and it closed on 30 September 1939. The site is now in DOC's Ōkere Falls Scenic Reserve, with a viewing platform over the dynamo house's remains (Wikipedia).",
+  "District and region from Wikipedia's point in Stats NZ's boundaries, 30 Nov 2026: Rotorua District, Bay of Plenty Region; no other district within 2 km.",
+]
+
+[location]
+value = [-38.01433, 176.34550]
+basis = "station"
+source = "wp-okere-falls"
+grade = "B"
+checked = ""
+note = "Wikipedia's point; not yet confirmed on the LINZ aerial"
+
+[facts.commissioned]
+value = "1901"
+source = ["engnz-okere-falls", "doc-okere-falls"]
+grade = "A"
+checked = "2026-11-30"
+note = "first lit in May 1901"
+
+[[facts.commissioned.alt]]
+value = "1901"
+source = "wd-q18356653"
+grade = "B"
+note = "inception May 1901"
+
+[facts.closed]
+value = "1939"
+source = "doc-okere-falls"
+grade = "A"
+checked = "2026-11-30"
+note = "30 September 1939"
+
+[[facts.closed.alt]]
+value = "1936"
+source = "wp-okere-falls"
+grade = "B"
+note = "Wikipedia's text, from a site panel; its infobox says 1939"
+
+[facts.river]
+value = "Kaituna River"
+source = ["engnz-okere-falls", "doc-okere-falls"]
+grade = "A"
+checked = "2026-11-30"
+
+[facts.owner]
+value = "New Zealand Government"
+source = ["engnz-okere-falls", "doc-okere-falls"]
+grade = "A"
+checked = "2026-11-30"
+note = "the site is now in DOC's Ōkere Falls Scenic Reserve"
+
+[facts.region]
+value = "Bay of Plenty"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = "2026-11-30"
+
+[facts.territorial_authority]
+value = "Rotorua"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = "2026-11-30"
+
+[facts.about]
+value = "Ōkere Falls on the Kaituna River was the first hydro station the New Zealand government built. It began supplying Rotorua in May 1901, lighting the town's public buildings and baths for a royal visit and making Rotorua the fourth place in the country with a public supply. Larger stations soon outgrew it, and it closed in 1939. Its remains are in DOC's Ōkere Falls Scenic Reserve."
+source = ["engnz-okere-falls", "doc-okere-falls"]
+grade = "A"
+checked = "2026-11-30"
+
+[[ratings]]
+value = 0.1
+basis = "Wikipedia: turbines belted to two 50 kW generators"
+source = "wp-okere-falls"
+grade = "B"
+checked = "2026-11-30"
+
+[[ratings]]
+value = 0.2
+basis = "Wikipedia's infobox (basis not stated)"
+source = "wp-okere-falls"
+grade = "B"
+checked = ""

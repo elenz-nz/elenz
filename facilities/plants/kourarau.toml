@@ -1,0 +1,120 @@
+# Plant page facts for Kourarau. How to check a plant: facilities/PLANTS.md.
+
+slug = "kourarau"
+name = "Kourarau"
+register = ["L022"]
+reviewed = ""
+to_check = [
+  "Location: the two powerhouses (Station A, the lower, and Station B, the upper) off Te Wharau Road north-east of Gladstone, from the Elenz team or read from the LINZ aerial; [location] on Station A, each station's own point in [[stations]]. Wikidata's Kōurarau Dam (Q32240946, -41.092, 175.703) is the upper reservoir's dam, not a station: a pointer only. District and region now come from that point: test them again.",
+  "Grid exit point: the EA's registry (GUEHMT, Oct 2026) has 1.002 MW of hydro on two ICPs at MST0331 (Masterton), which fits the two stations, but a grade A document placing them there is still needed (Powerco's AMP Table 12.82 lists only generators over 1 MW). On next-rebuild: the data doc's 'Masterton's 1.0 is likely Kourarau' can then be settled.",
+  "Capacity: Trust House 910 kW combined (and '1 megawatt'); Engineering New Zealand's generators 700 + 250 kW (950 kW); Greater Wellington's 2001 consent report 'up to 1,100 kW'; MBIE and Wikipedia 1.0 MW. Which is the installed rating?",
+  "Commissioned: Station B's year, 1925 (Engineering New Zealand: two years after A); Trust House's 'operated continuously since 1923'.",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published. Under 1 MW: a page as an exception (heritage-listed, running on its original machinery since 1923, and in the EA's registry data) (the team, 30 Nov 2026).",
+]
+notes = [
+  "Station leads round, Under 1 MW exceptions (30 Nov 2026): lead L022 (Kourarau A and B, 0.91 MW). Verified 30 Nov 2026 and kept as an exception: the Wairarapa's first publicly owned hydro scheme, a Category 2 historic place, still on its original machinery, and the only Under 1 MW lead that shows in the EA's data (the registry's two hydro ICPs at Masterton) (the Elenz team, 30 Nov 2026).",
+  "Engineering New Zealand: built by the Wairarapa Electric Power Board on the Kourarau Stream near Gladstone, designed by H. R. Climie; meant only as a stopgap until Mangahao (1924). Station A (lower), 1923: a Boving twin-disc Pelton wheel driving a 700 kW General Electric generator, fed by pipelines with a surge tower; Station B (upper), two years later: a Boving single-disc Pelton wheel and a 250 kW ASEA generator. The pipes are cleared of lime by a 'hedgehog'.",
+  "Heritage New Zealand (List No. 7814): Sir Walter Buchanan opened the first station in December 1923; Papers Past: opened 20 December 1923, supplying Masterton that night (the Star, 21 Dec 1923, a lead). Trust House marked the centenary in December 2023 (Times-Age, a lead).",
+  "Trust House: built and run by the Wairarapa Electric Power Board, Wairarapa Electricity Ltd from 1993, then Genesis Energy from 1999; Trust House took ownership of the scheme, with its recreational upper lake, in 2011.",
+  "Greater Wellington (2001): two small stations fed by pipelines and penstocks from two reservoirs, capacity up to 1,100 kW.",
+  "District and region from Wikidata's point for the Kōurarau Dam in Stats NZ's boundaries, 30 Nov 2026: Carterton District, Wellington Region (the stations are on the same stream below it; Wikipedia's list says Carterton too).",
+]
+
+[facts.other_names]
+value = "Kourarau Hydroelectric Power Scheme"
+source = ["trusthouse-korarau-hydroelectric-power-scheme", "hnz-list-7814"]
+grade = "A"
+checked = "2026-11-30"
+
+[facts.commissioned]
+value = "1923"
+source = ["trusthouse-korarau-hydroelectric-power-scheme", "engnz-kourarau", "hnz-list-7814"]
+grade = "A"
+checked = "2026-11-30"
+note = "Station A opened in December 1923; Station B two years later"
+
+[[facts.commissioned.alt]]
+value = "1923, 1925"
+source = "wp-list"
+grade = "B"
+
+[facts.units]
+value = "Two stations: A (lower), a Pelton wheel and a 700 kW General Electric generator; B (upper), a Pelton wheel and a 250 kW ASEA generator"
+source = "engnz-kourarau"
+grade = "B"
+checked = "2026-11-30"
+note = "both still on their original machinery"
+
+[facts.scheme]
+value = "Kourarau Hydroelectric Power Scheme"
+source = "trusthouse-korarau-hydroelectric-power-scheme"
+grade = "A"
+checked = "2026-11-30"
+
+[facts.river]
+value = "Kourarau Stream"
+source = ["engnz-kourarau", "gwrc-kourarau-2001"]
+grade = "A"
+checked = "2026-11-30"
+note = "two reservoirs; the upper lake is used for recreation"
+
+[facts.owner]
+value = "Trust House"
+source = "trusthouse-korarau-hydroelectric-power-scheme"
+grade = "A"
+checked = "2026-11-30"
+note = "since 2011"
+
+[facts.previous_owners]
+value = "Wairarapa Electric Power Board, 1923–93; Wairarapa Electricity, 1993–99; Genesis Energy, 1999–2011"
+source = "trusthouse-korarau-hydroelectric-power-scheme"
+grade = "A"
+checked = "2026-11-30"
+
+[facts.region]
+value = "Wellington"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = "2026-11-30"
+note = "from the upper dam's point; see notes"
+
+[facts.territorial_authority]
+value = "Carterton"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = "2026-11-30"
+note = "from the upper dam's point; see notes"
+
+[facts.about]
+value = "Kourarau is a small two-station hydro scheme on the Kourarau Stream near Gladstone in the Wairarapa. The Wairarapa Electric Power Board built it as a stopgap until Mangahao came on line, and its first station opened in December 1923, the region's first publicly owned hydro scheme. Both stations still run on their original Pelton wheels and generators. Genesis Energy owned it from 1999, and Trust House has owned it since 2011."
+source = ["engnz-kourarau", "trusthouse-korarau-hydroelectric-power-scheme", "hnz-list-7814"]
+grade = "A"
+checked = "2026-11-30"
+
+[[ratings]]
+value = 0.91
+basis = "Trust House: 910 kW combined"
+source = "trusthouse-korarau-hydroelectric-power-scheme"
+grade = "A"
+checked = "2026-11-30"
+
+[[ratings]]
+value = 1.1
+basis = "Greater Wellington (2001): capacity up to 1,100 kW"
+source = "gwrc-kourarau-2001"
+grade = "A"
+checked = "2026-11-30"
+
+[[stations]]
+value = "Kourarau A (lower)"
+mw = 0.7
+source = "engnz-kourarau"
+grade = "B"
+checked = "2026-11-30"
+
+[[stations]]
+value = "Kourarau B (upper)"
+mw = 0.25
+source = "engnz-kourarau"
+grade = "B"
+checked = "2026-11-30"

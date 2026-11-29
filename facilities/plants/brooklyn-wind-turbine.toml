@@ -1,0 +1,78 @@
+# Plant page facts for Brooklyn Wind Turbine. How to check a plant: facilities/PLANTS.md.
+
+slug = "brooklyn-wind-turbine"
+name = "Brooklyn Wind Turbine"
+register = ["W011"]
+reviewed = ""
+to_check = [
+  "Location: the turbine on Polhill above Brooklyn, Wellington (the Elenz team's point, or read from the LINZ aerial: a single turbine, clear on the imagery). The Wind Power database's point (41°18′36″S, 174°45′E) is a lead only.",
+  "Grid exit point: the EA's registry (GUEHMT, Oct 2026) has exactly 0.9 MW of wind on one ICP at CPK0111 (Central Park), and no other wind in Wellington Electricity's area, which fits this turbine, but a grade A document placing it there is still needed before it is named (Wellington Electricity's AMP names the turbine without a GXP). On next-rebuild: embedded_points.csv's CPK0111 row (wind) can then name it.",
+  "Commissioned: April 2016 for the present turbine (Meridian, read in batch E); a dated Meridian release for its first output.",
+  "Previous turbine: the original Vestas V27 of 225 kW (ECNZ with Wellington City Council, March 1993; removed in 2015): its own [[stations]] entry, or the notes only?",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published. Under 1 MW: a page as an exception, as Wellington's landmark turbine and New Zealand's first (the team, 30 Nov 2026).",
+]
+notes = [
+  "Station leads round, Under 1 MW exceptions (30 Nov 2026): lead W011 (Brooklyn, 0.9 MW). Kept as an exception: Wellington's turbine, in a prominent spot above the city, and the site of New Zealand's first wind turbine (the Elenz team, 30 Nov 2026).",
+  "The original turbine was installed in 1993 as a trial machine, the first erected in the country (Meridian, via Scoop, 2010), built by ECNZ to test wind generation in New Zealand (Te Ara, a lead); NZWEA: the oldest operating wind turbine in New Zealand, named Moe-i-te-rā, inherited by Meridian when it was formed in 1999. It stopped in 2010, was repaired, and was replaced after Meridian asked Wellingtonians; consent for the replacement was granted in July 2014 (Scoop), the old turbine came down in 2015 and the new one went up in April 2016.",
+  "The present turbine is one Enercon E-44 of 900 kW (The Wind Power database); its power feeds Wellington Electricity's network (Wellington Electricity's 2026 AMP names it among its embedded generation). Not in the EA register.",
+  "District and region from the Wind Power database's point in Stats NZ's boundaries, 30 Nov 2026: Wellington City, Wellington Region. Test again once the point is checked.",
+]
+
+[facts.other_names]
+value = "Moe-i-te-rā"
+source = "windenergy-brooklyn"
+grade = "B"
+checked = "2026-11-30"
+note = "the original turbine's name"
+
+[facts.commissioned]
+value = "2016"
+source = "meridian-brooklyn"
+grade = "A"
+checked = "2026-11-30"
+note = "the present turbine, April 2016; the original turbine on the site from March 1993"
+
+[facts.units]
+value = "One Enercon E-44 wind turbine (900 kW)"
+source = "thewindpower-brooklyn"
+grade = "B"
+checked = "2026-11-30"
+note = "replaced a Vestas V27 of 225 kW (1993–2015)"
+
+[facts.owner]
+value = "Meridian Energy"
+source = ["meridian-brooklyn", "windenergy-brooklyn"]
+grade = "A"
+checked = "2026-11-30"
+
+[facts.previous_owners]
+value = "Electricity Corporation of New Zealand (ECNZ), 1993–99"
+source = ["windenergy-brooklyn", "meridian-brooklyn"]
+grade = "B"
+checked = "2026-11-30"
+note = "Meridian inherited the turbine when it was formed in 1999"
+
+[facts.region]
+value = "Wellington"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = "2026-11-30"
+
+[facts.territorial_authority]
+value = "Wellington"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = "2026-11-30"
+
+[facts.about]
+value = "The Brooklyn Wind Turbine stands on Polhill above Wellington, one of the city's best-known landmarks. The first turbine on the site, installed in 1993 as a trial, was New Zealand's first wind turbine and helped show that wind generation could work here. Meridian replaced it with a larger 900 kW turbine in 2016, and its output feeds Wellington's local network."
+source = ["meridian-brooklyn", "scoop-brooklyn-2010", "windenergy-brooklyn", "thewindpower-brooklyn"]
+grade = "A"
+checked = "2026-11-30"
+
+[[ratings]]
+value = 0.9
+basis = "One Enercon E-44 of 900 kW (The Wind Power database); Meridian gives no rating"
+source = ["thewindpower-brooklyn", "ea-guehmt-2026-10"]
+grade = "B"
+checked = "2026-11-30"
