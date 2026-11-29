@@ -1,0 +1,43 @@
+# Plant page facts for Ballance Mount Maunganui. How to check a plant: facilities/PLANTS.md.
+
+slug = "ballance-mount-maunganui"
+name = "Ballance Mount Maunganui"
+register = ["T032"]
+reviewed = ""
+to_check = [
+  "Location: a point for the station itself (the Elenz team's, or read from the LINZ aerial), then district and region tested against Stats NZ.",
+  "Capacity: no rating found (energynews gives none). The EA's registry has 4.0 MW of \"other\" on 4 ICPs at MTM0331 and 8.0 MW of industrial processes on one ICP at TMU0111 (Te Matai): is either this plant?",
+  "Grid exit point: Mount Maunganui (Powerco) is the likeliest; no document names the plant at a GXP. Powerco's Table 12.82 lists only Ballance Kāpuni (2.5 MW cogeneration at Hāwera), so this one may be under 1 MW net: check.",
+  "Commissioned: a dated source. Ballance's Awarua works (Invercargill) may have a turbine too: a separate lead if so.",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
+]
+notes = [
+  "Station leads round, batch H (29 Nov 2026): lead T032 (Ballance's Mount Maunganui works, electricity from acid-plant heat, rating unknown), from energynews.co.nz's resource list (names only; its facts are checked elsewhere). Not in the EA register or metered_plants.csv under any name, unit code or grid exit point; embedded in Powerco's network, not dispatched.",
+  "Ballance's process heat submission to MBIE: the Mount Maunganui superphosphate site recovers waste heat from making sulphuric acid and uses it to generate electricity for its own use and for export to the grid.",
+  "The EA's distributed generation registry (GUEHMT, Oct 2026): 4.0 MW of \"other\" on 4 ICPs and 0.4 MW of natural gas at MTM0331; 8.0 MW of industrial processes on one ICP at TMU0111.",
+  "District and region from the works' address point (Nominatim, for the district only; not stored) in Stats NZ's boundaries, 29 Nov 2026: Tauranga City, Bay of Plenty.",
+]
+
+[facts.units]
+value = "A steam turbine generator on the sulphuric acid plant's waste heat"
+source = "mbie-ballance-process-heat"
+grade = "B"
+checked = ""
+
+[facts.owner]
+value = "Ballance Agri-Nutrients"
+source = "mbie-ballance-process-heat"
+grade = "A"
+checked = "2026-11-29"
+
+[facts.region]
+value = "Bay of Plenty"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = ""
+
+[facts.territorial_authority]
+value = "Tauranga City"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = ""

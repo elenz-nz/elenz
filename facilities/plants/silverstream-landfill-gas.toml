@@ -1,0 +1,89 @@
+# Plant page facts for Silverstream Landfill Gas. How to check a plant: facilities/PLANTS.md.
+
+slug = "silverstream-landfill-gas"
+name = "Silverstream Landfill Gas"
+register = ["B011"]
+reviewed = ""
+to_check = [
+  "Location: Wikipedia's point (unchecked); confirm the generator yard on the LINZ aerial, or the Elenz team's point.",
+  "Capacity: 2.7 MW on Wikipedia and energynews; Transpower's 2017 plan gives 3 MW; the EA's registry 4.0 MW of bio-mass on one ICP at HAY0331. A current rating from LMS.",
+  "Commissioned: 1994 on Wikipedia; Hutt City Council's joint venture with Mighty River Power had 1.4 MW in May 2003 and was expanding. A dated source for first output.",
+  "Owners: Mighty River Power (with Hutt City Council, 2003), then Pioneer (Energy for Industry) to March 2020, LMS since: dates and sources.",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
+]
+notes = [
+  "Station leads round, batch H (29 Nov 2026): lead B011 (LMS since March 2020, 2.7 MW, 1994), from energynews.co.nz's resource list (names only; its facts are checked elsewhere). Not in the EA register or metered_plants.csv under any name, unit code or grid exit point; embedded in Wellington Electricity's network, not dispatched.",
+  "embedded_points.csv already has HAY0331 as bio (grade A, Transpower's 2017 Wellington plan, Table 14-2: Haywards (Silverstream) 3 MW).",
+  "Wellington Electricity's 2026 AMP (Table 3-8, PDF p. 31): Haywards 33 kV volumes for 2025 are net of 13 GWh injected by Silverstream Generation into the GXP.",
+  "Wikipedia's list of power stations (bioenergy table): Silverstream Landfill, Lower Hutt, 41°09′37″S 174°59′49″E, biogas, 2.7 MW, 1994, LMS Energy.",
+  "Scoop (May 2003, Hutt City Council): the Silverstream station runs on landfill methane, a joint venture of the council and Mighty River Power; enough gas then for 1.4 MW, and the capacity was being expanded. Bioenergy Association: biogas fuels two gas engines.",
+  "The EA's distributed generation registry (GUEHMT, Oct 2026): 4.0 MW of bio-mass on one ICP at HAY0331.",
+  "District and region from Wikipedia's point in Stats NZ's boundaries, 29 Nov 2026: Lower Hutt City, Wellington.",
+]
+
+[location]
+value = [-41.16028, 174.99694]
+basis = "station"
+source = "wp-list"
+grade = "B"
+checked = ""
+note = "Wikipedia's list of power stations; not yet confirmed on the LINZ aerial"
+
+[grid_connection]
+value = [-41.15001, 174.98191]
+code = "HAY0331 HAYWARDS"
+source = ["ea-nsp", "transpower-tpr-2017-wellington", "welec-amp-2026", "ea-guehmt-2026-10"]
+grade = "A"
+checked = "2026-11-29"
+note = "Transpower's 2017 Wellington plan (Table 14-2) puts Silverstream (3 MW) at Haywards, and Wellington Electricity's 2026 AMP has Silverstream Generation injecting 13 GWh into Haywards 33 kV in 2025; code and point from the EA's network supply points table of 24 Nov 2026"
+
+[facts.units]
+value = "Two landfill gas engines"
+source = "bioenergy-silverstream"
+grade = "B"
+checked = ""
+
+[facts.commissioned]
+value = "1994"
+source = "wp-list"
+grade = "B"
+checked = ""
+
+[facts.owner]
+value = "LMS Energy"
+source = "wp-list"
+grade = "B"
+checked = ""
+
+[facts.region]
+value = "Wellington"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = "2026-11-29"
+
+[facts.territorial_authority]
+value = "Lower Hutt City"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = "2026-11-29"
+
+[[ratings]]
+value = 2.7
+basis = "Wikipedia (basis not stated)"
+source = "wp-list"
+grade = "B"
+checked = ""
+
+[[ratings]]
+value = 3.0
+basis = "Transpower's 2017 Wellington plan (Table 14-2)"
+source = "transpower-tpr-2017-wellington"
+grade = "A"
+checked = "2026-11-29"
+
+[[ratings]]
+value = 4.0
+basis = "the EA's distributed generation registry: 4.0 MW of bio-mass on one ICP at HAY0331 (Oct 2026); the registry doesn't name the station"
+source = "ea-guehmt-2026-10"
+grade = "B"
+checked = "2026-11-29"

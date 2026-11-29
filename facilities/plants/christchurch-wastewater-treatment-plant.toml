@@ -1,0 +1,39 @@
+# Plant page facts for Christchurch Wastewater Treatment Plant. How to check a plant: facilities/PLANTS.md.
+
+slug = "christchurch-wastewater-treatment-plant"
+name = "Christchurch Wastewater Treatment Plant"
+register = ["B014"]
+reviewed = ""
+to_check = [
+  "Location: a point for the station itself (the Elenz team's, or read from the LINZ aerial), then district and region tested against Stats NZ.",
+  "Exports? The Bioenergy Association gives heat as the primary output; Orion's 2026 AMP (Table 3.3) lists no non-diesel generator of 1 MW or more, and the EA's registry no bio-mass at BRY0661. Does the plant export, or run only for its own use (then not a power station for Elenz)?",
+  "Capacity: a 1.5 MW Waukesha cogeneration plant (Bioenergy Association, Burwood page); its date and current engines.",
+  "Separate from the biosolids drying plant (heat only, dropped) and from the Burwood landfill gas plant (dropped, #228).",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
+]
+notes = [
+  "Station leads round, batch H (29 Nov 2026): lead B014 (the Christchurch City Council plant at Bromley, a 1.5 MW Waukesha biogas cogeneration plant), from energynews.co.nz's resource list (names only; its facts are checked elsewhere). Not in the EA register or metered_plants.csv under any name, unit code or grid exit point; embedded in Orion's network, not dispatched.",
+  "Bioenergy Association (Burwood landfill trigeneration): the landfill gas pipeline runs via the QE2 sports complex and the Bromley wastewater treatment plant, home to a 1.5 MW Waukesha cogeneration plant.",
+  "Bioenergy Association (Bromley Waste Treatment Plant): digesters upgraded 2007–2010; gas engine, municipal waste, primary output heat, cogeneration yes.",
+  "Papers Past (The Press, 1977 and 1980): the Drainage Board planned to power most of the Bromley plant with sewage gas (read through search results).",
+  "Orion's 2026 AMP (Table 3.3, PDF p. 26): Bromley GXP's only utility-scale generation is 2.7 MW of diesel back-up on 2 generators.",
+]
+
+[facts.units]
+value = "A 1.5 MW Waukesha biogas cogeneration plant"
+source = "bioenergy-burwood"
+grade = "B"
+checked = ""
+
+[facts.owner]
+value = "Christchurch City Council"
+source = "wp-christchurch-wwtp"
+grade = "B"
+checked = "2026-11-29"
+
+[[ratings]]
+value = 1.5
+basis = "Bioenergy Association: a 1.5 MW Waukesha cogeneration plant"
+source = "bioenergy-burwood"
+grade = "B"
+checked = "2026-11-29"

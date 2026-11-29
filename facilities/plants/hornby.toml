@@ -1,0 +1,53 @@
+# Plant page facts for Hornby. How to check a plant: facilities/PLANTS.md.
+
+slug = "hornby"
+name = "Hornby"
+register = ["T029"]
+reviewed = ""
+to_check = [
+  "Location: a point for the station itself (the Elenz team's, or read from the LINZ aerial), then district and region tested against Stats NZ.",
+  "Capacity: 3,300 kW in the 1966 plans (Papers Past); energynews gives 3 MW. Orion's 2026 AMP (Table 3.3) lists no non-diesel generator of 1 MW or more on its network: does the turbine still run, and is it under 1 MW net of the works' own use?",
+  "Commissioned: the acid plant was being built in 1966; when the turbine first generated.",
+  "Grid exit point: none found. Islington is the nearest (Orion), but the EA's registry has no industrial-process generation at ISL0331 or ISL0661.",
+  "Page name: Ravensdown calls it Christchurch Works (Hornby).",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
+]
+notes = [
+  "Station leads round, batch H (29 Nov 2026): lead T029 (Ravensdown Christchurch, 3 MW, steam turbine on acid-plant heat), from energynews.co.nz's resource list (names only; its facts are checked elsewhere). Not in the EA register or metered_plants.csv under any name, unit code or grid exit point; embedded in Orion's network, not dispatched.",
+  "Beca's paper on the replacement of the 11 kV switchgear and the steam turbine governor at Ravensdown's Christchurch plant: waste heat from sulphuric acid production drives a steam turbine generating electricity for the site, at times exporting to the local distribution network; the turbine runs on steam at 28.6 bar and 390 °C.",
+  "Papers Past (The Press, 2 June 1966): the sulphuric acid plant being built at Hornby would use the process heat to drive a steam turbine and generator producing 3,300 kW, more than the company needed (read through search results; Papers Past refuses automated reads).",
+  "Ravensdown (spring 2025): a major capital project replaced the Christchurch acid plant's superheater and steam lines.",
+  "Orion's 2026 AMP (Table 3.3, PDF p. 26): its utility-scale distributed generators of 1 MW or more as at 31 March 2026 are all diesel back-up (Bromley 2.7 MW, Islington 33 kV 4.6 MW, Islington 66 kV 6.7 MW).",
+  "District and region from the works' address point (Nominatim, for the district only; not stored) in Stats NZ's boundaries, 29 Nov 2026: Christchurch City, Canterbury.",
+]
+
+[facts.units]
+value = "A steam turbine generator on the sulphuric acid plant's waste heat"
+source = "beca-ravensdown-christchurch"
+grade = "B"
+checked = "2026-11-29"
+
+[facts.owner]
+value = "Ravensdown"
+source = "beca-ravensdown-christchurch"
+grade = "B"
+checked = "2026-11-29"
+
+[facts.region]
+value = "Canterbury"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = ""
+
+[facts.territorial_authority]
+value = "Christchurch City"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = ""
+
+[[ratings]]
+value = 3.3
+basis = "3,300 kW in the 1966 plans for the acid plant (The Press, 2 June 1966)"
+source = "paperspast-press-1966-hornby"
+grade = "B"
+checked = "2026-11-29"

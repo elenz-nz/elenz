@@ -1,0 +1,55 @@
+# Plant page facts for Hampton Downs Landfill Gas. How to check a plant: facilities/PLANTS.md.
+
+slug = "hampton-downs-landfill-gas"
+name = "Hampton Downs Landfill Gas"
+register = ["B010"]
+reviewed = ""
+to_check = [
+  "Location: a point for the station itself (the Elenz team's, or read from the LINZ aerial), then district and region tested against Stats NZ.",
+  "Capacity: Counties Energy gives 7 MW (2026 AMP); MTL designed the first stage of 4 × 1 MW containerised sets; Enviro NZ added a fourth Jenbacher J320 in 2022 and another in 2025. How many engines now, and their rating.",
+  "Commissioned: the Bioenergy Association gives 2009; energynews 2014 for 7 MW. A dated source for first output.",
+  "Grid exit point: Bombay is inferred (the EA's registry has 11.7 MW of natural gas on 2 ICPs at BOB1101, which fits this plant and Dent Place); no document names the station at the GXP. WEL Networks' Hampton Downs zone substation (Huntly GXP) is nearby: check it isn't on WEL's network.",
+  "Page name: Enviro NZ calls the site Hampton PARRC (Power & Resource Recovery Centre).",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
+]
+notes = [
+  "Station leads round, batch H (29 Nov 2026): lead B010 (Enviro NZ, 7 MW landfill gas since 2014, Jenbacher J320s), from energynews.co.nz's resource list (names only; its facts are checked elsewhere). Not in the EA register or metered_plants.csv under any name, unit code or grid exit point; embedded in Counties Energy's network, not dispatched.",
+  "Counties Energy's 2026 AMP (§6.4.4, p. 250): as at March 2026, a 7 MW landfill generation plant at Hampton Downs landfill gives most of the energy its major distributed generators inject (about 50 GWh a year, steady, peaks near 3.3 MWh in a half-hour).",
+  "Bioenergy Association (Hampton Downs landfill gas project): the landfill gas to energy plant was installed in 2009 and supplies the site's needs, exporting the surplus; Hampton Downs Road.",
+  "MTL's thermal pack: MTL designed and project-managed the landfill gas treatment plant, flare and 4 × 1 MW containerised reciprocating generators for EnviroWaste at Hampton Downs.",
+  "Clarke Energy: a fourth Jenbacher J320 engine for EnviroWaste at Hampton PARRC (October 2022); a new J320 for Enviro NZ (August 2025), standardising the site's fleet on Jenbacher engines.",
+  "The EA's distributed generation registry (GUEHMT, Oct 2026): 11.7 MW of natural gas on 2 ICPs at BOB1101 (Dent Place is the other Counties plant); no bio-mass.",
+]
+
+[grid_connection]
+value = [-37.18868, 175.00009]
+code = "BOB1101 BOMBAY"
+source = ["ea-nsp", "counties-amp-2026", "ea-guehmt-2026-10"]
+grade = "B"
+checked = "2026-11-29"
+note = "inferred: Counties Energy's 2026 AMP has the plant on its network, and the EA's registry has 11.7 MW of gas on 2 ICPs at BOB1101, which fits this plant and Dent Place; code and point from the EA's network supply points table of 24 Nov 2026"
+
+[facts.other_names]
+value = "Hampton PARRC"
+source = "clarke-hampton-downs-2022"
+grade = "B"
+checked = "2026-11-29"
+
+[facts.units]
+value = "Jenbacher J320 landfill gas engines"
+source = ["clarke-hampton-downs-2022", "clarke-hampton-downs-2025"]
+grade = "B"
+checked = "2026-11-29"
+
+[facts.owner]
+value = "Enviro NZ"
+source = "clarke-hampton-downs-2025"
+grade = "B"
+checked = "2026-11-29"
+
+[[ratings]]
+value = 7.0
+basis = "Counties Energy's 2026 AMP: a 7 MW landfill generation plant (as at March 2026)"
+source = "counties-amp-2026"
+grade = "A"
+checked = "2026-11-29"
