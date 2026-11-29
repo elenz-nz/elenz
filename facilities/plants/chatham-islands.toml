@@ -6,7 +6,8 @@ register = ["W028", "W023"]
 osm = ["way/1456882011", "relation/14080606"]
 reviewed = ""
 to_check = [
-  "Location: the Sandstone power station's point and Point Durham's (the Elenz team or the LINZ aerial). plant_files.py --check only accepts longitudes 166 to 179, and the Chathams are near 176.5°W (-176.5): widen the check (and any map code that assumes it) before a point goes in.",
+  "Location: the 2010 wind farm's point was read from the LINZ aerial (two turbines with their shadows, beside a road south of Te One), midway between them; OpenStreetMap's site relation agrees. For the Elenz team to confirm. LINZ's imagery here (2014-2019) predates Point Durham's turbines, so its point is the team's alone.",
+  "Map: the plant map's bounds (PlantMap.svelte) stop at 178.7°E, so the Chathams would fall off the default view when this file is published: extend the map's fit, or show the islands in an inset.",
   "Units: the Sandstone diesel sets (how many, their ratings, when installed), from Chatham Islands Electricity or a public report.",
   "Commissioned: when the islands' central supply began. The Central Canterbury Electric Power Board agreed in 1983 to supply the islands from an existing generator (Press, 27 April 1983, Papers Past: a lead only); the Enterprise Trust took over generation after December 1991 (Te Ara).",
   "Point Durham's rating basis: NZWEA's news gives three 225 kW turbines (0.675 MW); its operating list and the 2024 consent give 1.5 MW (three 500 kW): which does the farm run at?",
@@ -18,8 +19,16 @@ notes = [
   "An isolated network on Rēkohu (Chatham Island), outside the national grid and the EA's data. Chatham Islands Electricity Ltd, one of the Chatham Islands Enterprise Trust Group's companies (Charities Register), generates and supplies it.",
   "NZWEA (25 Mar 2026): Chatham Islands Electricity delivered three refurbished Vestas V27 225 kW turbines at Point Durham and a grid balancing plant at the Sandstone power station with a 576 kW battery, so the diesel sets can shut down in high wind; $10 million from the Climate Emergency Response Fund; multiple days on 100% wind, diesel use down 70%. Generating from November 2025 (RNZ, 27 Nov 2025; Kānoa, 27 Nov 2025).",
   "The 2010 farm (NZWEA): two 225 kW Vergnet two-bladed turbines, June 2010, failed in 2018 and not run since. Built by Chatham Island Wind under a 20-year build, own, operate, transfer agreement with Chatham Islands Electricity; Chatham Island Wind was later put into liquidation (NBR).",
-  "District from Stats NZ's boundaries, 30 Nov 2026: the whole of the islands is Chatham Islands Territory; Stats NZ's regional council layer has it as Area Outside Region (the Chatham Islands Council is a unitary authority).",
+  "District and region from each station's point in Stats NZ's boundaries, 30 Nov 2026: Chatham Islands Territory; the regional council layer has it as Area Outside Region (the Chatham Islands Council is a unitary authority).",
 ]
+
+[location]
+value = [-43.97263023931489, -176.4904988815927]
+basis = "station"
+source = "linz-aerial"
+grade = "B"
+checked = "2026-11-30"
+note = "the Sandstone power station; given by the Elenz team 30 Nov 2026 and confirmed on the LINZ aerial (Chatham Islands 0.5m Satellite Imagery (2014-2019)): a yard of sheds and buildings beside the road, the point on a long white building"
 
 [facts.units]
 value = "Diesel generators at the Sandstone power station; three refurbished Vestas V27 wind turbines of 225 kW at Point Durham (from November 2025); a 576 kW battery at Sandstone"
@@ -62,14 +71,18 @@ checked = "2026-11-30"
 value = "Point Durham Wind Farm"
 id = "W028"
 mw = 0.675
-source = "nzwea-chatham-2026"
+location = [-44.01029217452672, -176.6735549720281]
+source = ["nzwea-chatham-2026", "linz-aerial"]
 grade = "B"
 checked = "2026-11-30"
+note = "point given by the Elenz team, 30 Nov 2026; LINZ's imagery here (Chatham Islands 0.5m Satellite Imagery (2014-2019)) predates the farm; OpenStreetMap's farm outline sits at the same place"
 
 [[stations]]
 value = "Chatham Islands wind farm (2010–2018, retired)"
 id = "W023"
 mw = 0.45
+location = [-44.03653, -176.3833]
 source = "windenergy-chatham-islands"
 grade = "B"
 checked = "2026-11-30"
+note = "point read from the LINZ aerial (Chatham Islands 0.5m Satellite Imagery (2014-2019)), 30 Nov 2026, midway between the two turbines; to be confirmed by the Elenz team"

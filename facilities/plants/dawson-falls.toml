@@ -5,7 +5,6 @@ name = "Dawson Falls"
 register = ["H040"]
 reviewed = ""
 to_check = [
-  "Location: Engineering New Zealand's geo-reference (-39.323, 174.104, three decimal places) is near the powerhouse behind the Dawson Falls lodge, off the top of Manaia Road; confirm the powerhouse on the LINZ aerial or take the Elenz team's point.",
   "Commissioned: 1934 (Engineering New Zealand; opened 30 June 1934, Stratford District Council's heritage inventory, a lead); re-sited after floods and running at the new site from 1935 (DOC: installed 1935). Which year should the page show, with the other in the note?",
   "Units: the Pelton wheel's maker and rating, and the generator's (74.8 kW potential, about 30 kW in use: Engineering New Zealand's 2022 report, per the lead), from the report's pages.",
   "For the Elenz team: how a page without Elenz data looks, before this station is published. Under 1 MW and not exporting to a network: a page as an exception, for its generator, the oldest in continuous operation in New Zealand (the team, 30 Nov 2026).",
@@ -14,16 +13,16 @@ notes = [
   "Station leads round, Under 1 MW exceptions (30 Nov 2026): lead H040 (Dawson Falls, 0.075 MW). Kept as an exception: DOC says its generator is the oldest in continuous operation in New Zealand and among the oldest in the world (the Elenz team, 30 Nov 2026).",
   "A stand-alone scheme on the Kapuni Stream on Mount Taranaki's southern slope, designed by T. R. Overton for the Egmont National Park Board's South Committee (Engineering New Zealand's 2022 register report). The board bought mostly second-hand plant; the station was built by a team of unemployed men (DOC).",
   "DOC: the generator was built by General Electric of Schenectady around 1899–1901. The lodge (now Dawson Falls Mountain Lodge) has been on the national grid since 1982, but still takes power from the station for heating and lighting. Not grid-exporting, so not in the EA's data.",
-  "District and region from Engineering New Zealand's geo-reference in Stats NZ's boundaries, 30 Nov 2026: Stratford District (the report says so too), Taranaki Region; no other district within 2 km.",
+  "District and region from the station's point in Stats NZ's boundaries, 30 Nov 2026: Stratford District (Engineering New Zealand's report says so too), Taranaki Region; no other district within 2 km.",
 ]
 
 [location]
-value = [-39.323, 174.104]
+value = [-39.32273485655115, 174.10387614925685]
 basis = "station"
-source = "engnz-dawson-falls-2022"
+source = "linz-aerial"
 grade = "B"
-checked = ""
-note = "Engineering New Zealand's geo-reference (three decimal places); not yet confirmed on the LINZ aerial"
+checked = "2026-11-30"
+note = "given by the Elenz team 30 Nov 2026 and checked on the LINZ aerial (Taranaki 0.25m Rural Aerial Photos (2021-2022)): in bush between the lodge's car park and the Kapuni Stream, the powerhouse under the canopy; Engineering New Zealand's geo-reference (-39.323, 174.104) is the same place"
 
 [facts.commissioned]
 value = "1934"

@@ -6,7 +6,6 @@ register = ["H041"]
 wikidata = "Q18356653"
 reviewed = ""
 to_check = [
-  "Location: Wikipedia's point (38.01433°S, 176.34550°E) is not yet confirmed on the LINZ aerial; the dynamo house's remains are beside the viewing platform over the falls. Wikidata's point is coarser (-38.0143, 176.346).",
   "Capacity: Wikipedia's infobox gives 200 kW, its text two 50 kW generators (the lead's 0.1 MW). A primary source (the Tourist Department's reports, or the Engineering New Zealand record's sources) for the installed rating and any later additions.",
   "Closed: DOC gives 30 September 1939; Wikipedia's text says it ran until 1936, citing a site panel. Engineering New Zealand and Te Ara: dismantled in the early 1940s (1941).",
   "For the history round: retired, so its page waits for the retired stations (the round's second half).",
@@ -17,15 +16,16 @@ notes = [
   "Engineering New Zealand: built 1899–1901 on the Kaituna River to power Rotorua's sewerage pumps and lighting; the railway station, post office, public baths, sanatorium grounds and Whakarewarewa's Geyser Hotel were lit for the first time just before the royal visit of May 1901. The Department of Tourism and Health Resorts took over the town's administration in 1901. Te Ara calls it the Kaituna power station.",
   "DOC: the fourth place in the country with a public electricity supply; demand outgrew it by the end of 1901; larger stations nearby sealed its fate and it closed on 30 September 1939. The site is now in DOC's Ōkere Falls Scenic Reserve, with a viewing platform over the dynamo house's remains (Wikipedia).",
   "District and region from Wikipedia's point in Stats NZ's boundaries, 30 Nov 2026: Rotorua District, Bay of Plenty Region; no other district within 2 km.",
+  "Location (30 Nov 2026): the Elenz team first suggested a weir at -38.01734, 176.34486, where the Kaituna leaves Lake Rotoiti below the State Highway 33 bridge; that is the lake's outlet control structure, about 350 m upstream of the falls, not the station. Wikipedia's point sits on the gorge at the falls, where DOC's viewing platform over the dynamo house's remains is, so it was kept: for the Elenz team to agree. Wikidata's point is coarser (-38.0143, 176.346).",
 ]
 
 [location]
 value = [-38.01433, 176.34550]
 basis = "station"
-source = "wp-okere-falls"
+source = ["wp-okere-falls", "linz-aerial"]
 grade = "B"
-checked = ""
-note = "Wikipedia's point; not yet confirmed on the LINZ aerial"
+checked = "2026-11-30"
+note = "Wikipedia's point, confirmed on the LINZ aerial (Bay of Plenty 0.1m Urban Aerial Photos (2025)), 30 Nov 2026: on the gorge beside the falls, the remains under bush"
 
 [facts.commissioned]
 value = "1901"

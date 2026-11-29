@@ -5,7 +5,6 @@ name = "Brooklyn Wind Turbine"
 register = ["W011"]
 reviewed = ""
 to_check = [
-  "Location: the turbine on Polhill above Brooklyn, Wellington (the Elenz team's point, or read from the LINZ aerial: a single turbine, clear on the imagery). The Wind Power database's point (41°18′36″S, 174°45′E) is a lead only.",
   "Grid exit point: the EA's registry (GUEHMT, Oct 2026) has exactly 0.9 MW of wind on one ICP at CPK0111 (Central Park), and no other wind in Wellington Electricity's area, which fits this turbine, but a grade A document placing it there is still needed before it is named (Wellington Electricity's AMP names the turbine without a GXP). On next-rebuild: embedded_points.csv's CPK0111 row (wind) can then name it.",
   "Commissioned: April 2016 for the present turbine (Meridian, read in batch E); a dated Meridian release for its first output.",
   "Previous turbine: the original Vestas V27 of 225 kW (ECNZ with Wellington City Council, March 1993; removed in 2015): its own [[stations]] entry, or the notes only?",
@@ -15,8 +14,16 @@ notes = [
   "Station leads round, Under 1 MW exceptions (30 Nov 2026): lead W011 (Brooklyn, 0.9 MW). Kept as an exception: Wellington's turbine, in a prominent spot above the city, and the site of New Zealand's first wind turbine (the Elenz team, 30 Nov 2026).",
   "The original turbine was installed in 1993 as a trial machine, the first erected in the country (Meridian, via Scoop, 2010), built by ECNZ to test wind generation in New Zealand (Te Ara, a lead); NZWEA: the oldest operating wind turbine in New Zealand, named Moe-i-te-rā, inherited by Meridian when it was formed in 1999. It stopped in 2010, was repaired, and was replaced after Meridian asked Wellingtonians; consent for the replacement was granted in July 2014 (Scoop), the old turbine came down in 2015 and the new one went up in April 2016.",
   "The present turbine is one Enercon E-44 of 900 kW (The Wind Power database); its power feeds Wellington Electricity's network (Wellington Electricity's 2026 AMP names it among its embedded generation). Not in the EA register.",
-  "District and region from the Wind Power database's point in Stats NZ's boundaries, 30 Nov 2026: Wellington City, Wellington Region. Test again once the point is checked.",
+  "District and region from the turbine's point in Stats NZ's boundaries, 30 Nov 2026: Wellington City, Wellington Region; no other district within 2 km.",
 ]
+
+[location]
+value = [-41.3108741331483, 174.74525069496602]
+basis = "station"
+source = "linz-aerial"
+grade = "B"
+checked = "2026-11-30"
+note = "given by the Elenz team 30 Nov 2026 and confirmed on the LINZ aerial (Wellington 0.075m Urban Aerial Photos (2025)): the turbine's tower, its blades and shadow clear, beside the lookout car park"
 
 [facts.other_names]
 value = "Moe-i-te-rā"
