@@ -45,6 +45,13 @@ LICENCE = re.compile(r'^(CC BY(-SA)? \d\.\d( [A-Z]{2})?|CC0 1\.0|Public domain|N
 IMAGE_FIELDS = ['slug', 'file', 'title', 'author', 'source_url', 'licence', 'licence_url', 'checked', 'crop', 'focus']
 
 
+
+def in_nz(lat, lon):
+    """New Zealand's main islands and Stewart Island, or the Chatham Islands (east of the 180th meridian)."""
+    if not all(isinstance(v, (int, float)) for v in (lat, lon)):
+        return False
+    return (-48 <= lat <= -34 and 166 <= lon <= 179) or (-44.6 <= lat <= -43.5 and -177 <= lon <= -176)
+
 def slug(s):
     """As slug() in site/src/lib/site/viewurl.js: the tracker's plant slugs."""
     s = ''.join(c for c in unicodedata.normalize('NFD', str(s)) if not unicodedata.combining(c)).lower()
@@ -154,11 +161,11 @@ def check():
                 problems.append(f'{at}: an alternative is never published; move it to the main value to publish it')
             if label in ('location', 'grid_connection') and not (
                     isinstance(e['value'], list) and len(e['value']) == 2
-                    and -48 <= e['value'][0] <= -34 and 166 <= e['value'][1] <= 179):
+                    and in_nz(*e['value'])):
                 problems.append(f'{at}: value must be [latitude, longitude] in New Zealand')
             if label.startswith('stations[') and 'location' in e and not (
                     isinstance(e['location'], list) and len(e['location']) == 2
-                    and -48 <= e['location'][0] <= -34 and 166 <= e['location'][1] <= 179):
+                    and in_nz(*e['location'])):
                 problems.append(f'{at}: location must be [latitude, longitude] in New Zealand')
             if published(e) and not alt:
                 if e.get('grade') not in ('A', 'B'):
