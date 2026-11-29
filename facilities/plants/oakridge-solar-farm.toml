@@ -6,7 +6,6 @@ register = ["E009"]
 osm = ["way/1411809018"]
 reviewed = ""
 to_check = [
-  "Location: the farm's point, for the Elenz team (the LINZ aerial predates the farm here); then test district and region against Stats NZ and check them.",
   "Owner: Kiwi Solar says it is owner-operator with Kerr Farms; Ecotricity names Trilect, Kiwi Solar and a local farmer; the lead names Trilect. An owner's statement.",
   "Elenz data: is it in the embedded solar estimate at HLY0331?",
   "For the Elenz team: how a page without Elenz data looks, before this station is published.",
@@ -14,7 +13,17 @@ to_check = [
 notes = [
   "Station leads round, batch F (28 Nov 2026): lead E009 (Oakridge Solar Farm, 3.5 MW, Trilect Solar Ltd). Not in the EA register or metered_plants.csv under any code; a solar farm on a local network, not dispatched, so in the embedded solar estimate.",
   "WEL Networks' 2026 AMP, Table 9.2 (PDF p. 154): Oakridge solar farm, 3.4 MW, Huntly GXP. Kiwi Solar: 4.02 MWp on a 6.5 ha block, commercial operation mid-September 2024. Ecotricity (buyer): 3.4 MWac (4 MW DC), about 4.8 GWh a year, at Rangiriri.",
+  "Point given by the Elenz team, 29 Nov 2026; LINZ's imagery (Waikato 0.3m Rural Aerial Photos (2023-2024)) predates the farm, so the point is the team's alone.",
+  "District and region from the point in Stats NZ's boundaries, 29 Nov 2026: Waikato District, Waikato Region; no other district within 2 km.",
 ]
+
+[location]
+value = [-37.46081844307004, 175.09422347107645]
+basis = "whole site"
+source = "linz-aerial"
+grade = "B"
+checked = "2026-11-29"
+note = "given by the Elenz team, 29 Nov 2026; LINZ's imagery here (Waikato 0.3m Rural Aerial Photos (2023-2024)) predates the farm"
 
 [grid_connection]
 value = [-37.54159, 175.15181]
@@ -35,13 +44,13 @@ note = "commercial operation mid-September 2024"
 value = "Waikato"
 source = "statsnz-regc-2025"
 grade = "A"
-checked = ""
+checked = "2026-11-29"
 
 [facts.territorial_authority]
 value = "Waikato"
 source = "statsnz-ta-2026"
 grade = "A"
-checked = ""
+checked = "2026-11-29"
 
 [facts.owner]
 value = "Kiwi Solar and Kerr Farms"
