@@ -5,7 +5,6 @@ name = "Mangahewa"
 register = ["E003"]
 reviewed = ""
 to_check = [
-  "Location: the point is the McKee Mangahewa Production Station as a whole, read from the LINZ aerial; the gas engines' own building isn't clear on it. For the Elenz team to confirm or give the engines' point.",
   "Owner: MBIE's 2020 report names Nova Energy; Todd Energy built the units (2008 release); Powerco calls them McKee (Mangahewa). All Todd companies: which one owns them now?",
   "Commissioned: the three 9 MW units were due in December 2008 (Todd's release); MBIE's table says 2008, its text 2009. A first output date from embedded meters at HUI0331 would settle it.",
   "Elenz data: the registry puts 9 MW of gas (one ICP) at HUI0331, as Powerco's 33 kV row; embedded_points.csv's HUI0331 row (hydro, \"likely Motukawa\", grade B) could cite Powerco's Table 12.82 for gas instead (on next-rebuild if fingerprinted).",
@@ -18,18 +17,18 @@ notes = [
   "MBIE's 2020 thermal stack report, Table 3-2: Mangahewa, 9 MW, natural gas reciprocating engine, 2008, Nova Energy, peaking (its text says established 2009).",
   "Separate from McKee (the 100 MW OCGT peaker at MKE1101, south of the production station). McKee's file already notes the 2 MW units as Todd's 2008 waste-gas cogeneration, not part of Elenz's McKee.",
   "The EA's distributed generation registry (GUEHMT, Oct 2026) has one 9.0 MW natural gas ICP at HUI0331, and one 4.8 MW fresh water ICP (Motukawa's rating in Powerco's table, though Powerco puts Motukawa at Stratford).",
-  "Point read from the LINZ aerial (Taranaki 0.25m Rural Aerial Photos (2021-2022)), 29 Nov 2026: the middle of the production station's plant area, about 1 km north of the McKee peaker; OpenStreetMap marks the area \"Natural gas plant\" (way/419359193) and Powerco's Mangahewa Substation beside it (way/406047200).",
+  "Point given by the Elenz team, 29 Nov 2026, and confirmed on the LINZ aerial (Taranaki 0.25m Rural Aerial Photos (2021-2022)): the engine yard at the south end of the production station (first read from the aerial as the middle of the plant area), about 1 km north of the McKee peaker; OpenStreetMap marks the area \"Natural gas plant\" (way/419359193) and Powerco's Mangahewa Substation beside it (way/406047200).",
   "District and region from the point in Stats NZ's boundaries, 29 Nov 2026: New Plymouth District, Taranaki Region; no other district within 2 km.",
 ]
 osm = ["way/419359193", "way/406047200"]
 
 [location]
-value = [-39.0894, 174.3336]
-basis = "whole site"
+value = [-39.089494, 174.332942]
+basis = "station"
 source = "linz-aerial"
 grade = "B"
 checked = "2026-11-29"
-note = "read from the LINZ aerial, 29 Nov 2026: the middle of the McKee Mangahewa Production Station; for the Elenz team to confirm"
+note = "given by the Elenz team and confirmed on the LINZ aerial (Taranaki 0.25m Rural Aerial Photos (2021-2022)), 29 Nov 2026: the engine yard at the south end of the production station"
 
 [grid_connection]
 value = [-39.04342, 174.23703]

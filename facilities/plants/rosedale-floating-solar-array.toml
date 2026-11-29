@@ -9,7 +9,6 @@ to_check = [
   "Rating basis: one megawatt (Watercare); OSM tags 1,039 kW. MWp?",
   "Grid exit point: Vector's Albany (ALB0331) area by location; mostly used on site by the wastewater plant. Vector's 2026 AMP (the team's copy) may say.",
   "Elenz data: behind the treatment plant's meter, so likely little export; in the embedded solar estimate?",
-  "Location: read from the LINZ aerial; for the Elenz team to confirm.",
   "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
@@ -25,7 +24,7 @@ basis = "station"
 source = "linz-aerial"
 grade = "B"
 checked = "2026-11-29"
-note = "read from the LINZ aerial (Auckland 0.075m Urban Aerial Photos (2024-2025)), 29 Nov 2026: the middle of the floating array; for the Elenz team to confirm"
+note = "read from the LINZ aerial (Auckland 0.075m Urban Aerial Photos (2024-2025)), 29 Nov 2026, and confirmed by the Elenz team 29 Nov 2026: the middle of the floating array"
 
 [facts.commissioned]
 value = "2020"

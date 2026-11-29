@@ -9,7 +9,6 @@ to_check = [
   "Grid exit point: Bream Bay (BRB0331) rests on the EA's distributed generation registry (one 9 MW liquid-fuel ICP there) and Northpower's AMP (Contact's one diesel generator, 10 MW); no document names the station at the GXP. A document placing it.",
   "Capacity: 9 MW (Contact, Manawa, MBIE) or Northpower's 10 MW.",
   "Units and engine model: not found (MBIE: a diesel reciprocating engine plant).",
-  "Location: read from the LINZ aerial; for the Elenz team to confirm.",
   "Elenz data: embedded_points.csv has no BRB0331 row; the registry split gives BRB0331 as all diesel, which this station explains. A row citing this file's sources could follow (on next-rebuild if fingerprinted).",
   "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
@@ -29,7 +28,7 @@ basis = "station"
 source = "linz-aerial"
 grade = "B"
 checked = "2026-11-29"
-note = "read from the LINZ aerial, 29 Nov 2026: the containerised engines; for the Elenz team to confirm"
+note = "read from the LINZ aerial, 29 Nov 2026, and confirmed by the Elenz team 29 Nov 2026: the containerised engines"
 
 [grid_connection]
 value = [-35.84903, 174.47989]
