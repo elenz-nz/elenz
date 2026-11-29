@@ -31,8 +31,8 @@ value = [-37.06869, 174.96431]
 basis = "station"
 source = "linz-aerial"
 grade = "B"
-checked = ""
-note = "read from the LINZ aerial, 29 Nov 2026: the engine hall with its radiator fans; for the Elenz team to confirm"
+checked = "2026-11-29"
+note = "read from the LINZ aerial, 29 Nov 2026, and confirmed by the Elenz team 29 Nov 2026: the engine hall with its radiator fans"
 
 [grid_connection]
 value = [-37.18868, 175.00009]
