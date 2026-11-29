@@ -9,7 +9,6 @@ to_check = [
   "Units: five diesel generators (Southland District Council); energynews gives prime sets of 320, 2 x 208 and 360 kW and a 550 kW standby set (1.65 MW). A source with each set's rating (SIESA's or the council's reports).",
   "Commissioned: when the central power station was built.",
   "Solar and battery: construction started on a solar and battery project in 2026 to cut the island's diesel use by up to 75% (the council, through SIESA): one file with the station, or its own? Its size and first output.",
-  "Location: a point on the station at Oban (the Elenz team); OpenStreetMap has way/991405103.",
   "For the Elenz team: how a page without Elenz data looks, before this station is published. The team decided (29 Nov 2026) that Stewart Island gets a page though under 1 MW, for its significance as an island supply.",
 ]
 notes = [
@@ -17,7 +16,17 @@ notes = [
   "Southland District Council's SIESA page: the Stewart Island Electrical Supply Authority generates and supplies the island's electricity; its network is powered by five diesel generators at a central power station, through 30 km of overhead lines, 10 km of underground cables and 35 distribution transformers.",
   "PowerNet (28 Nov 2025): SIESA is owned and operated by Southland District Council for the island's consumers and governed by the Stewart Island Rakiura Community Board; PowerNet managed it for more than 15 years, and a new network management company takes over. Five diesel generators supply more than 400 customers.",
   "Peak demand: a record 560 kW over Easter (ODT, a lead only).",
+  "Point given by the Elenz team, 30 Nov 2026, and confirmed on the LINZ aerial (Southland 0.1m Urban Aerial Photos (2023)): a long shed in a clearing in the bush off the road near Oban, with a yard and two smaller sheds beside it.",
+  "District and region from the point in Stats NZ's boundaries, 30 Nov 2026: Southland District, Southland Region.",
 ]
+
+[location]
+value = [-46.89051, 168.12713]
+basis = "station"
+source = "linz-aerial"
+grade = "B"
+checked = "2026-11-30"
+note = "given by the Elenz team 30 Nov 2026 and confirmed on the LINZ aerial (Southland 0.1m Urban Aerial Photos (2023)): a long shed in a bush clearing near Oban"
 
 [facts.units]
 value = "Five diesel generators"
@@ -33,7 +42,12 @@ checked = "2026-11-30"
 
 [facts.region]
 value = "Southland"
-source = "sdc-siesa"
-grade = "B"
+source = "statsnz-regc-2025"
+grade = "A"
 checked = "2026-11-30"
-note = "Stewart Island is in Southland District; to test against Stats NZ once the point is given"
+
+[facts.territorial_authority]
+value = "Southland"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = "2026-11-30"
