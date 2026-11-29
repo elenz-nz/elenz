@@ -5,7 +5,6 @@ name = "Falls Dam Hydro"
 register = ["H068"]
 reviewed = ""
 to_check = [
-  "Location: a point for the station itself (the Elenz team's, or read from the LINZ aerial), then district and region tested against Stats NZ.",
   "Capacity: OtagoNet gives 1.25 MW (Pioneer's scheme, connected at 33 kV at Oturehua) and a 2024/25 peak of 1.3 MW; energynews 1.2 MW; Wikipedia 1.3 MW. Pioneer's own page (pioneerenergyrenewables.co.nz/our-locations/falls-dam-hydro, read through the built-in browser) for its rating and units.",
   "Commissioned: 2003 on Wikipedia and energynews. Pioneer's date.",
   "Owner: Pioneer Energy owns the connection equipment (OtagoNet); the scheme itself Pioneer's or the Southern Generation partnership's?",
@@ -17,7 +16,17 @@ notes = [
   "OtagoNet's 2026 AMP (§3.1, p. 42): Pioneer Energy's 1.25 MW Falls Dam hydro scheme connects to the 33 kV network at Oturehua; Pioneer owns the equipment that connects it; Falls Dam Generation, 33 kV, rating 1.25 MVA, maximum demand 1.3 MW (17 Aug 2024).",
   "Wikipedia's list of power stations (hydro table): Falls, Central Otago, Manuherikia River, 1.3 MW, 2003, Pioneer Energy (no coordinates).",
   "The EA's distributed generation registry (GUEHMT, Oct 2026): 13.7 MW of fresh water on 2 ICPs at NSY0331 (with Paerau's 12.25 MW).",
+  "Point given by the Elenz team, 29 Nov 2026, and confirmed on the LINZ aerial (Otago 0.2m Rural Aerial Photos (2025)): the powerhouse at the foot of Falls Dam.",
+  "District and region from the point in Stats NZ's boundaries, 29 Nov 2026: Central Otago District, Otago.",
 ]
+
+[location]
+value = [-44.8742, 169.90177]
+basis = "station"
+source = "linz-aerial"
+grade = "B"
+checked = "2026-11-29"
+note = "given by the Elenz team 29 Nov 2026 and confirmed on the LINZ aerial (Otago 0.2m Rural Aerial Photos (2025)): the powerhouse at the foot of Falls Dam"
 
 [grid_connection]
 value = [-45.03318, 170.09335]
@@ -58,3 +67,15 @@ basis = "Wikipedia (basis not stated)"
 source = "wp-list"
 grade = "B"
 checked = ""
+
+[facts.region]
+value = "Otago"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = "2026-11-29"
+
+[facts.territorial_authority]
+value = "Central Otago District"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = "2026-11-29"

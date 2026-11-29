@@ -5,7 +5,6 @@ name = "Tirohia Landfill Gas"
 register = ["B013"]
 reviewed = ""
 to_check = [
-  "Location: Wikipedia's point (unchecked); confirm the generator yard on the LINZ aerial, or the Elenz team's point.",
   "Commissioned: 2008 on Wikipedia and energynews (1 MW then). A dated source for first output.",
   "Owners: Wikipedia names Mercury (Mighty River Power) as operator; HG Leach & Co owned the landfill; WM bought it about 2017. Who owned the generators when, and since when WM.",
   "Capacity: Powerco's 2026 AMP and Wikipedia give 2.0 MW; how many engines?",
@@ -19,7 +18,8 @@ notes = [
   "Environment Court (2024 NZEnvC 047): WM operates the landfill at 6306 State Highway 26, Tirohia, about 6.5 km south of Paeroa.",
   "Wikipedia's list of power stations (bioenergy table): Tirohia, Hauraki, 37°26′11″S 175°39′21″E, biogas, 2.0 MW, 2008, Mercury Energy.",
   "The EA's distributed generation registry (GUEHMT, Oct 2026): 5.0 MW of \"other\" on 2 ICPs at WKO0331 (this plant and the Whangamatā BESS and diesel sets, it seems).",
-  "District and region from Wikipedia's point in Stats NZ's boundaries, 29 Nov 2026: Hauraki District, Waikato.",
+  "Point given by the Elenz team, 29 Nov 2026, and confirmed on the LINZ aerial (Waikato 0.3m Rural Aerial Photos (2023-2024)): the fenced generator compound.",
+  "District and region from the point in Stats NZ's boundaries, 29 Nov 2026: Hauraki District, Waikato.",
 ]
 
 [location]

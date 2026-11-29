@@ -5,7 +5,6 @@ name = "Kate Valley Landfill Gas"
 register = ["B012"]
 reviewed = ""
 to_check = [
-  "Location: Wikipedia's point (unchecked); confirm the energy park's generator yard on the LINZ aerial, or the Elenz team's point.",
   "Capacity: MainPower's 2026 AMP and energynews give 2 MW; Wikipedia 4.3 MW (2014). How many engines, and their rating.",
   "Commissioned: 2014 on Wikipedia. A dated source for first output.",
   "Grid exit point: embedded_points.csv has WPR0661 (grade B, inferred from WM's news), but the EA's registry has no bio-mass on MainPower's grid exit points: which GXP, and how is it registered?",
@@ -17,7 +16,8 @@ notes = [
   "MainPower's 2026 AMP (Table 2.4, PDF p. 68): Kate Valley Landfill (2 MW) is the Hurunui district's distributed generation.",
   "WM's milestone page (2026): Kate Valley Landfill & Gareth James Energy Park has generated 202,055 MWh from landfill gas.",
   "Wikipedia's list of power stations (bioenergy table): Kate Valley Landfill, Hurunui, 43°05′59″S 172°50′11″E, biogas, 4.3 MW, 2014, Transwaste.",
-  "District and region from Wikipedia's point in Stats NZ's boundaries, 29 Nov 2026: Hurunui District, Canterbury.",
+  "Point given by the Elenz team, 29 Nov 2026, and confirmed on the LINZ aerial (Canterbury 0.25m Rural Aerial Photos (2025)): the energy park's generator yard.",
+  "District and region from the point in Stats NZ's boundaries, 29 Nov 2026: Hurunui District, Canterbury.",
 ]
 
 [location]

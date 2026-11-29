@@ -5,7 +5,6 @@ name = "Silverstream Landfill Gas"
 register = ["B011"]
 reviewed = ""
 to_check = [
-  "Location: Wikipedia's point (unchecked); confirm the generator yard on the LINZ aerial, or the Elenz team's point.",
   "Capacity: 2.7 MW on Wikipedia and energynews; Transpower's 2017 plan gives 3 MW; the EA's registry 4.0 MW of bio-mass on one ICP at HAY0331. A current rating from LMS.",
   "Commissioned: 1994 on Wikipedia; Hutt City Council's joint venture with Mighty River Power had 1.4 MW in May 2003 and was expanding. A dated source for first output.",
   "Owners: Mighty River Power (with Hutt City Council, 2003), then Pioneer (Energy for Industry) to March 2020, LMS since: dates and sources.",
@@ -18,7 +17,8 @@ notes = [
   "Wikipedia's list of power stations (bioenergy table): Silverstream Landfill, Lower Hutt, 41°09′37″S 174°59′49″E, biogas, 2.7 MW, 1994, LMS Energy.",
   "Scoop (May 2003, Hutt City Council): the Silverstream station runs on landfill methane, a joint venture of the council and Mighty River Power; enough gas then for 1.4 MW, and the capacity was being expanded. Bioenergy Association: biogas fuels two gas engines.",
   "The EA's distributed generation registry (GUEHMT, Oct 2026): 4.0 MW of bio-mass on one ICP at HAY0331.",
-  "District and region from Wikipedia's point in Stats NZ's boundaries, 29 Nov 2026: Lower Hutt City, Wellington.",
+  "Point given by the Elenz team, 29 Nov 2026, and confirmed on the LINZ aerial (Upper Hutt 0.075m Urban Aerial Photos (2025)): the generator sets beside the landfill road.",
+  "District and region from the point in Stats NZ's boundaries, 29 Nov 2026: Lower Hutt City, Wellington (Upper Hutt City is within 500 m).",
 ]
 
 [location]
