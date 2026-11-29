@@ -23,8 +23,8 @@ value = [-40.9499, 175.5726]
 basis = "whole site"
 source = "linz-aerial"
 grade = "B"
-checked = "2026-11-28"
-note = "read from the LINZ aerial, 28 Nov 2026: the middle of the main array; for the Elenz team to confirm"
+checked = "2026-11-29"
+note = "read from the LINZ aerial, 28 Nov 2026, and confirmed by the Elenz team 29 Nov 2026: the middle of the main array"
 
 [grid_connection]
 value = [-40.97727, 175.6115]
