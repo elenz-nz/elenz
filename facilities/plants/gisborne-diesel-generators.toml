@@ -2,6 +2,8 @@
 
 slug = "gisborne-diesel-generators"
 name = "Gisborne diesel generators"
+fuel = "diesel"
+page = false
 register = ["E008"]
 reviewed = ""
 to_check = [

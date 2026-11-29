@@ -3,7 +3,9 @@
 	// year and month, its capacity over time, and the facts we've checked, each with its source. The static part comes
 	// from src/lib/plants/pages/<slug>.json (ingest/plant_pages.py); the live panel reads tracker.json and the history
 	// /data/history/plants.json (ingest/plant_history.py) in the browser. Hidden while PLANTS_PUBLIC is false
-	// (#lib/plants/registry.js). docs/architecture.md, Plant pages.
+	// (#lib/plants/registry.js). A station with no Elenz data (p.elenz false: design decision, 30 Nov 2026) has a page
+	// of facts only: no live panel, history or capacity chart, and a short note on where its output shows up in Elenz
+	// instead (p.output). docs/architecture.md, Plant pages.
 	import { onMount } from 'svelte';
 	import Preview from '#lib/site/Preview.svelte';
 	import Masthead from '#lib/site/Masthead.svelte';
@@ -17,7 +19,7 @@
 	import CapSteps from '#lib/plants/CapSteps.svelte';
 	import Spark from '#lib/plants/Spark.svelte';
 	import { PLANTS_PUBLIC, STATUS, subtitle, description, fuelOf, kinds, islandName } from '#lib/plants/registry.js';
-	import { HISTORY_URL, plantMonths, years, lastMonths, latestYear, bestYear, capChanges, monthName, fmtGwh, fmtPct, fmtMw } from '#lib/plants/history.js';
+	import { HISTORY_URL, plantMonths, years, lastMonths, latestYear, bestYear, capChanges, monthName, fmtGwh, fmtPct, fmtMw, fmtCap } from '#lib/plants/history.js';
 	import { LIVE_URL, livePlant } from '#lib/plants/live.js';
 	import type { PageProps } from './$types';
 
@@ -25,7 +27,8 @@
 	const p = $derived(data.p);
 	const fuel = $derived(fuelOf(p.fuel));
 	const tok = $derived(fuel.tok);
-	const operating = $derived(p.status === 'operating');
+	const tracked = $derived(p.elenz !== false);
+	const operating = $derived(p.status === 'operating' && tracked);
 	const isBatt = $derived(p.fuel === 'batt');
 	const LIVE_MINUTES = 15;
 
@@ -82,7 +85,7 @@
 			document.addEventListener('visibilitychange', check);
 			stop = () => { clearInterval(t); document.removeEventListener('visibilitychange', check); };
 		}
-		fetch(HISTORY_URL).then((r) => (r.ok ? r.json() : null)).then((f) => { file = f; hist = f ? 'ok' : 'none'; }).catch(() => { hist = 'none'; });
+		if (tracked) fetch(HISTORY_URL).then((r) => (r.ok ? r.json() : null)).then((f) => { file = f; hist = f ? 'ok' : 'none'; }).catch(() => { hist = 'none'; });
 		return () => stop();
 	});
 
@@ -120,12 +123,13 @@
 				<li>{islandName(p.island)}</li>
 				{#if p.owner}<li>{p.owner}</li>{/if}
 				<li class="st {p.status}">{STATUS[p.status as keyof typeof STATUS]}</li>
-				{#if p.mw && p.status !== 'pending'}<li><span class="num">{fmtMw(p.mw)} MW</span>&nbsp;{p.status === 'closed' ? 'when it closed' : 'installed'}</li>{/if}
+				{#if p.mw && p.status !== 'pending' && tracked}<li><span class="num">{fmtMw(p.mw)} MW</span>&nbsp;{p.status === 'closed' ? 'when it closed' : 'installed'}</li>
+				{:else if p.mw && !tracked}<li><span class="num">{fmtCap(p.mw)} MW</span></li>{/if}
 			</ul>
 		</div>
 
 		{#if p.checking}
-			<p class="checking" role="note">We’re still checking this page’s facts against their sources. The live and history figures are Elenz’s own. <a href="/methods/plants#checking">How we check plant pages</a></p>
+			<p class="checking" role="note">We’re still checking this page’s facts against their sources.{tracked ? ' The live and history figures are Elenz’s own.' : ''} <a href="/methods/plants#checking">How we check plant pages</a></p>
 		{/if}
 
 		{#snippet coords(at?: { lat: number; lon: number; name?: string })}{@const pt = at?.name ? at : p.location}<span class="num">{Math.abs(pt.lat).toFixed(3)}° S, {pt.lon.toFixed(3)}° E</span>{#if at?.name}{:else}{p.location.basis !== 'station' ? ` · ${p.location.basis}` : ''}{@render refs(p.location.refs)}{/if}{/snippet}
@@ -181,7 +185,9 @@
 			</div>
 		{/if}
 
-		{#if p.status === 'pending'}
+		{#if !tracked}
+			<!-- no Elenz data: no figures above the columns -->
+		{:else if p.status === 'pending'}
 			<p class="panel quiet">{p.name} isn’t generating yet. Its page fills in once it appears in the dispatch data.</p>
 		{:else if hist === 'ok' && months}
 			<div class="panel stats">
@@ -205,7 +211,13 @@
 					</section>
 				{/if}
 
-				{#if p.status !== 'pending'}
+				{#if !tracked}
+				<section class="panel output" aria-labelledby="out-h">
+					<h2 id="out-h">In Elenz’s data</h2>
+					<p>{p.output.text}</p>
+					<a class="link" href={p.output.href}>{p.output.link}</a>
+				</section>
+				{:else if p.status !== 'pending'}
 				<section class="panel" aria-labelledby="hist-h">
 					<div class="p-head">
 						<h2 id="hist-h">Generation by year</h2>
@@ -291,7 +303,7 @@
 				<section class="panel fact-card" aria-labelledby="facts-h">
 					<h2 id="facts-h">Facts</h2>
 					<dl class="facts">
-						{#if p.mw && p.status !== 'pending'}<div><dt>Installed</dt><dd><span class="num">{fmtMw(p.mw)} MW</span>{p.status === 'closed' ? ' when it closed' : ''}</dd></div>{/if}
+						{#if p.mw && p.status !== 'pending' && tracked}<div><dt>Installed</dt><dd><span class="num">{fmtMw(p.mw)} MW</span>{p.status === 'closed' ? ' when it closed' : ''}</dd></div>{/if}
 						{#if p.owner && !p.facts.some((f: any) => f.k === 'owner')}<div><dt>Owner</dt><dd>{p.owner}</dd></div>{/if}
 						{#each p.facts as f}
 							<div><dt>{f.label}</dt><dd><span>{f.value}{@render refs(f.refs)}</span>{#if f.note}<span class="f-tip"><InfoTip label="More about {f.label.toLowerCase()}"><p>{sentence(f.note)}</p></InfoTip></span>{/if}</dd></div>
@@ -329,7 +341,11 @@
 				{#each p.sources as s}
 					<li id="src-{s.n}">{s.publisher ? `${s.publisher}, ` : ''}{#if s.url}<a href={s.url} target="_blank" rel="noopener">{s.title}</a>{:else}{s.title}{/if}.{#if s.opened} Checked {longDate(s.opened)}.{/if}</li>
 				{/each}
-				<li value={nSources + 1}>Live and history figures, installed capacity and owner: Elenz, from Electricity Authority data (CC BY 4.0). How this page is put together: <a href="/methods/plants">Plant pages</a>, in <a href="/methods">Data and methods</a>.</li>
+				{#if tracked}
+					<li value={nSources + 1}>Live and history figures, installed capacity and owner: Elenz, from Electricity Authority data (CC BY 4.0). How this page is put together: <a href="/methods/plants">Plant pages</a>, in <a href="/methods">Data and methods</a>.</li>
+				{:else}
+					<li value={nSources + 1}>How this page is put together: <a href="/methods/plants">Plant pages</a>, in <a href="/methods">Data and methods</a>.</li>
+				{/if}
 			</ol>
 			<p class="report">Spotted something wrong on this page? <ReportLink label="Report it" /></p>
 		</section>
@@ -413,6 +429,7 @@
 	.about p { margin: 0; font-size: 1rem; line-height: 1.6; max-width: 68ch; }
 	.ref { font-size: 0.7rem; margin-left: 1px; }
 	.ref a { color: var(--accent); text-decoration: none; }
+	.output p { color: var(--ink-2); font-size: 0.92rem; line-height: 1.55; max-width: 68ch; }
 	.metered { border-top: 1px solid var(--grid); padding-top: 10px; display: grid; gap: 4px; }
 	.metered h3 { font-size: 0.84rem; color: var(--ink-2); }
 	.metered p { color: var(--ink-2); font-size: 0.82rem; line-height: 1.5; }

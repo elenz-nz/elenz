@@ -2,6 +2,7 @@
 
 slug = "mangorei"
 name = "Mangorei"
+fuel = "hydro"
 register = ["H019"]
 wikidata = "Q62004911"
 reviewed = ""
@@ -9,7 +10,6 @@ to_check = [
   "Capacity: Contact 4 MW, Powerco's AMP 4.5; Manawa's consents site (consents.manawaenergy.co.nz) gives four generators and 5 MW at full output. Kept Contact's 4.",
   "Units: four generators (Manawa's consents site); add that page as a source and the units fact once read.",
   "First output: Contact gives 1904 for the original station, Wikipedia January 1906 for New Plymouth's first electricity. For the history round, with the 1931 rebuild.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch D (28 Nov 2026): lead H019 (Mangorei, 4 MW, Manawa Energy), other embedded at CST0331 (embedded_points.csv, grade B: Manawa's trader, likely Mangorei; now confirmed by Powerco's AMP). Not in the EA register or metered_plants.csv under any code.",

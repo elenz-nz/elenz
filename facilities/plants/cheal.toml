@@ -2,13 +2,13 @@
 
 slug = "cheal"
 name = "Cheal"
+fuel = "gas"
 register = ["T031"]
 reviewed = ""
 to_check = [
   "Owners: energynews names Opunake Hydro (2 MW) and Tamarind (3 MW), and two of four 1 MW sets were sold to TAG Oil in March 2016: one file with several owners? Who owns each set now?",
   "Units: Powerco's 2026 AMP has two 1 MW sets injecting at Stratford and one of 1.063 MW injecting at Eltham, all at Stratford GXP; the EA's registry has 2.0 MW of natural gas on 2 ICPs at SFD0331. How many sets, where, and whether the Eltham set is at the station.",
   "Commissioned: a dated source.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch H (29 Nov 2026): lead T031 (gas engines at the Cheal Production Station, Ngaere), from energynews.co.nz's resource list (names only; its facts are checked elsewhere). Not in the EA register or metered_plants.csv under any name, unit code or grid exit point; embedded in Powerco's network, not dispatched.",

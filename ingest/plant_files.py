@@ -36,7 +36,13 @@ FACT_KEYS = {'other_names', 'commissioned', 'closed', 'units', 'scheme', 'field'
 # The other fact-shaped entries: [location] and [grid_connection] (value = [lat, lon]), [[ratings]] (value = MW),
 # [[stations]] (value = the station's name; location = [lat, lon], the station's own point read from the LINZ aerial).
 TOP_KEYS = {'slug', 'plant', 'name', 'register', 'reviewed', 'to_check', 'notes', 'osm', 'wikidata', 'photo_leads',
-            'facts', 'location', 'grid_connection', 'ratings', 'stations', 'main_station'}
+            'facts', 'location', 'grid_connection', 'ratings', 'stations', 'main_station', 'fuel', 'page', 'supply'}
+# A file with no Elenz data (no `plant`) gives its page's header itself (design decision, 30 Nov 2026): `fuel`, one of
+# these; `page = false` for a file that is never published (network backup plant); `supply = "off-grid"` for a station
+# that isn't connected to the national grid (an island's or isolated area's own supply, or a stand-alone station).
+# A tracker plant's header comes from Elenz's own data, so it takes none of the three.
+NO_DATA_FUELS = {'hydro', 'geo', 'wind', 'solar', 'gas', 'coal', 'diesel', 'batt', 'bio', 'waste', 'cogen'}
+SUPPLY = {'off-grid'}
 GRADES = {'A', 'B', 'C'}
 SOURCE_KINDS = {'public', 'research'}   # research: never cited by a published fact (our own register, OpenStreetMap)
 # Licences an image may carry (plan: CC BY, BY-SA, CC0, public domain, or an owner's written permission).
@@ -141,6 +147,16 @@ def check():
             problems.append(f'{where}: the slug must be the tracker\'s slug for {p["plant"]!r} ({slug(p["plant"])})')
         if not p.get('plant') and slug(p.get('name', '')) != s:
             problems.append(f'{where}: a station with no Elenz data takes its slug from its name')
+        if p.get('plant'):
+            for k in ('fuel', 'page', 'supply'):
+                if k in p:
+                    problems.append(f'{where}: {k!r} is only for a station with no Elenz data (its header comes from Elenz\'s data)')
+        elif p.get('fuel') not in NO_DATA_FUELS:
+            problems.append(f'{where}: a station with no Elenz data needs fuel, one of {", ".join(sorted(NO_DATA_FUELS))}')
+        if 'page' in p and p['page'] is not False:
+            problems.append(f'{where}: page is either left out or false (never published)')
+        if 'supply' in p and p['supply'] not in SUPPLY:
+            problems.append(f'{where}: supply must be one of {", ".join(sorted(SUPPLY))}')
         if p.get('reviewed') and not is_date(p['reviewed']):
             problems.append(f'{where}: reviewed must be a date (YYYY-MM-DD), not in the future')
         for label, e, alt in entries(p):

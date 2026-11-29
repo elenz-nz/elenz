@@ -2,6 +2,7 @@
 
 slug = "lulworth"
 name = "Lulworth"
+fuel = "wind"
 register = ["W015"]
 osm = ["relation/11111251"]
 reviewed = ""
@@ -10,7 +11,6 @@ to_check = [
   "Commissioned: 2011 from NZWEA only; an owner's or another public date.",
   "Elenz data: at 1 MW, on Marlborough Lines' Ward zone substation (11 kV), it would fall in other embedded generation at Blenheim (BLN0331), if anywhere.",
   "Wikidata item, if any.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch E (28 Nov 2026): lead W015 (Lulworth, 1 MW, Energy Marlborough). Not in the EA register or metered_plants.csv under any code.",

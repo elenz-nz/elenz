@@ -14,16 +14,16 @@
 	import { slug } from '#lib/site/viewurl.js';
 	import PlantMap from '#lib/plants/PlantMap.svelte';
 	import { PLANTS_PUBLIC, islandName, fuelOf } from '#lib/plants/registry.js';
-	import { fmtMw } from '#lib/plants/history.js';
+	import { fmtMw, fmtCap } from '#lib/plants/history.js';
 	import { LIVE_URL } from '#lib/plants/live.js';
-	import { DEFAULTS, CLOSED, fuelsOf, fuelName, ownersOf, readSettings, writeSettings, filtered, pick, nowMw, dotSize, statusText, toggleFuel, onlyFuel, type Plant, type Settings } from '#lib/plants/list.js';
+	import { DEFAULTS, CLOSED, DATA, factsOnly, fuelsOf, fuelName, ownersOf, readSettings, writeSettings, filtered, pick, nowMw, dotSize, statusText, toggleFuel, onlyFuel, type Plant, type Settings } from '#lib/plants/list.js';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 	const plants = $derived(data.plants as Plant[]);
 	const PLANTS_MD = 'https://github.com/elenz-nz/elenz/blob/main/facilities/PLANTS.md';
 	const SHOW = 20;   // rows before "Show all", while no filter is set
-	const DESC = 'Every power plant Elenz tracks in New Zealand, on a map and in a table: fuel, island, owner, installed capacity and output now, with a page for each.';
+	const DESC = 'New Zealand’s power plants on a map and in a table: fuel, island, owner, capacity and output now, with a page of checked facts for each.';
 
 	// Fuel chips scroll sideways on a phone: mark the row `fade` while chips lie past its right edge, so a fade shows there
 	// and goes at the end (test report, 24 Nov 2026).
@@ -45,8 +45,10 @@
 	let now = $state(new Map<string, number>());
 	let nowAt = $state<number | null>(null);
 
-	const operating = $derived(plants.filter((p) => p.status !== 'closed').length);
-	const closedN = $derived(plants.length - operating);
+	const tracked = $derived(plants.filter((p) => !factsOnly(p)));
+	const operating = $derived(tracked.filter((p) => p.status !== 'closed').length);
+	const closedN = $derived(tracked.length - operating);
+	const factsN = $derived(plants.length - tracked.length);
 	const reviewed = $derived(plants.filter((p) => p.reviewed).length);
 	const drafts = $derived(plants.some((p) => p.pt && !p.pt.checked));
 	const noPoint = $derived(plants.filter((p) => !p.pt).length);
@@ -58,13 +60,14 @@
 	const sizes = $derived(s.size === 'now' && nowAt != null ? new Map(plants.map((p) => [p.slug, p.status === 'operating' ? Math.abs(now.get(p.plant) ?? 0) : 0])) : null);
 	const owners = $derived(ownersOf(plants));
 	const rows = $derived(pick(plants, s, now));
-	const narrowed = $derived(!!(s.fuels || s.island || s.owner || s.text.trim()));
+	const narrowed = $derived(!!(s.fuels || s.island || s.owner || s.data || s.text.trim()));
 	const visible = $derived(all || narrowed ? rows : rows.slice(0, SHOW));
 	const sel = $derived(plants.find((p) => p.slug === s.sel) ?? null);
 	const CLOCK = new Intl.DateTimeFormat('en-NZ', { timeZone: 'Pacific/Auckland', hour: 'numeric', minute: '2-digit', hour12: true });
 	const clockOf = (t: number) => CLOCK.format(t).replace(/\s?([ap])\.?m\.?/i, ' $1m').toLowerCase();
 	const mw = (v: number | null | undefined) => (v == null ? '–' : `${fmtMw(v)} MW`);
-	const nowOf = (p: Plant) => (p.status !== 'operating' ? '–' : nowAt == null ? '' : mw(now.get(p.plant) ?? 0));
+	const cap = (v: number | null | undefined) => (v == null ? '–' : `${fmtCap(v)} MW`);
+	const nowOf = (p: Plant) => (p.status !== 'operating' || factsOnly(p) ? '–' : nowAt == null ? '' : mw(now.get(p.plant) ?? 0));
 
 	onMount(() => {
 		s = readSettings(location.search, plants);
@@ -117,7 +120,7 @@
 		<div class="head">
 			<div class="intro">
 				<h1>Plants</h1>
-				<p class="sub">Every generating station Elenz tracks: {operating} operating and {closedN} closed. Each has a page with its output now, its history back to 1997 where the data has it, and facts with their sources. <a href="/methods/plants">How the pages are put together</a></p>
+				<p class="sub">Every generating station Elenz tracks: {operating} operating and {closedN} closed. Each has a page with its output now, its history back to 1997 where the data has it, and facts with their sources. {factsN} more stations, on local networks or off the grid, have a page of facts only, marked <span class="fo">Facts only</span>: the market data doesn’t show their output on its own. <a href="/methods/plants">How the pages are put together</a></p>
 			</div>
 			{#if !PLANTS_PUBLIC}
 				<div class="progress">
@@ -158,6 +161,9 @@
 				<label class="lab">Status
 					<select bind:value={s.closed}>{#each Object.entries(CLOSED) as [k, name] (k)}<option value={k}>{name}</option>{/each}</select>
 				</label>
+				<label class="lab">Data
+					<select bind:value={s.data}>{#each Object.entries(DATA) as [k, name] (k)}<option value={k}>{name}</option>{/each}</select>
+				</label>
 				{#if narrowed || s.closed}<button type="button" class="clear" onclick={reset}>Clear</button>{/if}
 				<label class="lab find">Find
 					<input type="search" placeholder="Plant name" bind:value={s.text} maxlength="40" autocomplete="off" />
@@ -174,7 +180,7 @@
 				<section class="panel" aria-labelledby="sel-h" aria-live="polite">
 					{#if sel}
 						<p class="ctx"><span class="sw" style="--c:var({fuelOf(sel.fuel).tok})"></span>{fuelName(sel.fuel)} · {islandName(sel.island)}</p>
-						<h2 id="sel-h"><a href="/plants/{sel.slug}">{sel.name}</a></h2>
+						<h2 id="sel-h"><a href="/plants/{sel.slug}">{sel.name}</a>{#if factsOnly(sel)} <span class="fo">Facts only</span>{/if}</h2>
 						{#if sel.thumb}
 							<figure class="thumb">
 								<a href="/plants/{sel.slug}" tabindex="-1" aria-hidden="true"><img src="/plants/{sel.thumb.file}" alt="" width="1000" height="640" loading="lazy" decoding="async" /></a>
@@ -184,8 +190,8 @@
 						{#if sel.overview}<p class="ov">{sel.overview}</p>{/if}
 						<dl>
 							<dt>Owner</dt><dd>{sel.owner}</dd>
-							<dt>Installed</dt><dd class="num">{mw(sel.mw)}</dd>
-							{#if sel.status === 'operating'}<dt>Now</dt><dd class="num">{nowOf(sel) || '…'}</dd>{/if}
+							<dt>{factsOnly(sel) ? 'Capacity' : 'Installed'}</dt><dd class="num">{cap(sel.mw)}</dd>
+							{#if sel.status === 'operating' && !factsOnly(sel)}<dt>Now</dt><dd class="num">{nowOf(sel) || '…'}</dd>{/if}
 							{#if sel.commissioned}<dt>Commissioned</dt><dd class="num">{sel.commissioned}</dd>{/if}
 							<dt>Status</dt><dd>{statusText(sel)}</dd>
 							<dt>Location</dt><dd>{#if !sel.pt}Not known yet{:else if sel.pt.checked}Checked{sel.pt.basis !== 'station' ? ` (${sel.pt.basis})` : ''}{:else}Not checked yet{sel.pt.basis === 'grid connection' ? ': shown at its grid connection' : ''}{/if}</dd>
@@ -218,6 +224,7 @@
 				<span class="quiet">{#if nowAt}Now is the 5-minute dispatch at {clockOf(nowAt)}{/if}</span>
 				<span class="p-tip"><InfoTip label="About this table">
 					<p>Every plant Elenz tracks. Installed is its capacity today (or when it closed); Now is its dispatch in the newest 5-minute interval, the same figure as Now’s “Every generator right now”.</p>
+					<p>Facts only: a station the market data doesn’t show on its own, on a local network or off the grid. Installed is then its rating from a public source, and it has no Now figure.</p>
 					<p>Commissioned shows once we’ve checked it against a source. Click a column heading to sort by it.</p>
 					<p><a href="/methods/plants#dates">How commissioned dates are chosen</a></p>
 				</InfoTip></span>
@@ -235,11 +242,11 @@
 					<tbody>
 						{#each visible as p (p.slug)}
 							<tr class:on={p.slug === s.sel} class:shut={p.status === 'closed'}>
-								<td class="c-name"><span class="sw" style="--c:var({fuelOf(p.fuel).tok})" title={fuelName(p.fuel)}></span><a href="/plants/{p.slug}">{p.name}</a></td>
+								<td class="c-name"><span class="sw" style="--c:var({fuelOf(p.fuel).tok})" title={fuelName(p.fuel)}></span><a href="/plants/{p.slug}">{p.name}</a>{#if factsOnly(p)} <span class="fo" title="Not in Elenz’s data: a page of facts, with no live or history figures">Facts only</span>{/if}</td>
 								<td class="c-fuel">{fuelName(p.fuel)}</td>
 								<td class="c-isl">{islandName(p.island)}</td>
 								<td class="c-own">{p.owner}</td>
-								<td class="n">{mw(p.mw)}</td>
+								<td class="n">{cap(p.mw)}</td>
 								<td class="n">{nowOf(p)}</td>
 								<td class="n c-com">{p.commissioned ?? '–'}</td>
 								<td class="c-st">{statusText(p)}</td>
@@ -276,6 +283,7 @@
 	.checking a { color: inherit; }
 	.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; min-width: 0; display: grid; gap: 10px; align-content: start; }
 	.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--c); flex: none; }
+	.fo { display: inline-block; font-size: 0.7rem; font-weight: 500; line-height: 1.4; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 0 5px; white-space: nowrap; vertical-align: 0.1em; }
 
 	/* one shrinkable column: a grid item's min-width is auto, so a wide row inside (the island tabs) stretched the whole
 	   card past a 320 px screen, and the Find box with it */

@@ -2,6 +2,8 @@
 
 slug = "taipa-diesel-generators"
 name = "Taipa diesel generators"
+fuel = "diesel"
+page = false
 register = ["T038"]
 reviewed = ""
 to_check = [

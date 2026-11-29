@@ -2,13 +2,13 @@
 
 slug = "esk"
 name = "Esk"
+fuel = "hydro"
 register = ["H022", "L006", "L007"]
 reviewed = ""
 to_check = [
   "Capacity: Contact 4 MW; Rimu 2.4 + Toronui 1.4 = 3.8 (Manawa, 2023; Trustpower, 2012; Unison's plan 3.9 MW peak). Kept Contact's 4.",
   "Commissioned: Contact gives 2013 (construction began 2012). Each station's first output.",
   "Wikidata items.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch D (28 Nov 2026): leads H022 (Esk, 4 MW, other embedded at RDF0331, grade B), L006 (Toronui, 1.4 MW) and L007 (Rimu, 2.4 MW), from MBIE's 2020 list; one scheme, all three rows dropped. One file with two stations, as Fraser and Hinemaiaia. Not in the EA register or metered_plants.csv under any code.",

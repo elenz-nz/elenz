@@ -2,13 +2,13 @@
 
 slug = "ballance-mount-maunganui"
 name = "Ballance Mount Maunganui"
+fuel = "waste"
 register = ["T032"]
 reviewed = ""
 to_check = [
   "Capacity: no rating found (energynews gives none). The EA's registry has 4.0 MW of \"other\" on 4 ICPs at MTM0331 and 8.0 MW of industrial processes on one ICP at TMU0111 (Te Matai): is either this plant?",
   "Grid exit point: Mount Maunganui (Powerco) is the likeliest; no document names the plant at a GXP. Powerco's Table 12.82 lists only Ballance Kāpuni (2.5 MW cogeneration at Hāwera), so this one may be under 1 MW net: check.",
   "Commissioned: a dated source. Ballance's Awarua works (Invercargill) may have a turbine too: a separate lead if so.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch H (29 Nov 2026): lead T032 (Ballance's Mount Maunganui works, electricity from acid-plant heat, rating unknown), from energynews.co.nz's resource list (names only; its facts are checked elsewhere). Not in the EA register or metered_plants.csv under any name, unit code or grid exit point; embedded in Powerco's network, not dispatched.",

@@ -1,6 +1,32 @@
 {
  "plants": [
   {
+   "slug": "amethyst",
+   "name": "Amethyst",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "SI",
+   "status": "operating",
+   "mw": 7.6,
+   "owner": "Other generators",
+   "commissioned": "2013",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -43.15897431735831,
+    "lon": 170.6284940080633,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/amethyst-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 7.6 MW hydro station on the Amethyst River on the West Coast, generating since 2013."
+  },
+  {
    "slug": "aniwhenua",
    "name": "Aniwhenua",
    "plant": "Aniwhenua",
@@ -12,6 +38,7 @@
    "commissioned": "1981",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.29369,
     "lon": 176.79236,
@@ -37,6 +64,7 @@
    "commissioned": "1929",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.071287,
     "lon": 175.643923,
@@ -62,6 +90,7 @@
    "commissioned": "1964",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.615833,
     "lon": 176.1425,
@@ -76,6 +105,58 @@
    "overview": "A 78 MW hydro station on the Waikato River in Waikato, generating since 1964."
   },
   {
+   "slug": "ardmore-solar-farm",
+   "name": "Ardmore Solar Farm",
+   "plant": "",
+   "fuel": "solar",
+   "island": "NI",
+   "status": "operating",
+   "mw": 9.75,
+   "owner": "Other generators",
+   "commissioned": "2025",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -37.03540176523862,
+    "lon": 175.00160035115056,
+    "basis": "whole site",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/ardmore-solar-farm-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 9.8 MW solar farm in Auckland, generating since 2025."
+  },
+  {
+   "slug": "arnold",
+   "name": "Arnold",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "SI",
+   "status": "operating",
+   "mw": 3.0,
+   "owner": "Other generators",
+   "commissioned": "1932",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -42.52368785788132,
+    "lon": 171.40791381072611,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/arnold-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 3 MW hydro station on the Arnold River on the West Coast, generating since 1932."
+  },
+  {
    "slug": "atiamuri",
    "name": "Ātiamuri",
    "plant": "Ātiamuri",
@@ -87,6 +168,7 @@
    "commissioned": "1958",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.39188,
     "lon": 176.022032,
@@ -112,6 +194,7 @@
    "commissioned": "1968",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -44.656411,
     "lon": 170.354764,
@@ -126,6 +209,58 @@
    "overview": "A 220 MW hydro station on the Waitaki River in Canterbury, generating since 1968."
   },
   {
+   "slug": "awatoto",
+   "name": "Awatoto",
+   "plant": "",
+   "fuel": "waste",
+   "island": "NI",
+   "status": "operating",
+   "mw": 1.0,
+   "owner": "Other generators",
+   "commissioned": null,
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -39.55689,
+    "lon": 176.92186,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/awatoto-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 1 MW waste heat plant in Hawke's Bay."
+  },
+  {
+   "slug": "ballance-mount-maunganui",
+   "name": "Ballance Mount Maunganui",
+   "plant": "",
+   "fuel": "waste",
+   "island": "NI",
+   "status": "operating",
+   "mw": null,
+   "owner": "Other generators",
+   "commissioned": null,
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -37.66711,
+    "lon": 176.18135,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/ballance-mount-maunganui-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A waste heat plant in the Bay of Plenty."
+  },
+  {
    "slug": "benmore",
    "name": "Benmore",
    "plant": "Benmore",
@@ -137,6 +272,7 @@
    "commissioned": "1965",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -44.563459,
     "lon": 170.193808,
@@ -162,6 +298,7 @@
    "commissioned": "1983",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -41.67076,
     "lon": 173.203316,
@@ -176,6 +313,136 @@
    "overview": "A 12 MW hydro station on the Branch River in Marlborough, generating since 1983."
   },
   {
+   "slug": "bream-bay-peaker",
+   "name": "Bream Bay Peaker",
+   "plant": "",
+   "fuel": "diesel",
+   "island": "NI",
+   "status": "operating",
+   "mw": 9.0,
+   "owner": "Other generators",
+   "commissioned": "2011",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -35.8479,
+    "lon": 174.4816,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/bream-bay-peaker-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 9 MW diesel station in Northland, generating since 2011."
+  },
+  {
+   "slug": "brooklyn-wind-turbine",
+   "name": "Brooklyn Wind Turbine",
+   "plant": "",
+   "fuel": "wind",
+   "island": "NI",
+   "status": "operating",
+   "mw": 0.9,
+   "owner": "Other generators",
+   "commissioned": "2016",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -41.3108741331483,
+    "lon": 174.74525069496602,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/brooklyn-wind-turbine-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 0.9 MW wind farm in Wellington, generating since 2016."
+  },
+  {
+   "slug": "chatham-islands",
+   "name": "Chatham Islands",
+   "plant": "",
+   "fuel": "diesel",
+   "island": "CI",
+   "status": "operating",
+   "mw": null,
+   "owner": "Other generators",
+   "commissioned": null,
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -43.97263023931489,
+    "lon": -176.4904988815927,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/chatham-islands-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A diesel station in the Chatham Islands."
+  },
+  {
+   "slug": "cheal",
+   "name": "Cheal",
+   "plant": "",
+   "fuel": "gas",
+   "island": "NI",
+   "status": "operating",
+   "mw": 3.063,
+   "owner": "Other generators",
+   "commissioned": null,
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -39.38718,
+    "lon": 174.30375,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/cheal-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 3.1 MW gas-fired station in Taranaki."
+  },
+  {
+   "slug": "christchurch-wastewater-treatment-plant",
+   "name": "Christchurch Wastewater Treatment Plant",
+   "plant": "",
+   "fuel": "bio",
+   "island": "SI",
+   "status": "operating",
+   "mw": 1.5,
+   "owner": "Other generators",
+   "commissioned": null,
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -43.52482,
+    "lon": 172.70035,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/christchurch-wastewater-treatment-plant-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 1.5 MW bioenergy plant in Canterbury."
+  },
+  {
    "slug": "clandeboye-solar-farm",
    "name": "Clandeboye Solar Farm",
    "plant": "Clandeboye Solar Farm",
@@ -187,6 +454,7 @@
    "commissioned": "2026",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -44.190668,
     "lon": 171.408782,
@@ -212,6 +480,7 @@
    "commissioned": "1992",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -45.179886,
     "lon": 169.306344,
@@ -237,6 +506,7 @@
    "commissioned": "1944",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -41.086303,
     "lon": 172.732233,
@@ -262,6 +532,7 @@
    "commissioned": "1914",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -43.364167,
     "lon": 171.526944,
@@ -287,6 +558,7 @@
    "commissioned": "2026",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -40.183795,
     "lon": 176.009067,
@@ -301,6 +573,32 @@
    "overview": "A 19 MW solar farm in Manawatū-Whanganui, generating since 2026."
   },
   {
+   "slug": "dawson-falls",
+   "name": "Dawson Falls",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "NI",
+   "status": "operating",
+   "mw": null,
+   "owner": "Other generators",
+   "commissioned": "1934",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -39.32273485655115,
+    "lon": 174.10387614925685,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/dawson-falls-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A hydro station in Taranaki, generating since 1934."
+  },
+  {
    "slug": "deep-stream-waipori-a",
    "name": "Deep Stream (Waipori A)",
    "plant": "Deep Stream (Waipori A)",
@@ -312,6 +610,7 @@
    "commissioned": "2008",
    "closed": null,
    "reviewed": false,
+   "elenz": true,
    "pt": {
     "lat": -45.809597,
     "lon": 169.905336,
@@ -326,6 +625,58 @@
    "overview": "A 26 MW hydro station in Otago, generating since 2008."
   },
   {
+   "slug": "dent-place",
+   "name": "Dent Place",
+   "plant": "",
+   "fuel": "gas",
+   "island": "NI",
+   "status": "operating",
+   "mw": 5.0,
+   "owner": "Other generators",
+   "commissioned": "2008",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -37.06869,
+    "lon": 174.96431,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/dent-place-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 5 MW gas-fired station in Auckland, generating since 2008."
+  },
+  {
+   "slug": "edendale",
+   "name": "Edendale",
+   "plant": "",
+   "fuel": "cogen",
+   "island": "SI",
+   "status": "operating",
+   "mw": 3.8,
+   "owner": "Other generators",
+   "commissioned": null,
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -46.30669,
+    "lon": 168.78242,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/edendale-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 3.8 MW cogeneration plant in Southland."
+  },
+  {
    "slug": "edgecumbe",
    "name": "Edgecumbe",
    "plant": "Edgecumbe",
@@ -337,6 +688,7 @@
    "commissioned": null,
    "closed": "2008",
    "reviewed": false,
+   "elenz": true,
    "pt": {
     "lat": -37.977689,
     "lon": 176.83225,
@@ -351,6 +703,162 @@
    "overview": "A 10 MW gas-fired station in the Bay of Plenty, closed in 2008."
   },
   {
+   "slug": "esk",
+   "name": "Esk",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "NI",
+   "status": "operating",
+   "mw": 4.0,
+   "owner": "Other generators",
+   "commissioned": "2013",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -39.17586956461377,
+    "lon": 176.76458128832226,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/esk-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 4 MW hydro station on the Esk River in Hawke's Bay, generating since 2013."
+  },
+  {
+   "slug": "fairfield-solar-farm",
+   "name": "Fairfield Solar Farm",
+   "plant": "",
+   "fuel": "solar",
+   "island": "SI",
+   "status": "operating",
+   "mw": 4.4,
+   "owner": "Other generators",
+   "commissioned": null,
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -43.870086905991926,
+    "lon": 171.81192055710736,
+    "basis": "whole site",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/fairfield-solar-farm-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 4.4 MW solar farm in Canterbury."
+  },
+  {
+   "slug": "falls-dam-hydro",
+   "name": "Falls Dam Hydro",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "SI",
+   "status": "operating",
+   "mw": 1.25,
+   "owner": "Other generators",
+   "commissioned": null,
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -44.8742,
+    "lon": 169.90177,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/falls-dam-hydro-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 1.2 MW hydro station on the Manuherikia River in Otago."
+  },
+  {
+   "slug": "flat-hill",
+   "name": "Flat Hill",
+   "plant": "",
+   "fuel": "wind",
+   "island": "SI",
+   "status": "operating",
+   "mw": 6.8,
+   "owner": "Other generators",
+   "commissioned": "2015",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -46.5806,
+    "lon": 168.2843,
+    "basis": "whole site",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/flat-hill-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 6.8 MW wind farm in Southland, generating since 2015."
+  },
+  {
+   "slug": "fraser",
+   "name": "Fraser",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "SI",
+   "status": "operating",
+   "mw": 11.0,
+   "owner": "Other generators",
+   "commissioned": "1954",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -45.24110215860614,
+    "lon": 169.20075778894693,
+    "basis": "Upper Fraser station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/fraser-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "An 11 MW hydro station in Otago, generating since 1954."
+  },
+  {
+   "slug": "gartartan-solar-farm",
+   "name": "Gartartan Solar Farm",
+   "plant": "",
+   "fuel": "solar",
+   "island": "SI",
+   "status": "operating",
+   "mw": 6.5,
+   "owner": "Other generators",
+   "commissioned": "2024",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -43.94341626808231,
+    "lon": 171.7209303348283,
+    "basis": "whole site",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/gartartan-solar-farm-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 6.5 MW solar farm in Canterbury, generating since 2024."
+  },
+  {
    "slug": "glenbrook-ohurua-battery",
    "name": "Glenbrook-Ohurua Battery",
    "plant": "Glenbrook-Ohurua Battery",
@@ -362,6 +870,7 @@
    "commissioned": "2026",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -37.200769,
     "lon": 174.735005,
@@ -387,6 +896,7 @@
    "commissioned": "1987",
    "closed": null,
    "reviewed": false,
+   "elenz": true,
    "pt": {
     "lat": -37.206075,
     "lon": 174.725074,
@@ -401,6 +911,58 @@
    "overview": "A 112 MW waste heat plant in Auckland, generating since 1987."
   },
   {
+   "slug": "greenmount-landfill-gas",
+   "name": "Greenmount landfill gas",
+   "plant": "",
+   "fuel": "bio",
+   "island": "NI",
+   "status": "operating",
+   "mw": 5.0,
+   "owner": "Other generators",
+   "commissioned": "1992",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -36.93567,
+    "lon": 174.89134,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/greenmount-landfill-gas-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 5 MW bioenergy plant in Auckland, generating since 1992."
+  },
+  {
+   "slug": "hampton-downs-landfill-gas",
+   "name": "Hampton Downs Landfill Gas",
+   "plant": "",
+   "fuel": "bio",
+   "island": "NI",
+   "status": "operating",
+   "mw": 7.0,
+   "owner": "Other generators",
+   "commissioned": null,
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -37.36657,
+    "lon": 175.06339,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/hampton-downs-landfill-gas-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 7 MW bioenergy plant in Waikato."
+  },
+  {
    "slug": "harapaki",
    "name": "Harapaki",
    "plant": "Harapaki",
@@ -412,6 +974,7 @@
    "commissioned": "2023",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -39.1867,
     "lon": 176.708469,
@@ -426,6 +989,32 @@
    "overview": "A 176 MW wind farm in Hawke's Bay, generating since 2023."
   },
   {
+   "slug": "hau-nui",
+   "name": "Hau Nui",
+   "plant": "",
+   "fuel": "wind",
+   "island": "NI",
+   "status": "operating",
+   "mw": 8.65,
+   "owner": "Other generators",
+   "commissioned": "1996",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -41.379239,
+    "lon": 175.469887,
+    "basis": "stage 2",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/hau-nui-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "An 8.7 MW wind farm in Wellington, generating since 1996."
+  },
+  {
    "slug": "highbank",
    "name": "Highbank",
    "plant": "Highbank",
@@ -437,6 +1026,7 @@
    "commissioned": "1945",
    "closed": null,
    "reviewed": false,
+   "elenz": true,
    "pt": {
     "lat": -43.573176,
     "lon": 171.735537,
@@ -451,6 +1041,84 @@
    "overview": "A 28 MW hydro station in Canterbury, generating since 1945."
   },
   {
+   "slug": "hinemaiaia",
+   "name": "Hinemaiaia",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "NI",
+   "status": "operating",
+   "mw": 7.0,
+   "owner": "Other generators",
+   "commissioned": "1952",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -38.890005308395196,
+    "lon": 176.0908973852258,
+    "basis": "Hinemaiaia A station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/hinemaiaia-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 7 MW hydro station on the Hinemaiaia River in Waikato, generating since 1952."
+  },
+  {
+   "slug": "hornby",
+   "name": "Hornby",
+   "plant": "",
+   "fuel": "waste",
+   "island": "SI",
+   "status": "operating",
+   "mw": 3.3,
+   "owner": "Other generators",
+   "commissioned": null,
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -43.54181,
+    "lon": 172.5369,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/hornby-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 3.3 MW waste heat plant in Canterbury."
+  },
+  {
+   "slug": "horseshoe-bend-wind-farm",
+   "name": "Horseshoe Bend Wind Farm",
+   "plant": "",
+   "fuel": "wind",
+   "island": "SI",
+   "status": "operating",
+   "mw": 2.25,
+   "owner": "Other generators",
+   "commissioned": "2009",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -45.5437,
+    "lon": 169.505,
+    "basis": "whole site",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/horseshoe-bend-wind-farm-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 2.2 MW wind farm in Otago, generating since 2009."
+  },
+  {
    "slug": "huntly-5",
    "name": "Huntly 5",
    "plant": "Huntly 5",
@@ -462,6 +1130,7 @@
    "commissioned": "2007",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -37.544493,
     "lon": 175.149956,
@@ -487,6 +1156,7 @@
    "commissioned": "2004",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -37.544493,
     "lon": 175.149956,
@@ -512,6 +1182,7 @@
    "commissioned": "2026",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -37.543134,
     "lon": 175.146859,
@@ -537,6 +1208,7 @@
    "commissioned": "1982",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -37.544493,
     "lon": 175.149956,
@@ -551,6 +1223,32 @@
    "overview": "A 750 MW coal and gas station in Waikato, generating since 1982."
   },
   {
+   "slug": "inchbonnie",
+   "name": "Inchbonnie",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "SI",
+   "status": "operating",
+   "mw": 1.7,
+   "owner": "Other generators",
+   "commissioned": "2015",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -42.73281932591233,
+    "lon": 171.41175313304328,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/inchbonnie-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 1.7 MW hydro station on the West Coast, generating since 2015."
+  },
+  {
    "slug": "junction-road",
    "name": "Junction Road",
    "plant": "Junction Road",
@@ -562,6 +1260,7 @@
    "commissioned": "2020",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -39.116698,
     "lon": 174.103689,
@@ -587,6 +1286,7 @@
    "commissioned": "1972",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -37.777318,
     "lon": 176.055234,
@@ -612,6 +1312,7 @@
    "commissioned": "2026",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -35.862847,
     "lon": 173.707693,
@@ -637,6 +1338,7 @@
    "commissioned": "2026",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -46.220875,
     "lon": 169.060654,
@@ -662,6 +1364,7 @@
    "commissioned": "2023",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -46.217765,
     "lon": 169.016115,
@@ -676,6 +1379,32 @@
    "overview": "A 43 MW wind farm in Southland, generating since 2023."
   },
   {
+   "slug": "kaniere-forks-and-mckays-creek",
+   "name": "Kaniere Forks and McKays Creek",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "SI",
+   "status": "operating",
+   "mw": 1.0,
+   "owner": "Other generators",
+   "commissioned": "1911",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -42.75827353469479,
+    "lon": 171.0578739615432,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/kaniere-forks-and-mckays-creek-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 1 MW hydro station on the Kaniere River on the West Coast, generating since 1911."
+  },
+  {
    "slug": "kapuni",
    "name": "Kapuni",
    "plant": "Kapuni",
@@ -687,6 +1416,7 @@
    "commissioned": "1998",
    "closed": null,
    "reviewed": false,
+   "elenz": true,
    "pt": {
     "lat": -39.477568,
     "lon": 174.172625,
@@ -701,6 +1431,32 @@
    "overview": "A 25 MW gas-fired station in Taranaki, generating since 1998."
   },
   {
+   "slug": "kapuni-solar-power-plant",
+   "name": "Kapuni Solar Power Plant",
+   "plant": "",
+   "fuel": "solar",
+   "island": "NI",
+   "status": "operating",
+   "mw": 2.1,
+   "owner": "Other generators",
+   "commissioned": "2021",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -39.4823,
+    "lon": 174.1718,
+    "basis": "whole site",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/kapuni-solar-power-plant-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 2.1 MW solar farm in Taranaki, generating since 2021."
+  },
+  {
    "slug": "karapiro",
    "name": "Karāpiro",
    "plant": "Karāpiro",
@@ -712,6 +1468,7 @@
    "commissioned": "1947",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -37.924315,
     "lon": 175.539397,
@@ -737,6 +1494,7 @@
    "commissioned": "2008",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.0634,
     "lon": 176.7257,
@@ -762,6 +1520,7 @@
    "commissioned": null,
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.07571,
     "lon": 176.72056,
@@ -787,6 +1546,7 @@
    "commissioned": "2018",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.0632,
     "lon": 176.702952,
@@ -812,6 +1572,7 @@
    "commissioned": "1989",
    "closed": "2008",
    "reviewed": false,
+   "elenz": true,
    "pt": {
     "lat": -38.063066,
     "lon": 176.72,
@@ -837,6 +1598,7 @@
    "commissioned": "2025",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.07472,
     "lon": 176.69972,
@@ -862,6 +1624,7 @@
    "commissioned": "1997",
    "closed": null,
    "reviewed": false,
+   "elenz": true,
    "pt": {
     "lat": -38.2734157065402,
     "lon": 175.880681282426,
@@ -887,6 +1650,7 @@
    "commissioned": "2023",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -35.081667,
     "lon": 173.219444,
@@ -912,6 +1676,7 @@
    "commissioned": "2026",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -43.495833,
     "lon": 172.510556,
@@ -937,6 +1702,7 @@
    "commissioned": "1928",
    "closed": null,
    "reviewed": false,
+   "elenz": true,
    "pt": {
     "lat": -42.635999,
     "lon": 171.19527,
@@ -951,6 +1717,32 @@
    "overview": "A 10 MW hydro station on the West Coast, generating since 1928."
   },
   {
+   "slug": "kuratau",
+   "name": "Kuratau",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "NI",
+   "status": "operating",
+   "mw": 6.0,
+   "owner": "Other generators",
+   "commissioned": "1962",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -38.87946209209792,
+    "lon": 175.73570409243166,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/kuratau-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 6 MW hydro station on the Kuratau River in Waikato, generating since 1962."
+  },
+  {
    "slug": "lauriston-solar-farm",
    "name": "Lauriston Solar Farm",
    "plant": "Lauriston Solar Farm",
@@ -962,6 +1754,7 @@
    "commissioned": "2025",
    "closed": null,
    "reviewed": false,
+   "elenz": true,
    "pt": {
     "lat": -43.730393,
     "lon": 171.786134,
@@ -976,6 +1769,32 @@
    "overview": "A 47 MW solar farm in Canterbury, generating since 2025."
   },
   {
+   "slug": "lulworth",
+   "name": "Lulworth",
+   "plant": "",
+   "fuel": "wind",
+   "island": "SI",
+   "status": "operating",
+   "mw": 1.0,
+   "owner": "Other generators",
+   "commissioned": "2011",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -41.8899,
+    "lon": 174.1242,
+    "basis": "whole site",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/lulworth-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 1 MW wind farm in Marlborough, generating since 2011."
+  },
+  {
    "slug": "mahinerangi-waipori-b",
    "name": "Mahinerangi",
    "plant": "Mahinerangi (Waipori B)",
@@ -987,6 +1806,7 @@
    "commissioned": "2011",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -45.7717,
     "lon": 169.879417,
@@ -1012,6 +1832,7 @@
    "commissioned": "1969",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -45.5214,
     "lon": 167.278,
@@ -1037,6 +1858,7 @@
    "commissioned": "1924",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -40.576719,
     "lon": 175.450132,
@@ -1051,6 +1873,110 @@
    "overview": "A 42 MW hydro station in Manawatū-Whanganui, generating since 1924."
   },
   {
+   "slug": "mangahewa",
+   "name": "Mangahewa",
+   "plant": "",
+   "fuel": "gas",
+   "island": "NI",
+   "status": "operating",
+   "mw": 9.0,
+   "owner": "Other generators",
+   "commissioned": "2008",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -39.089494,
+    "lon": 174.332942,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/mangahewa-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 9 MW gas-fired station in Taranaki, generating since 2008."
+  },
+  {
+   "slug": "mangaio",
+   "name": "Mangaio",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "NI",
+   "status": "operating",
+   "mw": 1.8,
+   "owner": "Other generators",
+   "commissioned": "2008",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -39.3824891715569,
+    "lon": 175.72231740096024,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/mangaio-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 1.8 MW hydro station in Manawatū-Whanganui, generating since 2008."
+  },
+  {
+   "slug": "mangapehi",
+   "name": "Mangapēhi",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "NI",
+   "status": "operating",
+   "mw": 3.0,
+   "owner": "Other generators",
+   "commissioned": null,
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -38.47864857949805,
+    "lon": 175.2333325365446,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/mangapehi-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 3 MW hydro station on the Mangapēhi River in Waikato."
+  },
+  {
+   "slug": "mangorei",
+   "name": "Mangorei",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "NI",
+   "status": "operating",
+   "mw": 4.0,
+   "owner": "Other generators",
+   "commissioned": "1931",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -39.105205,
+    "lon": 174.118881,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/mangorei-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 4 MW hydro station on the Waiwhakaiho River in Taranaki, generating since 1931."
+  },
+  {
    "slug": "maraetai",
    "name": "Maraetai",
    "plant": "Maraetai",
@@ -1062,6 +1988,7 @@
    "commissioned": "1952",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.351965,
     "lon": 175.743502,
@@ -1087,6 +2014,7 @@
    "commissioned": "1967",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.113984,
     "lon": 176.814089,
@@ -1101,6 +2029,58 @@
    "overview": "An 80 MW hydro station on the Rangitāiki River in the Bay of Plenty, generating since 1967."
   },
   {
+   "slug": "matawai",
+   "name": "Matawai",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "NI",
+   "status": "operating",
+   "mw": 2.0,
+   "owner": "Other generators",
+   "commissioned": "2009",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -38.402803962556455,
+    "lon": 177.61043161861033,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/matawai-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 2 MW hydro station on the Waikohu River in Gisborne, generating since 2009."
+  },
+  {
+   "slug": "matiri",
+   "name": "Matiri",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "SI",
+   "status": "operating",
+   "mw": 5.0,
+   "owner": "Other generators",
+   "commissioned": "2020",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -41.67733373779023,
+    "lon": 172.32507704590714,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/matiri-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 5 MW hydro station on the Matiri River in Tasman, generating since 2020."
+  },
+  {
    "slug": "mckee",
    "name": "McKee",
    "plant": "McKee",
@@ -1112,6 +2092,7 @@
    "commissioned": "2012",
    "closed": null,
    "reviewed": false,
+   "elenz": true,
    "pt": {
     "lat": -39.097476,
     "lon": 174.335658,
@@ -1137,6 +2118,7 @@
    "commissioned": "2014",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -41.212222,
     "lon": 174.738889,
@@ -1162,6 +2144,7 @@
    "commissioned": "1999",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.5306,
     "lon": 175.926,
@@ -1176,6 +2159,136 @@
    "overview": "A 112 MW geothermal station on the Mōkai geothermal field in Waikato, generating since 1999."
   },
   {
+   "slug": "mokauiti",
+   "name": "Mōkauiti",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "NI",
+   "status": "operating",
+   "mw": 1.9,
+   "owner": "Other generators",
+   "commissioned": "1963",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -38.55271875629292,
+    "lon": 174.96208222706667,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/mokauiti-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 1.9 MW hydro station in Waikato, generating since 1963."
+  },
+  {
+   "slug": "monowai",
+   "name": "Monowai",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "SI",
+   "status": "operating",
+   "mw": 7.6,
+   "owner": "Other generators",
+   "commissioned": "1925",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -45.77566632623723,
+    "lon": 167.61665079081064,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/monowai-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 7.6 MW hydro station on the Monowai River in Southland, generating since 1925."
+  },
+  {
+   "slug": "motukawa",
+   "name": "Motukawa",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "NI",
+   "status": "operating",
+   "mw": 5.0,
+   "owner": "Other generators",
+   "commissioned": "1927",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -39.18399,
+    "lon": 174.38173,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/motukawa-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 5 MW hydro station in Taranaki, generating since 1927."
+  },
+  {
+   "slug": "mount-stuart",
+   "name": "Mount Stuart",
+   "plant": "",
+   "fuel": "wind",
+   "island": "SI",
+   "status": "operating",
+   "mw": 7.65,
+   "owner": "Other generators",
+   "commissioned": "2011",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -46.0535,
+    "lon": 169.7757,
+    "basis": "whole site",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/mount-stuart-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 7.7 MW wind farm in Otago, generating since 2011."
+  },
+  {
+   "slug": "naumai-solar-farm",
+   "name": "Naumai Solar Farm",
+   "plant": "",
+   "fuel": "solar",
+   "island": "NI",
+   "status": "operating",
+   "mw": 4.8,
+   "owner": "Other generators",
+   "commissioned": "2024",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -36.0942,
+    "lon": 173.9768,
+    "basis": "whole site",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/naumai-solar-farm-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 4.8 MW solar farm in Northland, generating since 2024."
+  },
+  {
    "slug": "new-plymouth",
    "name": "New Plymouth",
    "plant": "New Plymouth",
@@ -1187,6 +2300,7 @@
    "commissioned": "1974",
    "closed": "2008",
    "reviewed": false,
+   "elenz": true,
    "pt": {
     "lat": -39.058191,
     "lon": 174.027447,
@@ -1212,6 +2326,7 @@
    "commissioned": "2010",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.614167,
     "lon": 176.184167,
@@ -1237,6 +2352,7 @@
    "commissioned": "2013",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.547222,
     "lon": 176.195833,
@@ -1262,6 +2378,7 @@
    "commissioned": "1998",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -35.417424,
     "lon": 173.852112,
@@ -1276,6 +2393,32 @@
    "overview": "A 57 MW geothermal station on the Ngāwhā geothermal field in Northland, generating since 1998."
   },
   {
+   "slug": "oakridge-solar-farm",
+   "name": "Oakridge Solar Farm",
+   "plant": "",
+   "fuel": "solar",
+   "island": "NI",
+   "status": "operating",
+   "mw": 3.4,
+   "owner": "Other generators",
+   "commissioned": "2024",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -37.46081844307004,
+    "lon": 175.09422347107645,
+    "basis": "whole site",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/oakridge-solar-farm-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 3.4 MW solar farm in Waikato, generating since 2024."
+  },
+  {
    "slug": "ohaaki",
    "name": "Ōhaaki",
    "plant": "Ōhaaki",
@@ -1287,6 +2430,7 @@
    "commissioned": "1989",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.52796,
     "lon": 176.29391,
@@ -1312,6 +2456,7 @@
    "commissioned": "1961",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.407878,
     "lon": 176.088644,
@@ -1337,6 +2482,7 @@
    "commissioned": "1979",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -44.2644,
     "lon": 170.032,
@@ -1362,6 +2508,7 @@
    "commissioned": "1984",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -44.2994,
     "lon": 170.112,
@@ -1387,6 +2534,7 @@
    "commissioned": "1985",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -44.3419,
     "lon": 170.182,
@@ -1401,6 +2549,32 @@
    "overview": "A 220 MW hydro station in Canterbury, generating since 1985."
   },
   {
+   "slug": "okere-falls",
+   "name": "Ōkere Falls",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "NI",
+   "status": "closed",
+   "mw": 0.1,
+   "owner": "Other generators",
+   "commissioned": "1901",
+   "closed": "1939",
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -38.01433,
+    "lon": 176.3455,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/okere-falls-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 0.1 MW hydro station on the Kaituna River in the Bay of Plenty, generating from 1901 to 1939; now closed."
+  },
+  {
    "slug": "omeheu-solar-farm",
    "name": "Omeheu Solar Farm",
    "plant": "Omeheu Solar Farm",
@@ -1412,6 +2586,7 @@
    "commissioned": "2026",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -37.980254,
     "lon": 176.854003,
@@ -1426,6 +2601,32 @@
    "overview": "A 28.7 MW solar farm in the Bay of Plenty, generating since 2026."
   },
   {
+   "slug": "opuha",
+   "name": "Opuha",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "SI",
+   "status": "operating",
+   "mw": 7.0,
+   "owner": "Other generators",
+   "commissioned": null,
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -44.00074611968624,
+    "lon": 170.89223616862228,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/opuha-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 7 MW hydro station on the Opuha River in Canterbury."
+  },
+  {
    "slug": "otahuhu-a",
    "name": "Ōtāhuhu A",
    "plant": "Ōtāhuhu A",
@@ -1437,6 +2638,7 @@
    "commissioned": "1968",
    "closed": "2004",
    "reviewed": false,
+   "elenz": true,
    "pt": {
     "lat": -36.950273,
     "lon": 174.862683,
@@ -1462,6 +2664,7 @@
    "commissioned": "1998",
    "closed": "2015",
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -36.950273,
     "lon": 174.862683,
@@ -1487,6 +2690,7 @@
    "commissioned": "1984",
    "closed": null,
    "reviewed": false,
+   "elenz": true,
    "pt": {
     "lat": -45.348745,
     "lon": 169.94459,
@@ -1512,6 +2716,7 @@
    "commissioned": "2025",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -36.851743,
     "lon": 175.664193,
@@ -1537,6 +2742,7 @@
    "commissioned": "2025",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -36.087942,
     "lon": 174.357662,
@@ -1562,6 +2768,7 @@
    "commissioned": "1984",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -39.546423,
     "lon": 174.567346,
@@ -1576,6 +2783,32 @@
    "overview": "A 34.5 MW hydro station on the Pātea River in Taranaki, generating since 1984."
   },
   {
+   "slug": "piriaka",
+   "name": "Piriaka",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "NI",
+   "status": "operating",
+   "mw": 1.0,
+   "owner": "Other generators",
+   "commissioned": "1924",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -38.91180301114503,
+    "lon": 175.34284104763495,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/piriaka-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 1 MW hydro station on the Whanganui River in Manawatū-Whanganui, generating since 1924."
+  },
+  {
    "slug": "poihipi",
    "name": "Poihipi",
    "plant": "Poihipi",
@@ -1587,6 +2820,7 @@
    "commissioned": "1997",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.63028,
     "lon": 176.04167,
@@ -1612,6 +2846,7 @@
    "commissioned": "2025",
    "closed": null,
    "reviewed": false,
+   "elenz": true,
    "pt": {
     "lat": -34.818333,
     "lon": 173.110556,
@@ -1637,6 +2872,7 @@
    "commissioned": "1983",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -39.153677,
     "lon": 175.834367,
@@ -1662,6 +2898,7 @@
    "commissioned": "2024",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -37.996342,
     "lon": 176.809961,
@@ -1676,6 +2913,58 @@
    "overview": "A 24 MW solar farm in the Bay of Plenty, generating since 2024."
   },
   {
+   "slug": "ranui-solar-farm",
+   "name": "Rānui Solar Farm",
+   "plant": "",
+   "fuel": "solar",
+   "island": "SI",
+   "status": "operating",
+   "mw": 9.9,
+   "owner": "Other generators",
+   "commissioned": "2026",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -41.526954559878234,
+    "lon": 173.99486737017122,
+    "basis": "whole site",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/ranui-solar-farm-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 9.9 MW solar farm in Marlborough, generating since 2026."
+  },
+  {
+   "slug": "redvale-landfill-gas",
+   "name": "Redvale Landfill Gas",
+   "plant": "",
+   "fuel": "bio",
+   "island": "NI",
+   "status": "operating",
+   "mw": 9.0,
+   "owner": "Other generators",
+   "commissioned": null,
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -36.6643,
+    "lon": 174.6289,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/redvale-landfill-gas-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 9 MW bioenergy plant in Auckland."
+  },
+  {
    "slug": "roaring-meg",
    "name": "Roaring Meg",
    "plant": "Roaring Meg",
@@ -1687,6 +2976,7 @@
    "commissioned": "1936",
    "closed": null,
    "reviewed": false,
+   "elenz": true,
    "pt": {
     "lat": -45.001541,
     "lon": 169.069988,
@@ -1701,6 +2991,58 @@
    "overview": "A 4.3 MW hydro station in Otago, generating since 1936."
   },
   {
+   "slug": "rochfort",
+   "name": "Rochfort",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "SI",
+   "status": "operating",
+   "mw": 4.2,
+   "owner": "Other generators",
+   "commissioned": "2013",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -41.75439850921282,
+    "lon": 171.70802083175644,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/rochfort-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 4.2 MW hydro station on the West Coast, generating since 2013."
+  },
+  {
+   "slug": "rosedale-floating-solar-array",
+   "name": "Rosedale Floating Solar Array",
+   "plant": "",
+   "fuel": "solar",
+   "island": "NI",
+   "status": "operating",
+   "mw": 1.0,
+   "owner": "Other generators",
+   "commissioned": "2020",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -36.7459,
+    "lon": 174.7163,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/rosedale-floating-solar-array-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 1 MW solar farm in Auckland, generating since 2020."
+  },
+  {
    "slug": "rotohiko",
    "name": "Rotohiko",
    "plant": "Rotohiko",
@@ -1712,6 +3054,7 @@
    "commissioned": "2023",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -37.576758,
     "lon": 175.144881,
@@ -1737,6 +3080,7 @@
    "commissioned": "1997",
    "closed": null,
    "reviewed": false,
+   "elenz": true,
    "pt": {
     "lat": -38.612222,
     "lon": 176.193611,
@@ -1762,6 +3106,7 @@
    "commissioned": "1956",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -45.47581,
     "lon": 169.32255,
@@ -1787,6 +3132,7 @@
    "commissioned": "2025",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -35.84867,
     "lon": 174.47729,
@@ -1812,6 +3158,7 @@
    "commissioned": null,
    "closed": null,
    "reviewed": false,
+   "elenz": true,
    "pt": {
     "lat": -35.85486,
     "lon": 174.469867,
@@ -1826,6 +3173,32 @@
    "overview": "A 120 MW solar farm in Northland, not generating yet."
   },
   {
+   "slug": "seaview-solar-farm",
+   "name": "Seaview Solar Farm",
+   "plant": "",
+   "fuel": "solar",
+   "island": "SI",
+   "status": "operating",
+   "mw": 3.96,
+   "owner": "Other generators",
+   "commissioned": "2024",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -41.64903730742573,
+    "lon": 174.12920613082102,
+    "basis": "whole site",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/seaview-solar-farm-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 4 MW solar farm in Marlborough, generating since 2024."
+  },
+  {
    "slug": "southdown",
    "name": "Southdown",
    "plant": "Southdown",
@@ -1837,6 +3210,7 @@
    "commissioned": "1996",
    "closed": "2016",
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -36.92756,
     "lon": 174.82733,
@@ -1862,6 +3236,7 @@
    "commissioned": "2018",
    "closed": "2022",
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -36.92756,
     "lon": 174.82733,
@@ -1876,6 +3251,84 @@
    "overview": "A 1 MW battery in Auckland, in service from 2018 to 2022; now closed."
   },
   {
+   "slug": "southern-landfill-gas",
+   "name": "Southern Landfill Gas",
+   "plant": "",
+   "fuel": "bio",
+   "island": "NI",
+   "status": "operating",
+   "mw": 1.0,
+   "owner": "Other generators",
+   "commissioned": "2008",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -41.328293,
+    "lon": 174.744573,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/southern-landfill-gas-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 1 MW bioenergy plant in Wellington, generating since 2008."
+  },
+  {
+   "slug": "speedy-s-road",
+   "name": "Speedy's Road",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "NI",
+   "status": "operating",
+   "mw": 2.2,
+   "owner": "Other generators",
+   "commissioned": "2011",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -38.27551046490096,
+    "lon": 174.85595052359167,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/speedy-s-road-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 2.2 MW hydro station on the Tawarau River in Waikato, generating since 2011."
+  },
+  {
+   "slug": "stewart-island-power-station",
+   "name": "Stewart Island power station",
+   "plant": "",
+   "fuel": "diesel",
+   "island": "SI",
+   "status": "operating",
+   "mw": null,
+   "owner": "Other generators",
+   "commissioned": null,
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -46.89051,
+    "lon": 168.12713,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/stewart-island-power-station-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A diesel station in Southland."
+  },
+  {
    "slug": "stratford",
    "name": "Stratford",
    "plant": "Stratford",
@@ -1887,6 +3340,7 @@
    "commissioned": "1976",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -39.3322,
     "lon": 174.319,
@@ -1901,6 +3355,32 @@
    "overview": "A 212 MW gas-fired station in Taranaki, generating since 1976."
   },
   {
+   "slug": "swannanoa-solar-farm",
+   "name": "Swannanoa Solar Farm",
+   "plant": "",
+   "fuel": "solar",
+   "island": "SI",
+   "status": "operating",
+   "mw": 5.0,
+   "owner": "Other generators",
+   "commissioned": "2026",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -43.37097761866902,
+    "lon": 172.50526834096175,
+    "basis": "whole site",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/swannanoa-solar-farm-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 5 MW solar farm in Canterbury, generating since 2026."
+  },
+  {
    "slug": "taiohi-solar-farm",
    "name": "Taiohi Solar Farm",
    "plant": "Taiohi Solar Farm",
@@ -1912,6 +3392,7 @@
    "commissioned": "2025",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -37.440563,
     "lon": 175.131703,
@@ -1926,6 +3407,32 @@
    "overview": "A 22.4 MW solar farm in Waikato, generating since 2025."
   },
   {
+   "slug": "talla-burn",
+   "name": "Talla Burn",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "SI",
+   "status": "operating",
+   "mw": 2.4,
+   "owner": "Other generators",
+   "commissioned": "2010",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -45.75608765374752,
+    "lon": 169.5135246377726,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/talla-burn-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 2.4 MW hydro station in Otago, generating since 2010."
+  },
+  {
    "slug": "tararua-stage-i",
    "name": "Tararua stage I",
    "plant": "Tararua stage I",
@@ -1937,6 +3444,7 @@
    "commissioned": "1999",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -40.338074,
     "lon": 175.787747,
@@ -1962,6 +3470,7 @@
    "commissioned": "2004",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -40.357345,
     "lon": 175.770738,
@@ -1987,6 +3496,7 @@
    "commissioned": "2007",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -40.357225,
     "lon": 175.752989,
@@ -2012,6 +3522,7 @@
    "commissioned": "2024",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.667907,
     "lon": 176.156748,
@@ -2037,6 +3548,7 @@
    "commissioned": "2026",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -37.588333,
     "lon": 175.721667,
@@ -2062,6 +3574,7 @@
    "commissioned": "2004",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -40.2961,
     "lon": 175.808,
@@ -2087,6 +3600,7 @@
    "commissioned": null,
    "closed": "2007",
    "reviewed": false,
+   "elenz": true,
    "pt": {
     "lat": -38.004227,
     "lon": 175.310579,
@@ -2112,6 +3626,7 @@
    "commissioned": "2024",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.025861,
     "lon": 177.183,
@@ -2137,6 +3652,7 @@
    "commissioned": "2010",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.667612,
     "lon": 176.116198,
@@ -2162,6 +3678,7 @@
    "commissioned": "2024",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.668768,
     "lon": 176.118708,
@@ -2176,6 +3693,58 @@
    "overview": "A 54 MW geothermal station on the Tauhara geothermal field in Waikato, generating since 2024."
   },
   {
+   "slug": "te-ihi-o-te-ra-solar-farm",
+   "name": "Te Ihi o te Rā Solar Farm",
+   "plant": "",
+   "fuel": "solar",
+   "island": "NI",
+   "status": "operating",
+   "mw": 5.2,
+   "owner": "Other generators",
+   "commissioned": "2023",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -38.6574,
+    "lon": 177.9816,
+    "basis": "whole site",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/te-ihi-o-te-ra-solar-farm-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 5.2 MW solar farm in Gisborne, generating since 2023."
+  },
+  {
+   "slug": "te-matakupenga-solar-farm",
+   "name": "Te Matakupenga Solar Farm",
+   "plant": "",
+   "fuel": "solar",
+   "island": "NI",
+   "status": "operating",
+   "mw": 10.02,
+   "owner": "Other generators",
+   "commissioned": null,
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -39.01487361054491,
+    "lon": 174.1730392055671,
+    "basis": "whole site",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/te-matakupenga-solar-farm-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 10 MW solar farm in Taranaki."
+  },
+  {
    "slug": "te-mihi",
    "name": "Te Mihi",
    "plant": "Te Mihi",
@@ -2187,6 +3756,7 @@
    "commissioned": "2013",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.619167,
     "lon": 176.048056,
@@ -2212,6 +3782,7 @@
    "commissioned": "2024",
    "closed": null,
    "reviewed": false,
+   "elenz": true,
    "pt": {
     "lat": -36.115614,
     "lon": 174.02707,
@@ -2237,6 +3808,7 @@
    "commissioned": "1999",
    "closed": "2023",
    "reviewed": false,
+   "elenz": true,
    "pt": {
     "lat": -37.71639,
     "lon": 175.21667,
@@ -2262,6 +3834,7 @@
    "commissioned": "2006",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -40.387808,
     "lon": 175.734445,
@@ -2287,6 +3860,7 @@
    "commissioned": "2010",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -37.872513,
     "lon": 174.961995,
@@ -2312,6 +3886,7 @@
    "commissioned": "1951",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -44.013775,
     "lon": 170.460563,
@@ -2337,6 +3912,7 @@
    "commissioned": "1977",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -44.122806,
     "lon": 170.211972,
@@ -2362,6 +3938,7 @@
    "commissioned": "1924",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -45.538073,
     "lon": 169.322635,
@@ -2376,6 +3953,32 @@
    "overview": "A 22 MW hydro station on the Teviot River in Otago, generating since 1924."
   },
   {
+   "slug": "thongcaster-road-solar-farm",
+   "name": "Thongcaster Road Solar Farm",
+   "plant": "",
+   "fuel": "solar",
+   "island": "SI",
+   "status": "operating",
+   "mw": 7.3,
+   "owner": "Other generators",
+   "commissioned": "2026",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -43.42037418813205,
+    "lon": 172.19956493799322,
+    "basis": "whole site",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/thongcaster-road-solar-farm-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 7.3 MW solar farm in Canterbury, generating since 2026."
+  },
+  {
    "slug": "tokaanu",
    "name": "Tokaanu",
    "plant": "Tokaanu",
@@ -2387,6 +3990,7 @@
    "commissioned": "1973",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.981147,
     "lon": 175.768366,
@@ -2412,6 +4016,7 @@
    "commissioned": "2021",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -40.436369,
     "lon": 175.700324,
@@ -2426,6 +4031,32 @@
    "overview": "A 221.4 MW wind farm in Manawatū-Whanganui, generating since 2021."
   },
   {
+   "slug": "turnbull-river",
+   "name": "Turnbull River",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "SI",
+   "status": "operating",
+   "mw": 0.8,
+   "owner": "Other generators",
+   "commissioned": "1972",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -43.97301200728662,
+    "lon": 168.95056357267805,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/turnbull-river-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 0.8 MW hydro station on the Turnbull River on the West Coast, generating since 1972."
+  },
+  {
    "slug": "twin-rivers-solar-farm",
    "name": "Twin Rivers Solar Farm",
    "plant": "Twin Rivers Solar Farm",
@@ -2437,6 +4068,7 @@
    "commissioned": "2025",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -35.136452,
     "lon": 173.350885,
@@ -2451,6 +4083,84 @@
    "overview": "A 24 MW solar farm in Northland, generating since 2025."
   },
   {
+   "slug": "wahapo",
+   "name": "Wahapo",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "SI",
+   "status": "operating",
+   "mw": 3.0,
+   "owner": "Other generators",
+   "commissioned": "1960",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -43.247666107269005,
+    "lon": 170.23428420323168,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/wahapo-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 3 MW hydro station on the West Coast, generating since 1960."
+  },
+  {
+   "slug": "waihi",
+   "name": "Waihi",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "NI",
+   "status": "operating",
+   "mw": 5.0,
+   "owner": "Other generators",
+   "commissioned": "1986",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -38.93751,
+    "lon": 177.155997,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/waihi-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 5 MW hydro station on the Waihi River in Hawke's Bay, generating since 1986."
+  },
+  {
+   "slug": "waihopai",
+   "name": "Waihopai",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "SI",
+   "status": "operating",
+   "mw": 2.4,
+   "owner": "Other generators",
+   "commissioned": "1927",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -41.664459394135896,
+    "lon": 173.57462979430568,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/waihopai-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 2.4 MW hydro station on the Waihopai River in Marlborough, generating since 1927."
+  },
+  {
    "slug": "waikaremoana",
    "name": "Waikaremoana",
    "plant": "Waikaremoana",
@@ -2462,6 +4172,7 @@
    "commissioned": "1929",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.806639,
     "lon": 177.150889,
@@ -2476,6 +4187,32 @@
    "overview": "A 140 MW hydro station in Hawke's Bay, generating since 1929."
   },
   {
+   "slug": "waingawa-solar-farm",
+   "name": "Waingawa Solar Farm",
+   "plant": "",
+   "fuel": "solar",
+   "island": "NI",
+   "status": "operating",
+   "mw": 4.7,
+   "owner": "Other generators",
+   "commissioned": "2025",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -40.9499,
+    "lon": 175.5726,
+    "basis": "whole site",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/waingawa-solar-farm-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 4.7 MW solar farm in Wellington, generating since 2025."
+  },
+  {
    "slug": "waipapa",
    "name": "Waipāpa",
    "plant": "Waipāpa",
@@ -2487,6 +4224,7 @@
    "commissioned": "1961",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.291944,
     "lon": 175.683611,
@@ -2512,6 +4250,7 @@
    "commissioned": "2020",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -39.790947,
     "lon": 174.539476,
@@ -2537,6 +4276,7 @@
    "commissioned": "1907",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -45.905521,
     "lon": 169.985545,
@@ -2562,6 +4302,7 @@
    "commissioned": "1958",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.6269,
     "lon": 176.105,
@@ -2576,6 +4317,110 @@
    "overview": "A 136 MW geothermal station on the Wairākei geothermal field in Waikato, generating since 1958."
   },
   {
+   "slug": "wairau-solar-farm",
+   "name": "Wairau Solar Farm",
+   "plant": "",
+   "fuel": "solar",
+   "island": "SI",
+   "status": "operating",
+   "mw": 6.0,
+   "owner": "Other generators",
+   "commissioned": "2026",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -41.55714354452952,
+    "lon": 173.55016437075216,
+    "basis": "whole site",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/wairau-solar-farm-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 6 MW solar farm in Marlborough, generating since 2026."
+  },
+  {
+   "slug": "wairau-valley-solar-farm",
+   "name": "Wairau Valley Solar Farm",
+   "plant": "",
+   "fuel": "solar",
+   "island": "SI",
+   "status": "operating",
+   "mw": 1.85,
+   "owner": "Other generators",
+   "commissioned": null,
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -41.60878333204644,
+    "lon": 173.4303833600524,
+    "basis": "whole site",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/wairau-valley-solar-farm-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 1.9 MW solar farm in Marlborough."
+  },
+  {
+   "slug": "wairere",
+   "name": "Wairere",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "NI",
+   "status": "operating",
+   "mw": 4.3,
+   "owner": "Other generators",
+   "commissioned": "1925",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -38.53161644367144,
+    "lon": 175.0083683111974,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/wairere-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 4.3 MW hydro station on the Mokau River in Waikato, generating since 1925."
+  },
+  {
+   "slug": "wairua",
+   "name": "Wairua",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "NI",
+   "status": "operating",
+   "mw": 5.0,
+   "owner": "Other generators",
+   "commissioned": "1916",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -35.757443,
+    "lon": 174.06778,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/wairua-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 5 MW hydro station on the Wairua River in Northland, generating since 1916."
+  },
+  {
    "slug": "waitaki",
    "name": "Waitaki",
    "plant": "Waitaki",
@@ -2587,6 +4432,7 @@
    "commissioned": "1935",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -44.690642,
     "lon": 170.426202,
@@ -2601,6 +4447,84 @@
    "overview": "A 105 MW hydro station on the Waitaki River in Canterbury, generating since 1935."
   },
   {
+   "slug": "waitoa",
+   "name": "Waitoa",
+   "plant": "",
+   "fuel": "cogen",
+   "island": "NI",
+   "status": "operating",
+   "mw": 4.2,
+   "owner": "Other generators",
+   "commissioned": null,
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -37.59883,
+    "lon": 175.63022,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/waitoa-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 4.2 MW cogeneration plant in Waikato."
+  },
+  {
+   "slug": "waiuku-solar-farm",
+   "name": "Waiuku Solar Farm",
+   "plant": "",
+   "fuel": "solar",
+   "island": "NI",
+   "status": "operating",
+   "mw": 2.4,
+   "owner": "Other generators",
+   "commissioned": "2023",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -37.2209,
+    "lon": 174.764,
+    "basis": "western array group",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/waiuku-solar-farm-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 2.4 MW solar farm in Auckland, generating since 2023."
+  },
+  {
+   "slug": "ward-solar-farm",
+   "name": "Ward Solar Farm",
+   "plant": "",
+   "fuel": "solar",
+   "island": "SI",
+   "status": "operating",
+   "mw": 8.91,
+   "owner": "Other generators",
+   "commissioned": "2025",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -41.82471,
+    "lon": 174.14184,
+    "basis": "whole site",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/ward-solar-farm-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "An 8.9 MW solar farm in Marlborough, generating since 2025."
+  },
+  {
    "slug": "west-wind",
    "name": "West Wind",
    "plant": "West Wind",
@@ -2612,6 +4536,7 @@
    "commissioned": "2009",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -41.278129,
     "lon": 174.676272,
@@ -2637,6 +4562,7 @@
    "commissioned": "1956",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -38.419633,
     "lon": 175.808217,
@@ -2662,6 +4588,7 @@
    "commissioned": "1996",
    "closed": null,
    "reviewed": false,
+   "elenz": true,
    "pt": {
     "lat": -39.60956,
     "lon": 174.298311,
@@ -2687,6 +4614,7 @@
    "commissioned": "1982",
    "closed": null,
    "reviewed": false,
+   "elenz": true,
    "pt": {
     "lat": -38.633149,
     "lon": 176.578097,
@@ -2712,6 +4640,7 @@
    "commissioned": "2004",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -39.382873,
     "lon": 176.887595,
@@ -2737,6 +4666,7 @@
    "commissioned": "2007",
    "closed": null,
    "reviewed": true,
+   "elenz": true,
    "pt": {
     "lat": -45.739189,
     "lon": 168.269315,
@@ -2749,6 +4679,58 @@
     "credit": "Photo: Daveosaurus, CC BY-SA 3.0"
    },
    "overview": "A 58 MW wind farm in Southland, generating since 2007."
+  },
+  {
+   "slug": "whitford-landfill-gas",
+   "name": "Whitford Landfill Gas",
+   "plant": "",
+   "fuel": "bio",
+   "island": "NI",
+   "status": "operating",
+   "mw": 5.0,
+   "owner": "Other generators",
+   "commissioned": null,
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -36.9357,
+    "lon": 174.9924,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/whitford-landfill-gas-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 5 MW bioenergy plant in Auckland."
+  },
+  {
+   "slug": "wye-creek",
+   "name": "Wye Creek",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "SI",
+   "status": "operating",
+   "mw": 2.0,
+   "owner": "Other generators",
+   "commissioned": null,
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -45.13883463998967,
+    "lon": 168.75934546530374,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/wye-creek-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 2 MW hydro station in Otago."
   }
  ]
 }

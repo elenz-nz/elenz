@@ -2,13 +2,13 @@
 
 slug = "red-stag-waipa"
 name = "Red Stag Waipa"
+fuel = "bio"
 register = ["B009"]
 reviewed = ""
 to_check = [
   "Capacity: the original turbine is 3.5 MWe nominal (3.5 to 3.7 MWe, Bioenergy Association); a second turbine was commissioned in June 2018 (energynews: 4.2 MW Howden); Wikipedia gives 10 MW, 2018 (likely the 10 MW boiler). Unison's 2026 plan gives a 2025/26 peak output of 5.2 MW and firm capacity 7.5 MVA; the EA's registry 8.0 MW of industrial processes on one ICP at ROT0331. Both turbines' ratings.",
   "Commissioned: the first turbine was installed in the 1980s as part of a state initiative (Windsor Energy); energynews gives 1986. A dated source.",
   "Grid exit point: Rotorua is inferred from Unison's Rotorua table and the registry; no document names the station at ROT0331.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch H (29 Nov 2026): lead B009 (Red Stag Timber's Waipa mill, a 3.5 MW Siemens turbine (1986) and a 4.2 MW Howden turbine (June 2018)), from energynews.co.nz's resource list (names only; its facts are checked elsewhere). Not in the EA register or metered_plants.csv under any name, unit code or grid exit point; embedded in Unison's network, not dispatched.",

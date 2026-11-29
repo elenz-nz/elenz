@@ -2,12 +2,12 @@
 
 slug = "fairfield-solar-farm"
 name = "Fairfield Solar Farm"
+fuel = "solar"
 register = ["E018"]
 reviewed = ""
 to_check = [
   "Owner: EA Networks calls it \"Talleys Fairfield solar farm\" and Talley's sought consent for a 5 MW farm on two sites near Fairton (Boffa Miskell); the lead names Natures Flame Limited. Which, and an owner's source.",
   "Commissioned date: an owner's date or first output.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch F (28 Nov 2026): lead E018 (Natures Flame Fairfield, 4.2 MW, Natures Flame Limited). Not in the EA register or metered_plants.csv under any code; a solar farm on a local network, not dispatched, so in the embedded solar estimate.",

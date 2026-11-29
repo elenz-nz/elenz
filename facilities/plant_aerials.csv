@@ -1,4 +1,7 @@
 slug,view,file,lat,lon,zoom,across_m,imagery,fetched
+amethyst,site,aerial/amethyst-site.webp,-43.15897431735831,170.6284940080633,18,440,West Coast 0.2m Rural Aerial Photos (2024-2026),2026-11-30
+amethyst,close,aerial/amethyst-close.webp,-43.15897431735831,170.6284940080633,17,870,West Coast 0.2m Rural Aerial Photos (2024-2026),2026-11-30
+amethyst,wide,aerial/amethyst-wide.webp,-43.15897431735831,170.6284940080633,14,6970,West Coast 0.2m Rural Aerial Photos (2024-2026),2026-11-30
 aniwhenua,site,aerial/aniwhenua-site.webp,-38.29369,176.79236,18,470,Bay of Plenty East 0.2m Rural Aerial Photos (2024-2025),2026-11-19
 aniwhenua,close,aerial/aniwhenua-close.webp,-38.29369,176.79236,17,940,Bay of Plenty East 0.2m Rural Aerial Photos (2024-2025),2026-11-19
 aniwhenua,wide,aerial/aniwhenua-wide.webp,-38.29369,176.79236,14,7500,Bay of Plenty East 0.2m Rural Aerial Photos (2024-2025),2026-11-19
@@ -8,12 +11,24 @@ arapuni,wide,aerial/arapuni-wide.webp,-38.071287,175.643923,14,7520,Waipa 0.1m U
 aratiatia,site,aerial/aratiatia-site.webp,-38.615833,176.1425,18,470,Waikato 0.3m Rural Aerial Photos (2021-2024),2026-11-19
 aratiatia,close,aerial/aratiatia-close.webp,-38.615833,176.1425,17,930,Waikato 0.3m Rural Aerial Photos (2021-2024),2026-11-19
 aratiatia,wide,aerial/aratiatia-wide.webp,-38.615833,176.1425,14,7470,Waikato 0.3m Rural Aerial Photos (2021-2024),2026-11-19
+ardmore-solar-farm,site,aerial/ardmore-solar-farm-site.webp,-37.03540176523862,175.00160035115056,18,480,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-30
+ardmore-solar-farm,close,aerial/ardmore-solar-farm-close.webp,-37.03540176523862,175.00160035115056,17,950,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-30
+ardmore-solar-farm,wide,aerial/ardmore-solar-farm-wide.webp,-37.03540176523862,175.00160035115056,14,7630,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-30
+arnold,site,aerial/arnold-site.webp,-42.52368785788132,171.40791381072611,18,440,West Coast 0.2m Rural Aerial Photos (2024-2026),2026-11-30
+arnold,close,aerial/arnold-close.webp,-42.52368785788132,171.40791381072611,17,880,West Coast 0.2m Rural Aerial Photos (2024-2026),2026-11-30
+arnold,wide,aerial/arnold-wide.webp,-42.52368785788132,171.40791381072611,14,7040,West Coast 0.2m Rural Aerial Photos (2024-2026),2026-11-30
 atiamuri,site,aerial/atiamuri-site.webp,-38.39188,176.022032,18,470,Taupō 0.1m Urban Aerial Photos (2025),2026-11-19
 atiamuri,close,aerial/atiamuri-close.webp,-38.39188,176.022032,17,940,Taupō 0.1m Urban Aerial Photos (2025),2026-11-19
 atiamuri,wide,aerial/atiamuri-wide.webp,-38.39188,176.022032,14,7490,Taupō 0.1m Urban Aerial Photos (2025),2026-11-19
 aviemore,site,aerial/aviemore-site.webp,-44.656411,170.354764,18,420,Canterbury - Waitaki 0.3m Rural Aerial Photos (2021),2026-11-19
 aviemore,close,aerial/aviemore-close.webp,-44.656411,170.354764,17,850,Canterbury - Waitaki 0.3m Rural Aerial Photos (2021),2026-11-19
 aviemore,wide,aerial/aviemore-wide.webp,-44.656411,170.354764,14,6800,Canterbury - Waitaki 0.3m Rural Aerial Photos (2021),2026-11-19
+awatoto,site,aerial/awatoto-site.webp,-39.55689,176.92186,18,460,Hawke's Bay 0.1m Urban Aerial Photos (2024-2025),2026-11-30
+awatoto,close,aerial/awatoto-close.webp,-39.55689,176.92186,17,920,Hawke's Bay 0.1m Urban Aerial Photos (2024-2025),2026-11-30
+awatoto,wide,aerial/awatoto-wide.webp,-39.55689,176.92186,14,7370,Hawke's Bay 0.1m Urban Aerial Photos (2024-2025),2026-11-30
+ballance-mount-maunganui,site,aerial/ballance-mount-maunganui-site.webp,-37.66711,176.18135,18,470,Bay of Plenty 0.1m Urban Aerial Photos (2025),2026-11-30
+ballance-mount-maunganui,close,aerial/ballance-mount-maunganui-close.webp,-37.66711,176.18135,17,950,Bay of Plenty 0.1m Urban Aerial Photos (2025),2026-11-30
+ballance-mount-maunganui,wide,aerial/ballance-mount-maunganui-wide.webp,-37.66711,176.18135,14,7560,Bay of Plenty 0.1m Urban Aerial Photos (2025),2026-11-30
 benmore,site,aerial/benmore-site.webp,-44.563459,170.193808,18,430,Canterbury - Mackenzie 0.3m Rural Aerial Photos (2021),2026-11-19
 benmore,close,aerial/benmore-close.webp,-44.563459,170.193808,17,850,Canterbury - Mackenzie 0.3m Rural Aerial Photos (2021),2026-11-19
 benmore,wide,aerial/benmore-wide.webp,-44.563459,170.193808,14,6810,Canterbury - Mackenzie 0.3m Rural Aerial Photos (2021),2026-11-19
@@ -21,6 +36,23 @@ branch-river-arnold,site,aerial/branch-river-arnold-site.webp,-41.67076,173.2033
 branch-river-arnold,close,aerial/branch-river-arnold-close.webp,-41.67076,173.203316,17,890,Marlborough 0.25m Rural Aerial Photos (2023-2024),2026-11-19
 branch-river-arnold,wide,aerial/branch-river-arnold-wide.webp,-41.67076,173.203316,14,7140,Marlborough 0.25m Rural Aerial Photos (2023-2024),2026-11-19
 branch-river-arnold,s2,aerial/branch-river-arnold-s2.webp,-41.64828,173.22418,18,450,Marlborough 0.25m Rural Aerial Photos (2023-2024),2026-11-22
+bream-bay-peaker,site,aerial/bream-bay-peaker-site.webp,-35.8479,174.4816,18,480,Northland 0.3m Rural Aerial Photos (2023-2025),2026-11-30
+bream-bay-peaker,close,aerial/bream-bay-peaker-close.webp,-35.8479,174.4816,17,970,Northland 0.3m Rural Aerial Photos (2023-2025),2026-11-30
+bream-bay-peaker,wide,aerial/bream-bay-peaker-wide.webp,-35.8479,174.4816,14,7740,Northland 0.3m Rural Aerial Photos (2023-2025),2026-11-30
+brooklyn-wind-turbine,site,aerial/brooklyn-wind-turbine-site.webp,-41.3108741331483,174.74525069496602,18,450,Wellington 0.075m Urban Aerial Photos (2025),2026-11-30
+brooklyn-wind-turbine,close,aerial/brooklyn-wind-turbine-close.webp,-41.3108741331483,174.74525069496602,17,900,Wellington 0.075m Urban Aerial Photos (2025),2026-11-30
+brooklyn-wind-turbine,wide,aerial/brooklyn-wind-turbine-wide.webp,-41.3108741331483,174.74525069496602,14,7180,Wellington 0.075m Urban Aerial Photos (2025),2026-11-30
+chatham-islands,site,aerial/chatham-islands-site.webp,-43.97263023931489,-176.4904988815927,18,430,Chatham Islands 0.5m Satellite Imagery (2014-2019),2026-11-30
+chatham-islands,close,aerial/chatham-islands-close.webp,-43.97263023931489,-176.4904988815927,17,860,Chatham Islands 0.5m Satellite Imagery (2014-2019),2026-11-30
+chatham-islands,wide,aerial/chatham-islands-wide.webp,-43.97263023931489,-176.4904988815927,14,6880,Chatham Islands 0.5m Satellite Imagery (2014-2019),2026-11-30
+chatham-islands,s2,aerial/chatham-islands-s2.webp,-44.01029217452672,-176.6735549720281,18,430,Chatham Islands 0.5m Satellite Imagery (2014-2019),2026-11-30
+chatham-islands,s3,aerial/chatham-islands-s3.webp,-44.03653,-176.3833,18,430,Chatham Islands 0.5m Satellite Imagery (2014-2019),2026-11-30
+cheal,site,aerial/cheal-site.webp,-39.38718,174.30375,18,460,Taranaki 0.25m Rural Aerial Photos (2021-2022),2026-11-30
+cheal,close,aerial/cheal-close.webp,-39.38718,174.30375,17,920,Taranaki 0.25m Rural Aerial Photos (2021-2022),2026-11-30
+cheal,wide,aerial/cheal-wide.webp,-39.38718,174.30375,14,7380,Taranaki 0.25m Rural Aerial Photos (2021-2022),2026-11-30
+christchurch-wastewater-treatment-plant,site,aerial/christchurch-wastewater-treatment-plant-site.webp,-43.52482,172.70035,18,430,Christchurch 0.075m Urban Aerial Photos (2025),2026-11-30
+christchurch-wastewater-treatment-plant,close,aerial/christchurch-wastewater-treatment-plant-close.webp,-43.52482,172.70035,17,870,Christchurch 0.075m Urban Aerial Photos (2025),2026-11-30
+christchurch-wastewater-treatment-plant,wide,aerial/christchurch-wastewater-treatment-plant-wide.webp,-43.52482,172.70035,14,6930,Christchurch 0.075m Urban Aerial Photos (2025),2026-11-30
 clandeboye-solar-farm,site,aerial/clandeboye-solar-farm-site.webp,-44.190668,171.408782,18,430,Canterbury 0.2m Rural Aerial Photos (2024),2026-11-19
 clandeboye-solar-farm,close,aerial/clandeboye-solar-farm-close.webp,-44.190668,171.408782,17,860,Canterbury 0.2m Rural Aerial Photos (2024),2026-11-19
 clandeboye-solar-farm,wide,aerial/clandeboye-solar-farm-wide.webp,-44.190668,171.408782,14,6850,Canterbury 0.2m Rural Aerial Photos (2024),2026-11-19
@@ -36,30 +68,77 @@ coleridge,wide,aerial/coleridge-wide.webp,-43.364167,171.526944,14,6950,Selwyn 0
 dannevirke-solar-farm,site,aerial/dannevirke-solar-farm-site.webp,-40.183795,176.009067,18,460,Manawatū-Whanganui 0.2m Rural Aerial Photos (2023-2024),2026-11-19
 dannevirke-solar-farm,close,aerial/dannevirke-solar-farm-close.webp,-40.183795,176.009067,17,910,Manawatū-Whanganui 0.2m Rural Aerial Photos (2023-2024),2026-11-19
 dannevirke-solar-farm,wide,aerial/dannevirke-solar-farm-wide.webp,-40.183795,176.009067,14,7300,Manawatū-Whanganui 0.2m Rural Aerial Photos (2023-2024),2026-11-19
+dawson-falls,site,aerial/dawson-falls-site.webp,-39.32273485655115,174.10387614925685,18,460,Taranaki 0.25m Rural Aerial Photos (2021-2022),2026-11-30
+dawson-falls,close,aerial/dawson-falls-close.webp,-39.32273485655115,174.10387614925685,17,920,Taranaki 0.25m Rural Aerial Photos (2021-2022),2026-11-30
+dawson-falls,wide,aerial/dawson-falls-wide.webp,-39.32273485655115,174.10387614925685,14,7390,Taranaki 0.25m Rural Aerial Photos (2021-2022),2026-11-30
 deep-stream-waipori-a,site,aerial/deep-stream-waipori-a-site.webp,-45.809597,169.905336,18,420,Otago 0.2m Rural Aerial Photos (2025),2026-11-19
 deep-stream-waipori-a,close,aerial/deep-stream-waipori-a-close.webp,-45.809597,169.905336,17,830,Otago 0.2m Rural Aerial Photos (2025),2026-11-19
 deep-stream-waipori-a,wide,aerial/deep-stream-waipori-a-wide.webp,-45.809597,169.905336,14,6660,Otago 0.2m Rural Aerial Photos (2025),2026-11-19
 deep-stream-waipori-a,s1,aerial/deep-stream-waipori-a-s1.webp,-45.773435,169.893654,18,420,Otago 0.2m Rural Aerial Photos (2025),2026-11-22
 deep-stream-waipori-a,s3,aerial/deep-stream-waipori-a-s3.webp,-45.881606,169.977428,18,420,Otago 0.2m Rural Aerial Photos (2025),2026-11-22
+dent-place,site,aerial/dent-place-site.webp,-37.06869,174.96431,18,480,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-30
+dent-place,close,aerial/dent-place-close.webp,-37.06869,174.96431,17,950,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-30
+dent-place,wide,aerial/dent-place-wide.webp,-37.06869,174.96431,14,7620,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-30
+edendale,site,aerial/edendale-site.webp,-46.30669,168.78242,18,410,Southland 0.1m Urban Aerial Photos (2023),2026-11-30
+edendale,close,aerial/edendale-close.webp,-46.30669,168.78242,17,830,Southland 0.1m Urban Aerial Photos (2023),2026-11-30
+edendale,wide,aerial/edendale-wide.webp,-46.30669,168.78242,14,6600,Southland 0.1m Urban Aerial Photos (2023),2026-11-30
 edgecumbe,site,aerial/edgecumbe-site.webp,-37.977689,176.83225,18,470,Bay of Plenty 0.1m Urban Aerial Photos (2025),2026-11-19
 edgecumbe,close,aerial/edgecumbe-close.webp,-37.977689,176.83225,17,940,Bay of Plenty 0.1m Urban Aerial Photos (2025),2026-11-19
 edgecumbe,wide,aerial/edgecumbe-wide.webp,-37.977689,176.83225,14,7530,Bay of Plenty 0.1m Urban Aerial Photos (2025),2026-11-19
+esk,site,aerial/esk-site.webp,-39.17586956461377,176.76458128832226,18,460,Hawke's Bay 0.2m Rural Aerial Photos (2025-2026),2026-11-30
+esk,close,aerial/esk-close.webp,-39.17586956461377,176.76458128832226,17,930,Hawke's Bay 0.2m Rural Aerial Photos (2025-2026),2026-11-30
+esk,wide,aerial/esk-wide.webp,-39.17586956461377,176.76458128832226,14,7410,Hawke's Bay 0.2m Rural Aerial Photos (2025-2026),2026-11-30
+esk,s2,aerial/esk-s2.webp,-39.17518781021375,176.77270262030947,18,460,Hawke's Bay 0.2m Rural Aerial Photos (2025-2026),2026-11-30
+fairfield-solar-farm,site,aerial/fairfield-solar-farm-site.webp,-43.870086905991926,171.81192055710736,18,430,Ashburton 0.075m Urban Aerial Photos (2025),2026-11-30
+fairfield-solar-farm,close,aerial/fairfield-solar-farm-close.webp,-43.870086905991926,171.81192055710736,17,860,Ashburton 0.075m Urban Aerial Photos (2025),2026-11-30
+fairfield-solar-farm,wide,aerial/fairfield-solar-farm-wide.webp,-43.870086905991926,171.81192055710736,14,6890,Ashburton 0.075m Urban Aerial Photos (2025),2026-11-30
+falls-dam-hydro,site,aerial/falls-dam-hydro-site.webp,-44.8742,169.90177,18,420,Otago 0.2m Rural Aerial Photos (2025),2026-11-30
+falls-dam-hydro,close,aerial/falls-dam-hydro-close.webp,-44.8742,169.90177,17,850,Otago 0.2m Rural Aerial Photos (2025),2026-11-30
+falls-dam-hydro,wide,aerial/falls-dam-hydro-wide.webp,-44.8742,169.90177,14,6770,Otago 0.2m Rural Aerial Photos (2025),2026-11-30
+flat-hill,site,aerial/flat-hill-site.webp,-46.5806,168.2843,18,410,Invercargill 0.1m Urban Aerial Photos (2022),2026-11-30
+flat-hill,close,aerial/flat-hill-close.webp,-46.5806,168.2843,17,820,Invercargill 0.1m Urban Aerial Photos (2022),2026-11-30
+flat-hill,wide,aerial/flat-hill-wide.webp,-46.5806,168.2843,14,6570,Invercargill 0.1m Urban Aerial Photos (2022),2026-11-30
 fonterra-dairy-whareroa,site,aerial/fonterra-dairy-whareroa-site.webp,-39.60956,174.298311,18,460,Taranaki 0.1m Urban Aerial Photos (2022-2023),2026-11-19
 fonterra-dairy-whareroa,close,aerial/fonterra-dairy-whareroa-close.webp,-39.60956,174.298311,17,920,Taranaki 0.1m Urban Aerial Photos (2022-2023),2026-11-19
 fonterra-dairy-whareroa,wide,aerial/fonterra-dairy-whareroa-wide.webp,-39.60956,174.298311,14,7360,Taranaki 0.1m Urban Aerial Photos (2022-2023),2026-11-19
+fraser,site,aerial/fraser-site.webp,-45.24110215860614,169.20075778894693,18,420,Otago 0.2m Rural Aerial Photos (2025),2026-11-30
+fraser,close,aerial/fraser-close.webp,-45.24110215860614,169.20075778894693,17,840,Otago 0.2m Rural Aerial Photos (2025),2026-11-30
+fraser,wide,aerial/fraser-wide.webp,-45.24110215860614,169.20075778894693,14,6730,Otago 0.2m Rural Aerial Photos (2025),2026-11-30
+fraser,s2,aerial/fraser-s2.webp,-45.20594460257506,169.30213339790956,18,420,Otago 0.1m Urban Aerial Photos (2018),2026-11-30
+gartartan-solar-farm,site,aerial/gartartan-solar-farm-site.webp,-43.94341626808231,171.7209303348283,18,430,Ashburton 0.075m Urban Aerial Photos (2025),2026-11-30
+gartartan-solar-farm,close,aerial/gartartan-solar-farm-close.webp,-43.94341626808231,171.7209303348283,17,860,Ashburton 0.075m Urban Aerial Photos (2025),2026-11-30
+gartartan-solar-farm,wide,aerial/gartartan-solar-farm-wide.webp,-43.94341626808231,171.7209303348283,14,6880,Ashburton 0.075m Urban Aerial Photos (2025),2026-11-30
 glenbrook-ohurua-battery,site,aerial/glenbrook-ohurua-battery-site.webp,-37.200769,174.735005,18,480,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-19
 glenbrook-ohurua-battery,close,aerial/glenbrook-ohurua-battery-close.webp,-37.200769,174.735005,17,950,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-19
 glenbrook-ohurua-battery,wide,aerial/glenbrook-ohurua-battery-wide.webp,-37.200769,174.735005,14,7610,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-19
 glenbrook-steel,site,aerial/glenbrook-steel-site.webp,-37.206075,174.725074,18,480,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-19
 glenbrook-steel,close,aerial/glenbrook-steel-close.webp,-37.206075,174.725074,17,950,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-19
 glenbrook-steel,wide,aerial/glenbrook-steel-wide.webp,-37.206075,174.725074,14,7610,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-19
+greenmount-landfill-gas,site,aerial/greenmount-landfill-gas-site.webp,-36.93567,174.89134,18,480,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-30
+greenmount-landfill-gas,close,aerial/greenmount-landfill-gas-close.webp,-36.93567,174.89134,17,950,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-30
+greenmount-landfill-gas,wide,aerial/greenmount-landfill-gas-wide.webp,-36.93567,174.89134,14,7640,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-30
+hampton-downs-landfill-gas,site,aerial/hampton-downs-landfill-gas-site.webp,-37.36657,175.06339,18,470,Waikato 0.3m Rural Aerial Photos (2023-2024),2026-11-30
+hampton-downs-landfill-gas,close,aerial/hampton-downs-landfill-gas-close.webp,-37.36657,175.06339,17,950,Waikato 0.3m Rural Aerial Photos (2023-2024),2026-11-30
+hampton-downs-landfill-gas,wide,aerial/hampton-downs-landfill-gas-wide.webp,-37.36657,175.06339,14,7590,Waikato 0.3m Rural Aerial Photos (2023-2024),2026-11-30
 harapaki,site,aerial/harapaki-site.webp,-39.1867,176.708469,18,460,Hawke's Bay 0.2m Rural Aerial Photos (2025-2026),2026-11-19
 harapaki,close,aerial/harapaki-close.webp,-39.1867,176.708469,17,930,Hawke's Bay 0.2m Rural Aerial Photos (2025-2026),2026-11-19
 harapaki,wide,aerial/harapaki-wide.webp,-39.1867,176.708469,14,7410,Hawke's Bay 0.2m Rural Aerial Photos (2025-2026),2026-11-19
+hau-nui,site,aerial/hau-nui-site.webp,-41.379239,175.469887,18,450,Wellington 0.2m Rural Aerial Photos (2025-2026),2026-11-30
+hau-nui,close,aerial/hau-nui-close.webp,-41.379239,175.469887,17,900,Wellington 0.2m Rural Aerial Photos (2025-2026),2026-11-30
+hau-nui,wide,aerial/hau-nui-wide.webp,-41.379239,175.469887,14,7170,Wellington 0.2m Rural Aerial Photos (2025-2026),2026-11-30
 highbank,site,aerial/highbank-site.webp,-43.573176,171.735537,18,430,Selwyn 0.2m Rural Aerial Photos (2025),2026-11-25
 highbank,close,aerial/highbank-close.webp,-43.573176,171.735537,17,870,Selwyn 0.2m Rural Aerial Photos (2025),2026-11-25
 highbank,wide,aerial/highbank-wide.webp,-43.573176,171.735537,14,6920,Selwyn 0.2m Rural Aerial Photos (2025),2026-11-25
 highbank,s2,aerial/highbank-s2.webp,-43.80031443859625,171.33908601802898,18,430,Canterbury 0.2m Rural Aerial Photos (2024),2026-11-25
+hinemaiaia,site,aerial/hinemaiaia-site.webp,-38.890005308395196,176.0908973852258,18,460,Waikato 0.3m Rural Aerial Photos (2021-2024),2026-11-30
+hinemaiaia,close,aerial/hinemaiaia-close.webp,-38.890005308395196,176.0908973852258,17,930,Waikato 0.3m Rural Aerial Photos (2021-2024),2026-11-30
+hinemaiaia,wide,aerial/hinemaiaia-wide.webp,-38.890005308395196,176.0908973852258,14,7440,Waikato 0.3m Rural Aerial Photos (2021-2024),2026-11-30
+hornby,site,aerial/hornby-site.webp,-43.54181,172.5369,18,430,Christchurch 0.075m Urban Aerial Photos (2025),2026-11-30
+hornby,close,aerial/hornby-close.webp,-43.54181,172.5369,17,870,Christchurch 0.075m Urban Aerial Photos (2025),2026-11-30
+hornby,wide,aerial/hornby-wide.webp,-43.54181,172.5369,14,6930,Christchurch 0.075m Urban Aerial Photos (2025),2026-11-30
+horseshoe-bend-wind-farm,site,aerial/horseshoe-bend-wind-farm-site.webp,-45.5437,169.505,18,420,Otago 0.2m Rural Aerial Photos (2025),2026-11-30
+horseshoe-bend-wind-farm,close,aerial/horseshoe-bend-wind-farm-close.webp,-45.5437,169.505,17,840,Otago 0.2m Rural Aerial Photos (2025),2026-11-30
+horseshoe-bend-wind-farm,wide,aerial/horseshoe-bend-wind-farm-wide.webp,-45.5437,169.505,14,6690,Otago 0.2m Rural Aerial Photos (2025),2026-11-30
 huntly-5,site,aerial/huntly-5-site.webp,-37.544493,175.149956,18,470,Waikato 0.075m Urban Aerial Photos (2025-2026),2026-11-19
 huntly-5,close,aerial/huntly-5-close.webp,-37.544493,175.149956,17,950,Waikato 0.075m Urban Aerial Photos (2025-2026),2026-11-19
 huntly-5,wide,aerial/huntly-5-wide.webp,-37.544493,175.149956,14,7580,Waikato 0.075m Urban Aerial Photos (2025-2026),2026-11-19
@@ -72,6 +151,9 @@ huntly-battery,wide,aerial/huntly-battery-wide.webp,-37.543134,175.146859,14,758
 huntly-rankines,site,aerial/huntly-rankines-site.webp,-37.544493,175.149956,18,470,Waikato 0.075m Urban Aerial Photos (2025-2026),2026-11-19
 huntly-rankines,close,aerial/huntly-rankines-close.webp,-37.544493,175.149956,17,950,Waikato 0.075m Urban Aerial Photos (2025-2026),2026-11-19
 huntly-rankines,wide,aerial/huntly-rankines-wide.webp,-37.544493,175.149956,14,7580,Waikato 0.075m Urban Aerial Photos (2025-2026),2026-11-19
+inchbonnie,site,aerial/inchbonnie-site.webp,-42.73281932591233,171.41175313304328,18,440,West Coast 0.2m Rural Aerial Photos (2024-2026),2026-11-30
+inchbonnie,close,aerial/inchbonnie-close.webp,-42.73281932591233,171.41175313304328,17,880,West Coast 0.2m Rural Aerial Photos (2024-2026),2026-11-30
+inchbonnie,wide,aerial/inchbonnie-wide.webp,-42.73281932591233,171.41175313304328,14,7020,West Coast 0.2m Rural Aerial Photos (2024-2026),2026-11-30
 junction-road,site,aerial/junction-road-site.webp,-39.116698,174.103689,18,460,Taranaki 0.1m Urban Aerial Photos (2022),2026-11-19
 junction-road,close,aerial/junction-road-close.webp,-39.116698,174.103689,17,930,Taranaki 0.1m Urban Aerial Photos (2022),2026-11-19
 junction-road,wide,aerial/junction-road-wide.webp,-39.116698,174.103689,14,7410,Taranaki 0.1m Urban Aerial Photos (2022),2026-11-19
@@ -90,9 +172,15 @@ kaiwera-downs-stage-2,wide,aerial/kaiwera-downs-stage-2-wide.webp,-46.220875,169
 kaiwera-downs-wind-farm,site,aerial/kaiwera-downs-wind-farm-site.webp,-46.217765,169.016115,18,410,Southland 0.25m Rural Aerial Photos (2023-2024),2026-11-19
 kaiwera-downs-wind-farm,close,aerial/kaiwera-downs-wind-farm-close.webp,-46.217765,169.016115,17,830,Southland 0.25m Rural Aerial Photos (2023-2024),2026-11-19
 kaiwera-downs-wind-farm,wide,aerial/kaiwera-downs-wind-farm-wide.webp,-46.217765,169.016115,14,6610,Southland 0.25m Rural Aerial Photos (2023-2024),2026-11-19
+kaniere-forks-and-mckays-creek,site,aerial/kaniere-forks-and-mckays-creek-site.webp,-42.75827353469479,171.0578739615432,18,440,West Coast 0.2m Rural Aerial Photos (2024-2026),2026-11-30
+kaniere-forks-and-mckays-creek,close,aerial/kaniere-forks-and-mckays-creek-close.webp,-42.75827353469479,171.0578739615432,17,880,West Coast 0.2m Rural Aerial Photos (2024-2026),2026-11-30
+kaniere-forks-and-mckays-creek,wide,aerial/kaniere-forks-and-mckays-creek-wide.webp,-42.75827353469479,171.0578739615432,14,7020,West Coast 0.2m Rural Aerial Photos (2024-2026),2026-11-30
 kapuni,site,aerial/kapuni-site.webp,-39.477568,174.172625,18,460,Taranaki 0.1m Urban Aerial Photos (2022-2023),2026-11-19
 kapuni,close,aerial/kapuni-close.webp,-39.477568,174.172625,17,920,Taranaki 0.1m Urban Aerial Photos (2022-2023),2026-11-19
 kapuni,wide,aerial/kapuni-wide.webp,-39.477568,174.172625,14,7370,Taranaki 0.1m Urban Aerial Photos (2022-2023),2026-11-19
+kapuni-solar-power-plant,site,aerial/kapuni-solar-power-plant-site.webp,-39.4823,174.1718,18,460,Taranaki 0.1m Urban Aerial Photos (2022-2023),2026-11-30
+kapuni-solar-power-plant,close,aerial/kapuni-solar-power-plant-close.webp,-39.4823,174.1718,17,920,Taranaki 0.1m Urban Aerial Photos (2022-2023),2026-11-30
+kapuni-solar-power-plant,wide,aerial/kapuni-solar-power-plant-wide.webp,-39.4823,174.1718,14,7370,Taranaki 0.1m Urban Aerial Photos (2022-2023),2026-11-30
 karapiro,site,aerial/karapiro-site.webp,-37.924315,175.539397,18,470,Waipa 0.1m Urban Aerial Photos (2026),2026-11-19
 karapiro,close,aerial/karapiro-close.webp,-37.924315,175.539397,17,940,Waipa 0.1m Urban Aerial Photos (2026),2026-11-19
 karapiro,wide,aerial/karapiro-wide.webp,-37.924315,175.539397,14,7540,Waipa 0.1m Urban Aerial Photos (2026),2026-11-19
@@ -126,9 +214,15 @@ kumara,close,aerial/kumara-close.webp,-42.635999,171.19527,17,880,West Coast 0.2
 kumara,wide,aerial/kumara-wide.webp,-42.635999,171.19527,14,7030,West Coast 0.2m Rural Aerial Photos (2024-2026),2026-11-19
 kumara,s2,aerial/kumara-s2.webp,-42.65562,171.194968,18,440,West Coast 0.2m Rural Aerial Photos (2024-2026),2026-11-22
 kumara,s3,aerial/kumara-s3.webp,-42.729878,171.20558,18,440,West Coast 0.2m Rural Aerial Photos (2024-2026),2026-11-22
+kuratau,site,aerial/kuratau-site.webp,-38.87946209209792,175.73570409243166,18,460,Taupō 0.1m Urban Aerial Photos (2025),2026-11-30
+kuratau,close,aerial/kuratau-close.webp,-38.87946209209792,175.73570409243166,17,930,Taupō 0.1m Urban Aerial Photos (2025),2026-11-30
+kuratau,wide,aerial/kuratau-wide.webp,-38.87946209209792,175.73570409243166,14,7440,Taupō 0.1m Urban Aerial Photos (2025),2026-11-30
 lauriston-solar-farm,site,aerial/lauriston-solar-farm-site.webp,-43.730393,171.786134,18,430,Ashburton 0.075m Urban Aerial Photos (2025),2026-11-19
 lauriston-solar-farm,close,aerial/lauriston-solar-farm-close.webp,-43.730393,171.786134,17,860,Ashburton 0.075m Urban Aerial Photos (2025),2026-11-19
 lauriston-solar-farm,wide,aerial/lauriston-solar-farm-wide.webp,-43.730393,171.786134,14,6900,Ashburton 0.075m Urban Aerial Photos (2025),2026-11-19
+lulworth,site,aerial/lulworth-site.webp,-41.8899,174.1242,18,440,Canterbury 0.25m Rural Aerial Photos (2025),2026-11-30
+lulworth,close,aerial/lulworth-close.webp,-41.8899,174.1242,17,890,Canterbury 0.25m Rural Aerial Photos (2025),2026-11-30
+lulworth,wide,aerial/lulworth-wide.webp,-41.8899,174.1242,14,7110,Canterbury 0.25m Rural Aerial Photos (2025),2026-11-30
 mahinerangi-waipori-b,site,aerial/mahinerangi-waipori-b-site.webp,-45.7717,169.879417,18,420,Otago 0.2m Rural Aerial Photos (2025),2026-11-19
 mahinerangi-waipori-b,close,aerial/mahinerangi-waipori-b-close.webp,-45.7717,169.879417,17,830,Otago 0.2m Rural Aerial Photos (2025),2026-11-19
 mahinerangi-waipori-b,wide,aerial/mahinerangi-waipori-b-wide.webp,-45.7717,169.879417,14,6660,Otago 0.2m Rural Aerial Photos (2025),2026-11-19
@@ -138,6 +232,18 @@ manapouri,wide,aerial/manapouri-wide.webp,-45.5214,167.278,14,6690,Southland 0.7
 mangahao,site,aerial/mangahao-site.webp,-40.576719,175.450132,18,450,Manawatū-Whanganui 0.3m Rural Aerial Photos (2021-2022),2026-11-19
 mangahao,close,aerial/mangahao-close.webp,-40.576719,175.450132,17,910,Manawatū-Whanganui 0.3m Rural Aerial Photos (2021-2022),2026-11-19
 mangahao,wide,aerial/mangahao-wide.webp,-40.576719,175.450132,14,7260,Manawatū-Whanganui 0.3m Rural Aerial Photos (2021-2022),2026-11-19
+mangahewa,site,aerial/mangahewa-site.webp,-39.089494,174.332942,18,460,Taranaki 0.25m Rural Aerial Photos (2021-2022),2026-11-30
+mangahewa,close,aerial/mangahewa-close.webp,-39.089494,174.332942,17,930,Taranaki 0.25m Rural Aerial Photos (2021-2022),2026-11-30
+mangahewa,wide,aerial/mangahewa-wide.webp,-39.089494,174.332942,14,7420,Taranaki 0.25m Rural Aerial Photos (2021-2022),2026-11-30
+mangaio,site,aerial/mangaio-site.webp,-39.3824891715569,175.72231740096024,18,460,Manawatū-Whanganui 0.3m Rural Aerial Photos (2021-2022),2026-11-30
+mangaio,close,aerial/mangaio-close.webp,-39.3824891715569,175.72231740096024,17,920,Manawatū-Whanganui 0.3m Rural Aerial Photos (2021-2022),2026-11-30
+mangaio,wide,aerial/mangaio-wide.webp,-39.3824891715569,175.72231740096024,14,7390,Manawatū-Whanganui 0.3m Rural Aerial Photos (2021-2022),2026-11-30
+mangapehi,site,aerial/mangapehi-site.webp,-38.47864857949805,175.2333325365446,18,470,Waikato 0.3m Rural Aerial Photos (2023-2024),2026-11-30
+mangapehi,close,aerial/mangapehi-close.webp,-38.47864857949805,175.2333325365446,17,930,Waikato 0.3m Rural Aerial Photos (2023-2024),2026-11-30
+mangapehi,wide,aerial/mangapehi-wide.webp,-38.47864857949805,175.2333325365446,14,7480,Waikato 0.3m Rural Aerial Photos (2023-2024),2026-11-30
+mangorei,site,aerial/mangorei-site.webp,-39.105205,174.118881,18,460,Taranaki 0.1m Urban Aerial Photos (2022),2026-11-30
+mangorei,close,aerial/mangorei-close.webp,-39.105205,174.118881,17,930,Taranaki 0.1m Urban Aerial Photos (2022),2026-11-30
+mangorei,wide,aerial/mangorei-wide.webp,-39.105205,174.118881,14,7410,Taranaki 0.1m Urban Aerial Photos (2022),2026-11-30
 maraetai,site,aerial/maraetai-site.webp,-38.351965,175.743502,18,470,Waikato 0.3m Rural Aerial Photos (2021-2024),2026-11-19
 maraetai,close,aerial/maraetai-close.webp,-38.351965,175.743502,17,940,Waikato 0.3m Rural Aerial Photos (2021-2024),2026-11-19
 maraetai,wide,aerial/maraetai-wide.webp,-38.351965,175.743502,14,7490,Waikato 0.3m Rural Aerial Photos (2021-2024),2026-11-19
@@ -146,6 +252,12 @@ maraetai,s2,aerial/maraetai-s2.webp,-38.351886,175.740842,18,470,Waikato 0.3m Ru
 matahina,site,aerial/matahina-site.webp,-38.113984,176.814089,18,470,Bay of Plenty East 0.2m Rural Aerial Photos (2024-2025),2026-11-19
 matahina,close,aerial/matahina-close.webp,-38.113984,176.814089,17,940,Bay of Plenty East 0.2m Rural Aerial Photos (2024-2025),2026-11-19
 matahina,wide,aerial/matahina-wide.webp,-38.113984,176.814089,14,7520,Bay of Plenty East 0.2m Rural Aerial Photos (2024-2025),2026-11-19
+matawai,site,aerial/matawai-site.webp,-38.402803962556455,177.61043161861033,18,470,Gisborne 0.1m Rural Aerial Photos (2024-2025),2026-11-30
+matawai,close,aerial/matawai-close.webp,-38.402803962556455,177.61043161861033,17,940,Gisborne 0.1m Rural Aerial Photos (2024-2025),2026-11-30
+matawai,wide,aerial/matawai-wide.webp,-38.402803962556455,177.61043161861033,14,7490,Gisborne 0.1m Rural Aerial Photos (2024-2025),2026-11-30
+matiri,site,aerial/matiri-site.webp,-41.67733373779023,172.32507704590714,18,450,Tasman 0.3m Rural Aerial Photos (2020),2026-11-30
+matiri,close,aerial/matiri-close.webp,-41.67733373779023,172.32507704590714,17,890,Tasman 0.3m Rural Aerial Photos (2020),2026-11-30
+matiri,wide,aerial/matiri-wide.webp,-41.67733373779023,172.32507704590714,14,7140,Tasman 0.3m Rural Aerial Photos (2020),2026-11-30
 mckee,site,aerial/mckee-site.webp,-39.097476,174.335658,18,460,Taranaki 0.25m Rural Aerial Photos (2021-2022),2026-11-19
 mckee,close,aerial/mckee-close.webp,-39.097476,174.335658,17,930,Taranaki 0.25m Rural Aerial Photos (2021-2022),2026-11-19
 mckee,wide,aerial/mckee-wide.webp,-39.097476,174.335658,14,7420,Taranaki 0.25m Rural Aerial Photos (2021-2022),2026-11-19
@@ -155,6 +267,21 @@ mill-creek,wide,aerial/mill-creek-wide.webp,-41.212222,174.738889,14,7190,Wellin
 mokai,site,aerial/mokai-site.webp,-38.5306,175.926,18,470,Waikato 0.3m Rural Aerial Photos (2021-2024),2026-11-19
 mokai,close,aerial/mokai-close.webp,-38.5306,175.926,17,930,Waikato 0.3m Rural Aerial Photos (2021-2024),2026-11-19
 mokai,wide,aerial/mokai-wide.webp,-38.5306,175.926,14,7470,Waikato 0.3m Rural Aerial Photos (2021-2024),2026-11-19
+mokauiti,site,aerial/mokauiti-site.webp,-38.55271875629292,174.96208222706667,18,470,Waikato 0.3m Rural Aerial Photos (2023-2024),2026-11-30
+mokauiti,close,aerial/mokauiti-close.webp,-38.55271875629292,174.96208222706667,17,930,Waikato 0.3m Rural Aerial Photos (2023-2024),2026-11-30
+mokauiti,wide,aerial/mokauiti-wide.webp,-38.55271875629292,174.96208222706667,14,7470,Waikato 0.3m Rural Aerial Photos (2023-2024),2026-11-30
+monowai,site,aerial/monowai-site.webp,-45.77566632623723,167.61665079081064,18,420,Southland 0.1m Urban Aerial Photos (2023),2026-11-30
+monowai,close,aerial/monowai-close.webp,-45.77566632623723,167.61665079081064,17,830,Southland 0.1m Urban Aerial Photos (2023),2026-11-30
+monowai,wide,aerial/monowai-wide.webp,-45.77566632623723,167.61665079081064,14,6660,Southland 0.1m Urban Aerial Photos (2023),2026-11-30
+motukawa,site,aerial/motukawa-site.webp,-39.18399,174.38173,18,460,Taranaki 0.25m Rural Aerial Photos (2021-2022),2026-11-30
+motukawa,close,aerial/motukawa-close.webp,-39.18399,174.38173,17,930,Taranaki 0.25m Rural Aerial Photos (2021-2022),2026-11-30
+motukawa,wide,aerial/motukawa-wide.webp,-39.18399,174.38173,14,7410,Taranaki 0.25m Rural Aerial Photos (2021-2022),2026-11-30
+mount-stuart,site,aerial/mount-stuart-site.webp,-46.0535,169.7757,18,410,Otago 0.2m Rural Aerial Photos (2025),2026-11-30
+mount-stuart,close,aerial/mount-stuart-close.webp,-46.0535,169.7757,17,830,Otago 0.2m Rural Aerial Photos (2025),2026-11-30
+mount-stuart,wide,aerial/mount-stuart-wide.webp,-46.0535,169.7757,14,6630,Otago 0.2m Rural Aerial Photos (2025),2026-11-30
+naumai-solar-farm,site,aerial/naumai-solar-farm-site.webp,-36.0942,173.9768,18,480,Northland 0.3m Rural Aerial Photos (2023-2025),2026-11-30
+naumai-solar-farm,close,aerial/naumai-solar-farm-close.webp,-36.0942,173.9768,17,970,Northland 0.3m Rural Aerial Photos (2023-2025),2026-11-30
+naumai-solar-farm,wide,aerial/naumai-solar-farm-wide.webp,-36.0942,173.9768,14,7720,Northland 0.3m Rural Aerial Photos (2023-2025),2026-11-30
 new-plymouth,site,aerial/new-plymouth-site.webp,-39.058191,174.027447,18,460,Taranaki 0.1m Urban Aerial Photos (2022),2026-11-19
 new-plymouth,close,aerial/new-plymouth-close.webp,-39.058191,174.027447,17,930,Taranaki 0.1m Urban Aerial Photos (2022),2026-11-19
 new-plymouth,wide,aerial/new-plymouth-wide.webp,-39.058191,174.027447,14,7420,Taranaki 0.1m Urban Aerial Photos (2022),2026-11-19
@@ -169,6 +296,9 @@ ngawha,close,aerial/ngawha-close.webp,-35.417424,173.852112,17,970,Northland 0.3
 ngawha,wide,aerial/ngawha-wide.webp,-35.417424,173.852112,14,7790,Northland 0.3m Rural Aerial Photos (2023-2025),2026-11-19
 ngawha,s2,aerial/ngawha-s2.webp,-35.41752,173.867793,18,490,Northland 0.3m Rural Aerial Photos (2023-2025),2026-11-22
 ngawha,s3,aerial/ngawha-s3.webp,-35.403306,173.853463,18,490,Northland 0.3m Rural Aerial Photos (2023-2025),2026-11-22
+oakridge-solar-farm,site,aerial/oakridge-solar-farm-site.webp,-37.46081844307004,175.09422347107645,18,470,Waikato 0.3m Rural Aerial Photos (2023-2024),2026-11-30
+oakridge-solar-farm,close,aerial/oakridge-solar-farm-close.webp,-37.46081844307004,175.09422347107645,17,950,Waikato 0.3m Rural Aerial Photos (2023-2024),2026-11-30
+oakridge-solar-farm,wide,aerial/oakridge-solar-farm-wide.webp,-37.46081844307004,175.09422347107645,14,7580,Waikato 0.3m Rural Aerial Photos (2023-2024),2026-11-30
 ohaaki,site,aerial/ohaaki-site.webp,-38.52796,176.29391,18,470,Bay of Plenty West 0.2m Rural Aerial Photos (2024-2025),2026-11-19
 ohaaki,close,aerial/ohaaki-close.webp,-38.52796,176.29391,17,930,Bay of Plenty West 0.2m Rural Aerial Photos (2024-2025),2026-11-19
 ohaaki,wide,aerial/ohaaki-wide.webp,-38.52796,176.29391,14,7470,Bay of Plenty West 0.2m Rural Aerial Photos (2024-2025),2026-11-19
@@ -184,9 +314,15 @@ ohau-b,wide,aerial/ohau-b-wide.webp,-44.2994,170.112,14,6840,Canterbury - Macken
 ohau-c,site,aerial/ohau-c-site.webp,-44.3419,170.182,18,430,Canterbury - Mackenzie 0.3m Rural Aerial Photos (2021),2026-11-19
 ohau-c,close,aerial/ohau-c-close.webp,-44.3419,170.182,17,850,Canterbury - Mackenzie 0.3m Rural Aerial Photos (2021),2026-11-19
 ohau-c,wide,aerial/ohau-c-wide.webp,-44.3419,170.182,14,6830,Canterbury - Mackenzie 0.3m Rural Aerial Photos (2021),2026-11-19
+okere-falls,site,aerial/okere-falls-site.webp,-38.01433,176.3455,18,470,Bay of Plenty 0.1m Urban Aerial Photos (2025),2026-11-30
+okere-falls,close,aerial/okere-falls-close.webp,-38.01433,176.3455,17,940,Bay of Plenty 0.1m Urban Aerial Photos (2025),2026-11-30
+okere-falls,wide,aerial/okere-falls-wide.webp,-38.01433,176.3455,14,7530,Bay of Plenty 0.1m Urban Aerial Photos (2025),2026-11-30
 omeheu-solar-farm,site,aerial/omeheu-solar-farm-site.webp,-37.980254,176.854003,18,470,Bay of Plenty 0.1m Urban Aerial Photos (2025),2026-11-19
 omeheu-solar-farm,close,aerial/omeheu-solar-farm-close.webp,-37.980254,176.854003,17,940,Bay of Plenty 0.1m Urban Aerial Photos (2025),2026-11-19
 omeheu-solar-farm,wide,aerial/omeheu-solar-farm-wide.webp,-37.980254,176.854003,14,7530,Bay of Plenty 0.1m Urban Aerial Photos (2025),2026-11-19
+opuha,site,aerial/opuha-site.webp,-44.00074611968624,170.89223616862228,18,430,Canterbury 0.3m Rural Aerial Photos (2022),2026-11-30
+opuha,close,aerial/opuha-close.webp,-44.00074611968624,170.89223616862228,17,860,Canterbury 0.3m Rural Aerial Photos (2022),2026-11-30
+opuha,wide,aerial/opuha-wide.webp,-44.00074611968624,170.89223616862228,14,6870,Canterbury 0.3m Rural Aerial Photos (2022),2026-11-30
 otahuhu-a,site,aerial/otahuhu-a-site.webp,-36.950273,174.862683,18,480,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-19
 otahuhu-a,close,aerial/otahuhu-a-close.webp,-36.950273,174.862683,17,950,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-19
 otahuhu-a,wide,aerial/otahuhu-a-wide.webp,-36.950273,174.862683,14,7640,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-19
@@ -206,6 +342,9 @@ papareireia,wide,aerial/papareireia-wide.webp,-36.087942,174.357662,14,7720,Nort
 patea,site,aerial/patea-site.webp,-39.546423,174.567346,18,460,Taranaki 0.25m Rural Aerial Photos (2021-2022),2026-11-19
 patea,close,aerial/patea-close.webp,-39.546423,174.567346,17,920,Taranaki 0.25m Rural Aerial Photos (2021-2022),2026-11-19
 patea,wide,aerial/patea-wide.webp,-39.546423,174.567346,14,7370,Taranaki 0.25m Rural Aerial Photos (2021-2022),2026-11-19
+piriaka,site,aerial/piriaka-site.webp,-38.91180301114503,175.34284104763495,18,460,Manawatū-Whanganui 0.3m Rural Aerial Photos (2021-2022),2026-11-30
+piriaka,close,aerial/piriaka-close.webp,-38.91180301114503,175.34284104763495,17,930,Manawatū-Whanganui 0.3m Rural Aerial Photos (2021-2022),2026-11-30
+piriaka,wide,aerial/piriaka-wide.webp,-38.91180301114503,175.34284104763495,14,7430,Manawatū-Whanganui 0.3m Rural Aerial Photos (2021-2022),2026-11-30
 poihipi,site,aerial/poihipi-site.webp,-38.63028,176.04167,18,470,Waikato 0.3m Rural Aerial Photos (2021-2024),2026-11-19
 poihipi,close,aerial/poihipi-close.webp,-38.63028,176.04167,17,930,Waikato 0.3m Rural Aerial Photos (2021-2024),2026-11-19
 poihipi,wide,aerial/poihipi-wide.webp,-38.63028,176.04167,14,7460,Waikato 0.3m Rural Aerial Photos (2021-2024),2026-11-19
@@ -218,10 +357,22 @@ rangipo,wide,aerial/rangipo-wide.webp,-39.153677,175.834367,14,7410,Waikato 0.3m
 rangitaiki-solar-farm,site,aerial/rangitaiki-solar-farm-site.webp,-37.996342,176.809961,18,470,Bay of Plenty East 0.2m Rural Aerial Photos (2024-2025),2026-11-19
 rangitaiki-solar-farm,close,aerial/rangitaiki-solar-farm-close.webp,-37.996342,176.809961,17,940,Bay of Plenty East 0.2m Rural Aerial Photos (2024-2025),2026-11-19
 rangitaiki-solar-farm,wide,aerial/rangitaiki-solar-farm-wide.webp,-37.996342,176.809961,14,7530,Bay of Plenty East 0.2m Rural Aerial Photos (2024-2025),2026-11-19
+ranui-solar-farm,site,aerial/ranui-solar-farm-site.webp,-41.526954559878234,173.99486737017122,18,450,Marlborough 0.075m Urban Aerial Photos (2023),2026-11-30
+ranui-solar-farm,close,aerial/ranui-solar-farm-close.webp,-41.526954559878234,173.99486737017122,17,890,Marlborough 0.075m Urban Aerial Photos (2023),2026-11-30
+ranui-solar-farm,wide,aerial/ranui-solar-farm-wide.webp,-41.526954559878234,173.99486737017122,14,7150,Marlborough 0.075m Urban Aerial Photos (2023),2026-11-30
+redvale-landfill-gas,site,aerial/redvale-landfill-gas-site.webp,-36.6643,174.6289,18,480,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-30
+redvale-landfill-gas,close,aerial/redvale-landfill-gas-close.webp,-36.6643,174.6289,17,960,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-30
+redvale-landfill-gas,wide,aerial/redvale-landfill-gas-wide.webp,-36.6643,174.6289,14,7660,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-30
 roaring-meg,site,aerial/roaring-meg-site.webp,-45.001541,169.069988,18,420,Otago 0.2m Rural Aerial Photos (2025),2026-11-19
 roaring-meg,close,aerial/roaring-meg-close.webp,-45.001541,169.069988,17,840,Otago 0.2m Rural Aerial Photos (2025),2026-11-19
 roaring-meg,wide,aerial/roaring-meg-wide.webp,-45.001541,169.069988,14,6760,Otago 0.2m Rural Aerial Photos (2025),2026-11-19
 roaring-meg,s2,aerial/roaring-meg-s2.webp,-44.9832,169.060502,18,420,Otago 0.2m Rural Aerial Photos (2025),2026-11-22
+rochfort,site,aerial/rochfort-site.webp,-41.75439850921282,171.70802083175644,18,450,West Coast 0.2m Rural Aerial Photos (2024-2026),2026-11-30
+rochfort,close,aerial/rochfort-close.webp,-41.75439850921282,171.70802083175644,17,890,West Coast 0.2m Rural Aerial Photos (2024-2026),2026-11-30
+rochfort,wide,aerial/rochfort-wide.webp,-41.75439850921282,171.70802083175644,14,7130,West Coast 0.2m Rural Aerial Photos (2024-2026),2026-11-30
+rosedale-floating-solar-array,site,aerial/rosedale-floating-solar-array-site.webp,-36.7459,174.7163,18,480,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-30
+rosedale-floating-solar-array,close,aerial/rosedale-floating-solar-array-close.webp,-36.7459,174.7163,17,960,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-30
+rosedale-floating-solar-array,wide,aerial/rosedale-floating-solar-array-wide.webp,-36.7459,174.7163,14,7660,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-30
 rotohiko,site,aerial/rotohiko-site.webp,-37.576758,175.144881,18,470,Waikato 0.075m Urban Aerial Photos (2025-2026),2026-11-19
 rotohiko,close,aerial/rotohiko-close.webp,-37.576758,175.144881,17,950,Waikato 0.075m Urban Aerial Photos (2025-2026),2026-11-19
 rotohiko,wide,aerial/rotohiko-wide.webp,-37.576758,175.144881,14,7570,Waikato 0.075m Urban Aerial Photos (2025-2026),2026-11-19
@@ -237,19 +388,37 @@ ruakaka-energy-park,wide,aerial/ruakaka-energy-park-wide.webp,-35.84867,174.4772
 ruakaka-solar-farm,site,aerial/ruakaka-solar-farm-site.webp,-35.85486,174.469867,18,480,Northland 0.3m Rural Aerial Photos (2023-2025),2026-11-19
 ruakaka-solar-farm,close,aerial/ruakaka-solar-farm-close.webp,-35.85486,174.469867,17,970,Northland 0.3m Rural Aerial Photos (2023-2025),2026-11-19
 ruakaka-solar-farm,wide,aerial/ruakaka-solar-farm-wide.webp,-35.85486,174.469867,14,7740,Northland 0.3m Rural Aerial Photos (2023-2025),2026-11-19
+seaview-solar-farm,site,aerial/seaview-solar-farm-site.webp,-41.64903730742573,174.12920613082102,18,450,Marlborough 0.25m Rural Aerial Photos (2021-2022),2026-11-30
+seaview-solar-farm,close,aerial/seaview-solar-farm-close.webp,-41.64903730742573,174.12920613082102,17,890,Marlborough 0.25m Rural Aerial Photos (2021-2022),2026-11-30
+seaview-solar-farm,wide,aerial/seaview-solar-farm-wide.webp,-41.64903730742573,174.12920613082102,14,7140,Marlborough 0.25m Rural Aerial Photos (2021-2022),2026-11-30
 southdown,site,aerial/southdown-site.webp,-36.92756,174.82733,18,480,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-19
 southdown,close,aerial/southdown-close.webp,-36.92756,174.82733,17,950,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-19
 southdown,wide,aerial/southdown-wide.webp,-36.92756,174.82733,14,7640,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-19
 southdown-battery,site,aerial/southdown-battery-site.webp,-36.92756,174.82733,18,480,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-19
 southdown-battery,close,aerial/southdown-battery-close.webp,-36.92756,174.82733,17,950,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-19
 southdown-battery,wide,aerial/southdown-battery-wide.webp,-36.92756,174.82733,14,7640,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-19
+southern-landfill-gas,site,aerial/southern-landfill-gas-site.webp,-41.328293,174.744573,18,450,Wellington 0.075m Urban Aerial Photos (2025),2026-11-30
+southern-landfill-gas,close,aerial/southern-landfill-gas-close.webp,-41.328293,174.744573,17,900,Wellington 0.075m Urban Aerial Photos (2025),2026-11-30
+southern-landfill-gas,wide,aerial/southern-landfill-gas-wide.webp,-41.328293,174.744573,14,7170,Wellington 0.075m Urban Aerial Photos (2025),2026-11-30
+speedy-s-road,site,aerial/speedy-s-road-site.webp,-38.27551046490096,174.85595052359167,18,470,Waikato 0.3m Rural Aerial Photos (2023-2024),2026-11-30
+speedy-s-road,close,aerial/speedy-s-road-close.webp,-38.27551046490096,174.85595052359167,17,940,Waikato 0.3m Rural Aerial Photos (2023-2024),2026-11-30
+speedy-s-road,wide,aerial/speedy-s-road-wide.webp,-38.27551046490096,174.85595052359167,14,7500,Waikato 0.3m Rural Aerial Photos (2023-2024),2026-11-30
+stewart-island-power-station,site,aerial/stewart-island-power-station-site.webp,-46.89051,168.12713,18,410,Southland 0.1m Urban Aerial Photos (2023),2026-11-30
+stewart-island-power-station,close,aerial/stewart-island-power-station-close.webp,-46.89051,168.12713,17,820,Southland 0.1m Urban Aerial Photos (2023),2026-11-30
+stewart-island-power-station,wide,aerial/stewart-island-power-station-wide.webp,-46.89051,168.12713,14,6530,Southland 0.1m Urban Aerial Photos (2023),2026-11-30
 stratford,site,aerial/stratford-site.webp,-39.3322,174.319,18,460,Taranaki 0.05m Urban Aerial Photos (2022-2023),2026-11-19
 stratford,close,aerial/stratford-close.webp,-39.3322,174.319,17,920,Taranaki 0.05m Urban Aerial Photos (2022-2023),2026-11-19
 stratford,wide,aerial/stratford-wide.webp,-39.3322,174.319,14,7390,Taranaki 0.05m Urban Aerial Photos (2022-2023),2026-11-19
 stratford,s2,aerial/stratford-s2.webp,-39.329889,174.318904,18,460,Taranaki 0.05m Urban Aerial Photos (2022-2023),2026-11-22
+swannanoa-solar-farm,site,aerial/swannanoa-solar-farm-site.webp,-43.37097761866902,172.50526834096175,18,430,Waimakariri 0.04m Urban Aerial Photos (2025),2026-11-30
+swannanoa-solar-farm,close,aerial/swannanoa-solar-farm-close.webp,-43.37097761866902,172.50526834096175,17,870,Waimakariri 0.04m Urban Aerial Photos (2025),2026-11-30
+swannanoa-solar-farm,wide,aerial/swannanoa-solar-farm-wide.webp,-43.37097761866902,172.50526834096175,14,6950,Waimakariri 0.04m Urban Aerial Photos (2025),2026-11-30
 taiohi-solar-farm,site,aerial/taiohi-solar-farm-site.webp,-37.440563,175.131703,18,470,Waikato District 0.1m Urban Aerial Photos (2021),2026-11-19
 taiohi-solar-farm,close,aerial/taiohi-solar-farm-close.webp,-37.440563,175.131703,17,950,Waikato District 0.1m Urban Aerial Photos (2021),2026-11-19
 taiohi-solar-farm,wide,aerial/taiohi-solar-farm-wide.webp,-37.440563,175.131703,14,7590,Waikato District 0.1m Urban Aerial Photos (2021),2026-11-19
+talla-burn,site,aerial/talla-burn-site.webp,-45.75608765374752,169.5135246377726,18,420,Otago 0.2m Rural Aerial Photos (2025),2026-11-30
+talla-burn,close,aerial/talla-burn-close.webp,-45.75608765374752,169.5135246377726,17,830,Otago 0.2m Rural Aerial Photos (2025),2026-11-30
+talla-burn,wide,aerial/talla-burn-wide.webp,-45.75608765374752,169.5135246377726,14,6670,Otago 0.2m Rural Aerial Photos (2025),2026-11-30
 tararua-stage-i,site,aerial/tararua-stage-i-site.webp,-40.338074,175.787747,18,460,Manawatū-Whanganui 0.2m Rural Aerial Photos (2023-2024),2026-11-19
 tararua-stage-i,close,aerial/tararua-stage-i-close.webp,-40.338074,175.787747,17,910,Manawatū-Whanganui 0.2m Rural Aerial Photos (2023-2024),2026-11-19
 tararua-stage-i,wide,aerial/tararua-stage-i-wide.webp,-40.338074,175.787747,14,7280,Manawatū-Whanganui 0.2m Rural Aerial Photos (2023-2024),2026-11-19
@@ -280,6 +449,12 @@ te-huka,wide,aerial/te-huka-wide.webp,-38.667612,176.116198,14,7460,Taupō 0.1m 
 te-huka-3,site,aerial/te-huka-3-site.webp,-38.668768,176.118708,18,470,Taupō 0.1m Urban Aerial Photos (2025),2026-11-19
 te-huka-3,close,aerial/te-huka-3-close.webp,-38.668768,176.118708,17,930,Taupō 0.1m Urban Aerial Photos (2025),2026-11-19
 te-huka-3,wide,aerial/te-huka-3-wide.webp,-38.668768,176.118708,14,7460,Taupō 0.1m Urban Aerial Photos (2025),2026-11-19
+te-ihi-o-te-ra-solar-farm,site,aerial/te-ihi-o-te-ra-solar-farm-site.webp,-38.6574,177.9816,18,470,Gisborne 0.05m Urban Aerial Photos (2025),2026-11-30
+te-ihi-o-te-ra-solar-farm,close,aerial/te-ihi-o-te-ra-solar-farm-close.webp,-38.6574,177.9816,17,930,Gisborne 0.05m Urban Aerial Photos (2025),2026-11-30
+te-ihi-o-te-ra-solar-farm,wide,aerial/te-ihi-o-te-ra-solar-farm-wide.webp,-38.6574,177.9816,14,7460,Gisborne 0.05m Urban Aerial Photos (2025),2026-11-30
+te-matakupenga-solar-farm,site,aerial/te-matakupenga-solar-farm-site.webp,-39.01487361054491,174.1730392055671,18,460,Taranaki 0.1m Urban Aerial Photos (2022),2026-11-30
+te-matakupenga-solar-farm,close,aerial/te-matakupenga-solar-farm-close.webp,-39.01487361054491,174.1730392055671,17,930,Taranaki 0.1m Urban Aerial Photos (2022),2026-11-30
+te-matakupenga-solar-farm,wide,aerial/te-matakupenga-solar-farm-wide.webp,-39.01487361054491,174.1730392055671,14,7420,Taranaki 0.1m Urban Aerial Photos (2022),2026-11-30
 te-mihi,site,aerial/te-mihi-site.webp,-38.619167,176.048056,18,470,Waikato 0.3m Rural Aerial Photos (2021-2024),2026-11-19
 te-mihi,close,aerial/te-mihi-close.webp,-38.619167,176.048056,17,930,Waikato 0.3m Rural Aerial Photos (2021-2024),2026-11-19
 te-mihi,wide,aerial/te-mihi-wide.webp,-38.619167,176.048056,14,7470,Waikato 0.3m Rural Aerial Photos (2021-2024),2026-11-19
@@ -308,6 +483,9 @@ teviot,s1,aerial/teviot-s1.webp,-45.538461,169.327783,18,420,Otago 0.1m Urban Ae
 teviot,s4,aerial/teviot-s4.webp,-45.539734,169.346132,18,420,Otago 0.1m Urban Aerial Photos (2018),2026-11-22
 teviot,s5,aerial/teviot-s5.webp,-45.540826,169.493345,18,420,Otago 0.2m Rural Aerial Photos (2025),2026-11-22
 teviot,s6,aerial/teviot-s6.webp,-45.532032,169.360257,18,420,Otago 0.1m Urban Aerial Photos (2018),2026-11-22
+thongcaster-road-solar-farm,site,aerial/thongcaster-road-solar-farm-site.webp,-43.42037418813205,172.19956493799322,18,430,Waimakariri 0.25m Rural Aerial Photos (2025),2026-11-30
+thongcaster-road-solar-farm,close,aerial/thongcaster-road-solar-farm-close.webp,-43.42037418813205,172.19956493799322,17,870,Waimakariri 0.25m Rural Aerial Photos (2025),2026-11-30
+thongcaster-road-solar-farm,wide,aerial/thongcaster-road-solar-farm-wide.webp,-43.42037418813205,172.19956493799322,14,6940,Waimakariri 0.25m Rural Aerial Photos (2025),2026-11-30
 tokaanu,site,aerial/tokaanu-site.webp,-38.981147,175.768366,18,460,Taupō 0.1m Urban Aerial Photos (2025),2026-11-19
 tokaanu,close,aerial/tokaanu-close.webp,-38.981147,175.768366,17,930,Taupō 0.1m Urban Aerial Photos (2025),2026-11-19
 tokaanu,wide,aerial/tokaanu-wide.webp,-38.981147,175.768366,14,7430,Taupō 0.1m Urban Aerial Photos (2025),2026-11-19
@@ -316,14 +494,29 @@ turitea-wind-farm,close,aerial/turitea-wind-farm-close.webp,-40.436369,175.70032
 turitea-wind-farm,wide,aerial/turitea-wind-farm-wide.webp,-40.436369,175.700324,14,7270,Palmerston North 0.1m Urban Aerial Photos (2024),2026-11-19
 turitea-wind-farm,s1,aerial/turitea-wind-farm-s1.webp,-40.437447,175.699814,18,450,Palmerston North 0.1m Urban Aerial Photos (2024),2026-11-22
 turitea-wind-farm,s2,aerial/turitea-wind-farm-s2.webp,-40.472352,175.635858,18,450,Manawatū-Whanganui 0.3m Rural Aerial Photos (2021-2022),2026-11-22
+turnbull-river,site,aerial/turnbull-river-site.webp,-43.97301200728662,168.95056357267805,18,430,West Coast 0.2m Rural Aerial Photos (2024-2026),2026-11-30
+turnbull-river,close,aerial/turnbull-river-close.webp,-43.97301200728662,168.95056357267805,17,860,West Coast 0.2m Rural Aerial Photos (2024-2026),2026-11-30
+turnbull-river,wide,aerial/turnbull-river-wide.webp,-43.97301200728662,168.95056357267805,14,6880,West Coast 0.2m Rural Aerial Photos (2024-2026),2026-11-30
 twin-rivers-solar-farm,site,aerial/twin-rivers-solar-farm-site.webp,-35.136452,173.350885,18,490,Northland 0.3m Rural Aerial Photos (2023-2025),2026-11-19
 twin-rivers-solar-farm,close,aerial/twin-rivers-solar-farm-close.webp,-35.136452,173.350885,17,980,Northland 0.3m Rural Aerial Photos (2023-2025),2026-11-19
 twin-rivers-solar-farm,wide,aerial/twin-rivers-solar-farm-wide.webp,-35.136452,173.350885,14,7810,Northland 0.3m Rural Aerial Photos (2023-2025),2026-11-19
+wahapo,site,aerial/wahapo-site.webp,-43.247666107269005,170.23428420323168,18,430,West Coast 0.2m Rural Aerial Photos (2024-2026),2026-11-30
+wahapo,close,aerial/wahapo-close.webp,-43.247666107269005,170.23428420323168,17,870,West Coast 0.2m Rural Aerial Photos (2024-2026),2026-11-30
+wahapo,wide,aerial/wahapo-wide.webp,-43.247666107269005,170.23428420323168,14,6960,West Coast 0.2m Rural Aerial Photos (2024-2026),2026-11-30
+waihi,site,aerial/waihi-site.webp,-38.93751,177.155997,18,460,Hawke's Bay 0.2m Rural Aerial Photos (2025-2026),2026-11-30
+waihi,close,aerial/waihi-close.webp,-38.93751,177.155997,17,930,Hawke's Bay 0.2m Rural Aerial Photos (2025-2026),2026-11-30
+waihi,wide,aerial/waihi-wide.webp,-38.93751,177.155997,14,7430,Hawke's Bay 0.2m Rural Aerial Photos (2025-2026),2026-11-30
+waihopai,site,aerial/waihopai-site.webp,-41.664459394135896,173.57462979430568,18,450,Marlborough 0.25m Rural Aerial Photos (2021-2022),2026-11-30
+waihopai,close,aerial/waihopai-close.webp,-41.664459394135896,173.57462979430568,17,890,Marlborough 0.25m Rural Aerial Photos (2021-2022),2026-11-30
+waihopai,wide,aerial/waihopai-wide.webp,-41.664459394135896,173.57462979430568,14,7140,Marlborough 0.25m Rural Aerial Photos (2021-2022),2026-11-30
 waikaremoana,site,aerial/waikaremoana-site.webp,-38.806639,177.150889,18,470,Hawke's Bay 0.2m Rural Aerial Photos (2025-2026),2026-11-19
 waikaremoana,close,aerial/waikaremoana-close.webp,-38.806639,177.150889,17,930,Hawke's Bay 0.2m Rural Aerial Photos (2025-2026),2026-11-19
 waikaremoana,wide,aerial/waikaremoana-wide.webp,-38.806639,177.150889,14,7450,Hawke's Bay 0.2m Rural Aerial Photos (2025-2026),2026-11-19
 waikaremoana,s1,aerial/waikaremoana-s1.webp,-38.803196,177.131046,18,470,Hawke's Bay 0.2m Rural Aerial Photos (2025-2026),2026-11-22
 waikaremoana,s3,aerial/waikaremoana-s3.webp,-38.838993,177.168133,18,470,Hawke's Bay 0.2m Rural Aerial Photos (2025-2026),2026-11-22
+waingawa-solar-farm,site,aerial/waingawa-solar-farm-site.webp,-40.9499,175.5726,18,450,Wellington 0.2m Rural Aerial Photos (2025-2026),2026-11-30
+waingawa-solar-farm,close,aerial/waingawa-solar-farm-close.webp,-40.9499,175.5726,17,900,Wellington 0.2m Rural Aerial Photos (2025-2026),2026-11-30
+waingawa-solar-farm,wide,aerial/waingawa-solar-farm-wide.webp,-40.9499,175.5726,14,7220,Wellington 0.2m Rural Aerial Photos (2025-2026),2026-11-30
 waipapa,site,aerial/waipapa-site.webp,-38.291944,175.683611,18,470,Waikato 0.3m Rural Aerial Photos (2021-2024),2026-11-19
 waipapa,close,aerial/waipapa-close.webp,-38.291944,175.683611,17,940,Waikato 0.3m Rural Aerial Photos (2021-2024),2026-11-19
 waipapa,wide,aerial/waipapa-wide.webp,-38.291944,175.683611,14,7500,Waikato 0.3m Rural Aerial Photos (2021-2024),2026-11-19
@@ -338,9 +531,32 @@ waipori-2a-3-4,s3,aerial/waipori-2a-3-4-s3.webp,-45.925228,170.021095,18,420,Ota
 wairakei,site,aerial/wairakei-site.webp,-38.6269,176.105,18,470,Taupō 0.1m Urban Aerial Photos (2025),2026-11-19
 wairakei,close,aerial/wairakei-close.webp,-38.6269,176.105,17,930,Taupō 0.1m Urban Aerial Photos (2025),2026-11-19
 wairakei,wide,aerial/wairakei-wide.webp,-38.6269,176.105,14,7460,Taupō 0.1m Urban Aerial Photos (2025),2026-11-19
+wairau-solar-farm,site,aerial/wairau-solar-farm-site.webp,-41.55714354452952,173.55016437075216,18,450,Marlborough 0.075m Urban Aerial Photos (2023),2026-11-30
+wairau-solar-farm,close,aerial/wairau-solar-farm-close.webp,-41.55714354452952,173.55016437075216,17,890,Marlborough 0.075m Urban Aerial Photos (2023),2026-11-30
+wairau-solar-farm,wide,aerial/wairau-solar-farm-wide.webp,-41.55714354452952,173.55016437075216,14,7150,Marlborough 0.075m Urban Aerial Photos (2023),2026-11-30
+wairau-valley-solar-farm,site,aerial/wairau-valley-solar-farm-site.webp,-41.60878333204644,173.4303833600524,18,450,Marlborough 0.25m Rural Aerial Photos (2021-2022),2026-11-30
+wairau-valley-solar-farm,close,aerial/wairau-valley-solar-farm-close.webp,-41.60878333204644,173.4303833600524,17,890,Marlborough 0.25m Rural Aerial Photos (2021-2022),2026-11-30
+wairau-valley-solar-farm,wide,aerial/wairau-valley-solar-farm-wide.webp,-41.60878333204644,173.4303833600524,14,7140,Marlborough 0.25m Rural Aerial Photos (2021-2022),2026-11-30
+wairere,site,aerial/wairere-site.webp,-38.53161644367144,175.0083683111974,18,470,Waikato 0.3m Rural Aerial Photos (2023-2024),2026-11-30
+wairere,close,aerial/wairere-close.webp,-38.53161644367144,175.0083683111974,17,930,Waikato 0.3m Rural Aerial Photos (2023-2024),2026-11-30
+wairere,wide,aerial/wairere-wide.webp,-38.53161644367144,175.0083683111974,14,7470,Waikato 0.3m Rural Aerial Photos (2023-2024),2026-11-30
+wairua,site,aerial/wairua-site.webp,-35.757443,174.06778,18,480,Northland 0.3m Rural Aerial Photos (2023-2025),2026-11-30
+wairua,close,aerial/wairua-close.webp,-35.757443,174.06778,17,970,Northland 0.3m Rural Aerial Photos (2023-2025),2026-11-30
+wairua,wide,aerial/wairua-wide.webp,-35.757443,174.06778,14,7750,Northland 0.3m Rural Aerial Photos (2023-2025),2026-11-30
 waitaki,site,aerial/waitaki-site.webp,-44.690642,170.426202,18,420,Canterbury - Waitaki 0.3m Rural Aerial Photos (2021),2026-11-19
 waitaki,close,aerial/waitaki-close.webp,-44.690642,170.426202,17,850,Canterbury - Waitaki 0.3m Rural Aerial Photos (2021),2026-11-19
 waitaki,wide,aerial/waitaki-wide.webp,-44.690642,170.426202,14,6790,Canterbury - Waitaki 0.3m Rural Aerial Photos (2021),2026-11-19
+waitoa,site,aerial/waitoa-site.webp,-37.59883,175.63022,18,470,Matamata-Piako 0.075m Urban Aerial Photos (2025),2026-11-30
+waitoa,close,aerial/waitoa-close.webp,-37.59883,175.63022,17,950,Matamata-Piako 0.075m Urban Aerial Photos (2025),2026-11-30
+waitoa,wide,aerial/waitoa-wide.webp,-37.59883,175.63022,14,7570,Matamata-Piako 0.075m Urban Aerial Photos (2025),2026-11-30
+waiuku-solar-farm,site,aerial/waiuku-solar-farm-site.webp,-37.2209,174.764,18,480,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-30
+waiuku-solar-farm,close,aerial/waiuku-solar-farm-close.webp,-37.2209,174.764,17,950,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-30
+waiuku-solar-farm,wide,aerial/waiuku-solar-farm-wide.webp,-37.2209,174.764,14,7610,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-30
+ward-solar-farm,site,aerial/ward-solar-farm-site.webp,-41.82471,174.14184,18,440,Marlborough 0.075m Urban Aerial Photos (2023),2026-11-30
+ward-solar-farm,close,aerial/ward-solar-farm-close.webp,-41.82471,174.14184,17,890,Marlborough 0.075m Urban Aerial Photos (2023),2026-11-30
+ward-solar-farm,wide,aerial/ward-solar-farm-wide.webp,-41.82471,174.14184,14,7120,Marlborough 0.075m Urban Aerial Photos (2023),2026-11-30
+ward-solar-farm,s1,aerial/ward-solar-farm-s1.webp,-41.82660104569688,174.14382828236273,18,440,Marlborough 0.075m Urban Aerial Photos (2023),2026-11-30
+ward-solar-farm,s2,aerial/ward-solar-farm-s2.webp,-41.82282367712305,174.1398452615622,18,450,Marlborough 0.075m Urban Aerial Photos (2023),2026-11-30
 west-wind,site,aerial/west-wind-site.webp,-41.278129,174.676272,18,450,Wellington 0.2m Rural Aerial Photos (2025-2026),2026-11-19
 west-wind,close,aerial/west-wind-close.webp,-41.278129,174.676272,17,900,Wellington 0.2m Rural Aerial Photos (2025-2026),2026-11-19
 west-wind,wide,aerial/west-wind-wide.webp,-41.278129,174.676272,14,7180,Wellington 0.2m Rural Aerial Photos (2025-2026),2026-11-19
@@ -357,3 +573,9 @@ whirinaki,wide,aerial/whirinaki-wide.webp,-39.382873,176.887595,14,7380,Hawke's 
 white-hill,site,aerial/white-hill-site.webp,-45.739189,168.269315,18,420,Southland 0.25m Rural Aerial Photos (2023-2024),2026-11-19
 white-hill,close,aerial/white-hill-close.webp,-45.739189,168.269315,17,830,Southland 0.25m Rural Aerial Photos (2023-2024),2026-11-19
 white-hill,wide,aerial/white-hill-wide.webp,-45.739189,168.269315,14,6670,Southland 0.25m Rural Aerial Photos (2023-2024),2026-11-19
+whitford-landfill-gas,site,aerial/whitford-landfill-gas-site.webp,-36.9357,174.9924,18,480,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-30
+whitford-landfill-gas,close,aerial/whitford-landfill-gas-close.webp,-36.9357,174.9924,17,950,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-30
+whitford-landfill-gas,wide,aerial/whitford-landfill-gas-wide.webp,-36.9357,174.9924,14,7640,Auckland 0.075m Urban Aerial Photos (2024-2025),2026-11-30
+wye-creek,site,aerial/wye-creek-site.webp,-45.13883463998967,168.75934546530374,18,420,Otago 0.3m Rural Aerial Photos (2017-2019),2026-11-30
+wye-creek,close,aerial/wye-creek-close.webp,-45.13883463998967,168.75934546530374,17,840,Otago 0.3m Rural Aerial Photos (2017-2019),2026-11-30
+wye-creek,wide,aerial/wye-creek-wide.webp,-45.13883463998967,168.75934546530374,14,6740,Otago 0.3m Rural Aerial Photos (2017-2019),2026-11-30

@@ -2,13 +2,13 @@
 
 slug = "ranui-solar-farm"
 name = "Rānui Solar Farm"
+fuel = "solar"
 register = ["E024"]
 osm = ["way/1411690030"]
 reviewed = ""
 to_check = [
   "Owner: Ra Nui Solar Ltd (Flight Group; Marlborough Lines' AMP: \"Ranui Solar\"); an owner's source for the name and ownership.",
   "Capacity basis: 9.9 MWac (Marlborough Lines) against 12.6 MW (news; the DC size?).",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch F (28 Nov 2026): lead E024 (Ranui Solar, 9.9 MW, owner given as Marlborough Lines, wrongly). Not in the EA register or metered_plants.csv under any code; a solar farm on a local network, not dispatched, so in the embedded solar estimate.",

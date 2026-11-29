@@ -2,6 +2,7 @@
 
 slug = "kaniere-forks-and-mckays-creek"
 name = "Kaniere Forks and McKays Creek"
+fuel = "hydro"
 register = ["H026", "H027", "E021"]
 reviewed = ""
 to_check = [
@@ -9,7 +10,6 @@ to_check = [
   "Capacities: Contact gives 1 MW for the two together; Westpower's AMP 0.5 (Kaniere Forks) and 1.1 (McKays Creek); MBIE and Wikipedia's list 0.43 and 1.1. Which is the scheme's rating?",
   "Grid exit point: Westpower's AMP puts the Kokatahi-Kowhitirangi area on Hokitika GXP (p. 126); both stations connect at their own 11 kV points. Hokitika is an inference to confirm.",
   "Wikidata items.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch B (26 Nov 2026): leads H026 (Kaniere Forks) and H027 (McKays Creek, merged with E021 Mackays Creek, 1 MW), both other embedded at HKK0661. Contact and Manawa have one page for the two (\"Kaniere Forks/McKays Creek\"), so one file with two stations, as Fraser and Hinemaiaia. Not in the EA register or metered_plants.csv under any code.",

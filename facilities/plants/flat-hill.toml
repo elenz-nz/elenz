@@ -2,6 +2,7 @@
 
 slug = "flat-hill"
 name = "Flat Hill"
+fuel = "wind"
 register = ["E012"]
 osm = ["relation/12556046"]
 reviewed = ""
@@ -9,7 +10,6 @@ to_check = [
   "Units' size: Pioneer gives eight turbines and Wikipedia 6.8 MW, so 850 kW each; a source naming the turbine model and rating.",
   "First output: an embedded meter's first output, if one is metered (opened 31 August 2015).",
   "Wikidata item, if any.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch E (28 Nov 2026): lead E012 (Flat Hill, 6 MW, Pioneer). Not in the EA register or metered_plants.csv under any code; other embedded at INV0331 (embedded_points.csv, which guessed it from an ODT article: EIL's AMP now confirms it).",

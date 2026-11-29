@@ -2,6 +2,7 @@
 
 slug = "whitford-landfill-gas"
 name = "Whitford Landfill Gas"
+fuel = "bio"
 register = ["E006"]
 osm = ["way/1339362415"]
 reviewed = ""
@@ -10,7 +11,6 @@ to_check = [
   "Commissioned: WM's oldest generator had run 18 years when it retired in February 2022 (so about 2004); Manukau City Council announced the plans in March 2001. A dated source for first generation.",
   "Grid exit point: Takanini rests on the EA's registry (5.0 MW of bio-mass, 3 ICPs, at TAK0331) and Vector's AMP (a landfill generator in the Takanini planning area); no document names the station at the GXP.",
   "Page name: WM calls the site Whitford Landfill & Energy Park; Clarke Energy, Whitford Landfill Gas Power Station.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch G (29 Nov 2026): lead E006 (Whitford, 3 MW bioenergy, Waste Management, TAK0331, grade B, landfill gas). Not in the EA register or metered_plants.csv under any code; embedded in Vector's network, not dispatched. embedded_points.csv already gives TAK0331 as bio (grade B, WM's 2022 news item; grid exit point inferred).",

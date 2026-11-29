@@ -2,13 +2,13 @@
 
 slug = "amethyst"
 name = "Amethyst"
+fuel = "hydro"
 register = ["E025"]
 osm = ["node/10571698079"]
 reviewed = ""
 to_check = [
   "Capacity basis: Westpower's 7.6 MW against its AMP's 7,400 kW generated (Table 4.7); which is the machine rating?",
   "Wikidata item, if any.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch B (26 Nov 2026): lead E025 (Amethyst, 7.6 MW, Westpower). Not in the EA register or metered_plants.csv under any code; other embedded at HKK0661 (embedded_points.csv).",

@@ -1,0 +1,216 @@
+{
+ "slug": "hinemaiaia",
+ "name": "Hinemaiaia",
+ "plant": "",
+ "fuel": "hydro",
+ "island": "NI",
+ "status": "operating",
+ "mw": 7.0,
+ "steps": [],
+ "owner": null,
+ "scheme": null,
+ "metered": null,
+ "checking": true,
+ "checked": "2026-11-26",
+ "about": null,
+ "facts": [
+  {
+   "k": "capacity",
+   "label": "Capacity",
+   "value": "7 MW",
+   "refs": [
+    1
+   ],
+   "note": "Contact: the scheme's maximum capacity"
+  },
+  {
+   "k": "commissioned",
+   "label": "Commissioned",
+   "value": "1952 (A), 1966 (B), 1982 (C)",
+   "refs": [
+    1,
+    2
+   ],
+   "note": "Contact gives 1952–1982 for the scheme; the stations' years are MBIE's"
+  },
+  {
+   "k": "scheme",
+   "label": "Scheme",
+   "value": "Hinemaiaia Power Scheme",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "k": "river",
+   "label": "River or lake",
+   "value": "Hinemaiaia River",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "k": "region",
+   "label": "Region",
+   "value": "Waikato",
+   "refs": [
+    3
+   ]
+  },
+  {
+   "k": "territorial_authority",
+   "label": "District",
+   "value": "Taupō",
+   "refs": [
+    4
+   ]
+  },
+  {
+   "k": "owner",
+   "label": "Owner",
+   "value": "Contact Energy",
+   "refs": [
+    1,
+    5
+   ],
+   "note": "Manawa Energy (formerly Trustpower) until Contact bought it in July 2025"
+  },
+  {
+   "k": "ratings",
+   "label": "Other ratings",
+   "refs": [
+    6
+   ],
+   "value": "6 MW (Unison's 2026 plan: the scheme's 2025/26 peak output (firm capacity 9 MVA))"
+  },
+  {
+   "k": "grid_connection",
+   "label": "Connection point",
+   "value": "Wairakei (WRK0331)",
+   "refs": [
+    7,
+    6
+   ]
+  }
+ ],
+ "location": {
+  "lat": -38.890005308395196,
+  "lon": 176.0908973852258,
+  "basis": "Hinemaiaia A station",
+  "refs": [
+   8,
+   9
+  ]
+ },
+ "images": [],
+ "aerial": [
+  {
+   "k": "site",
+   "file": "aerial/hinemaiaia-close.webp",
+   "across": 930,
+   "imagery": "Waikato 0.3m Rural Aerial Photos (2021-2024)"
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "title": "Hinemaiaia hydro power scheme",
+   "publisher": "Contact Energy",
+   "url": "https://contact.co.nz/about-us/our-story/our-generation-and-power-sites/hydro/hinemaiaia",
+   "opened": "2026-11-26"
+  },
+  {
+   "n": 2,
+   "title": "MBIE – Embedded Hydro Generation Opportunities in New Zealand (2020)",
+   "publisher": "",
+   "url": "https://www.mbie.govt.nz/assets/embedded-hydro-generation-opportunities-in-new-zealand.pdf",
+   "opened": "2026-11-26"
+  },
+  {
+   "n": 3,
+   "title": "Regional Council 2025 (boundaries)",
+   "publisher": "Stats NZ",
+   "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Regional_Council_2025/FeatureServer",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 4,
+   "title": "Territorial Authority 2026 (boundaries)",
+   "publisher": "Stats NZ",
+   "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Territorial_Authority_2026/FeatureServer",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 5,
+   "title": "Contact buys Manawa Energy",
+   "publisher": "Contact Energy",
+   "url": "https://contact.co.nz/support/notice/manawa",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 6,
+   "title": "Regulatory Asset Management Plan 2026–36, section 6: Network Development Plans",
+   "publisher": "Unison Networks",
+   "url": "https://www.unison.co.nz/tell-me-about/unison-group/publications-disclosures/regulatory-asset-management-plan/",
+   "opened": "2026-11-26"
+  },
+  {
+   "n": 7,
+   "title": "Network supply points table",
+   "publisher": "Electricity Authority",
+   "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/MappingsAndGeospatial/NetworkSupplyPointsTable",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 8,
+   "title": "LINZ aerial imagery (LINZ Basemaps)",
+   "publisher": "Toitū Te Whenua LINZ",
+   "url": "https://basemaps.linz.govt.nz/",
+   "opened": "2026-11-18"
+  },
+  {
+   "n": 9,
+   "title": "List of power stations in New Zealand",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_power_stations_in_New_Zealand",
+   "opened": "2026-11-19"
+  }
+ ],
+ "elenz": false,
+ "output": {
+  "text": "Hinemaiaia is on a local network, and the market’s dispatch data doesn’t show it. What it sends into the network reaches the grid at Wairakei (WRK0331), where it is counted in Elenz’s other embedded generation, an estimate for all such plants there together, so its output isn’t shown on its own.",
+  "href": "/methods/other-embedded",
+  "link": "How other embedded generation is estimated"
+ },
+ "related": {
+  "owner": [],
+  "owner_all": true,
+  "scheme": [],
+  "fuel": [
+   {
+    "slug": "maraetai",
+    "name": "Maraetai"
+   },
+   {
+    "slug": "tokaanu",
+    "name": "Tokaanu"
+   },
+   {
+    "slug": "arapuni",
+    "name": "Arapuni"
+   },
+   {
+    "slug": "waikaremoana",
+    "name": "Waikaremoana"
+   },
+   {
+    "slug": "whakamaru",
+    "name": "Whakamaru"
+   },
+   {
+    "slug": "rangipo",
+    "name": "Rangipō"
+   }
+  ]
+ }
+}

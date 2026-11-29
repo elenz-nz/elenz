@@ -1,0 +1,210 @@
+{
+ "slug": "brooklyn-wind-turbine",
+ "name": "Brooklyn Wind Turbine",
+ "plant": "",
+ "fuel": "wind",
+ "island": "NI",
+ "status": "operating",
+ "mw": 0.9,
+ "steps": [],
+ "owner": null,
+ "scheme": null,
+ "metered": null,
+ "checking": true,
+ "checked": "2026-11-30",
+ "about": {
+  "text": "The Brooklyn Wind Turbine stands on Polhill above Wellington, one of the city's best-known landmarks. The first turbine on the site, installed in 1993 as a trial, was New Zealand's first wind turbine and helped show that wind generation could work here. Meridian replaced it with a larger 900 kW turbine in 2016, and its output feeds Wellington's local network.",
+  "refs": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "facts": [
+  {
+   "k": "capacity",
+   "label": "Capacity",
+   "value": "0.9 MW",
+   "refs": [
+    4,
+    7
+   ],
+   "note": "One Enercon E-44 of 900 kW (The Wind Power database); Meridian gives no rating"
+  },
+  {
+   "k": "other_names",
+   "label": "Other names",
+   "value": "Moe-i-te-rā",
+   "refs": [
+    3
+   ],
+   "note": "the original turbine's name"
+  },
+  {
+   "k": "commissioned",
+   "label": "Commissioned",
+   "value": "2016",
+   "refs": [
+    1
+   ],
+   "note": "the present turbine, April 2016; the original turbine on the site from March 1993"
+  },
+  {
+   "k": "units",
+   "label": "Units",
+   "value": "One Enercon E-44 wind turbine (900 kW)",
+   "refs": [
+    4
+   ],
+   "note": "replaced a Vestas V27 of 225 kW (1993–2015)"
+  },
+  {
+   "k": "region",
+   "label": "Region",
+   "value": "Wellington",
+   "refs": [
+    5
+   ]
+  },
+  {
+   "k": "territorial_authority",
+   "label": "District",
+   "value": "Wellington",
+   "refs": [
+    6
+   ]
+  },
+  {
+   "k": "owner",
+   "label": "Owner",
+   "value": "Meridian Energy",
+   "refs": [
+    1,
+    3
+   ]
+  },
+  {
+   "k": "previous_owners",
+   "label": "Previous owners",
+   "value": "Electricity Corporation of New Zealand (ECNZ), 1993–99",
+   "refs": [
+    3,
+    1
+   ],
+   "note": "Meridian inherited the turbine when it was formed in 1999"
+  }
+ ],
+ "location": {
+  "lat": -41.3108741331483,
+  "lon": 174.74525069496602,
+  "basis": "station",
+  "refs": [
+   8
+  ]
+ },
+ "images": [],
+ "aerial": [
+  {
+   "k": "site",
+   "file": "aerial/brooklyn-wind-turbine-close.webp",
+   "across": 900,
+   "imagery": "Wellington 0.075m Urban Aerial Photos (2025)"
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "title": "Brooklyn Wind Turbine",
+   "publisher": "Meridian Energy",
+   "url": "https://www.meridianenergy.co.nz/power-stations/wind/brooklyn",
+   "opened": "2026-11-30"
+  },
+  {
+   "n": 2,
+   "title": "City to decide fate of Brooklyn turbine (April 2010)",
+   "publisher": "Meridian Energy (via Scoop)",
+   "url": "https://scoop.co.nz/stories/BU1004/S00390/city-to-decide-fate-of-brooklyn-turbine.htm",
+   "opened": "2026-11-30"
+  },
+  {
+   "n": 3,
+   "title": "Brooklyn Wind Turbine",
+   "publisher": "NZ Wind Energy Association",
+   "url": "https://www.windenergy.org.nz/brooklyn-wind-turbine",
+   "opened": "2026-11-30"
+  },
+  {
+   "n": 4,
+   "title": "Brooklyn (New Zealand)",
+   "publisher": "The Wind Power database",
+   "url": "https://www.thewindpower.net/windfarm_en_4422_brooklyn.php",
+   "opened": "2026-11-30"
+  },
+  {
+   "n": 5,
+   "title": "Regional Council 2025 (boundaries)",
+   "publisher": "Stats NZ",
+   "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Regional_Council_2025/FeatureServer",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 6,
+   "title": "Territorial Authority 2026 (boundaries)",
+   "publisher": "Stats NZ",
+   "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Territorial_Authority_2026/FeatureServer",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 7,
+   "title": "Installed distributed generation trends (EMI report GUEHMT), by root NSP and fuel, October 2026",
+   "publisher": "Electricity Authority",
+   "url": "https://www.emi.ea.govt.nz/Retail/Reports/GUEHMT",
+   "opened": "2026-11-29"
+  },
+  {
+   "n": 8,
+   "title": "LINZ aerial imagery (LINZ Basemaps)",
+   "publisher": "Toitū Te Whenua LINZ",
+   "url": "https://basemaps.linz.govt.nz/",
+   "opened": "2026-11-18"
+  }
+ ],
+ "elenz": false,
+ "output": {
+  "text": "Brooklyn Wind Turbine is on a local network, and the market’s dispatch data doesn’t show it. What it sends into the network is counted in Elenz’s other embedded generation, an estimate for all such plants together, so its output isn’t shown on its own.",
+  "href": "/methods/other-embedded",
+  "link": "How other embedded generation is estimated"
+ },
+ "related": {
+  "owner": [],
+  "owner_all": true,
+  "scheme": [],
+  "fuel": [
+   {
+    "slug": "turitea-wind-farm",
+    "name": "Turitea Wind Farm"
+   },
+   {
+    "slug": "harapaki",
+    "name": "Harapaki"
+   },
+   {
+    "slug": "west-wind",
+    "name": "West Wind"
+   },
+   {
+    "slug": "waipipi",
+    "name": "Waipipi"
+   },
+   {
+    "slug": "tararua-wind-farm-3",
+    "name": "Tararua Wind Farm 3"
+   },
+   {
+    "slug": "te-apiti",
+    "name": "Te Āpiti"
+   }
+  ]
+ }
+}

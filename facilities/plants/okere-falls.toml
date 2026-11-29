@@ -2,6 +2,7 @@
 
 slug = "okere-falls"
 name = "Ōkere Falls"
+fuel = "hydro"
 register = ["H041"]
 wikidata = "Q18356653"
 reviewed = ""
@@ -9,7 +10,6 @@ to_check = [
   "Capacity: Wikipedia's infobox gives 200 kW, its text two 50 kW generators (the lead's 0.1 MW). A primary source (the Tourist Department's reports, or the Engineering New Zealand record's sources) for the installed rating and any later additions.",
   "Closed: DOC gives 30 September 1939; Wikipedia's text says it ran until 1936, citing a site panel. Engineering New Zealand and Te Ara: dismantled in the early 1940s (1941).",
   "For the history round: retired, so its page waits for the retired stations (the round's second half).",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published. Under 1 MW: a page as an exception, as the government's first hydro station (the team, 30 Nov 2026).",
 ]
 notes = [
   "Station leads round, Under 1 MW exceptions (30 Nov 2026): lead H041 (Ōkere Falls, 0.1 MW, retired). Kept as an exception as New Zealand's first government-built hydro station (DOC; Engineering New Zealand) (the Elenz team, 30 Nov 2026).",

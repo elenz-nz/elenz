@@ -2,6 +2,7 @@
 
 slug = "hornby"
 name = "Hornby"
+fuel = "waste"
 register = ["T029"]
 reviewed = ""
 to_check = [
@@ -9,7 +10,6 @@ to_check = [
   "Commissioned: the acid plant was being built in 1966; when the turbine first generated.",
   "Grid exit point: none found. Islington is the nearest (Orion), but the EA's registry has no industrial-process generation at ISL0331 or ISL0661.",
   "Page name: Ravensdown calls it Christchurch Works (Hornby).",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch H (29 Nov 2026): lead T029 (Ravensdown Christchurch, 3 MW, steam turbine on acid-plant heat), from energynews.co.nz's resource list (names only; its facts are checked elsewhere). Not in the EA register or metered_plants.csv under any name, unit code or grid exit point; embedded in Orion's network, not dispatched.",

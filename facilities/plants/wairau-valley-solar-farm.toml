@@ -2,6 +2,7 @@
 
 slug = "wairau-valley-solar-farm"
 name = "Wairau Valley Solar Farm"
+fuel = "solar"
 register = ["S032"]
 osm = ["way/992990464"]
 reviewed = ""
@@ -9,7 +10,6 @@ to_check = [
   "Rating basis: 1.85 MWac (Marlborough Lines' 2026 AMP; pv magazine's 1.85 MW) against Kea Energy's own 2.2 MW AC (Wikipedia: a potential 2.2 MW, built to 1.85 MW). Has it grown to 2.2 MW, or is 2.2 the inverter limit?",
   "Commissioned: 2021 (Wikipedia's solar list: Kea commissioned it in 2021; a solar quotes site says it opened in March 2021). An owner's or network's dated source.",
   "Elenz data: is it in the embedded solar estimate at BLN0331?",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch G (29 Nov 2026): lead S032 (Wairau Valley solar farm, 1.85 MW, Kea Energy), confirmed in batch F. Not in the EA register or metered_plants.csv under any code; a solar farm on a local network, not dispatched, so in the embedded solar estimate.",

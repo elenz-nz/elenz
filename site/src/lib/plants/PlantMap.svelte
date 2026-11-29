@@ -22,6 +22,9 @@
 	const NZ: Box = [[166.2, -47.4], [178.7, -34.2]];   // the whole country, Stewart Island to Cape Rēinga
 	const FIT: Record<string, Box> = { NI: [[172.5, -41.7], [178.7, -34.2]], SI: [[166.2, -47.4], [174.5, -40.4]] };
 	const view = () => FIT[island] ?? NZ;
+	// the Chatham Islands lie past 180°: east of the mainland at lon + 360 (MapLibre draws longitudes past 180), off the
+	// default view, so a dot there is reached by panning east or by picking the plant in the table
+	const east = (lon: number) => (lon < 0 ? lon + 360 : lon);
 
 	let box: HTMLDivElement;
 	let mode = $state<'outline' | 'loading' | 'map'>('outline');
@@ -35,20 +38,20 @@
 		if (mode === 'map' && map?.getLayer('aerial')) map.setLayoutProperty('aerial', 'visibility', b === 'sat' ? 'visible' : 'none');
 	});
 
-	const label = (p: Plant) => `${p.name}, ${fuelName(p.fuel).toLowerCase()}, ${fmtMw(p.mw)} MW${sizes && p.status === 'operating' ? `, ${fmtMw(sizes.get(p.slug) ?? 0)} MW now` : ''}${p.status === 'closed' ? ', closed' : ''}${p.pt && !p.pt.checked ? ' (location not checked yet)' : ''}`;
+	const label = (p: Plant) => `${p.name}, ${fuelName(p.fuel).toLowerCase()}${p.mw != null ? `, ${fmtMw(p.mw)} MW` : ''}${sizes && p.status === 'operating' ? `, ${fmtMw(sizes.get(p.slug) ?? 0)} MW now` : ''}${p.status === 'closed' ? ', closed' : ''}${p.pt && !p.pt.checked ? ' (location not checked yet)' : ''}`;
 	const shown = $derived(plants.filter((p) => p.pt));
 	// the outline map: largest first, so small dots sit on top
-	const dots = $derived(shown.slice().sort((a, b) => mwOf(b) - mwOf(a)).map((p) => {
+	const dots = $derived(shown.filter((p) => p.pt!.lon > 0).sort((a, b) => mwOf(b) - mwOf(a)).map((p) => {
 		const [x, y] = toView(p.pt!.lat, p.pt!.lon);
 		return { p, x: (100 * x) / VIEW.w, y: (100 * y) / VIEW.h, d: dotSize(mwOf(p)) };
-	}));
+	}));   // the outline has no Chatham Islands
 
 	function features(list: Plant[]) {
 		return {
 			type: 'FeatureCollection',
 			features: list.slice().sort((a, b) => mwOf(b) - mwOf(a)).map((p) => ({
 				type: 'Feature', id: p.slug,
-				geometry: { type: 'Point', coordinates: [p.pt!.lon, p.pt!.lat] },
+				geometry: { type: 'Point', coordinates: [east(p.pt!.lon), p.pt!.lat] },
 				properties: { slug: p.slug, name: p.name, r: dotSize(mwOf(p)) / 2, c: colours[p.fuel] ?? '#7a8a89', closed: p.status === 'closed' ? 1 : 0,
 					draft: p.pt!.checked ? 0 : 1, tip: label(p) }
 			}))
@@ -65,7 +68,7 @@
 		if (mode !== 'map' || !map) return;
 		map.setFilter('sel', ['==', ['get', 'slug'], s]);
 		const p = shown.find((q) => q.slug === s);
-		if (p && !map.getBounds().contains([p.pt!.lon, p.pt!.lat])) map.easeTo({ center: [p.pt!.lon, p.pt!.lat], duration: 600 });
+		if (p && !map.getBounds().contains([east(p.pt!.lon), p.pt!.lat])) map.easeTo({ center: [east(p.pt!.lon), p.pt!.lat], duration: 600 });
 	});
 	// an island filter frames that island; back to both, the whole country
 	let framed = '';

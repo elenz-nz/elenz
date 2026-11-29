@@ -2,17 +2,18 @@
 
 slug = "chatham-islands"
 name = "Chatham Islands"
+fuel = "diesel"
+supply = "off-grid"
 register = ["W028", "W023"]
 osm = ["way/1456882011", "relation/14080606"]
 reviewed = ""
 to_check = [
   "Location: the 2010 wind farm's point was read from the LINZ aerial (two turbines with their shadows, beside a road south of Te One), midway between them; OpenStreetMap's site relation agrees. For the Elenz team to confirm. LINZ's imagery here (2014-2019) predates Point Durham's turbines, so its point is the team's alone.",
-  "Map: the plant map's bounds (PlantMap.svelte) stop at 178.7°E, so the Chathams would fall off the default view when this file is published: extend the map's fit, or show the islands in an inset.",
+  "Map: the index map plots the Chathams east of 180° (30 Nov 2026), off its default view of the mainland, and the outline map leaves them out: an inset if the Elenz team wants them in view.",
   "Units: the Sandstone diesel sets (how many, their ratings, when installed), from Chatham Islands Electricity or a public report.",
   "Commissioned: when the islands' central supply began. The Central Canterbury Electric Power Board agreed in 1983 to supply the islands from an existing generator (Press, 27 April 1983, Papers Past: a lead only); the Enterprise Trust took over generation after December 1991 (Te Ara).",
   "Point Durham's rating basis: NZWEA's news gives three 225 kW turbines (0.675 MW); its operating list and the 2024 consent give 1.5 MW (three 500 kW): which does the farm run at?",
   "The 576 kW battery at Sandstone: a [[stations]] entry, or a units note only?",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published. Under 1 MW of wind: a page as an exception, as the islands' only supply (the team, 30 Nov 2026).",
 ]
 notes = [
   "Station leads round, Under 1 MW exceptions (30 Nov 2026): leads W028 (Point Durham Wind Farm, 0.675 MW) and W023 (the 2010 wind farm, retired) as one file for the islands' supply, with the Sandstone diesel station as its main station, as for Stewart Island (the Elenz team, 30 Nov 2026).",

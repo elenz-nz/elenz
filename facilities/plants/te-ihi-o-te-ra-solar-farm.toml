@@ -2,6 +2,7 @@
 
 slug = "te-ihi-o-te-ra-solar-farm"
 name = "Te Ihi o te Rā Solar Farm"
+fuel = "solar"
 register = ["S022"]
 osm = ["way/1296217079"]
 reviewed = ""
@@ -9,7 +10,6 @@ to_check = [
   "Rating basis: 5.2 MWp in the consent (Gisborne Herald); Eastland Generation gives 5.2 MW. AC rating?",
   "Elenz data: is it in the embedded solar estimate at TUI1101 (the registry has 9.7 MW of solar there)?",
   "First output: commissioned November 2023 (Eastland Generation); an embedded meter date?",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, OpenStreetMap leads (29 Nov 2026): lead S022 (Gisborne Airport Solar Farm (Te Ihi o te Rā), 5.2 MW, Eastland Generation). Not in the EA register or metered_plants.csv under any code; embedded in a local network, not dispatched.",

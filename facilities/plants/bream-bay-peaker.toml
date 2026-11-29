@@ -2,6 +2,7 @@
 
 slug = "bream-bay-peaker"
 name = "Bream Bay Peaker"
+fuel = "diesel"
 register = ["T004"]
 osm = ["way/1411690315"]
 reviewed = ""
@@ -10,7 +11,6 @@ to_check = [
   "Capacity: 9 MW (Contact, Manawa, MBIE) or Northpower's 10 MW.",
   "Units and engine model: not found (MBIE: a diesel reciprocating engine plant).",
   "Elenz data: embedded_points.csv has no BRB0331 row; the registry split gives BRB0331 as all diesel, which this station explains. A row citing this file's sources could follow (on next-rebuild if fingerprinted).",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch G (29 Nov 2026): lead T004 (Bream Bay, 8 MW diesel, Manawa Energy, BRB0331). Not in the EA register or metered_plants.csv under any code (BRB0331's only row there is Ruakākā Energy Park, Meridian's battery and solar farm); embedded in Northpower's network, not dispatched, so in Elenz's other embedded generation at Bream Bay.",

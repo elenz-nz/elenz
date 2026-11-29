@@ -2,13 +2,13 @@
 
 slug = "mokauiti"
 name = "Mōkauiti"
+fuel = "hydro"
 register = ["H015"]
 reviewed = ""
 to_check = [
   "Capacity: Contact and King Country Energy's 2022 submission (body) give 1.9 MW; the same submission's summary 1.7, MBIE's list and The Lines Company's machines 1.6 (1.0 and 0.6). Kept 1.9.",
   "Wikidata item, if any.",
   "For the history round: MBIE's list gives 1925, 1938 and 1963 (earlier stations on the site?); the Wairere Electric Power Board's 1958 decision.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Point given by the Elenz team and confirmed on the LINZ aerial, 26 Nov 2026 (Waikato 0.3m Rural Aerial Photos (2023-2024)): the powerhouse on the Mokauiti Stream west of Wairere; the lead's point was Hangatiki GXP's.",

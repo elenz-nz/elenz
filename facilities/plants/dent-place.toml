@@ -2,6 +2,7 @@
 
 slug = "dent-place"
 name = "Dent Place"
+fuel = "gas"
 register = ["E005"]
 reviewed = ""
 to_check = [
@@ -12,7 +13,6 @@ to_check = [
   "Who owned it from 2008 to Electra's purchase in December 2015: Greymouth Petroleum or a subsidiary (the Elenz team saw a \"Greymouth Power\" sign on the fence in Street View's 2012 imagery, a lead only)?",
   "Page name: Electra calls it the Dent Place Generation site; MTL, a gas engine power station in Papakura.",
   "embedded_points.csv: BOB1101 is \"other\" (grade C, \"probably Hampton Downs landfill gas\"); Counties' 2026 AMP (p. 250) names both Hampton Downs (7 MW landfill gas) and this plant on its network, and the EA's registry has 11.7 MW of natural gas on 2 ICPs at BOB1101. Worth a look on next-rebuild (fingerprinted).",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round (29 Nov 2026): lead E005 (Dent Place – Electra Generation, 5.5 MW thermal, gas and diesel), dropped in error in batch G (#227) and restored (#229). Not in the EA register or metered_plants.csv under any code; embedded in Counties Energy's network, not dispatched.",

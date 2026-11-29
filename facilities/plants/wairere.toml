@@ -2,13 +2,13 @@
 
 slug = "wairere"
 name = "Wairere"
+fuel = "hydro"
 register = ["H014"]
 wikidata = "Q85814149"
 reviewed = ""
 to_check = [
   "Capacity: Contact and King Country Energy's 2022 submission give 4.3 MW, the same submission's summary and MBIE's list 4.6, The Lines Company's machines add to 4.2 (3.0 and 1.2). Kept 4.3.",
   "For the history round: owners over time (the Wairere Electric Power Board from 1923; King Country Energy since the 1998–99 reforms) and the 2013–14 refurbishment (Wikipedia: three units replaced by one).",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch A (26 Nov 2026): lead H014 (Wairere, 5 MW, King Country Energy). Not in the EA register or metered_plants.csv under any code; other embedded at HTI0331 (embedded_points.csv).",

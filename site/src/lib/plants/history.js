@@ -111,6 +111,12 @@ export function fmtGwh(v) {
 /** A share as a percentage, whole (dp 0) or to one decimal. */
 export const fmtPct = (v, dp = 0) => (v == null ? '' : `${(v * 100).toFixed(dp)}%`);
 /** MW: one decimal below 10 MW, whole from 10 MW (style guide). */
+/** A capacity in MW: as fmtMw, but two significant figures under 1 MW (0.075, 0.68), so a small station's rating
+ *  doesn't round to 0.1 (stations with no Elenz data, design decision, 30 Nov 2026). */
+export function fmtCap(v) {
+  return v != null && v > 0 && v < 1 ? String(+v.toPrecision(2)) : fmtMw(v);
+}
+
 export function fmtMw(v) {
   if (v == null) return '';
   const a = Math.abs(v), s = a < 9.95 ? (Math.round(a * 10) / 10).toString() : Math.round(a).toLocaleString('en-NZ');

@@ -2,6 +2,7 @@
 
 slug = "greenmount-landfill-gas"
 name = "Greenmount landfill gas"
+fuel = "bio"
 register = ["B015"]
 reviewed = ""
 to_check = [
@@ -9,7 +10,6 @@ to_check = [
   "Grid exit point: the EA's registry has 1.84 MW of bio-mass on one ICP at OTA0221 (Otahuhu 22 kV), unchanged since August 2013, the only bio-mass of that size near East Tāmaki; but Vector's AMP says Pakuranga GXP supplies East Tāmaki and Greenmount. Which is it?",
   "Capacity: 5 MW (Mighty River Power, 2002), Wikipedia 5.5 MW, energynews 3.6 MW, the registry 1.84 MW. Engines now.",
   "Owner now: EnviroWaste and Mighty River Power (now Mercury) in a joint venture; who runs the engines now? The team's Street View look found a WM Technical Services building with exhaust stacks at the point (a lead only).",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch H (30 Nov 2026): lead B015 (Greenmount Landfill, 3.6 MW, EnviroWaste), from energynews.co.nz's resource list (names only; its facts are checked elsewhere). Not in the EA register or metered_plants.csv under any name, unit code or grid exit point; embedded in Vector's network, not dispatched.",

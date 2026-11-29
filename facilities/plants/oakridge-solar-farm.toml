@@ -2,13 +2,13 @@
 
 slug = "oakridge-solar-farm"
 name = "Oakridge Solar Farm"
+fuel = "solar"
 register = ["E009"]
 osm = ["way/1411809018"]
 reviewed = ""
 to_check = [
   "Owner: Kiwi Solar says it is owner-operator with Kerr Farms; Ecotricity names Trilect, Kiwi Solar and a local farmer; the lead names Trilect. An owner's statement.",
   "Elenz data: is it in the embedded solar estimate at HLY0331?",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch F (28 Nov 2026): lead E009 (Oakridge Solar Farm, 3.5 MW, Trilect Solar Ltd). Not in the EA register or metered_plants.csv under any code; a solar farm on a local network, not dispatched, so in the embedded solar estimate.",

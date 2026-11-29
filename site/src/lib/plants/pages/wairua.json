@@ -1,0 +1,204 @@
+{
+ "slug": "wairua",
+ "name": "Wairua",
+ "plant": "",
+ "fuel": "hydro",
+ "island": "NI",
+ "status": "operating",
+ "mw": 5.0,
+ "steps": [],
+ "owner": null,
+ "scheme": null,
+ "metered": null,
+ "checking": true,
+ "checked": "2026-11-28",
+ "about": null,
+ "facts": [
+  {
+   "k": "capacity",
+   "label": "Capacity",
+   "value": "5 MW",
+   "refs": [
+    5,
+    1
+   ],
+   "note": "Northpower's 2026 AMP: distributed generation (Table 8.9)"
+  },
+  {
+   "k": "commissioned",
+   "label": "Commissioned",
+   "value": "1916",
+   "refs": [
+    1
+   ],
+   "note": "commissioned September 1916"
+  },
+  {
+   "k": "units",
+   "label": "Units",
+   "value": "4",
+   "refs": [
+    1
+   ],
+   "note": "after the 2007 upgrade; being replaced in the 2026–27 upgrade"
+  },
+  {
+   "k": "river",
+   "label": "River or lake",
+   "value": "Wairua River (Wairua Falls)",
+   "refs": [
+    1,
+    2
+   ]
+  },
+  {
+   "k": "region",
+   "label": "Region",
+   "value": "Northland",
+   "refs": [
+    3
+   ]
+  },
+  {
+   "k": "territorial_authority",
+   "label": "District",
+   "value": "Whangārei",
+   "refs": [
+    4
+   ]
+  },
+  {
+   "k": "owner",
+   "label": "Owner",
+   "value": "Northpower",
+   "refs": [
+    2,
+    5,
+    1
+   ],
+   "note": "through Northpower Renewables"
+  },
+  {
+   "k": "grid_connection",
+   "label": "Connection point",
+   "value": "Maungatapere (MPE1101)",
+   "refs": [
+    6,
+    7,
+    5
+   ]
+  }
+ ],
+ "location": {
+  "lat": -35.757443,
+  "lon": 174.06778,
+  "basis": "station",
+  "refs": [
+   8
+  ]
+ },
+ "images": [],
+ "aerial": [
+  {
+   "k": "site",
+   "file": "aerial/wairua-close.webp",
+   "across": 970,
+   "imagery": "Northland 0.3m Rural Aerial Photos (2023-2025)"
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "title": "Wairua Falls Power Station (heritage record)",
+   "publisher": "Engineering New Zealand",
+   "url": "https://www.engineeringnz.org/programmes/heritage/heritage-records/wairua-falls-power-station/",
+   "opened": "2026-11-28"
+  },
+  {
+   "n": 2,
+   "title": "Wairua hydro power station",
+   "publisher": "Northpower",
+   "url": "https://northpower.nz/renewables/wairua-power-station/",
+   "opened": "2026-11-28"
+  },
+  {
+   "n": 3,
+   "title": "Regional Council 2025 (boundaries)",
+   "publisher": "Stats NZ",
+   "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Regional_Council_2025/FeatureServer",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 4,
+   "title": "Territorial Authority 2026 (boundaries)",
+   "publisher": "Stats NZ",
+   "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Territorial_Authority_2026/FeatureServer",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 5,
+   "title": "2026–2036 Asset Management Plan",
+   "publisher": "Northpower",
+   "url": "https://northpower.nz/wp-content/uploads/2026/03/AMP-2026.pdf",
+   "opened": "2026-11-28"
+  },
+  {
+   "n": 6,
+   "title": "Network supply points table",
+   "publisher": "Electricity Authority",
+   "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/MappingsAndGeospatial/NetworkSupplyPointsTable",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 7,
+   "title": "Asset Management Plan Update 2019–2029",
+   "publisher": "Northpower",
+   "url": "https://northpower.nz/wp-content/uploads/2024/04/Northpower-Asset-Management-Plan-Update-March-2019.pdf",
+   "opened": "2026-11-28"
+  },
+  {
+   "n": 8,
+   "title": "LINZ aerial imagery (LINZ Basemaps)",
+   "publisher": "Toitū Te Whenua LINZ",
+   "url": "https://basemaps.linz.govt.nz/",
+   "opened": "2026-11-18"
+  }
+ ],
+ "elenz": false,
+ "output": {
+  "text": "Wairua is on a local network, and the market’s dispatch data doesn’t show it. What it sends into the network reaches the grid at Maungatapere (MPE1101), where it is counted in Elenz’s other embedded generation, an estimate for all such plants there together, so its output isn’t shown on its own.",
+  "href": "/methods/other-embedded",
+  "link": "How other embedded generation is estimated"
+ },
+ "related": {
+  "owner": [],
+  "owner_all": true,
+  "scheme": [],
+  "fuel": [
+   {
+    "slug": "maraetai",
+    "name": "Maraetai"
+   },
+   {
+    "slug": "tokaanu",
+    "name": "Tokaanu"
+   },
+   {
+    "slug": "arapuni",
+    "name": "Arapuni"
+   },
+   {
+    "slug": "waikaremoana",
+    "name": "Waikaremoana"
+   },
+   {
+    "slug": "whakamaru",
+    "name": "Whakamaru"
+   },
+   {
+    "slug": "rangipo",
+    "name": "Rangipō"
+   }
+  ]
+ }
+}

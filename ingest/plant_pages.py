@@ -25,15 +25,27 @@ Each plant page (/plants/<slug>) is prerendered from its file here; its live pan
                          point (`lat`, `lon`), in [[stations]] order, for the page's arrows and name label
   sources                [{n, title, publisher, url, opened}]: the sources the published facts cite, numbered
   related                {owner: [...], scheme: [...], fuel: [...]}: other plant pages, each {slug, name}
+  elenz                  true for a tracker plant; false for a station with no Elenz data (below)
+  output                 for a station with no Elenz data: {text, href, link}, where its output shows up in Elenz
+
+A station with no Elenz data (a plant file without `plant`: the station leads' plant files) has a page too (design
+decision, 30 Nov 2026) once its point is checked, unless its file says `page = false` (network backup plant, never
+published). Its page has no live panel, history or capacity chart. Its header comes from its own file: fuel from
+`fuel`; status "closed" when it has a published Closed fact, else "operating"; island from its region fact (Chatham
+Islands "CI"); mw from its first published rating (else the sum of its stations' MW). That rating is its Capacity fact,
+with the rating's basis as the fact's note; the other published ratings stay under Other ratings. `output` says where
+its output shows up: off the grid (`supply = "off-grid"`), closed before our records, in the embedded solar estimate
+(solar) or in other embedded generation at its grid exit point (the rest).
 
 and the index page (/plants) is built from site/src/lib/plants/index.json (with slugs.json, every page's slug, for Now and the Tracker's links), one row per plant: slug, name, plant (its
 name in Elenz's data), fuel, island, status, mw, owner (plants.json's, "Other generators" included), commissioned (its checked year, or null),
-closed (the year its last capacity row ended), reviewed, pt, its point on the map: {lat, lon, basis, checked}, thumb,
+closed (the year its last capacity row ended, or its Closed fact's year), reviewed, elenz (false for a station with no
+Elenz data), pt, its point on the map: {lat, lon, basis, checked}, thumb,
 the picture the index's side panel shows (its first photo, else its aerial site view, else null: {kind, file, credit}),
 and overview, one sentence built from its checked facts (overview() below).
 
 The Plant pages method page (/methods/plants) lists every image credit from site/src/lib/plants/credits.json (credits()
-below): summary {pages, reviewed, with_photo, photos}, photos [{slug, name, title, author, source_url, licence,
+below): summary {pages, reviewed, facts_only, with_photo, photos}, photos [{slug, name, title, author, source_url, licence,
 licence_url}] (every row of plant_images.csv whose plant has a page, by plant name then file order) and imagery
 [{collection, pages}] (each LINZ aerial imagery collection the pages' aerial views come from, with how many pages use it).
 `checked` is true for the station's checked location; otherwise pt is a draft, the plant file's unchecked location
@@ -132,6 +144,59 @@ def status_of(rs):
     return 'closed' if rs and all(r['end'] for r in rs) else 'operating'
 
 
+SOUTH = {'Tasman', 'Nelson', 'Marlborough', 'West Coast', 'Canterbury', 'Otago', 'Southland'}
+
+
+def has_page(p):
+    """A tracker plant always has a page; a station with no Elenz data once its point is checked, unless page = false."""
+    if p.get('plant'):
+        return True
+    loc = p.get('location')
+    return p.get('page') is not False and bool(loc) and pf.published(loc)
+
+
+def island_of(p):
+    """A station with no Elenz data: its island from its region fact (or its point), 'CI' for the Chatham Islands."""
+    lat, lon = p['location']['value']
+    if lon < 0:
+        return 'CI'
+    r = p.get('facts', {}).get('region')
+    if r and pf.published(r):
+        return 'SI' if r['value'] in SOUTH else 'NI'
+    return 'SI' if lat < -41.6 or (lat < -40.4 and lon < 174.2) else 'NI'
+
+
+def mw_text(mw):
+    """7.6 -> '7.6', 9.75 -> '9.75', 0.075 -> '0.075', 10.0 -> '10'."""
+    return f'{mw:.3g}' if mw < 1 else text(round(mw, 2))
+
+
+def output_line(p, status, closed_year):
+    """Where a station with no Elenz data shows up in Elenz: {text, href, link}."""
+    name = p['name']
+    if p.get('supply') == 'off-grid':
+        if name.endswith(' Islands'):   # an islands' supply: 'The Chatham Islands' own supply isn't connected …'
+            name = f'The {name}’ own supply'
+        return {'text': f'{name} isn’t connected to the national grid, so its output isn’t in the Electricity Authority’s '
+                        'data that Elenz is built on.', 'href': '/methods/plants#limitations', 'link': 'What plant pages cover'}
+    if status == 'closed' and closed_year and int(closed_year) < 1997:
+        return {'text': f'{name} closed in {closed_year}, before Elenz’s records begin in 1997.',
+                'href': '/methods/plants#limitations', 'link': 'What plant pages cover'}
+    if p.get('fuel') == 'solar':
+        return {'text': f'{name} is on a local network, and the market’s dispatch data doesn’t show it. Solar on local '
+                        'networks, small solar farms like this one included, is part of Elenz’s embedded solar estimate, '
+                        'so its output isn’t shown on its own.', 'href': '/methods/embedded-solar', 'link': 'How embedded solar is estimated'}
+    g = p.get('grid_connection')
+    if g and pf.published(g) and g.get('code'):
+        code, _, nsp = g['code'].partition(' ')
+        where = f'reaches the grid at {nsp.title()} ({code}), where it is counted in Elenz’s other embedded generation, an estimate for all such plants there together'
+    else:
+        where = 'is counted in Elenz’s other embedded generation, an estimate for all such plants together'
+    return {'text': f'{name} is on a local network, and the market’s dispatch data doesn’t show it. What it sends into '
+                    f'the network {where}, so its output isn’t shown on its own.',
+            'href': '/methods/other-embedded', 'link': 'How other embedded generation is estimated'}
+
+
 def page(s, p, cap, meta, srcs, images, aerials, chosen):
     rs = cap.get(p.get('plant'), [])
     m = meta.get(p.get('plant'), {})
@@ -160,6 +225,20 @@ def page(s, p, cap, meta, srcs, images, aerials, chosen):
         facts.append({'k': 'stations', 'label': 'Stations', 'refs': sorted({n for x in stations for n in refs(x)}),
                       'value': ', '.join(f"{x['value']} ({text(x['mw'])} MW)" if x.get('mw') else x['value'] for x in stations)})
     ratings = [x for x in p.get('ratings', []) if pf.published(x)]
+    elenz = bool(p.get('plant'))
+    mw = float(last['mw']) if last.get('mw') else None
+    if not elenz and ratings:
+        # a station with no Elenz data: its first published rating is its headline MW and its Capacity fact; a rating
+        # given per station ('Upper Fraser 8; Lower Fraser 3') heads with its stations' total
+        top, ratings = ratings[0], ratings[1:]
+        if isinstance(top['value'], (int, float)):
+            mw = float(top['value'])
+        else:
+            mws = [x.get('mw') for x in stations]
+            mw = float(sum(mws)) if mws and all(isinstance(x, (int, float)) for x in mws) else None
+        if mw:
+            facts.insert(0, {'k': 'capacity', 'label': 'Capacity', 'value': f'{mw_text(mw)} MW', 'refs': refs(top),
+                             **({'note': top['basis']} if top.get('basis') else {})})
     if ratings:
         facts.append({'k': 'ratings', 'label': 'Other ratings', 'refs': sorted({n for x in ratings for n in refs(x)}),
                       'value': '; '.join(f"{text(x['value'])} MW ({x['basis']})" for x in ratings)})
@@ -175,10 +254,16 @@ def page(s, p, cap, meta, srcs, images, aerials, chosen):
     imgs = [r for r in images if r['slug'] == s]
     views = [r for r in aerials if r['slug'] == s]
     aerial = aerial_views(s, p, loc, views, chosen) if location and views else None
+    if elenz:
+        fuel, island, status, closed_year = last.get('fuel', ''), last.get('island', ''), status_of(rs), None
+    else:
+        cl = facts_in.get('closed')
+        closed_year = first_year(cl['value']) if cl and pf.published(cl) else None
+        fuel, island, status = p['fuel'], island_of(p), 'closed' if closed_year else 'operating'
     return {
         'slug': s, 'name': p['name'], 'plant': p.get('plant', ''),
-        'fuel': last.get('fuel', ''), 'island': last.get('island', ''), 'status': status_of(rs),
-        'mw': float(last['mw']) if last.get('mw') else None,
+        'fuel': fuel, 'island': island, 'status': status,
+        'mw': mw,
         'steps': [{'from': r['start'] or None, 'to': r['end'] or None, 'mw': float(r['mw']), 'sources': source_links(r['source'])}
                   for r in rs if r['mw'] and r['basis'] != 'pending'],
         'owner': m.get('owner') if m.get('owner') != OTHER else None,
@@ -193,6 +278,8 @@ def page(s, p, cap, meta, srcs, images, aerials, chosen):
                     **({'focus': r['focus']} if r['focus'] else {})} for r in imgs],
         'aerial': aerial,
         'sources': [{'n': n, **{k: srcs[x][k] for k in ('title', 'publisher', 'url', 'opened')}} for x, n in numbers.items()],
+        'elenz': elenz,
+        **({} if elenz else {'output': output_line(p, status, closed_year)}),
     }
 
 
@@ -259,14 +346,17 @@ def related(pages, meta):
     """Each page's links to other plant pages: the owner's other plants, the scheme's other stations (upstream first)
     and the largest other plants of its fuel on its island (operating plants only, except within a scheme)."""
     by_plant = {p['plant']: p for p in pages.values() if p['plant']}
-    live = [p for p in pages.values() if p['status'] == 'operating']
+    live = [p for p in pages.values() if p['status'] == 'operating' and p['elenz']]
+    # a station with no Elenz data links to the largest other plants of its fuel and island, with or without Elenz data;
+    # the tracker plants' links stay among the tracker plants
+    every = [p for p in pages.values() if p['status'] == 'operating']
     link = lambda p: {'slug': p['slug'], 'name': p['name']}   # noqa: E731
     big = lambda p: -(p['mw'] or 0)                           # noqa: E731
     for p in pages.values():
         owner = sorted((q for q in live if q['owner'] and q['owner'] == p['owner'] and q is not p), key=big)
         scheme = sorted((q for q in by_plant.values() if p['scheme'] and q['scheme'] == p['scheme'] and q is not p),
                         key=lambda q: meta.get(q['plant'], {}).get('river', 99))
-        fuel = sorted((q for q in live if q['fuel'] == p['fuel'] and q['island'] == p['island'] and q is not p), key=big)
+        fuel = sorted((q for q in (live if p['elenz'] else every) if q['fuel'] == p['fuel'] and q['island'] == p['island'] and q is not p), key=big)
         p['related'] = {'owner': [link(q) for q in sorted(owner[:OWNER_LIST], key=lambda q: q['slug'])],
                         'owner_all': len(owner) <= OWNER_LIST,
                         'scheme': [link(q) for q in scheme],
@@ -290,7 +380,8 @@ def point(p, srcs):
 # how the overview names each fuel's plants (registry.js's KIND, lower case), and the regions that take "the"
 KIND = {'hydro': 'hydro station', 'geo': 'geothermal station', 'wind': 'wind farm', 'solar': 'solar farm',
         'gas': 'gas-fired station', 'coal': 'coal and gas station', 'diesel': 'diesel station', 'batt': 'battery',
-        'bio': 'bioenergy plant', 'waste': 'waste heat plant'}
+        'bio': 'bioenergy plant', 'waste': 'waste heat plant', 'cogen': 'cogeneration plant'}
+ISLAND_IN = {'SI': 'in the South Island', 'NI': 'in the North Island', 'CI': 'in the Chatham Islands'}
 REGION_IN = {'Bay of Plenty': 'in the Bay of Plenty', 'West Coast': 'on the West Coast'}
 
 
@@ -301,7 +392,7 @@ def overview(pg, closed_year=None):
     region falls back to the island; the years are the earliest year in Commissioned and, for a closed plant, the
     year in Closed (else the year its last capacity row ended)."""
     f = {x['k']: x['value'] for x in pg['facts']}
-    mw = f"{text(round(pg['mw'], 1))} MW " if pg['mw'] else ''
+    mw = f"{text(round(pg['mw'], 1)) if pg['mw'] >= 1 else mw_text(pg['mw'])} MW " if pg['mw'] else ''
     what = KIND.get(pg['fuel'], 'power station')
     on = ''
     head = re.split(r'[,(;]', f.get('river', ''))[0].strip()
@@ -311,7 +402,8 @@ def overview(pg, closed_year=None):
     if pg['fuel'] == 'geo' and field.endswith('geothermal field') and ';' not in field:
         on = f' on the {field}'
     region = f.get('region')
-    where = REGION_IN.get(region, f'in {region}') if region else f"in the {'South' if pg['island'] == 'SI' else 'North'} Island"
+    where = (ISLAND_IN['CI'] if pg['island'] == 'CI' else REGION_IN.get(region, f'in {region}') if region
+             else ISLAND_IN.get(pg['island'], 'in the North Island'))
     years = [int(y) for y in re.findall(r'\b(1[89]\d\d|20\d\d)\b', f.get('commissioned', ''))]
     first = min(years) if years else None
     run = 'in service' if pg['fuel'] == 'batt' else 'generating'
@@ -358,8 +450,8 @@ def index(plants, pages, meta, srcs):
         rows.append({'slug': s, 'name': pg['name'], 'plant': pg['plant'], 'fuel': pg['fuel'], 'island': pg['island'], 'status': pg['status'],
                      'mw': pg['mw'], 'owner': meta.get(pg['plant'], {}).get('owner') or OTHER,
                      'commissioned': first_year(com['value']) if com and pf.published(com) else None,
-                     'closed': max(ends)[:4] if pg['status'] == 'closed' and ends else None,
-                     'reviewed': bool(p.get('reviewed')), 'pt': point(p, srcs), 'thumb': thumb(pg)})
+                     'closed': (max(ends)[:4] if ends else first_year(p['facts']['closed']['value'])) if pg['status'] == 'closed' else None,
+                     'reviewed': bool(p.get('reviewed')), 'elenz': pg['elenz'], 'pt': point(p, srcs), 'thumb': thumb(pg)})
         rows[-1]['overview'] = overview(pg, rows[-1]['closed'])
     rows.sort(key=lambda r: pf.slug(r['name']))
     return {'plants': rows}
@@ -375,6 +467,7 @@ def credits(plants, pages):
         for c in {v['imagery'] for v in pages[s]['aerial'] or []}:
             uses[c] = uses.get(c, 0) + 1
     return {'summary': {'pages': len(pages), 'reviewed': sum(1 for s in pages if plants[s].get('reviewed')),
+                        'facts_only': sum(1 for p in pages.values() if not p['elenz']),
                         'with_photo': sum(1 for p in pages.values() if p['images']), 'photos': len(photos)},
             'photos': photos,
             'imagery': [{'collection': c, 'pages': n} for c, n in sorted(uses.items(), key=lambda x: pf.slug(x[0]))]}
@@ -389,7 +482,7 @@ def build():
     cap = capacity_rows()
     with open(META, encoding='utf-8') as f:
         meta = json.load(f)
-    pages = {s: page(s, p, cap, meta, srcs, images, aerials, chosen) for s, p in plants.items() if p.get('plant')}
+    pages = {s: page(s, p, cap, meta, srcs, images, aerials, chosen) for s, p in plants.items() if has_page(p)}
     related(pages, meta)
     return pages, index(plants, pages, meta, srcs), credits(plants, pages), aerial_problems(plants, aerials)
 

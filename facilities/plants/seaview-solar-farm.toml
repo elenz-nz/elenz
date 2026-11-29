@@ -2,6 +2,7 @@
 
 slug = "seaview-solar-farm"
 name = "Seaview Solar Farm"
+fuel = "solar"
 register = ["S026"]
 osm = ["way/1411664960"]
 reviewed = ""
@@ -9,7 +10,6 @@ to_check = [
   "Rating basis: 3.96 MWac (Marlborough Lines' 2026 AMP) against 4.07 MW (Marlborough Lines' release, likely MWp) and Energy Marlborough's 4 MW.",
   "Zone substation: which Marlborough Lines substation it connects to (Seddon?).",
   "Elenz data: is it in the embedded solar estimate at BLN0331?",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch G (29 Nov 2026): lead S026 (Seaview Solar Farm, 3.96 MW, Energy Marlborough), confirmed in batch F. Not in the EA register or metered_plants.csv under any code; a solar farm on a local network, not dispatched, so in the embedded solar estimate.",

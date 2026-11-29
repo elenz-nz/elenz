@@ -2,6 +2,7 @@
 
 slug = "matawai"
 name = "Matawai"
+fuel = "hydro"
 register = ["L003"]
 reviewed = ""
 to_check = [
@@ -9,7 +10,6 @@ to_check = [
   "Elenz data: Firstlight's network has one grid exit point, TUI1101, where Genesis's Waikaremoana stations are metered. Does Matawai's output show in the EA's embedded data there?",
   "Name: Pioneer and MBIE write Matawai, EECA Mātāwai (the township's name). Which for the page?",
   "Wikidata item, if any.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch D (28 Nov 2026): lead L003 (Matawai, 2 MW, Clearwater Hydro / The Lines Company in MBIE's 2020 list, commissioned 2009). Not in the EA register or metered_plants.csv under any code.",

@@ -2,13 +2,13 @@
 
 slug = "silverstream-landfill-gas"
 name = "Silverstream Landfill Gas"
+fuel = "bio"
 register = ["B011"]
 reviewed = ""
 to_check = [
   "Capacity: 2.7 MW on Wikipedia and energynews; Transpower's 2017 plan gives 3 MW; the EA's registry 4.0 MW of bio-mass on one ICP at HAY0331. A current rating from LMS.",
   "Commissioned: 1994 on Wikipedia; Hutt City Council's joint venture with Mighty River Power had 1.4 MW in May 2003 and was expanding. A dated source for first output.",
   "Owners: Mighty River Power (with Hutt City Council, 2003), then Pioneer (Energy for Industry) to March 2020, LMS since: dates and sources.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch H (29 Nov 2026): lead B011 (LMS since March 2020, 2.7 MW, 1994), from energynews.co.nz's resource list (names only; its facts are checked elsewhere). Not in the EA register or metered_plants.csv under any name, unit code or grid exit point; embedded in Wellington Electricity's network, not dispatched.",

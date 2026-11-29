@@ -2,6 +2,7 @@
 
 slug = "waiuku-solar-farm"
 name = "Waiuku Solar Farm"
+fuel = "solar"
 register = ["S033"]
 osm = ["way/1350498391"]
 reviewed = ""
@@ -9,7 +10,6 @@ to_check = [
   "Rating: 2.4 MW (Lightyears, NZ Herald); the builder's partner gives 2.3 MW. Basis?",
   "Grid exit point: Counties Energy's network from Glenbrook (GLN0332) by location; Counties' 2026 AMP (the team's copy) may list it.",
   "First output: commissioning expected by the end of September 2023 (NZ Herald); a firmer date.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, OpenStreetMap leads (29 Nov 2026): lead S033 (Waiuku Solar Farm, 2.4 MW). Not in the EA register or metered_plants.csv under any code; embedded in a local network, not dispatched.",

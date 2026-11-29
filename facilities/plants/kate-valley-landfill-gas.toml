@@ -2,6 +2,7 @@
 
 slug = "kate-valley-landfill-gas"
 name = "Kate Valley Landfill Gas"
+fuel = "bio"
 register = ["B012"]
 reviewed = ""
 to_check = [
@@ -9,7 +10,6 @@ to_check = [
   "Commissioned: 2014 on Wikipedia. A dated source for first output.",
   "Grid exit point: embedded_points.csv has WPR0661 (grade B, inferred from WM's news), but the EA's registry has no bio-mass on MainPower's grid exit points: which GXP, and how is it registered?",
   "Owner: WM runs the energy park; Wikipedia names Transwaste Canterbury (the landfill's owner). Who owns the generators?",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch H (29 Nov 2026): lead B012 (WM, the Kate Valley Landfill & Gareth James Energy Park; 2 MW on energynews, 4.3 MW (2014) on Wikipedia), from energynews.co.nz's resource list (names only; its facts are checked elsewhere). Not in the EA register or metered_plants.csv under any name, unit code or grid exit point; embedded in MainPower's network, not dispatched.",

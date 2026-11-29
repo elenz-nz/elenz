@@ -193,15 +193,42 @@ the repository); the workbook's Station leads sheet has the group and the notes.
    `[[stations]]`).
 2. Otherwise give it a plant file without `plant` (its slug from its name; `plant_files.py --check` says so). It then
    shows on the research page with the status "No Elenz data", and its facts are checked as for any plant.
-3. `plant_pages.py` builds public pages only for plant files with `plant` set, so these stations get no page yet: how
-   a page without Elenz's charts looks, and whether embedded meter data can stand in, is a design decision to make in a
-   code chat before the first one is published.
+3. Give it the header keys a file without Elenz data needs (below): `fuel`, and `supply = "off-grid"` or
+   `page = false` where they apply. Once its location is checked it gets a public page of facts only.
 4. Drop the lead's row once its plant file exists (the file's `register` keeps the lead's ID).
 
 Network backup plant (a lines company's own supply-security generation, not a market station: the Gisborne diesel
 sets, Kenepuru Heads, the Whangamatā BESS, Taipa's diesel sets) keeps its plant file so the research stays on record, but is never
-published (design decision, 29 Nov 2026). Each such file says so in its first note; leave them out when pages for
-stations without Elenz data are built.
+published (design decision, 29 Nov 2026). Each such file says so in its first note and has `page = false`.
+
+### Pages for stations without Elenz data
+
+Design decision, 30 Nov 2026: a plant file without `plant` gets a public page once its `[location]` is checked, unless
+it has `page = false`. The page is facts only: no Now panel, history or capacity chart, and no figures of Elenz's own.
+In their place an "In Elenz's data" panel says where the station's output shows up: off the grid (`supply =
+"off-grid"`), closed before 1997 (a Closed fact), part of the embedded solar estimate (`fuel = "solar"`) or part of
+other embedded generation, at its grid exit point where `[grid_connection]` is published. The plants index marks these
+pages "Facts only" and its Data filter shows or hides them. Embedded meter data doesn't stand in for a chart: a grid
+exit point's injection covers every plant behind it, so it isn't the station's output.
+
+The header comes from the file, as the tracker's data has nothing for it:
+
+```toml
+fuel = "hydro"            # hydro, geo, wind, solar, gas, coal, diesel, batt, bio, waste, or cogen (industrial
+                          # cogeneration whose fuel isn't known); the tracker's fuel keys otherwise
+supply = "off-grid"       # optional: not connected to the national grid (an island's or isolated area's own supply,
+                          # a stand-alone station)
+page = false              # optional: never published (network backup plant)
+```
+
+- **Island** follows the region fact (`SI` for Tasman to Southland, `NI` otherwise; `CI` for a point east of 180°, the
+  Chatham Islands), and **status** is "closed" only with a published Closed fact.
+- **Headline MW** is the first published `[[ratings]]` entry, shown as the Capacity fact with its `basis` as the ⓘ note,
+  so put the best-graded rating first. One given per station ("Upper Fraser 8; Lower Fraser 3") heads with the stations'
+  total `mw`. The other published ratings show under Other ratings. With no published rating the page has no MW.
+- **Aerial views:** run `analysis/plant_aerials.py` once the point is checked (it skips `page = false`) and add a
+  `plant_aerial_choice.csv` row (`close` by default, until the Elenz team picks).
+- A tracker plant takes none of the three keys (`plant_files.py --check`).
 
 ## Rules
 

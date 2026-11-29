@@ -2,6 +2,7 @@
 
 slug = "wahapo"
 name = "Wahapo"
+fuel = "hydro"
 register = ["H031"]
 osm = ["relation/12589016"]
 reviewed = ""
@@ -9,7 +10,6 @@ to_check = [
   "Commissioned: Contact and MBIE give 1960; Westpower's AMP gives 1991 (the 1990s redevelopment). Keep 1960 and say when it was redeveloped, once a year for the redevelopment is found.",
   "Wikidata item.",
   "For the history round: built as Okarito Forks; owners before Trustpower.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch B (26 Nov 2026): lead H031 (Wahapo, 3 MW, Manawa Energy). Not in the EA register or metered_plants.csv under any code; other embedded at HKK0661 (embedded_points.csv).",

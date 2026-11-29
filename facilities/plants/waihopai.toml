@@ -2,6 +2,7 @@
 
 slug = "waihopai"
 name = "Waihopai"
+fuel = "hydro"
 register = ["H025"]
 osm = ["relation/12607855"]
 reviewed = ""
@@ -9,7 +10,6 @@ to_check = [
   "Capacity: Contact 2.4 MW (and MBIE); Manawa's old page and Marlborough Lines' AMP 2.5. Keep Contact's.",
   "Commissioned: the Marlborough Electric Power Trust gives 6 April 1927; Wikipedia's Marlborough Lines article says first electricity in August 1927 (official switch-on 6 August 1927). Which day?",
   "Wikidata item.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch B (26 Nov 2026): lead H025 (Waihopai, 3 MW, Manawa Energy, grade C). Not in the EA register or metered_plants.csv under any code.",

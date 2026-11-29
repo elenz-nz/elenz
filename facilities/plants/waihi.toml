@@ -2,6 +2,7 @@
 
 slug = "waihi"
 name = "Waihi"
+fuel = "hydro"
 register = ["E001"]
 reviewed = ""
 to_check = [
@@ -9,7 +10,6 @@ to_check = [
   "Elenz data: Firstlight's network has one grid exit point, TUI1101, where Genesis's Waikaremoana stations are metered. Does Waihi's output show in the EA's embedded data there, and is any of it counted in Elenz's Waikaremoana figures?",
   "Reconsenting (consents expired September 2026; listed for fast-track approval): its outcome, for the notes.",
   "Wikidata item, if any.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch D (28 Nov 2026): lead E001 (Waihi, 4.6 MW, Eastland Generation; area entered as Waikato, wrongly: the scheme is near Wairoa in Hawke's Bay). Not in the EA register or metered_plants.csv under any code.",

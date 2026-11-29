@@ -2,6 +2,7 @@
 
 slug = "naumai-solar-farm"
 name = "Naumai Solar Farm"
+fuel = "solar"
 register = ["S003"]
 osm = ["way/1411665483"]
 reviewed = ""
@@ -9,7 +10,6 @@ to_check = [
   "Capacity: 4.8 MW at opening (NZ Herald), 4.2 MW in Northpower's 2026 AMP (NewPower Energy, Table 8.9); the basis of each (MWp or MWac).",
   "Northpower's AMP says the 4.2 MW farm on Ruawai's Dunns Rd feeder was commissioned in 2025; Naumai opened in May 2024. Same farm?",
   "Elenz data: is it in the embedded solar estimate at MTO0331?",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch F (28 Nov 2026): lead S003 (Naumai, 4.8 MW). Not in the EA register or metered_plants.csv under any code; a solar farm on a local network, not dispatched, so in the embedded solar estimate.",

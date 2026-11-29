@@ -2,6 +2,7 @@
 
 slug = "waingawa-solar-farm"
 name = "Waingawa Solar Farm"
+fuel = "solar"
 register = ["E002", "S031"]
 osm = ["way/1411690253"]
 reviewed = ""
@@ -9,7 +10,6 @@ to_check = [
   "Grid exit point: Masterton GXP is inferred (Powerco's AMP: Masterton supplies the Norfolk zone substation; the farm connects to a transformer on Norfolk Road and its output is used in the Masterton network). A document placing it.",
   "Rating basis: 4.7 MWp (pv magazine); the lead's 4 MW and Lightyears' earlier 4.5 MW.",
   "Elenz data: is it in the embedded solar estimate at MST0331?",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch F (28 Nov 2026): lead E002 (Norfolk Rd Solar Farm, 4 MW, Lightyears Solar Limited). Not in the EA register or metered_plants.csv under any code; a solar farm on a local network, not dispatched, so in the embedded solar estimate.",
