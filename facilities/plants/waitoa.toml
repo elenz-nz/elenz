@@ -1,0 +1,53 @@
+# Plant page facts for Waitoa. How to check a plant: facilities/PLANTS.md.
+
+slug = "waitoa"
+name = "Waitoa"
+register = ["T030"]
+reviewed = ""
+to_check = [
+  "Location: a point for the station itself (the Elenz team's, or read from the LINZ aerial), then district and region tested against Stats NZ.",
+  "Still generating? Fonterra shut Waitoa's last coal boiler in November 2024 (a 30 MW biomass boiler and two resistive element boilers now raise steam): does the cogeneration turbine still run, on the biomass boiler's steam?",
+  "Fuel and units: the turbine's make, rating and steam source; Powerco and the EA's registry both give 4.2 MW.",
+  "Commissioned: a dated source.",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
+]
+notes = [
+  "Station leads round, batch H (29 Nov 2026): lead T030 (Fonterra, 4.2 MW), from energynews.co.nz's resource list (names only; its facts are checked elsewhere). Not in the EA register or metered_plants.csv under any name, unit code or grid exit point; embedded in Powerco's network, not dispatched.",
+  "Powerco's 2026 AMP (Table 12.82, PDF p. 309): Waihou GXP, 4.2 MW at 11 kV, Waitoa Dairy Factory Cogeneration; and Waitoa substation gives a dedicated supply to Fonterra's Waitoa factory.",
+  "Fonterra: a 30 MW wood biomass boiler replaced one coal boiler (commissioned late 2023, halving the site's coal use); the site's last coal boiler closed in November 2024, and two resistive element boilers followed (Project Kowhai).",
+  "The EA's distributed generation registry (GUEHMT, Oct 2026): 4.2 MW of industrial processes on one ICP at WHU0331.",
+  "District and region from the factory's address point (Nominatim, for the district only; not stored) in Stats NZ's boundaries, 29 Nov 2026: Matamata-Piako District, Waikato.",
+]
+
+[grid_connection]
+value = [-37.56924, 175.68307]
+code = "WHU0331 WAIHOU"
+source = ["ea-nsp", "powerco-amp-2026", "ea-guehmt-2026-10"]
+grade = "A"
+checked = "2026-11-29"
+note = "Powerco's 2026 AMP (Table 12.82) puts the Waitoa Dairy Factory cogeneration at Waihou GXP; the EA's registry has 4.2 MW of industrial processes on one ICP at WHU0331; code and point from the EA's network supply points table of 24 Nov 2026"
+
+[facts.owner]
+value = "Fonterra"
+source = "powerco-amp-2026"
+grade = "A"
+checked = "2026-11-29"
+
+[facts.region]
+value = "Waikato"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = ""
+
+[facts.territorial_authority]
+value = "Matamata-Piako District"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = ""
+
+[[ratings]]
+value = 4.2
+basis = "Powerco's 2026 AMP (Table 12.82), at 11 kV; the EA's registry has the same 4.2 MW at WHU0331"
+source = ["powerco-amp-2026", "ea-guehmt-2026-10"]
+grade = "A"
+checked = "2026-11-29"

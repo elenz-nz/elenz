@@ -1,0 +1,60 @@
+# Plant page facts for Falls Dam Hydro. How to check a plant: facilities/PLANTS.md.
+
+slug = "falls-dam-hydro"
+name = "Falls Dam Hydro"
+register = ["H068"]
+reviewed = ""
+to_check = [
+  "Location: a point for the station itself (the Elenz team's, or read from the LINZ aerial), then district and region tested against Stats NZ.",
+  "Capacity: OtagoNet gives 1.25 MW (Pioneer's scheme, connected at 33 kV at Oturehua) and a 2024/25 peak of 1.3 MW; energynews 1.2 MW; Wikipedia 1.3 MW. Pioneer's own page (pioneerenergyrenewables.co.nz/our-locations/falls-dam-hydro, read through the built-in browser) for its rating and units.",
+  "Commissioned: 2003 on Wikipedia and energynews. Pioneer's date.",
+  "Owner: Pioneer Energy owns the connection equipment (OtagoNet); the scheme itself Pioneer's or the Southern Generation partnership's?",
+  "Grid exit point: Naseby is inferred (OtagoNet's Oturehua is teed off the Ranfurly–Falls Dam 33 kV line; the EA's registry has 13.7 MW of hydro on 2 ICPs at NSY0331, which fits Paerau and Falls Dam). embedded_points.csv already says \"likely Patearoa and Falls\" at NSY0331.",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
+]
+notes = [
+  "Station leads round, batch H (29 Nov 2026): lead H068 (Pioneer's Falls Dam station on the Manuherikia, 1.2 MW, 2003), from energynews.co.nz's resource list (names only; its facts are checked elsewhere). Not in the EA register or metered_plants.csv under any name, unit code or grid exit point; embedded in OtagoNet's network, not dispatched.",
+  "OtagoNet's 2026 AMP (§3.1, p. 42): Pioneer Energy's 1.25 MW Falls Dam hydro scheme connects to the 33 kV network at Oturehua; Pioneer owns the equipment that connects it; Falls Dam Generation, 33 kV, rating 1.25 MVA, maximum demand 1.3 MW (17 Aug 2024).",
+  "Wikipedia's list of power stations (hydro table): Falls, Central Otago, Manuherikia River, 1.3 MW, 2003, Pioneer Energy (no coordinates).",
+  "The EA's distributed generation registry (GUEHMT, Oct 2026): 13.7 MW of fresh water on 2 ICPs at NSY0331 (with Paerau's 12.25 MW).",
+]
+
+[grid_connection]
+value = [-45.03318, 170.09335]
+code = "NSY0331 NASEBY"
+source = ["ea-nsp", "otagonet-amp-2026", "ea-guehmt-2026-10"]
+grade = "B"
+checked = "2026-11-29"
+note = "inferred: OtagoNet's 2026 AMP connects the scheme at Oturehua on the 33 kV line from Ranfurly, and the EA's registry has 13.7 MW of hydro on 2 ICPs at NSY0331 (with Paerau); code and point from the EA's network supply points table of 24 Nov 2026"
+
+[facts.river]
+value = "Manuherikia River"
+source = "wp-list"
+grade = "B"
+checked = "2026-11-29"
+
+[facts.commissioned]
+value = "2003"
+source = "wp-list"
+grade = "B"
+checked = ""
+
+[facts.owner]
+value = "Pioneer Energy"
+source = "otagonet-amp-2026"
+grade = "A"
+checked = ""
+
+[[ratings]]
+value = 1.25
+basis = "OtagoNet's 2026 AMP (§3.1): 1.25 MW (connection rated 1.25 MVA)"
+source = "otagonet-amp-2026"
+grade = "A"
+checked = "2026-11-29"
+
+[[ratings]]
+value = 1.3
+basis = "Wikipedia (basis not stated)"
+source = "wp-list"
+grade = "B"
+checked = ""

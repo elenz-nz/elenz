@@ -1,0 +1,67 @@
+# Plant page facts for Pan Pac Whirinaki. How to check a plant: facilities/PLANTS.md.
+
+slug = "pan-pac-whirinaki"
+name = "Pan Pac Whirinaki"
+register = ["B008"]
+reviewed = ""
+to_check = [
+  "Location: Wikipedia's point (unchecked) is the mill; confirm the turbine house on the LINZ aerial, or the Elenz team's point.",
+  "Capacity: 12.8 MW on Wikipedia and energynews; Global Energy Monitor gives at least 14 MW. A rating from Pan Pac or Oji.",
+  "Commissioned: 2005 on Wikipedia; the 36 MW biomass boiler went in in 2002 (Bioenergy Association). A dated source for first output.",
+  "Grid exit point: Unison's plan (Table 6-7) lists no Pan Pac generator in Hawke's Bay, and the EA's registry has nothing at Whirinaki: is it connected to the grid directly, behind the mill's own supply?",
+  "Still generating? The mill stopped after Cyclone Gabrielle (February 2023) and restarted through 2024: does the turbine run now?",
+  "Separate from Contact's Whirinaki peaker (a tracker plant), a few hundred metres away.",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
+]
+notes = [
+  "Station leads round, batch H (29 Nov 2026): lead B008 (Pan Pac Forest Products, 12.8 MW wood cogeneration, Whirinaki, 2005), from energynews.co.nz's resource list (names only; its facts are checked elsewhere). Not in the EA register or metered_plants.csv under any name, unit code or grid exit point; embedded in no lines company found's network, not dispatched.",
+  "Wikipedia's list of power stations (bioenergy table): Pan Pac, Hastings, 39°22′41″S 176°53′19″E, wood cogeneration, 12.8 MW, 2005, Pan Pac Forest Products.",
+  "Bioenergy Association (Pan Pac Napier): a 36 MW Easteel bubbling fluid bed boiler installed in 2002, burning green wood residues and dry shavings (more than 320,000 tonnes a year).",
+  "Global Energy Monitor's wiki: Pan Pac power station, at least 14 MW, owned by Pan Pac Forest Products (Oji Holdings) (a lead only).",
+  "District and region from Wikipedia's point in Stats NZ's boundaries, 29 Nov 2026: Hastings District, Hawke's Bay.",
+]
+
+[location]
+value = [-39.37805, 176.88851]
+basis = "station"
+source = "wp-list"
+grade = "B"
+checked = ""
+note = "Wikipedia's list of power stations; not yet confirmed on the LINZ aerial"
+
+[facts.units]
+value = "A wood-waste-fired boiler and steam turbine (cogeneration)"
+source = ["wp-list", "bioenergy-pan-pac"]
+grade = "B"
+checked = ""
+
+[facts.commissioned]
+value = "2005"
+source = "wp-list"
+grade = "B"
+checked = ""
+
+[facts.owner]
+value = "Pan Pac Forest Products"
+source = "wp-list"
+grade = "B"
+checked = ""
+
+[facts.region]
+value = "Hawke's Bay"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = "2026-11-29"
+
+[facts.territorial_authority]
+value = "Hastings District"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = "2026-11-29"
+
+[[ratings]]
+value = 12.8
+basis = "Wikipedia (basis not stated)"
+source = "wp-list"
+grade = "B"
+checked = ""
