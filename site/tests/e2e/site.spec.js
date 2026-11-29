@@ -650,6 +650,24 @@ test.describe('plant index', () => {
   });
 });
 
+// Test report, 29 Nov 2026 (a 42-inch screen): past ~2,600 px a reading page scrolled sideways and its links went off
+// the right, because the full-width masthead widened the page's grid column. The masthead must span the window less
+// its gutters, with the column still 1,220 px.
+for (const width of [2800, 3400]) {
+  test(`at ${width} px a reading page doesn't scroll sideways and its links stay on screen`, async ({ page }, info) => {
+    test.skip(isPhone(info), 'set by width, with a mouse here');
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/about');
+    expect(await page.evaluate(sticksOut), 'what sticks out').toBe('');
+    const mast = await page.locator('.mast-wrap').boundingBox();
+    const gutter = Math.min(44, width * 0.022);
+    expect(mast.x, 'masthead left').toBeCloseTo(gutter, 0);
+    expect(mast.x + mast.width, 'masthead right').toBeLessThanOrEqual(width - gutter + 1);
+    const links = await page.locator('.mast-r').boundingBox();
+    expect(links.x + links.width, 'links right').toBeLessThanOrEqual(width);
+  });
+}
+
 test.describe('on a phone', () => {
   test.beforeEach(({}, testInfo) => test.skip(!isPhone(testInfo), 'phones only'));
 

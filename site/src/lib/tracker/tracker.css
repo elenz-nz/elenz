@@ -45,6 +45,10 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 .wrap.wide { max-width: none; padding-inline: var(--gutter); }
 /* the masthead spans the window on every page, as on the wide ones, so the logo and links don't move when going
    between them (design decision HOME-01, 31 Oct 2026); --sbw is the scrollbar's width (root layout) */
+/* the column is pinned to the page's width: left as an auto track it grew with the masthead's width plus its negative
+   margin (the % margin counts as 0 while the track is sized), so past ~2,600 px the page scrolled sideways and the
+   links went off the right (test report, 29 Nov 2026) */
+.wrap:not(.wide) { grid-template-columns: minmax(0, 1fr); }
 .wrap:not(.wide) > .mast-wrap { width: calc(100vw - var(--sbw, 0px) - 2 * var(--gutter)); margin-left: calc(50% - (100vw - var(--sbw, 0px)) / 2 + var(--gutter)); }
 /* on a reading page wider than its column, a faint funnel under the masthead narrows from the window's width to the
    column's, so the full-width header leads into the page (team idea, 31 Oct 2026); --inset: the column's edge */
