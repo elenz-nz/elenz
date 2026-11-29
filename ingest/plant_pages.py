@@ -467,7 +467,7 @@ def credits(plants, pages):
         for c in {v['imagery'] for v in pages[s]['aerial'] or []}:
             uses[c] = uses.get(c, 0) + 1
     return {'summary': {'pages': len(pages), 'reviewed': sum(1 for s in pages if plants[s].get('reviewed')),
-                        'facts_only': sum(1 for p in pages.values() if not p['elenz']),
+                        'facts_only': sum(1 for p in pages.values() if p.get('elenz') is False),
                         'with_photo': sum(1 for p in pages.values() if p['images']), 'photos': len(photos)},
             'photos': photos,
             'imagery': [{'collection': c, 'pages': n} for c, n in sorted(uses.items(), key=lambda x: pf.slug(x[0]))]}
