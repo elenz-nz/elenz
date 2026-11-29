@@ -1,0 +1,75 @@
+# Plant page facts for Chatham Islands. How to check a plant: facilities/PLANTS.md.
+
+slug = "chatham-islands"
+name = "Chatham Islands"
+register = ["W028", "W023"]
+osm = ["way/1456882011", "relation/14080606"]
+reviewed = ""
+to_check = [
+  "Location: the Sandstone power station's point and Point Durham's (the Elenz team or the LINZ aerial). plant_files.py --check only accepts longitudes 166 to 179, and the Chathams are near 176.5°W (-176.5): widen the check (and any map code that assumes it) before a point goes in.",
+  "Units: the Sandstone diesel sets (how many, their ratings, when installed), from Chatham Islands Electricity or a public report.",
+  "Commissioned: when the islands' central supply began. The Central Canterbury Electric Power Board agreed in 1983 to supply the islands from an existing generator (Press, 27 April 1983, Papers Past: a lead only); the Enterprise Trust took over generation after December 1991 (Te Ara).",
+  "Point Durham's rating basis: NZWEA's news gives three 225 kW turbines (0.675 MW); its operating list and the 2024 consent give 1.5 MW (three 500 kW): which does the farm run at?",
+  "The 576 kW battery at Sandstone: a [[stations]] entry, or a units note only?",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published. Under 1 MW of wind: a page as an exception, as the islands' only supply (the team, 30 Nov 2026).",
+]
+notes = [
+  "Station leads round, Under 1 MW exceptions (30 Nov 2026): leads W028 (Point Durham Wind Farm, 0.675 MW) and W023 (the 2010 wind farm, retired) as one file for the islands' supply, with the Sandstone diesel station as its main station, as for Stewart Island (the Elenz team, 30 Nov 2026).",
+  "An isolated network on Rēkohu (Chatham Island), outside the national grid and the EA's data. Chatham Islands Electricity Ltd, one of the Chatham Islands Enterprise Trust Group's companies (Charities Register), generates and supplies it.",
+  "NZWEA (25 Mar 2026): Chatham Islands Electricity delivered three refurbished Vestas V27 225 kW turbines at Point Durham and a grid balancing plant at the Sandstone power station with a 576 kW battery, so the diesel sets can shut down in high wind; $10 million from the Climate Emergency Response Fund; multiple days on 100% wind, diesel use down 70%. Generating from November 2025 (RNZ, 27 Nov 2025; Kānoa, 27 Nov 2025).",
+  "The 2010 farm (NZWEA): two 225 kW Vergnet two-bladed turbines, June 2010, failed in 2018 and not run since. Built by Chatham Island Wind under a 20-year build, own, operate, transfer agreement with Chatham Islands Electricity; Chatham Island Wind was later put into liquidation (NBR).",
+  "District from Stats NZ's boundaries, 30 Nov 2026: the whole of the islands is Chatham Islands Territory; Stats NZ's regional council layer has it as Area Outside Region (the Chatham Islands Council is a unitary authority).",
+]
+
+[facts.units]
+value = "Diesel generators at the Sandstone power station; three refurbished Vestas V27 wind turbines of 225 kW at Point Durham (from November 2025); a 576 kW battery at Sandstone"
+source = "nzwea-chatham-2026"
+grade = "B"
+checked = "2026-11-30"
+
+[facts.owner]
+value = "Chatham Islands Electricity (Chatham Islands Enterprise Trust)"
+source = ["charities-ciel", "nzwea-chatham-2026"]
+grade = "A"
+checked = "2026-11-30"
+
+[facts.region]
+value = "Chatham Islands (outside any region)"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = "2026-11-30"
+note = "Stats NZ: Area Outside Region"
+
+[facts.territorial_authority]
+value = "Chatham Islands"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = "2026-11-30"
+
+[facts.about]
+value = "The Chatham Islands have their own electricity network, run by Chatham Islands Electricity, a company of the Chatham Islands Enterprise Trust. For decades it ran almost entirely on diesel generators at the Sandstone power station, which made power several times dearer than on the mainland. A first wind farm of two turbines ran from 2010 until it failed in 2018. Since November 2025 three refurbished turbines at Point Durham, with a battery at Sandstone, have let the diesel sets shut down on windy days."
+source = ["nzwea-chatham-2026", "windenergy-chatham-islands", "charities-ciel", "rnz-chatham-2025"]
+grade = "B"
+checked = "2026-11-30"
+
+[[stations]]
+value = "Sandstone power station (diesel)"
+source = "nzwea-chatham-2026"
+grade = "B"
+checked = "2026-11-30"
+
+[[stations]]
+value = "Point Durham Wind Farm"
+id = "W028"
+mw = 0.675
+source = "nzwea-chatham-2026"
+grade = "B"
+checked = "2026-11-30"
+
+[[stations]]
+value = "Chatham Islands wind farm (2010–2018, retired)"
+id = "W023"
+mw = 0.45
+source = "windenergy-chatham-islands"
+grade = "B"
+checked = "2026-11-30"

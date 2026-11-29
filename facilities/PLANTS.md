@@ -171,6 +171,14 @@ the leads in groups, worked out by `lead_group` in `ingest/plant_research.py`, i
 | OpenStreetMap leads | status "Lead (OSM, unverified)": confirm it exists, and its rating from a source we may use, first |
 | To research | everything else: the work list for this round |
 
+An Under 1 MW lead becomes a plant file only as an exception (design decision, 30 Nov 2026), when it passes at least
+one of these: it is the main supply for a place off the national grid (Stewart Island, the Chatham Islands, Haast's
+Turnbull River); a grade A or B source calls it a first or a landmark (Ōkere Falls, Dawson Falls, Brooklyn); or it
+shows in the EA's data (a register entry, a metered code, or a clear match in the EA's distributed generation
+registry, as Kourarau's two hydro ICPs at Masterton). It still needs a grade A or B source for its rating and owner,
+and network backup plant, rooftop or on-farm systems, private systems, heat-only plant and projects never built stay
+out. The rest keep their `mw` and stay as leads.
+
 A planned station becomes a lead once its construction has started: a groundbreaking or works under way reported in a
 public source, or a "committed" project in Transpower's Assumptions Book (design decision, 27 Nov 2026). A consent alone
 isn't enough, since many consented farms are never built; consented and proposed projects stay off the list until work
