@@ -1,0 +1,41 @@
+# Plant page facts for Greenmount landfill gas. How to check a plant: facilities/PLANTS.md.
+
+slug = "greenmount-landfill-gas"
+name = "Greenmount landfill gas"
+register = ["B015"]
+reviewed = ""
+to_check = [
+  "Still running: the landfill closed in 2005; energynews gave about 1 MW in 2017 and falling. Vector's 2026 AMP names MW-scale landfill generation only in its Silverdale and Takanini planning areas (Redvale and Whitford), not in Pakuranga's. Does it still generate, and if not, when did it stop (then Historic)?",
+  "Grid exit point: the EA's registry has 1.84 MW of bio-mass on one ICP at OTA0221 (Otahuhu 22 kV), unchanged since August 2013, the only bio-mass of that size near East Tāmaki; but Vector's AMP says Pakuranga GXP supplies East Tāmaki and Greenmount. Which is it?",
+  "Capacity: 5 MW (Mighty River Power, 2002), Wikipedia 5.5 MW, energynews 3.6 MW, the registry 1.84 MW. Engines now.",
+  "Owner now: EnviroWaste and Mighty River Power (now Mercury) in a joint venture; who runs the engines now?",
+  "Location: a point on the engine yard (the Elenz team).",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
+]
+notes = [
+  "Station leads round, batch H (30 Nov 2026): lead B015 (Greenmount Landfill, 3.6 MW, EnviroWaste), from energynews.co.nz's resource list (names only; its facts are checked elsewhere). Not in the EA register or metered_plants.csv under any name, unit code or grid exit point; embedded in Vector's network, not dispatched.",
+  "Bioenergy Association facility page: gas-to-energy plants were commissioned at Greenmount and Rosedale in 1992, the first such venture in NZ, begun in 1990 as a joint venture of Northern Disposal Systems and the Auckland Electric Power Board, later EnviroWaste and Mighty River Power (EnviroWaste collects and cleans the gas, Mighty River Power runs the generating plant). The two sites had nine gas engines and a 10 MW peak between them.",
+  "Mighty River Power (28 Feb 2002, Scoop): with EnviroWaste it owned and ran a 5 MW station at Greenmount and a 3 MW one at Rosedale.",
+  "Auckland Council (OurAuckland, April 2016): the 54 ha site at Harris and Smales Roads, East Tāmaki, took landfill until 2005 and has had managed fill since 2006, to become a park.",
+  "The EA's distributed generation registry (GUEHMT): 1.84 MW of bio-mass on one ICP at OTA0221, unchanged from August 2013 to October 2026.",
+]
+
+[facts.commissioned]
+value = "1992"
+source = "bioenergy-greenmount"
+grade = "B"
+checked = "2026-11-30"
+
+[facts.owner]
+value = "EnviroWaste and Mighty River Power (joint venture)"
+source = "bioenergy-greenmount"
+grade = "B"
+checked = "2026-11-30"
+note = "as the Bioenergy Association's page has it (undated); the owner now is open"
+
+[[ratings]]
+value = 5.0
+basis = "Mighty River Power (2002): a 5 MW station"
+source = "scoop-mrp-methane-2002"
+grade = "B"
+checked = "2026-11-30"

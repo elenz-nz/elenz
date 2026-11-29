@@ -1,0 +1,44 @@
+# Plant page facts for Edendale. How to check a plant: facilities/PLANTS.md.
+
+slug = "edendale"
+name = "Edendale"
+register = ["T035"]
+reviewed = ""
+to_check = [
+  "Units: TPCL's 2026 AMP says one dairy processing plant on its network has 4 MVA of cogeneration but doesn't name it; the EA's registry has 3.8 MW of industrial processes on one ICP at EDN0331. A source naming Fonterra Edendale's turbine, its steam supply and its rating.",
+  "Still running: the site is replacing coal boilers with electrode boilers (one in 2025, two more due August 2027). Does the turbine keep running once the coal boilers go?",
+  "Commissioned: when the turbine first generated (the registry has the ICP from its first month, August 2013).",
+  "Location: a point on the factory's boiler house (the Elenz team).",
+  "Owner: Fonterra owns the factory; a source naming the turbine's owner.",
+  "Page name: Edendale, or Fonterra Edendale cogeneration.",
+  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
+]
+notes = [
+  "Station leads round, batch H (30 Nov 2026): lead T035 (Edendale, 4 MW, Fonterra), from energynews.co.nz's resource list (names only; it calls the plant gas-fired, which can't be right in Southland). Not in the EA register or metered_plants.csv under any name, unit code or grid exit point; embedded in The Power Company's (TPCL) network, not dispatched.",
+  "TPCL's 2026 AMP (§3.9, PDF p. 74): of the dairy processing loads on its network, one plant has 4 MVA of cogeneration, which can create peaks if it is off. §2 (major customers): Fonterra's Edendale dairy plant takes three 33 kV cables, each supplying an 11.5/23 MVA transformer.",
+  "The EA's distributed generation registry (GUEHMT): 3.8 MW of industrial processes on one ICP at EDN0331, unchanged from August 2013 to October 2026; the only generation of 1 MW or more there.",
+  "Fonterra commissioned its first 20 MW electrode boiler at Edendale in 2025, replacing one of four coal boilers, and plans two more by August 2027 (owner's and news pages, a lead only for the cogeneration).",
+]
+
+[grid_connection]
+value = [-46.31145, 168.77827]
+code = "EDN0331 EDENDALE"
+source = ["ea-nsp", "ea-guehmt-2026-10", "tpcl-amp-2026"]
+grade = "B"
+checked = "2026-11-30"
+note = "inferred: the EA's registry has 3.8 MW of industrial processes on one ICP at EDN0331, and TPCL's 2026 AMP names one dairy plant with 4 MVA of cogeneration; code and point from the EA's network supply points table of 24 Nov 2026"
+
+[facts.units]
+value = "Cogeneration at a dairy factory (4 MVA)"
+source = "tpcl-amp-2026"
+grade = "B"
+checked = "2026-11-30"
+note = "TPCL's AMP doesn't name the plant: Edendale is inferred from the registry"
+
+
+[[ratings]]
+value = 3.8
+basis = "The EA's registry: 3.8 MW of industrial processes on one ICP at EDN0331 (TPCL's 2026 AMP: 4 MVA)"
+source = "ea-guehmt-2026-10"
+grade = "B"
+checked = "2026-11-30"
