@@ -5,7 +5,6 @@ name = "Pan Pac Whirinaki"
 register = ["B008"]
 reviewed = ""
 to_check = [
-  "Location: Wikipedia's point (unchecked) is the mill; confirm the turbine house on the LINZ aerial, or the Elenz team's point.",
   "Capacity: 12.8 MW on Wikipedia and energynews; Global Energy Monitor gives at least 14 MW. A rating from Pan Pac or Oji.",
   "Commissioned: 2005 on Wikipedia; the 36 MW biomass boiler went in in 2002 (Bioenergy Association). A dated source for first output.",
   "Grid exit point: Unison's plan (Table 6-7) lists no Pan Pac generator in Hawke's Bay, and the EA's registry has nothing at Whirinaki: is it connected to the grid directly, behind the mill's own supply?",
@@ -18,7 +17,8 @@ notes = [
   "Wikipedia's list of power stations (bioenergy table): Pan Pac, Hastings, 39°22′41″S 176°53′19″E, wood cogeneration, 12.8 MW, 2005, Pan Pac Forest Products.",
   "Bioenergy Association (Pan Pac Napier): a 36 MW Easteel bubbling fluid bed boiler installed in 2002, burning green wood residues and dry shavings (more than 320,000 tonnes a year).",
   "Global Energy Monitor's wiki: Pan Pac power station, at least 14 MW, owned by Pan Pac Forest Products (Oji Holdings) (a lead only).",
-  "District and region from Wikipedia's point in Stats NZ's boundaries, 29 Nov 2026: Hastings District, Hawke's Bay.",
+  "Point given by the Elenz team, 29 Nov 2026, and confirmed on the LINZ aerial (Hawke's Bay 0.1m Urban Aerial Photos (2024-2025)): the boiler and turbine buildings in the mill.",
+  "District and region from the point in Stats NZ's boundaries, 29 Nov 2026: Hastings District, Hawke's Bay.",
 ]
 
 [location]

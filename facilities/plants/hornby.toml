@@ -5,7 +5,6 @@ name = "Hornby"
 register = ["T029"]
 reviewed = ""
 to_check = [
-  "Location: a point for the station itself (the Elenz team's, or read from the LINZ aerial), then district and region tested against Stats NZ.",
   "Capacity: 3,300 kW in the 1966 plans (Papers Past); energynews gives 3 MW. Orion's 2026 AMP (Table 3.3) lists no non-diesel generator of 1 MW or more on its network: does the turbine still run, and is it under 1 MW net of the works' own use?",
   "Commissioned: the acid plant was being built in 1966; when the turbine first generated.",
   "Grid exit point: none found. Islington is the nearest (Orion), but the EA's registry has no industrial-process generation at ISL0331 or ISL0661.",
@@ -18,8 +17,17 @@ notes = [
   "Papers Past (The Press, 2 June 1966): the sulphuric acid plant being built at Hornby would use the process heat to drive a steam turbine and generator producing 3,300 kW, more than the company needed (read through search results; Papers Past refuses automated reads).",
   "Ravensdown (spring 2025): a major capital project replaced the Christchurch acid plant's superheater and steam lines.",
   "Orion's 2026 AMP (Table 3.3, PDF p. 26): its utility-scale distributed generators of 1 MW or more as at 31 March 2026 are all diesel back-up (Bromley 2.7 MW, Islington 33 kV 4.6 MW, Islington 66 kV 6.7 MW).",
-  "District and region from the works' address point (Nominatim, for the district only; not stored) in Stats NZ's boundaries, 29 Nov 2026: Christchurch City, Canterbury.",
+  "Point given by the Elenz team, 29 Nov 2026, and confirmed on the LINZ aerial (Christchurch 0.075m Urban Aerial Photos (2025)): the acid plant beside the works' tanks.",
+  "District and region from the point in Stats NZ's boundaries, 29 Nov 2026: Christchurch City, Canterbury.",
 ]
+
+[location]
+value = [-43.54181, 172.5369]
+basis = "station"
+source = "linz-aerial"
+grade = "B"
+checked = "2026-11-29"
+note = "given by the Elenz team 29 Nov 2026 and confirmed on the LINZ aerial (Christchurch 0.075m Urban Aerial Photos (2025)): the acid plant beside the works' tanks"
 
 [facts.units]
 value = "A steam turbine generator on the sulphuric acid plant's waste heat"
@@ -37,13 +45,13 @@ checked = "2026-11-29"
 value = "Canterbury"
 source = "statsnz-regc-2025"
 grade = "A"
-checked = ""
+checked = "2026-11-29"
 
 [facts.territorial_authority]
 value = "Christchurch City"
 source = "statsnz-ta-2026"
 grade = "A"
-checked = ""
+checked = "2026-11-29"
 
 [[ratings]]
 value = 3.3

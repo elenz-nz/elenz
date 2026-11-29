@@ -5,7 +5,6 @@ name = "Red Stag Waipa"
 register = ["B009"]
 reviewed = ""
 to_check = [
-  "Location: Wikipedia's point (unchecked) is the mill; confirm the boiler and turbine house on the LINZ aerial, or the Elenz team's point.",
   "Capacity: the original turbine is 3.5 MWe nominal (3.5 to 3.7 MWe, Bioenergy Association); a second turbine was commissioned in June 2018 (energynews: 4.2 MW Howden); Wikipedia gives 10 MW, 2018 (likely the 10 MW boiler). Unison's 2026 plan gives a 2025/26 peak output of 5.2 MW and firm capacity 7.5 MVA; the EA's registry 8.0 MW of industrial processes on one ICP at ROT0331. Both turbines' ratings.",
   "Commissioned: the first turbine was installed in the 1980s as part of a state initiative (Windsor Energy); energynews gives 1986. A dated source.",
   "Grid exit point: Rotorua is inferred from Unison's Rotorua table and the registry; no document names the station at ROT0331.",
@@ -18,7 +17,8 @@ notes = [
   "Bioenergy Association news (July 2018, 'How sawdust is worth $500,000'): the mill's new turbine was commissioned in June; electricity is generated as steam passes through the mill's two turbines, and exhaust steam dries timber.",
   "Unison's 2026–36 plan (section 6, Table 6-6, PDF p. 164): Red Stag, embedded generator in Rotorua, 2025/26 peak output 5.2 MW, firm capacity 7.5 MVA.",
   "The EA's distributed generation registry (GUEHMT, Oct 2026): 8.0 MW of industrial processes on one ICP at ROT0331, the only generation over 1 MW there.",
-  "District and region from Wikipedia's point in Stats NZ's boundaries, 29 Nov 2026: Rotorua District, Bay of Plenty.",
+  "Point given by the Elenz team, 29 Nov 2026, and confirmed on the LINZ aerial (Bay of Plenty 0.1m Urban Aerial Photos (2025)): the boiler and turbine buildings in the mill.",
+  "District and region from the point in Stats NZ's boundaries, 29 Nov 2026: Rotorua District, Bay of Plenty.",
 ]
 
 [location]

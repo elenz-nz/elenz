@@ -5,7 +5,6 @@ name = "Christchurch Wastewater Treatment Plant"
 register = ["B014"]
 reviewed = ""
 to_check = [
-  "Location: a point for the station itself (the Elenz team's, or read from the LINZ aerial), then district and region tested against Stats NZ.",
   "Exports? The Bioenergy Association gives heat as the primary output; Orion's 2026 AMP (Table 3.3) lists no non-diesel generator of 1 MW or more, and the EA's registry no bio-mass at BRY0661. Does the plant export, or run only for its own use (then not a power station for Elenz)?",
   "Capacity: a 1.5 MW Waukesha cogeneration plant (Bioenergy Association, Burwood page); its date and current engines.",
   "Separate from the biosolids drying plant (heat only, dropped) and from the Burwood landfill gas plant (dropped, #228).",
@@ -17,7 +16,17 @@ notes = [
   "Bioenergy Association (Bromley Waste Treatment Plant): digesters upgraded 2007–2010; gas engine, municipal waste, primary output heat, cogeneration yes.",
   "Papers Past (The Press, 1977 and 1980): the Drainage Board planned to power most of the Bromley plant with sewage gas (read through search results).",
   "Orion's 2026 AMP (Table 3.3, PDF p. 26): Bromley GXP's only utility-scale generation is 2.7 MW of diesel back-up on 2 generators.",
+  "Point given by the Elenz team, 29 Nov 2026, and confirmed on the LINZ aerial (Christchurch 0.075m Urban Aerial Photos (2025)): the plant's digesters and engine building.",
+  "District and region from the point in Stats NZ's boundaries, 29 Nov 2026: Christchurch City, Canterbury.",
 ]
+
+[location]
+value = [-43.52482, 172.70035]
+basis = "station"
+source = "linz-aerial"
+grade = "B"
+checked = "2026-11-29"
+note = "given by the Elenz team 29 Nov 2026 and confirmed on the LINZ aerial (Christchurch 0.075m Urban Aerial Photos (2025)): the plant's digesters and engine building"
 
 [facts.units]
 value = "A 1.5 MW Waukesha biogas cogeneration plant"
@@ -36,4 +45,16 @@ value = 1.5
 basis = "Bioenergy Association: a 1.5 MW Waukesha cogeneration plant"
 source = "bioenergy-burwood"
 grade = "B"
+checked = "2026-11-29"
+
+[facts.region]
+value = "Canterbury"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = "2026-11-29"
+
+[facts.territorial_authority]
+value = "Christchurch City"
+source = "statsnz-ta-2026"
+grade = "A"
 checked = "2026-11-29"
