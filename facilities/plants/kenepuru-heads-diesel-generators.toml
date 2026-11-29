@@ -6,11 +6,10 @@ register = ["T025"]
 osm = ["way/807069135"]
 reviewed = ""
 to_check = [
-  "For the Elenz team: Marlborough Lines' fixed standby sets for restoring supply on a long Sounds feeder, not a market station (as the Gisborne diesel sets). Keep it, or drop it as network backup? Elaine Bay has one more 440 kW set.",
   "Commissioned: when the sets were installed (the 2023 AMP's age profile may say).",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
+  "Design decision (29 Nov 2026): network backup plant, a lines company's supply-security plant rather than a market station. Kept as a plant file so the research stays on record, but never published: leave it out when pages for stations without Elenz data are built.",
   "Station leads round, OpenStreetMap leads (29 Nov 2026): lead T025 (Kenepuru Heads diesel generators, 1.32 MW, Marlborough Lines). Not in the EA register or metered_plants.csv under any code; embedded in a local network, not dispatched.",
   "Marlborough Lines' 2023 AMP: two remotely controlled fixed generation sites in the Marlborough Sounds, Elaine Bay and Kenepuru Heads, midway along two of its longest feeders, restore supply to the remote ends in faults. Table 46 (PDF p. 182): Gens 4, 5 and 6, each 440 kW standby at 0.8 pf, 11 kV and 400 V, fixed at Kenepuru Heads (1.32 MW together).",
   "Marlborough Lines has one GXP, Blenheim (2023 AMP, p. 37). The EA's registry (GUEHMT, Oct 2026): 8.588 MW of liquid fuel on 10 ICPs at BLN0331.",

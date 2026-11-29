@@ -190,6 +190,11 @@ the repository); the workbook's Station leads sheet has the group and the notes.
    code chat before the first one is published.
 4. Drop the lead's row once its plant file exists (the file's `register` keeps the lead's ID).
 
+Network backup plant (a lines company's own supply-security generation, not a market station: the Gisborne diesel
+sets, Kenepuru Heads, the Whangamatā BESS) keeps its plant file so the research stays on record, but is never
+published (design decision, 29 Nov 2026). Each such file says so in its first note; leave them out when pages for
+stations without Elenz data are built.
+
 ## Rules
 
 - Work knowledge is never a source. Every published fact rests on a public document or the EA's data.

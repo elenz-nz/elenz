@@ -6,12 +6,11 @@ register = ["B007"]
 osm = ["way/1441816402"]
 reviewed = ""
 to_check = [
-  "For the Elenz team: a network company's backup battery (with diesel) for Whangamatā's town centre, not a market station. Keep it as a plant file or drop it?",
   "Rating: Powerco's Table 12.82 gives 4.0 MW for \"BESS and diesel\" together; the battery's own MW and MWh (OSM tags 2 MW) from a public source.",
   "Elenz data: the registry has no battery of this size at WKO0331; how is it registered?",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
+  "Design decision (29 Nov 2026): network backup plant, a lines company's supply-security plant rather than a market station. Kept as a plant file so the research stays on record, but never published: leave it out when pages for stations without Elenz data are built.",
   "Station leads round, OpenStreetMap leads (29 Nov 2026): lead B007 (Whangamatā BESS, 2 MW battery, OSM tag). Not in the EA register or metered_plants.csv under any code; embedded in a local network, not dispatched.",
   "Powerco: the battery south of Whangamatā began operating in early 2020 (built Oct–Dec 2019, opened late February 2020) and can supply almost 1,400 customers in the town centre during an outage. Powerco's 2026 AMP (§8.3.2.2, PDF p. 186): commissioned in FY20 for supply security; partly feeds the commercial area when supply to Whangamatā substation is lost at peak times.",
   "Powerco's 2026 AMP, Table 12.82 (PDF p. 309): Waikino GXP, 4.0 MW at 11 kV, Powerco Whangamatā BESS, BESS and diesel.",
