@@ -1,0 +1,210 @@
+{
+ "slug": "wahapo",
+ "name": "Wahapo",
+ "plant": "",
+ "fuel": "hydro",
+ "island": "SI",
+ "status": "operating",
+ "mw": 3.0,
+ "steps": [],
+ "owner": null,
+ "scheme": null,
+ "metered": null,
+ "checking": true,
+ "checked": "2026-11-27",
+ "about": null,
+ "facts": [
+  {
+   "k": "capacity",
+   "label": "Capacity",
+   "value": "3 MW",
+   "refs": [
+    1
+   ],
+   "note": "Contact: maximum capacity"
+  },
+  {
+   "k": "other_names",
+   "label": "Other names",
+   "value": "Okarito Forks",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "k": "commissioned",
+   "label": "Commissioned",
+   "value": "1960",
+   "refs": [
+    1,
+    2
+   ],
+   "note": "redeveloped in the 1990s (Contact); Westpower's AMP gives 1991 as its year in service"
+  },
+  {
+   "k": "river",
+   "label": "River or lake",
+   "value": "Lake Wahapo",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "k": "region",
+   "label": "Region",
+   "value": "West Coast",
+   "refs": [
+    3
+   ]
+  },
+  {
+   "k": "territorial_authority",
+   "label": "District",
+   "value": "Westland",
+   "refs": [
+    4
+   ]
+  },
+  {
+   "k": "owner",
+   "label": "Owner",
+   "value": "Contact Energy",
+   "refs": [
+    1,
+    5,
+    6
+   ],
+   "note": "Manawa Energy (formerly Trustpower) until Contact bought it in July 2025"
+  },
+  {
+   "k": "ratings",
+   "label": "Other ratings",
+   "refs": [
+    2,
+    6
+   ],
+   "value": "3.1 MW (MBIE's 2020 list; Westpower's AMP (kW generated))"
+  },
+  {
+   "k": "grid_connection",
+   "label": "Connection point",
+   "value": "Hokitika (HKK0661)",
+   "refs": [
+    7,
+    6
+   ]
+  }
+ ],
+ "location": {
+  "lat": -43.247666107269005,
+  "lon": 170.23428420323168,
+  "basis": "station",
+  "refs": [
+   8
+  ]
+ },
+ "images": [],
+ "aerial": [
+  {
+   "k": "site",
+   "file": "aerial/wahapo-close.webp",
+   "across": 870,
+   "imagery": "West Coast 0.2m Rural Aerial Photos (2024-2026)"
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "title": "Wahapo hydro power station",
+   "publisher": "Contact Energy",
+   "url": "https://contact.co.nz/about-us/our-story/our-generation-and-power-sites/hydro/wahapo",
+   "opened": "2026-11-26"
+  },
+  {
+   "n": 2,
+   "title": "MBIE – Embedded Hydro Generation Opportunities in New Zealand (2020)",
+   "publisher": "",
+   "url": "https://www.mbie.govt.nz/assets/embedded-hydro-generation-opportunities-in-new-zealand.pdf",
+   "opened": "2026-11-26"
+  },
+  {
+   "n": 3,
+   "title": "Regional Council 2025 (boundaries)",
+   "publisher": "Stats NZ",
+   "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Regional_Council_2025/FeatureServer",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 4,
+   "title": "Territorial Authority 2026 (boundaries)",
+   "publisher": "Stats NZ",
+   "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Territorial_Authority_2026/FeatureServer",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 5,
+   "title": "Contact buys Manawa Energy",
+   "publisher": "Contact Energy",
+   "url": "https://contact.co.nz/support/notice/manawa",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 6,
+   "title": "Asset Management Plan 2026–2036",
+   "publisher": "Westpower",
+   "url": "https://cdn.sanity.io/files/uy55ipiu/public_content/f753073f19eff0841898bbf278508ec2db654e53.pdf",
+   "opened": "2026-11-26"
+  },
+  {
+   "n": 7,
+   "title": "Network supply points table",
+   "publisher": "Electricity Authority",
+   "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/MappingsAndGeospatial/NetworkSupplyPointsTable",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 8,
+   "title": "LINZ aerial imagery (LINZ Basemaps)",
+   "publisher": "Toitū Te Whenua LINZ",
+   "url": "https://basemaps.linz.govt.nz/",
+   "opened": "2026-11-18"
+  }
+ ],
+ "elenz": false,
+ "output": {
+  "text": "Wahapo is on a local network, and the market’s dispatch data doesn’t show it. What it sends into the network reaches the grid at Hokitika (HKK0661), where it is counted in Elenz’s other embedded generation, an estimate for all such plants there together, so its output isn’t shown on its own.",
+  "href": "/methods/other-embedded",
+  "link": "How other embedded generation is estimated"
+ },
+ "related": {
+  "owner": [],
+  "owner_all": true,
+  "scheme": [],
+  "fuel": [
+   {
+    "slug": "manapouri",
+    "name": "Manapōuri"
+   },
+   {
+    "slug": "benmore",
+    "name": "Benmore"
+   },
+   {
+    "slug": "clyde",
+    "name": "Clyde"
+   },
+   {
+    "slug": "roxburgh",
+    "name": "Roxburgh"
+   },
+   {
+    "slug": "ohau-a",
+    "name": "Ōhau A"
+   },
+   {
+    "slug": "aviemore",
+    "name": "Aviemore"
+   }
+  ]
+ }
+}

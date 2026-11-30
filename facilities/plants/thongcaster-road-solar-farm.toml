@@ -2,13 +2,13 @@
 
 slug = "thongcaster-road-solar-farm"
 name = "Thongcaster Road Solar Farm"
+fuel = "solar"
 register = ["E030"]
 reviewed = ""
 to_check = [
   "First export date (the Monday before 26 Jun 2026, so 22 Jun?); rating basis (MWp or MWac).",
   "Grid exit point: Southbrook is inferred (MainPower's AMP: the Burnt Hill 22 kV network includes Thongcaster Road, and Southbrook passes 66 kV through to Burnt Hill). A document placing it.",
   "Elenz data: is it in the embedded solar estimate at SBK0661?",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch F (28 Nov 2026): lead E030 (Thongcaster Road Solar Farm, 7.3 MW, MainPower). Not in the EA register or metered_plants.csv under any code; a solar farm on a local network, not dispatched, so in the embedded solar estimate.",

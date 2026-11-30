@@ -2,13 +2,13 @@
 
 slug = "speedy-s-road"
 name = "Speedy's Road"
+fuel = "hydro"
 register = ["L002"]
 reviewed = ""
 to_check = [
   "Capacity: The Lines Company's AMP lists one machine of 2.2 MW (\"Speedys Road 3\"); MBIE's list 2 MW. Pioneer gives none. Units: only one machine is listed; are there others?",
   "The page's slug: a name with an apostrophe gives speedy-s-road; decide the page name (Speedy's Road, Speedys Road) before publishing.",
   "Wikidata item, if any.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Point given by the Elenz team and confirmed on the LINZ aerial, 26 Nov 2026 (Waikato 0.3m Rural Aerial Photos (2023-2024)): the powerhouse below the weir on the Tawarau River.",

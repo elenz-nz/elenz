@@ -2,6 +2,7 @@
 
 slug = "horseshoe-bend-wind-farm"
 name = "Horseshoe Bend Wind Farm"
+fuel = "wind"
 register = ["W018"]
 osm = ["relation/12568578"]
 reviewed = ""
@@ -9,7 +10,6 @@ to_check = [
   "Elenz data: Aurora lists it at Clyde GXP beside the Teviot stations, whose Elenz plant (Teviot, CYD0331) never dispatched. Is its output in Elenz's other embedded generation at CYD0331?",
   "First output: an embedded meter's first output, if one is metered.",
   "Wikidata item, if any.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch E (28 Nov 2026): lead W018 (Horseshoe Bend, 2 MW, Pioneer Energy). Not in the EA register or metered_plants.csv under any code. Not a station of Teviot: Pioneer and Aurora list it separately from the Teviot hydro stations (Horseshoe Bend hydro, 4.3 MW, is one of those).",

@@ -1,0 +1,202 @@
+{
+ "slug": "mangahewa",
+ "name": "Mangahewa",
+ "plant": "",
+ "fuel": "gas",
+ "island": "NI",
+ "status": "operating",
+ "mw": 9.0,
+ "steps": [],
+ "owner": null,
+ "scheme": null,
+ "metered": null,
+ "checking": true,
+ "checked": "2026-11-29",
+ "about": null,
+ "facts": [
+  {
+   "k": "capacity",
+   "label": "Capacity",
+   "value": "9 MW",
+   "refs": [
+    2,
+    3
+   ],
+   "note": "MBIE's 2020 thermal stack report: 9 MW (three units from Mangahewa field gas, Todd 2008)"
+  },
+  {
+   "k": "other_names",
+   "label": "Other names",
+   "value": "McKee (Mangahewa)",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "k": "commissioned",
+   "label": "Commissioned",
+   "value": "2008",
+   "refs": [
+    2,
+    3
+   ],
+   "note": "the three 9 MW units were due in December 2008 (Todd's release of June 2008); MBIE's table says 2008, its text 2009"
+  },
+  {
+   "k": "units",
+   "label": "Units",
+   "value": "Gas engines: three (9 MW, December 2008) and two waste-gas units (2 MW, June 2008)",
+   "refs": [
+    3,
+    1
+   ]
+  },
+  {
+   "k": "field",
+   "label": "Geothermal field",
+   "value": "Mangahewa",
+   "refs": [
+    3,
+    2
+   ]
+  },
+  {
+   "k": "region",
+   "label": "Region",
+   "value": "Taranaki",
+   "refs": [
+    4
+   ]
+  },
+  {
+   "k": "territorial_authority",
+   "label": "District",
+   "value": "New Plymouth",
+   "refs": [
+    5
+   ]
+  },
+  {
+   "k": "ratings",
+   "label": "Other ratings",
+   "refs": [
+    1
+   ],
+   "value": "11 MW (Powerco's 2026 AMP: 9 MW at 33 kV plus 2 MW at 11 kV (network AMPs round to the MW))"
+  },
+  {
+   "k": "grid_connection",
+   "label": "Connection point",
+   "value": "Huirangi (HUI0331)",
+   "refs": [
+    6,
+    1
+   ]
+  }
+ ],
+ "location": {
+  "lat": -39.089494,
+  "lon": 174.332942,
+  "basis": "station",
+  "refs": [
+   7
+  ]
+ },
+ "images": [],
+ "aerial": [
+  {
+   "k": "site",
+   "file": "aerial/mangahewa-close.webp",
+   "across": 930,
+   "imagery": "Taranaki 0.25m Rural Aerial Photos (2021-2022)"
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "title": "Electricity Asset Management Plan 2026 (27 March 2026)",
+   "publisher": "Powerco",
+   "url": "https://www.powerco.co.nz/-/media/project/powerco/powerco-documents/who-we-are---pricing-and-disclosures/disclosures/electricity-disclosures/2-electricity-asset-management-plans/2026-electricity-asset-management-plan-27-march-2026.pdf",
+   "opened": "2026-11-28"
+  },
+  {
+   "n": 2,
+   "title": "2020 thermal generation stack update report",
+   "publisher": "Ministry of Business, Innovation and Employment",
+   "url": "https://www.mbie.govt.nz/assets/2020-thermal-generation-stack-update-report.pdf",
+   "opened": "2026-11-29"
+  },
+  {
+   "n": 3,
+   "title": "Todd Energy receives carbon credits (media release, 16 June 2008)",
+   "publisher": "Todd Energy (Scoop)",
+   "url": "https://m.scoop.co.nz/stories/BU0806/S00267.htm",
+   "opened": "2026-11-29"
+  },
+  {
+   "n": 4,
+   "title": "Regional Council 2025 (boundaries)",
+   "publisher": "Stats NZ",
+   "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Regional_Council_2025/FeatureServer",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 5,
+   "title": "Territorial Authority 2026 (boundaries)",
+   "publisher": "Stats NZ",
+   "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Territorial_Authority_2026/FeatureServer",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 6,
+   "title": "Network supply points table",
+   "publisher": "Electricity Authority",
+   "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/MappingsAndGeospatial/NetworkSupplyPointsTable",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 7,
+   "title": "LINZ aerial imagery (LINZ Basemaps)",
+   "publisher": "Toitū Te Whenua LINZ",
+   "url": "https://basemaps.linz.govt.nz/",
+   "opened": "2026-11-18"
+  }
+ ],
+ "elenz": false,
+ "output": {
+  "text": "Mangahewa is on a local network, and the market’s dispatch data doesn’t show it. What it sends into the network reaches the grid at Huirangi (HUI0331), where it is counted in Elenz’s other embedded generation, an estimate for all such plants there together, so its output isn’t shown on its own.",
+  "href": "/methods/other-embedded",
+  "link": "How other embedded generation is estimated"
+ },
+ "related": {
+  "owner": [],
+  "owner_all": true,
+  "scheme": [],
+  "fuel": [
+   {
+    "slug": "huntly-5",
+    "name": "Huntly 5"
+   },
+   {
+    "slug": "stratford",
+    "name": "Stratford"
+   },
+   {
+    "slug": "junction-road",
+    "name": "Junction Road"
+   },
+   {
+    "slug": "mckee",
+    "name": "McKee"
+   },
+   {
+    "slug": "fonterra-dairy-whareroa",
+    "name": "Whareroa Cogeneration Plant"
+   },
+   {
+    "slug": "huntly-6",
+    "name": "Huntly 6"
+   }
+  ]
+ }
+}

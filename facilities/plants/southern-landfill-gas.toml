@@ -2,6 +2,7 @@
 
 slug = "southern-landfill-gas"
 name = "Southern Landfill Gas"
+fuel = "bio"
 register = ["E028"]
 osm = ["way/972284346"]
 reviewed = ""
@@ -9,7 +10,6 @@ to_check = [
   "Grid exit point: Transpower (2017) and the EA's registry (1.01 MW of bio-mass on 2 ICPs) both at Central Park; the registry's code is CPK0331, but embedded_points.csv has CPK0111 (on next-rebuild only, fingerprinted).",
   "Owner now: LMS took over the biogas operation in late 2021 (Wellington City Council); built by Nova Gas (Todd) in 2008. Who owns the generator?",
   "Page name: Southern Landfill (the council) or Happy Valley (Clarke Energy, BANZ).",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, OpenStreetMap leads (29 Nov 2026): lead E028 (unnamed OSM biogas plant, Landfill Road, Ōwhiro Bay, Wellington). Not in the EA register or metered_plants.csv under any code; embedded in a local network, not dispatched.",

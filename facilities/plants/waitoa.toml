@@ -2,13 +2,13 @@
 
 slug = "waitoa"
 name = "Waitoa"
+fuel = "cogen"
 register = ["T030"]
 reviewed = ""
 to_check = [
   "Still generating? Fonterra shut Waitoa's last coal boiler in November 2024 (a 30 MW biomass boiler and two resistive element boilers now raise steam): does the cogeneration turbine still run, on the biomass boiler's steam?",
   "Fuel and units: the turbine's make, rating and steam source; Powerco and the EA's registry both give 4.2 MW.",
   "Commissioned: a dated source.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch H (29 Nov 2026): lead T030 (Fonterra, 4.2 MW), from energynews.co.nz's resource list (names only; its facts are checked elsewhere). Not in the EA register or metered_plants.csv under any name, unit code or grid exit point; embedded in Powerco's network, not dispatched.",

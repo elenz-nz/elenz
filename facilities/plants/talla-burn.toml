@@ -2,13 +2,13 @@
 
 slug = "talla-burn"
 name = "Talla Burn"
+fuel = "hydro"
 register = ["L021", "H063"]
 reviewed = ""
 to_check = [
   "Owner today: Talla Burn Generation Limited (the Hore and Wilson families) in 2011; check it hasn't changed (Companies Office or a recent public document).",
   "Capacity: the owner's 2011 release gives 2.4 MW; others differ (see notes). An owner or network figure with its basis would settle it.",
   "Wikidata item, if any.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch C (25 Nov 2026): leads L021 (Talla Burn, 2.15 MW) and H063 (OpenStreetMap lead, 2.6 MW), one station; both rows dropped. Not in the EA register or metered_plants.csv under any code (other embedded at CYD0331).",

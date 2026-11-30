@@ -2,13 +2,13 @@
 
 slug = "fraser"
 name = "Fraser"
+fuel = "hydro"
 register = ["E015", "E016"]
 reviewed = ""
 to_check = [
   "Upper Fraser's grid exit point: Aurora's AMP lists \"Earnscleugh Stations\" (8 MW) at Clyde; taken as Upper Fraser (on Earnscleugh Station, 8 MW), an inference to confirm.",
   "Lower Fraser's capacity: Aurora's AMP gives 3 MW (rounded), Wikipedia's list 2.8; Pioneer gives none. Look for an owner or Engineering New Zealand figure.",
   "Wikidata items for the scheme and its stations (Wikidata didn't answer from the workspace, 25 Nov 2026).",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch C (25 Nov 2026): leads E015 (Fraser, 3.2 MW) and E016 (Upper Fraser, 8 MW), both other embedded at CYD0331. Not in the EA register or metered_plants.csv under any code. One file for the scheme, two stations, as Teviot (design decision, 25 Nov 2026).",

@@ -2,6 +2,7 @@
 
 slug = "rochfort"
 name = "Rochfort"
+fuel = "hydro"
 register = ["L005"]
 reviewed = ""
 to_check = [
@@ -9,7 +10,6 @@ to_check = [
   "Capacity: Buller Electricity's AMP gives 5 MW; Profile Group, MBIE's 2020 list and Wikipedia's list 4.2. Did the 2017 second stage add capacity? Kawatiri Energy's own figure, if published.",
   "Commissioned: switched on June 2013 (Profile Group's article, an earlier copy read in a search result); a second stage came online in 2017. BraveTrace gives 1 January 2013, a register-style date.",
   "Owner: Kawatiri Energy (Profile Group holds shares). A Kawatiri Energy source?",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch B (26 Nov 2026): lead L005 (Lake Rochfort, 4.2 MW, from MBIE's 2020 list). Not in the EA register or metered_plants.csv under any code, nor under the name Rochfort or Kawatiri.",

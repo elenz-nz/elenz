@@ -2,13 +2,13 @@
 
 slug = "mangahewa"
 name = "Mangahewa"
+fuel = "gas"
 register = ["E003"]
 reviewed = ""
 to_check = [
   "Owner: MBIE's 2020 report names Nova Energy; Todd Energy built the units (2008 release); Powerco calls them McKee (Mangahewa). All Todd companies: which one owns them now?",
   "Commissioned: the three 9 MW units were due in December 2008 (Todd's release); MBIE's table says 2008, its text 2009. A first output date from embedded meters at HUI0331 would settle it.",
   "Elenz data: the registry puts 9 MW of gas (one ICP) at HUI0331, as Powerco's 33 kV row; embedded_points.csv's HUI0331 row (hydro, \"likely Motukawa\", grade B) could cite Powerco's Table 12.82 for gas instead (on next-rebuild if fingerprinted).",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch G (29 Nov 2026): lead E003 (Mangahewa, 9 MW gas, Todd Corporation, HUI0331). Not in the EA register or metered_plants.csv under any code; embedded in Powerco's network, not dispatched, so in Elenz's other embedded generation at Huirangi.",

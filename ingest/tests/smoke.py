@@ -147,7 +147,7 @@ cr = plant_pages.credits({'b': {'reviewed': '2026-11-24'}, 'a': {}},
                           'a': {'name': 'Ōtāhuhu', 'images': [im('one'), im('two')], 'aerial': [{'imagery': 'J'}]}})
 check([p['title'] for p in cr['photos']] == ['one', 'two'] and cr['photos'][0]['name'] == 'Ōtāhuhu', 'plant credits: photos by plant name, in file order')
 check(cr['imagery'] == [{'collection': 'I', 'pages': 1}, {'collection': 'J', 'pages': 1}], 'plant credits: a collection counts once a page')
-check(cr['summary'] == {'pages': 2, 'reviewed': 1, 'with_photo': 1, 'photos': 2}, 'plant credits: the summary counts')
+check(cr['summary'] == {'pages': 2, 'reviewed': 1, 'facts_only': 0, 'with_photo': 1, 'photos': 2}, 'plant credits: the summary counts')
 json.dumps(pf, allow_nan=False)
 for k in ('p10', 'p90', 'pmin', 'pmax', 'n500', 'n1000', 'rv_hydro', 'rv_geo', 'batt_d', 'batt_c', 'rv_battc'):
     check(k in dd['NI'] and len(dd['NI'][k]) == len(dd['t']), f'daily: {k}')

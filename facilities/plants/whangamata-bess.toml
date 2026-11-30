@@ -2,6 +2,8 @@
 
 slug = "whangamata-bess"
 name = "Whangamatā BESS"
+fuel = "batt"
+page = false
 register = ["B007"]
 osm = ["way/1441816402"]
 reviewed = ""

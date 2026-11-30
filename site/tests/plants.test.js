@@ -1,7 +1,7 @@
 // Tests for the plant pages' history, live panel, map and index (src/lib/plants/): run with `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { plantMonths, years, lastMonths, latestYear, bestYear, capAt, hoursIn, capChanges, fmtGwh, fmtMw } from '#lib/plants/history.js';
+import { plantMonths, years, lastMonths, latestYear, bestYear, capAt, hoursIn, capChanges, fmtGwh, fmtMw, fmtCap } from '#lib/plants/history.js';
 import { livePlant } from '#lib/plants/live.js';
 import { toView, islandBox } from '#lib/plants/map.js';
 import { readSettings, writeSettings, pick, filtered, fuelsOf, ownersOf, dotSize, statusText, toggleFuel, onlyFuel, DEFAULTS } from '#lib/plants/list.js';
@@ -88,6 +88,23 @@ const ROWS = [
   { slug: 'sun', name: 'Sunny', plant: 'Sunny', fuel: 'solar', island: 'NI', status: 'operating', mw: 20, owner: 'Other generators', commissioned: null, closed: null, reviewed: false, pt: null }
 ];
 
+test('the index: the Data filter splits the tracker\'s plants from the facts-only pages, and round-trips', () => {
+  const rows = [...ROWS.map((p) => ({ ...p, elenz: true })), { ...ROWS[3], slug: 'small', name: 'Small', plant: '', mw: 4.4, elenz: false }];
+  assert.deepEqual(pick(rows, DEFAULTS).map((p) => p.slug), ['big', 'oho', 'sun', 'small']);
+  assert.deepEqual(pick(rows, { ...DEFAULTS, data: 'facts' }).map((p) => p.slug), ['small']);
+  assert.deepEqual(pick(rows, { ...DEFAULTS, data: 'elenz' }).map((p) => p.slug), ['big', 'oho', 'sun']);
+  assert.equal(writeSettings({ ...DEFAULTS, data: 'facts' }), '?data=facts');
+  assert.equal(readSettings('?data=facts', rows).data, 'facts');
+  assert.equal(readSettings('?data=nonsense', rows).data, '');
+});
+
+test('a capacity under 1 MW keeps two significant figures', () => {
+  assert.equal(fmtCap(0.075), '0.075');
+  assert.equal(fmtCap(0.675), '0.68');
+  assert.equal(fmtCap(7.6), '7.6');
+  assert.equal(fmtCap(null), '');
+});
+
 test('the index: closed plants hidden until asked for, largest first', () => {
   assert.deepEqual(pick(ROWS, DEFAULTS).map((p) => p.slug), ['big', 'oho', 'sun']);
   assert.deepEqual(pick(ROWS, { ...DEFAULTS, closed: 'all' }).map((p) => p.slug), ['big', 'gas', 'oho', 'sun']);
@@ -133,11 +150,19 @@ test('the index keeps its settings in the address, and ignores what it does not 
 });
 
 test('the index file: every plant, each point in New Zealand', () => {
-  assert.equal(INDEX.plants.length, 110);
+  // the tracker's plants, and the stations with no Elenz data that have a page (design decision, 30 Nov 2026)
+  assert.equal(INDEX.plants.filter((p) => p.elenz).length, 110);
+  assert.ok(INDEX.plants.filter((p) => p.elenz === false).length >= 70);
   for (const p of INDEX.plants) {
-    assert.ok(p.slug && p.name && p.fuel && p.island && p.status, p.slug);
-    assert.match(p.overview, /^An? \d[\d.]* MW .+\.$/, p.slug);
-    if (p.pt) assert.ok(p.pt.lat < -34 && p.pt.lat > -48 && p.pt.lon > 166 && p.pt.lon < 179, `${p.slug}: ${p.pt.lat}, ${p.pt.lon}`);
+    assert.ok(p.slug && p.name && p.fuel && p.island && p.status && typeof p.elenz === 'boolean', p.slug);
+    // a tracker plant's overview always has its MW; a station with no Elenz data has one once a rating is checked
+    assert.match(p.overview, p.elenz ? /^An? \d[\d.]* MW .+\.$/ : /^An? (\d[\d.]* MW )?.+\.$/, p.slug);
+    // in New Zealand: the main islands, or the Chatham Islands (across 180°: island CI)
+    if (p.pt) assert.ok(p.pt.lat < -34 && p.pt.lat > -48 && (p.island === 'CI' ? p.pt.lon < -176 && p.pt.lon > -177 : p.pt.lon > 166 && p.pt.lon < 179), `${p.slug}: ${p.pt.lat}, ${p.pt.lon}`);
+  }
+  // network backup plant (page = false in its plant file) never gets a page
+  for (const s of ['gisborne-diesel-generators', 'kenepuru-heads-diesel-generators', 'taipa-diesel-generators', 'whangamata-bess']) {
+    assert.ok(!INDEX.plants.some((p) => p.slug === s), s);
   }
 });
 
@@ -157,13 +182,15 @@ test('plant names link to their pages by slug, and only where a page exists', ()
   assert.equal(plantHref('Other embedded generation · North Island'), null);
   assert.equal(plantHref('Not a plant'), null);
   // every plant the index lists has a page link, and every page is in the sitemap's list (slugs.json: plant_pages.py)
-  for (const p of INDEX.plants) assert.equal(plantHref(p.plant), `/plants/${p.slug}`, p.plant);
+  for (const p of INDEX.plants.filter((q) => q.elenz)) assert.equal(plantHref(p.plant), `/plants/${p.slug}`, p.plant);
+  // a station with no Elenz data isn't in the tracker, so nothing there links to it; its page is still in slugs.json
+  assert.equal(plantHref(''), null);
 });
 
 test('every plant page\'s description fits search results (110 to 160 characters)', async () => {
   const { description } = await import('#lib/plants/registry.js');
   for (const p of INDEX.plants) {
-    const d = description({ name: p.name, status: p.status, fuel: p.fuel, island: p.island });
+    const d = description({ name: p.name, status: p.status, fuel: p.fuel, island: p.island, elenz: p.elenz });
     assert.ok(d.length >= 110 && d.length <= 160, `${p.slug}: ${d.length} characters`);
   }
 });

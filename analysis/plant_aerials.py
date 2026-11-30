@@ -17,7 +17,7 @@ its own checked point apart from the plant's own (a station on the plant's point
 [[stations]] list) and listed in the CSV as view s1, s2. The plant page shows them after the plant's own view, with arrows
 and the station's name (design decision, 22 Nov 2026).
 
-Plants without a checked location get no views. Run it after a plant's location changes (only the plants whose point
+Plants without a checked location, and files marked `page = false` (never published), get no views. Run it after a plant's location changes (only the plants whose point
 moved, or that have no views yet, are fetched; --all refetches every plant), then run ingest/plant_pages.py:
 
   LINZ_BASEMAPS_KEY=... python3 analysis/plant_aerials.py [--all] [slug ...]
@@ -167,7 +167,7 @@ def main(args):
         with open(os.path.join(PLANTS, name), 'rb') as f:
             p = tomllib.load(f)
         s, loc = p['slug'], p.get('location')
-        if not published(loc):
+        if not published(loc) or p.get('page') is False:   # page = false: never published (network backup plant)
             continue
         lat, lon = loc['value']
         marks = [loc['value']] + [st['location'] for st in p.get('stations', []) if st.get('location')]

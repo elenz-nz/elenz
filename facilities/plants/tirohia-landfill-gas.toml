@@ -2,13 +2,13 @@
 
 slug = "tirohia-landfill-gas"
 name = "Tirohia Landfill Gas"
+fuel = "bio"
 register = ["B013"]
 reviewed = ""
 to_check = [
   "Commissioned: 2008 on Wikipedia and energynews (1 MW then). A dated source for first output.",
   "Owners: Wikipedia names Mercury (Mighty River Power) as operator; HG Leach & Co owned the landfill; WM bought it about 2017. Who owned the generators when, and since when WM.",
   "Capacity: Powerco's 2026 AMP and Wikipedia give 2.0 MW; how many engines?",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch H (29 Nov 2026): lead B013 (now WM's; 1 MW (2008) on energynews, 2.0 MW on Wikipedia), from energynews.co.nz's resource list (names only; its facts are checked elsewhere). Not in the EA register or metered_plants.csv under any name, unit code or grid exit point; embedded in Powerco's network, not dispatched.",

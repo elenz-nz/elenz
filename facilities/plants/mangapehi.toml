@@ -2,13 +2,13 @@
 
 slug = "mangapehi"
 name = "Mangapēhi"
+fuel = "hydro"
 register = ["L001"]
 reviewed = ""
 to_check = [
   "Commissioned: Pioneer gives 1996; MBIE's 2020 list (and Wikipedia's lists) 2008. Which is the station's first output, and was it rebuilt?",
   "Capacity: The Lines Company's machines add to 3.0 MW (two of 1.5); MBIE's list and Wikipedia 1.6. Pioneer gives none.",
   "Wikidata item, if any.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Point given by the Elenz team and confirmed on the LINZ aerial, 26 Nov 2026 (Waikato 0.3m Rural Aerial Photos (2023-2024)): the powerhouse beside the Mangapēhi River.",

@@ -2,6 +2,7 @@
 
 slug = "hau-nui"
 name = "Hau Nui"
+fuel = "wind"
 register = ["W013"]
 wikidata = "Q5682287"
 osm = ["relation/3666844"]
@@ -10,7 +11,6 @@ to_check = [
   "Owner before 1999: NZ History and the Sunday Star-Times say Genesis built it in 1996, before Genesis Energy existed (it was formed in the 1999 reforms). Who built and owned stage 1 (an ECNZ or Wairarapa power board project?) needs a source.",
   "Any date Meridian sets to decommission or repower it (could ask with the photo permission emails).",
   "Elenz data: Powerco puts both stages at Greytown GXP, where they are in Elenz's other embedded generation. Is there a distinct embedded meter or reconciliation series for them?",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch E (28 Nov 2026): lead W013 (Hau Nui, 9 MW, Meridian Energy). Not in the EA register or metered_plants.csv under any code; other embedded at GYT0331.",

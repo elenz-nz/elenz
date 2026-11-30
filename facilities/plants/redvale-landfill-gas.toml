@@ -2,6 +2,7 @@
 
 slug = "redvale-landfill-gas"
 name = "Redvale Landfill Gas"
+fuel = "bio"
 register = ["E027"]
 osm = ["way/1339362692"]
 reviewed = ""
@@ -9,7 +10,6 @@ to_check = [
   "Capacity: 14 generators of about 1 MW each (WM, 2022; an older WM page says 14 one-megawatt generators); Te Ara gave 9 MW in 2009. A current rating from WM or Vector.",
   "Grid exit point: embedded_points.csv infers Silverdale (SVL0331, grade B), but the EA's registry (GUEHMT, Oct 2026) has no bio-mass at SVL0331 or any other Vector GXP big enough (ALB0331 2.78 MW on 3 ICPs). How is Redvale registered? Vector's 2026 AMP (the team's copy) may name its planning area.",
   "Commissioned: the landfill opened in 1993 (Te Ara); WM's oldest Redvale generator retired in 2022 after 15 years. A dated source for first generation.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, OpenStreetMap leads (29 Nov 2026): lead E027 (Redvale Landfill Energy Park, bioenergy, OSM way/1339362692; in embedded_points.csv at SVL0331, grade B). Not in the EA register or metered_plants.csv under any code; embedded in a local network, not dispatched.",

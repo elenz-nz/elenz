@@ -2,6 +2,7 @@
 
 slug = "swannanoa-solar-farm"
 name = "Swannanoa Solar Farm"
+fuel = "solar"
 register = ["S030"]
 osm = ["way/1531378865"]
 reviewed = ""
@@ -10,7 +11,6 @@ to_check = [
   "Rating basis: \"around 5 MW\" (ODT); MWp or MWac.",
   "Grid exit point: Southbrook is inferred (MainPower's AMP: Southbrook's 66 kV switching station supplies the Swannanoa area). A document placing it.",
   "Elenz data: is it in the embedded solar estimate at SBK0661?",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch F (28 Nov 2026): lead S030 (the OpenStreetMap lead \"Waimakariri 1 solar farm\", Swannanoa). Not in the EA register or metered_plants.csv under any code; a solar farm on a local network, not dispatched, so in the embedded solar estimate.",

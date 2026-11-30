@@ -2,13 +2,13 @@
 
 slug = "opuha"
 name = "Opuha"
+fuel = "hydro"
 register = ["E014"]
 reviewed = ""
 to_check = [
   "Commissioned: the dam opened on 7 November 1998; find when the power station first generated (Wikipedia's list gives 1999).",
   "Wikidata item for the dam or station.",
   "For the history round: owners over time (the Opuha Dam Partnership, half Alpine Energy's through Timaru Electricity in 1999, until the farmer irrigators bought the scheme outright about ten years after it began; Commerce Commission exemption of 8 Feb 1999 for a 5 to 7.5 MW upgrade).",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch C (25 Nov 2026): lead E014 (Opuha, 7 MW, Alpine). Not in the EA register or metered_plants.csv under any code; other embedded at ABY0111 (embedded_points.csv).",

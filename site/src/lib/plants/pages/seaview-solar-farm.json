@@ -1,0 +1,209 @@
+{
+ "slug": "seaview-solar-farm",
+ "name": "Seaview Solar Farm",
+ "plant": "",
+ "fuel": "solar",
+ "island": "SI",
+ "status": "operating",
+ "mw": 3.96,
+ "steps": [],
+ "owner": null,
+ "scheme": null,
+ "metered": null,
+ "checking": true,
+ "checked": "2026-11-29",
+ "about": null,
+ "facts": [
+  {
+   "k": "capacity",
+   "label": "Capacity",
+   "value": "3.96 MW",
+   "refs": [
+    6
+   ],
+   "note": "Marlborough Lines' 2026 AMP: 3.96 MWac"
+  },
+  {
+   "k": "commissioned",
+   "label": "Commissioned",
+   "value": "2024",
+   "refs": [
+    1,
+    2
+   ],
+   "note": "first energy October 2024"
+  },
+  {
+   "k": "units",
+   "label": "Units",
+   "value": "6,168 panels",
+   "refs": [
+    1,
+    3
+   ]
+  },
+  {
+   "k": "region",
+   "label": "Region",
+   "value": "Marlborough",
+   "refs": [
+    4
+   ]
+  },
+  {
+   "k": "territorial_authority",
+   "label": "District",
+   "value": "Marlborough",
+   "refs": [
+    5
+   ]
+  },
+  {
+   "k": "owner",
+   "label": "Owner",
+   "value": "Energy Marlborough",
+   "refs": [
+    1,
+    2
+   ],
+   "note": "a wholly owned subsidiary of Marlborough Lines"
+  },
+  {
+   "k": "ratings",
+   "label": "Other ratings",
+   "refs": [
+    1
+   ],
+   "value": "4.07 MW (Marlborough Lines' release: 4.07 MW (basis not stated; likely MWp))"
+  },
+  {
+   "k": "grid_connection",
+   "label": "Connection point",
+   "value": "Blenheim (BLN0331)",
+   "refs": [
+    7,
+    6,
+    8
+   ]
+  }
+ ],
+ "location": {
+  "lat": -41.64903730742573,
+  "lon": 174.12920613082102,
+  "basis": "whole site",
+  "refs": [
+   9
+  ]
+ },
+ "images": [],
+ "aerial": [
+  {
+   "k": "site",
+   "file": "aerial/seaview-solar-farm-close.webp",
+   "across": 890,
+   "imagery": "Marlborough 0.25m Rural Aerial Photos (2021-2022)"
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "title": "Media statement: Energy Marlborough launches new solar farm in Seddon (21 November 2024)",
+   "publisher": "Marlborough Lines",
+   "url": "https://marlboroughlines.co.nz/news/media-statement-energy-marlborough-launches-new-solar-farm-in-seddon",
+   "opened": "2026-11-29"
+  },
+  {
+   "n": 2,
+   "title": "Energy Marlborough Limited",
+   "publisher": "Marlborough Lines",
+   "url": "https://www.marlboroughlines.co.nz/energy-marlborough-ltd",
+   "opened": "2026-11-28"
+  },
+  {
+   "n": 3,
+   "title": "New solar farm to generate enough power for 800 homes (22 November 2024)",
+   "publisher": "RNZ (Local Democracy Reporting)",
+   "url": "https://www.rnz.co.nz/news/ldr/534548/new-solar-farm-to-generate-enough-power-for-800-homes",
+   "opened": "2026-11-29"
+  },
+  {
+   "n": 4,
+   "title": "Regional Council 2025 (boundaries)",
+   "publisher": "Stats NZ",
+   "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Regional_Council_2025/FeatureServer",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 5,
+   "title": "Territorial Authority 2026 (boundaries)",
+   "publisher": "Stats NZ",
+   "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Territorial_Authority_2026/FeatureServer",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 6,
+   "title": "Asset Management Plan 1 April 2026 to 31 March 2036 (p. 22; section 10.5)",
+   "publisher": "Marlborough Lines",
+   "url": "https://www.marlboroughlines.co.nz/corporate-information",
+   "opened": "2026-11-28"
+  },
+  {
+   "n": 7,
+   "title": "Network supply points table",
+   "publisher": "Electricity Authority",
+   "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/MappingsAndGeospatial/NetworkSupplyPointsTable",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 8,
+   "title": "Asset Management Plan 1 April 2023 – 31 March 2033",
+   "publisher": "Marlborough Lines",
+   "url": "https://marlboroughlines.squarespace.com/s/MLL-AMP-Schedules-2023-2033.pdf",
+   "opened": "2026-11-26"
+  },
+  {
+   "n": 9,
+   "title": "LINZ aerial imagery (LINZ Basemaps)",
+   "publisher": "Toitū Te Whenua LINZ",
+   "url": "https://basemaps.linz.govt.nz/",
+   "opened": "2026-11-18"
+  }
+ ],
+ "elenz": false,
+ "output": {
+  "text": "Seaview Solar Farm is on a local network, and the market’s dispatch data doesn’t show it. Solar on local networks, small solar farms like this one included, is part of Elenz’s embedded solar estimate, so its output isn’t shown on its own.",
+  "href": "/methods/embedded-solar",
+  "link": "How embedded solar is estimated"
+ },
+ "related": {
+  "owner": [],
+  "owner_all": true,
+  "scheme": [],
+  "fuel": [
+   {
+    "slug": "kowhai-park-solar-farm",
+    "name": "Kōwhai Park Solar Farm"
+   },
+   {
+    "slug": "lauriston-solar-farm",
+    "name": "Lauriston Solar Farm"
+   },
+   {
+    "slug": "clandeboye-solar-farm",
+    "name": "Clandeboye Solar Farm"
+   },
+   {
+    "slug": "ranui-solar-farm",
+    "name": "Rānui Solar Farm"
+   },
+   {
+    "slug": "ward-solar-farm",
+    "name": "Ward Solar Farm"
+   },
+   {
+    "slug": "thongcaster-road-solar-farm",
+    "name": "Thongcaster Road Solar Farm"
+   }
+  ]
+ }
+}

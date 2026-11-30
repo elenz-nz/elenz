@@ -7,22 +7,27 @@ import { withOemb } from '#lib/tracker/oemb.js';
 
 export const OTHER = 'Other generators';
 // the fuels in the index's filter order (the mock-up's), then any other
-const FUEL_ORDER = ['hydro', 'geo', 'wind', 'solar', 'gas', 'batt', 'coal', 'waste', 'bio', 'diesel'];
+const FUEL_ORDER = ['hydro', 'geo', 'wind', 'solar', 'gas', 'batt', 'coal', 'waste', 'bio', 'diesel', 'cogen'];
 export const SORTS = { mw: 'Installed', now: 'Now', name: 'Plant', fuel: 'Fuel', island: 'Island', owner: 'Owner', commissioned: 'Commissioned' };
 const TEXT_SORT = new Set(['name', 'fuel', 'island', 'owner']);   // A to Z first; numbers start largest first
 
 /** @typedef {{ lat: number, lon: number, basis: string, checked: boolean }} Point */
 /** @typedef {{ kind: string, file: string, credit: string }} Thumb */
 /** @typedef {{ slug: string, name: string, plant: string, fuel: string, island: string, status: string, mw: number | null,
- *   owner: string, commissioned: string | null, closed: string | null, reviewed: boolean, pt: Point | null,
+ *   owner: string, commissioned: string | null, closed: string | null, reviewed: boolean, elenz?: boolean, pt: Point | null,
  *   thumb?: Thumb | null, overview?: string }} Plant */
 /** fuels: the fuels shown, null for all of them ([] shows none). closed: '' operating only, 'all' with the closed ones,
- *  'only' the closed ones alone. size: what a map dot's size shows, installed MW or output now.
- *  @typedef {{ fuels: string[] | null, island: string, owner: string, closed: string, text: string, by: string, asc: boolean,
+ *  'only' the closed ones alone. data: '' every plant, 'elenz' the plants in Elenz's data, 'facts' the stations with no
+ *  Elenz data (their pages are facts only: design decision, 30 Nov 2026). size: what a map dot's size shows, installed
+ *  MW or output now.
+ *  @typedef {{ fuels: string[] | null, island: string, owner: string, closed: string, data: string, text: string, by: string, asc: boolean,
  *   sel: string, size: string }} Settings */
 
-export const DEFAULTS = /** @type {Settings} */ ({ fuels: null, island: '', owner: '', closed: '', text: '', by: 'mw', asc: false, sel: '', size: 'mw' })
-export const CLOSED = { '': 'Operating', all: 'Operating and closed', only: 'Closed only' };;
+export const DEFAULTS = /** @type {Settings} */ ({ fuels: null, island: '', owner: '', closed: '', data: '', text: '', by: 'mw', asc: false, sel: '', size: 'mw' });
+export const CLOSED = { '': 'Operating', all: 'Operating and closed', only: 'Closed only' };
+export const DATA = { '': 'All plants', elenz: 'In Elenz’s data', facts: 'Facts only' };
+/** True for a station with no Elenz data (a page of facts, with no live panel or history). */
+export const factsOnly = (/** @type {Plant} */ p) => p.elenz === false;
 
 /** The fuels present, in filter order: [{k, name, tok}]. */
 export function fuelsOf(/** @type {Plant[]} */ plants) {
@@ -53,6 +58,7 @@ export function readSettings(/** @type {string} */ search, /** @type {Plant[]} *
     island: ['NI', 'SI'].includes(get('island').toUpperCase()) ? get('island').toUpperCase() : '',
     owner: owners.has(get('owner')) ? get('owner') : '',
     closed: q.get('closed') === '1' || q.get('closed') === 'all' ? 'all' : q.get('closed') === 'only' ? 'only' : '',
+    data: ['elenz', 'facts'].includes(get('data')) ? get('data') : '',
     text: get('q').slice(0, 40),
     by: ok ? by : 'mw',
     asc: ok ? (dir === 'asc' ? true : dir === 'desc' ? false : TEXT_SORT.has(by)) : false,
@@ -68,6 +74,7 @@ export function writeSettings(/** @type {Settings} */ s) {
   if (s.island) q.set('island', s.island);
   if (s.owner) q.set('owner', s.owner);
   if (s.closed) q.set('closed', s.closed === 'all' ? '1' : 'only');
+  if (s.data) q.set('data', s.data);
   if (s.text.trim()) q.set('q', s.text.trim());
   if (s.by !== 'mw' || s.asc) q.set('sort', s.asc === TEXT_SORT.has(s.by) ? s.by : `${s.by}-${s.asc ? 'asc' : 'desc'}`);
   if (s.sel) q.set('plant', s.sel);
@@ -82,7 +89,8 @@ const norm = (/** @type {any} */ x) => String(x).normalize('NFD').replace(/[̀-�
 export function filtered(/** @type {Plant[]} */ plants, /** @type {Settings} */ s) {
   const text = norm(s.text.trim());
   return plants.filter((p) => (s.closed === 'all' || (p.status === 'closed') === (s.closed === 'only')) && (!s.island || p.island === s.island)
-    && (!s.owner || slug(p.owner) === s.owner) && (!text || norm(p.name).includes(text)));
+    && (!s.owner || slug(p.owner) === s.owner) && (!s.data || factsOnly(p) === (s.data === 'facts'))
+    && (!text || norm(p.name).includes(text)));
 }
 
 /** The table's rows: the filters, then the sort (largest installed MW breaks ties, then the name). */

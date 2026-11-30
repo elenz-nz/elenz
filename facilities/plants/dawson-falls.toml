@@ -2,12 +2,13 @@
 
 slug = "dawson-falls"
 name = "Dawson Falls"
+fuel = "hydro"
+supply = "off-grid"
 register = ["H040"]
 reviewed = ""
 to_check = [
   "Commissioned: 1934 (Engineering New Zealand; opened 30 June 1934, Stratford District Council's heritage inventory, a lead); re-sited after floods and running at the new site from 1935 (DOC: installed 1935). Which year should the page show, with the other in the note?",
   "Units: the Pelton wheel's maker and rating, and the generator's (74.8 kW potential, about 30 kW in use: Engineering New Zealand's 2022 report, per the lead), from the report's pages.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published. Under 1 MW and not exporting to a network: a page as an exception, for its generator, the oldest in continuous operation in New Zealand (the team, 30 Nov 2026).",
 ]
 notes = [
   "Station leads round, Under 1 MW exceptions (30 Nov 2026): lead H040 (Dawson Falls, 0.075 MW). Kept as an exception: DOC says its generator is the oldest in continuous operation in New Zealand and among the oldest in the world (the Elenz team, 30 Nov 2026).",

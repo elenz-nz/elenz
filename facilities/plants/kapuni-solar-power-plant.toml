@@ -2,6 +2,7 @@
 
 slug = "kapuni-solar-power-plant"
 name = "Kapuni Solar Power Plant"
+fuel = "solar"
 register = ["S023"]
 osm = ["way/959994014"]
 reviewed = ""
@@ -9,7 +10,6 @@ to_check = [
   "Rating basis: 2.1 MW (Powerco, Todd); MWp or MWac?",
   "Elenz data: is it in the embedded solar estimate at HWA0331? The registry's HWA0331 solar (4.5 MW on 277 ICPs) has no single large ICP; its \"Other\" 2.5 MW on one ICP may be it.",
   "Owner: Todd Energy operates it now (Todd); built under the Sunergise brand; Powerco's AMP names Todd Generation.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, OpenStreetMap leads (29 Nov 2026): lead S023 (Kapuni Solar Power Plant, 2.1 MW, Sunergise). Not in the EA register or metered_plants.csv under any code; embedded in a local network, not dispatched.",

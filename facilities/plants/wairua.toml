@@ -2,6 +2,7 @@
 
 slug = "wairua"
 name = "Wairua"
+fuel = "hydro"
 register = ["E010"]
 reviewed = ""
 to_check = [
@@ -9,7 +10,6 @@ to_check = [
   "Units: four generators after the 2007 upgrade (Engineering New Zealand); how many after this upgrade?",
   "When Northpower bought the station (Wikipedia: 1993), from a citable source, for the history round.",
   "Wikidata item, if any.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch D (28 Nov 2026): lead E010 (Wairua, 5 MW, Northpower; grid exit point to confirm). Not in the EA register or metered_plants.csv under any code.",

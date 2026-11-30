@@ -1,7 +1,8 @@
 {
  "summary": {
-  "pages": 110,
+  "pages": 182,
   "reviewed": 88,
+  "facts_only": 72,
   "with_photo": 43,
   "photos": 59
  },
@@ -541,11 +542,11 @@
  "imagery": [
   {
    "collection": "Ashburton 0.075m Urban Aerial Photos (2025)",
-   "pages": 1
+   "pages": 3
   },
   {
    "collection": "Auckland 0.075m Urban Aerial Photos (2024-2025)",
-   "pages": 6
+   "pages": 13
   },
   {
    "collection": "Bay of Plenty 0.1m Urban Aerial Photos (2023)",
@@ -553,7 +554,7 @@
   },
   {
    "collection": "Bay of Plenty 0.1m Urban Aerial Photos (2025)",
-   "pages": 7
+   "pages": 9
   },
   {
    "collection": "Bay of Plenty East 0.2m Rural Aerial Photos (2024-2025)",
@@ -564,8 +565,16 @@
    "pages": 5
   },
   {
+   "collection": "Canterbury 0.25m Rural Aerial Photos (2025)",
+   "pages": 1
+  },
+  {
    "collection": "Canterbury 0.2m Rural Aerial Photos (2024)",
    "pages": 2
+  },
+  {
+   "collection": "Canterbury 0.3m Rural Aerial Photos (2022)",
+   "pages": 1
   },
   {
    "collection": "Canterbury - Mackenzie 0.3m Rural Aerial Photos (2021)",
@@ -576,7 +585,19 @@
    "pages": 2
   },
   {
+   "collection": "Chatham Islands 0.5m Satellite Imagery (2014-2019)",
+   "pages": 1
+  },
+  {
    "collection": "Christchurch 0.075m Urban Aerial Photos (2025)",
+   "pages": 3
+  },
+  {
+   "collection": "Gisborne 0.05m Urban Aerial Photos (2025)",
+   "pages": 1
+  },
+  {
+   "collection": "Gisborne 0.1m Rural Aerial Photos (2024-2025)",
    "pages": 1
   },
   {
@@ -585,11 +606,15 @@
   },
   {
    "collection": "Hawke's Bay 0.1m Urban Aerial Photos (2024-2025)",
-   "pages": 1
+   "pages": 2
   },
   {
    "collection": "Hawke's Bay 0.2m Rural Aerial Photos (2025-2026)",
-   "pages": 2
+   "pages": 4
+  },
+  {
+   "collection": "Invercargill 0.1m Urban Aerial Photos (2022)",
+   "pages": 1
   },
   {
    "collection": "Mackenzie 0.075m Urban Aerial Photos (2025-2026)",
@@ -601,10 +626,22 @@
   },
   {
    "collection": "Manawatū-Whanganui 0.3m Rural Aerial Photos (2021-2022)",
+   "pages": 5
+  },
+  {
+   "collection": "Marlborough 0.075m Urban Aerial Photos (2023)",
+   "pages": 3
+  },
+  {
+   "collection": "Marlborough 0.25m Rural Aerial Photos (2021-2022)",
    "pages": 3
   },
   {
    "collection": "Marlborough 0.25m Rural Aerial Photos (2023-2024)",
+   "pages": 1
+  },
+  {
+   "collection": "Matamata-Piako 0.075m Urban Aerial Photos (2025)",
    "pages": 1
   },
   {
@@ -613,11 +650,11 @@
   },
   {
    "collection": "Northland 0.3m Rural Aerial Photos (2023-2025)",
-   "pages": 8
+   "pages": 11
   },
   {
    "collection": "Otago 0.1m Urban Aerial Photos (2018)",
-   "pages": 1
+   "pages": 2
   },
   {
    "collection": "Otago 0.1m Urban Aerial Photos (2023-2024)",
@@ -625,7 +662,11 @@
   },
   {
    "collection": "Otago 0.2m Rural Aerial Photos (2025)",
-   "pages": 6
+   "pages": 11
+  },
+  {
+   "collection": "Otago 0.3m Rural Aerial Photos (2017-2019)",
+   "pages": 1
   },
   {
    "collection": "Palmerston North 0.1m Urban Aerial Photos (2024)",
@@ -638,6 +679,10 @@
   {
    "collection": "South Waikato 0.1m Urban Aerial Photos (2025)",
    "pages": 1
+  },
+  {
+   "collection": "Southland 0.1m Urban Aerial Photos (2023)",
+   "pages": 3
   },
   {
    "collection": "Southland 0.25m Rural Aerial Photos (2023-2024)",
@@ -653,23 +698,27 @@
   },
   {
    "collection": "Taranaki 0.1m Urban Aerial Photos (2022)",
-   "pages": 2
+   "pages": 4
   },
   {
    "collection": "Taranaki 0.1m Urban Aerial Photos (2022-2023)",
-   "pages": 2
+   "pages": 3
   },
   {
    "collection": "Taranaki 0.25m Rural Aerial Photos (2021-2022)",
-   "pages": 3
+   "pages": 7
   },
   {
    "collection": "Tasman 0.25m Rural Aerial Photos (2024-2025)",
    "pages": 1
   },
   {
+   "collection": "Tasman 0.3m Rural Aerial Photos (2020)",
+   "pages": 1
+  },
+  {
    "collection": "Taupō 0.1m Urban Aerial Photos (2025)",
-   "pages": 7
+   "pages": 8
   },
   {
    "collection": "Waikato 0.075m Urban Aerial Photos (2025-2026)",
@@ -677,14 +726,22 @@
   },
   {
    "collection": "Waikato 0.3m Rural Aerial Photos (2021-2024)",
-   "pages": 9
+   "pages": 10
   },
   {
    "collection": "Waikato 0.3m Rural Aerial Photos (2023-2024)",
-   "pages": 3
+   "pages": 9
   },
   {
    "collection": "Waikato District 0.1m Urban Aerial Photos (2021)",
+   "pages": 1
+  },
+  {
+   "collection": "Waimakariri 0.04m Urban Aerial Photos (2025)",
+   "pages": 1
+  },
+  {
+   "collection": "Waimakariri 0.25m Rural Aerial Photos (2025)",
    "pages": 1
   },
   {
@@ -692,12 +749,16 @@
    "pages": 3
   },
   {
-   "collection": "Wellington 0.2m Rural Aerial Photos (2025-2026)",
+   "collection": "Wellington 0.075m Urban Aerial Photos (2025)",
    "pages": 2
   },
   {
+   "collection": "Wellington 0.2m Rural Aerial Photos (2025-2026)",
+   "pages": 4
+  },
+  {
    "collection": "West Coast 0.2m Rural Aerial Photos (2024-2026)",
-   "pages": 1
+   "pages": 8
   }
  ]
 }

@@ -2,6 +2,7 @@
 
 slug = "falls-dam-hydro"
 name = "Falls Dam Hydro"
+fuel = "hydro"
 register = ["H068"]
 reviewed = ""
 to_check = [
@@ -9,7 +10,6 @@ to_check = [
   "Commissioned: 2003 on Wikipedia and energynews. Pioneer's date.",
   "Owner: Pioneer Energy owns the connection equipment (OtagoNet); the scheme itself Pioneer's or the Southern Generation partnership's?",
   "Grid exit point: Naseby is inferred (OtagoNet's Oturehua is teed off the Ranfurly–Falls Dam 33 kV line; the EA's registry has 13.7 MW of hydro on 2 ICPs at NSY0331, which fits Paerau and Falls Dam). embedded_points.csv already says \"likely Patearoa and Falls\" at NSY0331.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch H (29 Nov 2026): lead H068 (Pioneer's Falls Dam station on the Manuherikia, 1.2 MW, 2003), from energynews.co.nz's resource list (names only; its facts are checked elsewhere). Not in the EA register or metered_plants.csv under any name, unit code or grid exit point; embedded in OtagoNet's network, not dispatched.",

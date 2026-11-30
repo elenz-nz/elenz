@@ -2,6 +2,8 @@
 
 slug = "turnbull-river"
 name = "Turnbull River"
+fuel = "hydro"
+supply = "off-grid"
 register = ["H064"]
 osm = ["way/986070615"]
 reviewed = ""
@@ -10,7 +12,6 @@ to_check = [
   "Units and rating basis: 800 kW (Wikipedia, citing the West Coast Lifelines assessment, Supplement 8: Energy, Aug 2017); OpenStreetMap's tag says 0.9 MW. How many machines, and is 800 kW the generator rating? The lifelines PDF (westcoastemergency.govt.nz) didn't open from this workspace.",
   "For the history round: who built it in 1972 and who owned it before NZ Energy. The 1999 Gazette (issue 180) mentions a Haast Electricity Limited beside Westpower's distribution assets: Westpower's subsidiary then?",
   "Turnbull No 2 (700 kW, proposed; MfE fast-track application, West Coast Renewable Energy Project): a [[stations]] entry here once construction starts (design decision, 27 Nov 2026).",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published. Under 1 MW: a page as an exception, as Haast's only supply (the team, 30 Nov 2026).",
 ]
 notes = [
   "Station leads round, Under 1 MW exceptions (30 Nov 2026): lead H064 (Turnbull River, 0.9 MW, from an OpenStreetMap tag, unverified until now). Kept as an exception because it is the only supply for Haast and South Westland south of Paringa (the Elenz team, 30 Nov 2026).",

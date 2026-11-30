@@ -2,6 +2,7 @@
 
 slug = "pan-pac-whirinaki"
 name = "Pan Pac Whirinaki"
+fuel = "bio"
 register = ["B008"]
 reviewed = ""
 to_check = [
@@ -10,7 +11,6 @@ to_check = [
   "Grid exit point: Unison's plan (Table 6-7) lists no Pan Pac generator in Hawke's Bay, and the EA's registry has nothing at Whirinaki: is it connected to the grid directly, behind the mill's own supply?",
   "Still generating? The mill stopped after Cyclone Gabrielle (February 2023) and restarted through 2024: does the turbine run now?",
   "Separate from Contact's Whirinaki peaker (a tracker plant), a few hundred metres away.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch H (29 Nov 2026): lead B008 (Pan Pac Forest Products, 12.8 MW wood cogeneration, Whirinaki, 2005), from energynews.co.nz's resource list (names only; its facts are checked elsewhere). Not in the EA register or metered_plants.csv under any name, unit code or grid exit point; embedded in no lines company found's network, not dispatched.",

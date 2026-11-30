@@ -2,13 +2,13 @@
 
 slug = "te-matakupenga-solar-farm"
 name = "Te Matakupenga Solar Farm"
+fuel = "solar"
 register = ["E004"]
 osm = ["way/1456389389"]
 reviewed = ""
 to_check = [
   "First output and commissioning date (due November 2025; NPDC's supply started 1 November 2025).",
   "Elenz data: half the output feeds the airport's private network; is the rest in the embedded solar estimate at HUI0331?",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch F (28 Nov 2026): lead E004 (New Plymouth Airport, 8 MW, New Energy Ltd). Not in the EA register or metered_plants.csv under any code; a solar farm on a local network, not dispatched, so in the embedded solar estimate.",

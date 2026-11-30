@@ -2,13 +2,13 @@
 
 slug = "inchbonnie"
 name = "Inchbonnie"
+fuel = "hydro"
 register = ["E022"]
 reviewed = ""
 to_check = [
   "Grid exit point: Westpower's AMP connects it at Inchbonnie (11 kV) and says Arnold substation's feeders reach Inchbonnie, so Dobson; an inference to confirm (the lead had Greymouth or Dobson).",
   "Commissioned: Westpower's AMP gives 2015 (year in service); MBIE's 2020 list gives no year. An owner date?",
   "Which two streams feed it (the owner's page says two streams in the Hohonu Range).",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch B (26 Nov 2026): lead E022 (Inchbonnie, 2 MW, Inchbonnie Hydro). Not in the EA register or metered_plants.csv under any code.",

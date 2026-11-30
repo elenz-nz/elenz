@@ -93,7 +93,8 @@
 	// ---------- the island locator ----------
 	const BOX = { NI: islandBox(NI_PATH), SI: islandBox(SI_PATH) };
 	const box = $derived(BOX[island === 'SI' ? 'SI' : 'NI']);
-	const pin = $derived(location ? toView(av?.lat ?? location.lat, av?.lon ?? location.lon) : null);
+	// no locator for the Chatham Islands (island CI): the island outlines don't include them
+	const pin = $derived(location && island !== 'CI' ? toView(av?.lat ?? location.lat, av?.lon ?? location.lon) : null);
 
 	// ---------- the map view ----------
 	let mapEl = $state<HTMLDivElement>();

@@ -2,6 +2,7 @@
 
 slug = "motukawa"
 name = "Motukawa"
+fuel = "hydro"
 register = ["H020"]
 wikidata = "Q62005399"
 reviewed = ""
@@ -9,7 +10,6 @@ to_check = [
   "Grid exit point: Powerco's AMP puts Motukawa Hydro at Stratford GXP (33 kV), but embedded_points.csv has Manawa's injection at HUI0331 (Huirangi) as \"likely Motukawa\" (grade B). Which is it, and does embedded_points.csv need its HUI0331 row changed (on next-rebuild if fingerprinted)?",
   "Capacity: Contact 5 MW, Powerco's AMP 4.8. Does Contact's 5 include the 200 kW in-race generator (2005, Wikipedia)?",
   "Units and their sizes.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch D (28 Nov 2026): lead H020 (Motukawa, 5 MW, Manawa Energy), other embedded at HUI0331 (embedded_points.csv, grade B). Not in the EA register or metered_plants.csv under any code.",

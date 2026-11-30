@@ -149,7 +149,7 @@ A provisional record leads (design decision, 12 Nov 2026; `headline(rec, prov)` 
 
 ## Plant pages
 
-`/plants/<slug>`, one page per plant file (wave 1: the 110 tracker plants), built from the design mock-up of 17 Nov 2026
+`/plants/<slug>`, one page per plant file (wave 1: the 110 tracker plants; since 30 Nov 2026 also the stations with no Elenz data, below), built from the design mock-up of 17 Nov 2026
 (`src/routes/plants/[slug]/`, `src/lib/plants/`). Public since 23 Nov 2026 (design decision, the Elenz team having looked
 over the pages): `PLANTS_PUBLIC` in `registry.js` is true. While it was false the pages were noindex, out of the sitemap,
 with no menu item and no links in; the prerender finds them through `entries` in `+page.server.ts`. The index's "Pages checked so far" bar shows only while the flag is false. A page's breadcrumb links to the index and to
@@ -175,6 +175,20 @@ plant's MWh by month since 1997, about 140 KB, 65 KB gzipped) and works out year
 12 in `history.js`, with capacity factors against the page's capacity steps over the NZ clock's hours (743 or 745 at the
 clock changes; the running month to the history's end). A month inside a plant's span with no figure is zero: a month
 file leaves out a plant with no output. A part year (hatched) has fewer than 12 whole months of the plant's data.
+
+Stations with no Elenz data (design decision, 30 Nov 2026): a plant file without `plant` gets a page once its location
+is checked, unless it says `page = false` (network backup plant). Its JSON has `elenz: false` and an `output` line
+({text, href, link}, `output_line()` in `plant_pages.py`): off the grid, closed before 1997, in the embedded solar
+estimate, or in other embedded generation at its grid exit point. The page leaves out the Now panel, the history and the
+capacity chart (it fetches neither tracker.json nor the history) and shows that line as "In Elenz's data" instead. Its
+header comes from the file (`fuel`, the region's island, status from a Closed fact) and its MW from its first published
+rating, shown as the Capacity fact; `fmtCap` in `history.js` keeps two significant figures under 1 MW. `cogen`
+(cogeneration of unknown fuel) is a fuel only these pages use (`EXTRA` in `registry.js`, muted colour). The index marks
+them "Facts only" with a Data filter (`data` in `list.js`, `?data=facts|elenz`), and has no Now figure for them. The
+Chatham Islands (island `CI`) sit east of 180°: the index map plots them at longitude + 360, off its default view, and
+the outline map leaves them out; the page gives the point as ° W and draws no island locator (`Media.svelte`). Related links: a facts-only page lists the largest other plants of its fuel on its
+island, tracker plants included; a tracker plant's links stay among the tracker plants. Nothing in the tracker links to
+these pages (`plantHref` goes by the tracker's names), but they are in `slugs.json`, so the sitemap lists them.
 
 The research page, `/plants/research` (`src/routes/plants/research/`, `src/lib/plants/research.js`, `xlsx.js`; design
 decision, 17 Nov 2026: it replaces the retired research workbook): private, for the Elenz team, and built from the same

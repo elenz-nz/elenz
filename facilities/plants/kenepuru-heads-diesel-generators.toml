@@ -2,6 +2,8 @@
 
 slug = "kenepuru-heads-diesel-generators"
 name = "Kenepuru Heads diesel generators"
+fuel = "diesel"
+page = false
 register = ["T025"]
 osm = ["way/807069135"]
 reviewed = ""

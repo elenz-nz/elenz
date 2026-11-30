@@ -1,0 +1,184 @@
+{
+ "slug": "opuha",
+ "name": "Opuha",
+ "plant": "",
+ "fuel": "hydro",
+ "island": "SI",
+ "status": "operating",
+ "mw": 7.0,
+ "steps": [],
+ "owner": null,
+ "scheme": null,
+ "metered": null,
+ "checking": true,
+ "checked": "2026-11-25",
+ "about": null,
+ "facts": [
+  {
+   "k": "capacity",
+   "label": "Capacity",
+   "value": "7 MW",
+   "refs": [
+    5
+   ],
+   "note": "Alpine Energy's AMP: a 7 MW scheme injecting at 33 kV"
+  },
+  {
+   "k": "units",
+   "label": "Units",
+   "value": "1",
+   "refs": [
+    1,
+    2
+   ],
+   "note": "a single hydro turbine"
+  },
+  {
+   "k": "river",
+   "label": "River or lake",
+   "value": "Opuha River (Lake Opuha)",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "k": "region",
+   "label": "Region",
+   "value": "Canterbury",
+   "refs": [
+    3
+   ]
+  },
+  {
+   "k": "territorial_authority",
+   "label": "District",
+   "value": "Mackenzie",
+   "refs": [
+    4
+   ]
+  },
+  {
+   "k": "owner",
+   "label": "Owner",
+   "value": "Opuha Water Limited",
+   "refs": [
+    1
+   ],
+   "note": "owned by the farmer irrigators, its 100% shareholders"
+  },
+  {
+   "k": "grid_connection",
+   "label": "Connection point",
+   "value": "Albury (ABY0111)",
+   "refs": [
+    6,
+    5
+   ]
+  }
+ ],
+ "location": {
+  "lat": -44.00074611968624,
+  "lon": 170.89223616862228,
+  "basis": "station",
+  "refs": [
+   7
+  ]
+ },
+ "images": [],
+ "aerial": [
+  {
+   "k": "site",
+   "file": "aerial/opuha-close.webp",
+   "across": 860,
+   "imagery": "Canterbury 0.3m Rural Aerial Photos (2022)"
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "title": "History of the dam project",
+   "publisher": "Opuha Water",
+   "url": "https://www.opuhawater.co.nz/about-us/history-of-the-dam-project",
+   "opened": "2026-11-25"
+  },
+  {
+   "n": 2,
+   "title": "Opuha Dam",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Opuha_Dam",
+   "opened": "2026-11-25"
+  },
+  {
+   "n": 3,
+   "title": "Regional Council 2025 (boundaries)",
+   "publisher": "Stats NZ",
+   "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Regional_Council_2025/FeatureServer",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 4,
+   "title": "Territorial Authority 2026 (boundaries)",
+   "publisher": "Stats NZ",
+   "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Territorial_Authority_2026/FeatureServer",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 5,
+   "title": "Asset Management Plan 2026–2036",
+   "publisher": "Alpine Energy",
+   "url": "https://www.alpineenergy.co.nz/__data/assets/pdf_file/0021/46605/AlpineEnergyAMP2026_Web_Final-3.pdf",
+   "opened": "2026-11-25"
+  },
+  {
+   "n": 6,
+   "title": "Network supply points table",
+   "publisher": "Electricity Authority",
+   "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/MappingsAndGeospatial/NetworkSupplyPointsTable",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 7,
+   "title": "LINZ aerial imagery (LINZ Basemaps)",
+   "publisher": "Toitū Te Whenua LINZ",
+   "url": "https://basemaps.linz.govt.nz/",
+   "opened": "2026-11-18"
+  }
+ ],
+ "elenz": false,
+ "output": {
+  "text": "Opuha is on a local network, and the market’s dispatch data doesn’t show it. What it sends into the network reaches the grid at Albury (ABY0111), where it is counted in Elenz’s other embedded generation, an estimate for all such plants there together, so its output isn’t shown on its own.",
+  "href": "/methods/other-embedded",
+  "link": "How other embedded generation is estimated"
+ },
+ "related": {
+  "owner": [],
+  "owner_all": true,
+  "scheme": [],
+  "fuel": [
+   {
+    "slug": "manapouri",
+    "name": "Manapōuri"
+   },
+   {
+    "slug": "benmore",
+    "name": "Benmore"
+   },
+   {
+    "slug": "clyde",
+    "name": "Clyde"
+   },
+   {
+    "slug": "roxburgh",
+    "name": "Roxburgh"
+   },
+   {
+    "slug": "ohau-a",
+    "name": "Ōhau A"
+   },
+   {
+    "slug": "aviemore",
+    "name": "Aviemore"
+   }
+  ]
+ }
+}

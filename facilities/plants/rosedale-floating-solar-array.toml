@@ -2,6 +2,7 @@
 
 slug = "rosedale-floating-solar-array"
 name = "Rosedale Floating Solar Array"
+fuel = "solar"
 register = ["S025"]
 osm = ["way/929005360"]
 reviewed = ""
@@ -9,7 +10,6 @@ to_check = [
   "Rating basis: one megawatt (Watercare); OSM tags 1,039 kW. MWp?",
   "Grid exit point: Vector's Albany (ALB0331) area by location; mostly used on site by the wastewater plant. Vector's 2026 AMP (the team's copy) may say.",
   "Elenz data: behind the treatment plant's meter, so likely little export; in the embedded solar estimate?",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, OpenStreetMap leads (29 Nov 2026): lead S025 (Rosedale Solar Array, 1.039 MW, Watercare). Not in the EA register or metered_plants.csv under any code; embedded in a local network, not dispatched.",

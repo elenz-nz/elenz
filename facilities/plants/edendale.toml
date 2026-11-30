@@ -2,6 +2,7 @@
 
 slug = "edendale"
 name = "Edendale"
+fuel = "cogen"
 register = ["T035"]
 reviewed = ""
 to_check = [
@@ -10,7 +11,6 @@ to_check = [
   "Commissioned: when the turbine first generated (the registry has the ICP from its first month, August 2013).",
   "Owner: Fonterra owns the factory; a source naming the turbine's owner.",
   "Page name: Edendale, or Fonterra Edendale cogeneration.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch H (30 Nov 2026): lead T035 (Edendale, 4 MW, Fonterra), from energynews.co.nz's resource list (names only; it calls the plant gas-fired, which can't be right in Southland). Not in the EA register or metered_plants.csv under any name, unit code or grid exit point; embedded in The Power Company's (TPCL) network, not dispatched.",

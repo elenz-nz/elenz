@@ -1,0 +1,183 @@
+{
+ "slug": "wairau-valley-solar-farm",
+ "name": "Wairau Valley Solar Farm",
+ "plant": "",
+ "fuel": "solar",
+ "island": "SI",
+ "status": "operating",
+ "mw": 1.85,
+ "steps": [],
+ "owner": null,
+ "scheme": null,
+ "metered": null,
+ "checking": true,
+ "checked": "2026-11-29",
+ "about": null,
+ "facts": [
+  {
+   "k": "capacity",
+   "label": "Capacity",
+   "value": "1.85 MW",
+   "refs": [
+    3,
+    5
+   ],
+   "note": "Marlborough Lines' 2026 AMP: 1.85 MWac"
+  },
+  {
+   "k": "region",
+   "label": "Region",
+   "value": "Marlborough",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "k": "territorial_authority",
+   "label": "District",
+   "value": "Marlborough",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "k": "owner",
+   "label": "Owner",
+   "value": "Kea Energy",
+   "refs": [
+    3,
+    4
+   ]
+  },
+  {
+   "k": "ratings",
+   "label": "Other ratings",
+   "refs": [
+    4
+   ],
+   "value": "2.2 MW (Kea Energy: 2.2 MW AC)"
+  },
+  {
+   "k": "grid_connection",
+   "label": "Connection point",
+   "value": "Blenheim (BLN0331)",
+   "refs": [
+    6,
+    3,
+    7
+   ]
+  }
+ ],
+ "location": {
+  "lat": -41.60878333204644,
+  "lon": 173.4303833600524,
+  "basis": "whole site",
+  "refs": [
+   8
+  ]
+ },
+ "images": [],
+ "aerial": [
+  {
+   "k": "site",
+   "file": "aerial/wairau-valley-solar-farm-close.webp",
+   "across": 890,
+   "imagery": "Marlborough 0.25m Rural Aerial Photos (2021-2022)"
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "title": "Regional Council 2025 (boundaries)",
+   "publisher": "Stats NZ",
+   "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Regional_Council_2025/FeatureServer",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 2,
+   "title": "Territorial Authority 2026 (boundaries)",
+   "publisher": "Stats NZ",
+   "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Territorial_Authority_2026/FeatureServer",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 3,
+   "title": "Asset Management Plan 1 April 2026 to 31 March 2036 (p. 22; section 10.5)",
+   "publisher": "Marlborough Lines",
+   "url": "https://www.marlboroughlines.co.nz/corporate-information",
+   "opened": "2026-11-28"
+  },
+  {
+   "n": 4,
+   "title": "Wairau Valley solar farm (project page)",
+   "publisher": "Kea Energy",
+   "url": "https://www.keaenergy.nz/projects/wairau-valley-solar-farm",
+   "opened": "2026-11-29"
+  },
+  {
+   "n": 5,
+   "title": "Power Electronics secures order for New Zealand’s largest solar farm",
+   "publisher": "pv magazine (press release)",
+   "url": "https://www.pv-magazine.com/press-releases/power-electronics-secures-order-for-new-zealands-largest-solar-farm/",
+   "opened": "2026-11-29"
+  },
+  {
+   "n": 6,
+   "title": "Network supply points table",
+   "publisher": "Electricity Authority",
+   "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/MappingsAndGeospatial/NetworkSupplyPointsTable",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 7,
+   "title": "Asset Management Plan 1 April 2023 – 31 March 2033",
+   "publisher": "Marlborough Lines",
+   "url": "https://marlboroughlines.squarespace.com/s/MLL-AMP-Schedules-2023-2033.pdf",
+   "opened": "2026-11-26"
+  },
+  {
+   "n": 8,
+   "title": "LINZ aerial imagery (LINZ Basemaps)",
+   "publisher": "Toitū Te Whenua LINZ",
+   "url": "https://basemaps.linz.govt.nz/",
+   "opened": "2026-11-18"
+  }
+ ],
+ "elenz": false,
+ "output": {
+  "text": "Wairau Valley Solar Farm is on a local network, and the market’s dispatch data doesn’t show it. Solar on local networks, small solar farms like this one included, is part of Elenz’s embedded solar estimate, so its output isn’t shown on its own.",
+  "href": "/methods/embedded-solar",
+  "link": "How embedded solar is estimated"
+ },
+ "related": {
+  "owner": [],
+  "owner_all": true,
+  "scheme": [],
+  "fuel": [
+   {
+    "slug": "kowhai-park-solar-farm",
+    "name": "Kōwhai Park Solar Farm"
+   },
+   {
+    "slug": "lauriston-solar-farm",
+    "name": "Lauriston Solar Farm"
+   },
+   {
+    "slug": "clandeboye-solar-farm",
+    "name": "Clandeboye Solar Farm"
+   },
+   {
+    "slug": "ranui-solar-farm",
+    "name": "Rānui Solar Farm"
+   },
+   {
+    "slug": "ward-solar-farm",
+    "name": "Ward Solar Farm"
+   },
+   {
+    "slug": "thongcaster-road-solar-farm",
+    "name": "Thongcaster Road Solar Farm"
+   }
+  ]
+ }
+}

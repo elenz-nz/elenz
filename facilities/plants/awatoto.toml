@@ -2,6 +2,7 @@
 
 slug = "awatoto"
 name = "Awatoto"
+fuel = "waste"
 register = ["T028"]
 reviewed = ""
 to_check = [
@@ -9,7 +10,6 @@ to_check = [
   "Grid exit point: Redclyffe is inferred (Unison supplies the Awatoto zone substation from Redclyffe). The EA's registry has 1.0 MW of bio-mass on one ICP at RDF0331 and 8.0 MW of industrial processes on one ICP at WTU0331 (Whakatū): which, if either, is this plant?",
   "Commissioned: when the acid plant's turbine first generated (the works dates from the 1950s?), and whether it ran through the 2023 cyclone and the 2025 upgrade.",
   "Page name: Ravensdown calls the site Napier Works; Awatoto is the place.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published.",
 ]
 notes = [
   "Station leads round, batch H (29 Nov 2026): lead T028 (Ravensdown's Napier works, 8 MW steam turbine on acid-plant heat), from energynews.co.nz's resource list (names only; its facts are checked elsewhere). Not in the EA register or metered_plants.csv under any name, unit code or grid exit point; embedded in Unison's network, not dispatched.",

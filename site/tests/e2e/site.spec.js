@@ -440,6 +440,46 @@ test.describe('plant pages', () => {
     await expect(page.locator('.stats')).toContainText('October 2025 to September 2026');   // October is still running
   });
 
+  test('a station with no Elenz data has a page of facts only, saying where its output shows up', async ({ page }) => {
+    let history = 0;
+    page.on('request', (r) => { if (r.url().includes('/data/history/plants.json')) history++; });
+    await page.goto('/plants/amethyst');
+    await expect(page.locator('h1')).toHaveText('Amethyst');
+    await expect(page.locator('.sub')).toHaveText('Hydro station in the South Island');
+    await expect(page.locator('.tags')).toContainText('7.6 MW');
+    await expect(page.locator('.tags')).not.toContainText('installed');
+    await expect(page.locator('.now')).toHaveCount(0);
+    await expect(page.locator('section[aria-labelledby="hist-h"]')).toHaveCount(0);
+    await expect(page.locator('#capacity')).toHaveCount(0);
+    const out = page.locator('section[aria-labelledby="out-h"]');
+    await expect(out).toContainText('reaches the grid at Hokitika (HKK0661)');
+    await expect(out.getByRole('link')).toHaveAttribute('href', '/methods/other-embedded');
+    await expect(page.locator('.facts')).toContainText('Capacity');
+    await expect(page.locator('.facts')).not.toContainText('Installed');
+    await expect(page.locator('.photo .loc img')).toHaveAttribute('src', '/plants/aerial/amethyst-close.webp');
+    await expect(page.locator('#sources')).not.toContainText('Live and history figures');
+    expect(history).toBe(0);   // no history to fetch
+  });
+
+  test('the Chatham Islands page gives its point west of 180° and draws no island locator', async ({ page }) => {
+    await page.goto('/plants/chatham-islands');
+    await expect(page.locator('.photo figcaption')).toContainText('176.490° W');
+    await expect(page.locator('.photo .locator')).toHaveCount(0);
+  });
+
+  test('the index marks the facts-only pages and filters them', async ({ page }) => {
+    await page.goto('/plants?data=facts&q=amethyst');
+    const row = page.locator('.tbl tbody tr');
+    await expect(row).toHaveCount(1);
+    await expect(row).toContainText('Facts only');
+    await expect(row).toContainText('7.6 MW');
+    await page.goto('/plants?data=elenz&q=a');
+    await expect(page.locator('.tbl tbody .fo')).toHaveCount(0);
+    await page.goto('/plants?data=facts&closed=only');
+    await expect(page.locator('.tbl tbody tr')).toHaveCount(1);   // Ōkere Falls, closed 1939
+    await expect(page.locator('.tbl tbody tr')).toContainText('Closed 1939');
+  });
+
   test('a closed plant has no live panel', async ({ page }) => {
     await page.goto('/plants/otahuhu-b');
     await expect(page.locator('.tags')).toContainText('Closed');
@@ -601,7 +641,7 @@ test.describe('plant index', () => {
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await expect(page.locator('.tbl tbody tr')).toHaveCount(20);
     await page.getByRole('button', { name: /^Show all \d+$/ }).click();
-    await expect(page.locator('.tbl tbody tr')).toHaveCount(101);   // closed plants wait for "Show closed"
+    await expect(page.locator('.tbl tbody tr')).toHaveCount(172);   // closed plants wait for "Show closed" (101 tracker plants, 71 facts-only pages)
     await page.locator('.fuels').getByRole('button', { name: /^Geothermal/ }).click();
     await page.getByRole('group', { name: 'Island' }).getByRole('button', { name: 'North Island' }).click();
     await expect(page).toHaveURL(/fuel=geo/);
@@ -645,7 +685,7 @@ test.describe('plant index', () => {
     await expect(page.locator('.tbl tbody tr')).toHaveCount(2);
     await expect(page.locator('.tbl tbody')).toContainText('Closed 2015');
     await page.goto('/plants?closed=only');
-    await expect(page.locator('.tbl tbody tr')).toHaveCount(9);
+    await expect(page.locator('.tbl tbody tr')).toHaveCount(10);   // 9 tracker plants and Ōkere Falls (facts only)
     await expect(page.locator('select').filter({ hasText: 'Closed only' })).toHaveValue('only');
   });
 });
@@ -680,7 +720,7 @@ test.describe('on a phone', () => {
     });
   }
 
-  for (const path of ['/', '/now', '/tracker', '/tracker/prices', '/records', '/articles', '/about', '/plants/manapouri']) {
+  for (const path of ['/', '/now', '/tracker', '/tracker/prices', '/records', '/articles', '/about', '/plants/manapouri', '/plants/chatham-islands']) {
     test(`${path} fits the screen`, async ({ page }) => {
       await page.goto(path);
       await expect.poll(() => page.evaluate(sticksOut), { message: 'what sticks out past the side of the screen' }).toBe('');

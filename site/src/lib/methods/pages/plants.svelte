@@ -23,7 +23,7 @@
 </aside>
 
 <h2 id="introduction">Introduction</h2>
-<p>Every plant the tracker shows has its own page at <a href="/plants">/plants</a>. Each page puts two things side by side. The first is a short set of facts about the plant, such as when it was commissioned, who owns it and where it is, each with a numbered source. The second is Elenz’s own figures for the plant: its output now, its output by year and month since 1997, and its installed capacity over time.</p>
+<p>Every plant the tracker shows has its own page at <a href="/plants">/plants</a>, and so do {summary.facts_only} stations the market data doesn’t show on their own (<a href="#no-data">Stations with no Elenz data</a>). Each page puts two things side by side. The first is a short set of facts about the plant, such as when it was commissioned, who owns it and where it is, each with a numbered source. The second is Elenz’s own figures for the plant: its output now, its output by year and month since 1997, and its installed capacity over time.</p>
 <p>The facts come from public documents we have read and checked. The figures come from the Electricity Authority’s (EA’s) data, built the same way as everywhere else on Elenz.</p>
 
 <h2 id="data-sources">Data sources</h2>
@@ -35,6 +35,10 @@
 <h3 id="page">What a page shows</h3>
 <p>The header gives the plant’s name, its fuel, island, owner, status and installed MW. These come from Elenz’s data, so they match the tracker. The owner is the plant’s group in the tracker’s By owner view (<a href="/methods/groupings#groupings">Renewable share and groupings</a>). Where a source names the owner, the Facts list shows that owner.</p>
 <p>Below the header sit the Now panel, a picture panel with photos and the plant’s location, and the charts. The side column holds the Facts list. The Sources list at the foot of the page numbers every source the facts cite, with the date we last read it. Related links lead to the other stations on the same hydro scheme, the owner’s other plants and the largest other plants of the same fuel on the same island.</p>
+
+<h3 id="no-data">Stations with no Elenz data</h3>
+<p>Some stations have a page although Elenz has no figures of its own for them. Most are on local networks, where the market’s dispatch data doesn’t see them; a few are off the national grid, such as the Chatham Islands’ and Stewart Island’s own supplies, and Ōkere Falls closed long before 1997. Their pages are marked Facts only on the index. They have no Now panel, history or capacity chart. In their place, a short note says where the station’s output shows up in Elenz: as part of the embedded solar estimate for a solar farm, as part of other embedded generation at its grid exit point for the rest, or not at all for a station off the grid or closed before our records begin.</p>
+<p>Their header comes from their own file rather than Elenz’s data. The fuel is our reading of the sources (cogeneration where a factory’s fuel isn’t known), the island follows the station’s region, and the status is closed only where a source gives a closing date. The MW in the header is the station’s rating from its best-graded source, shown as its Capacity fact with the rating’s basis in its ⓘ note; any other ratings follow under Other ratings. A station gets a page once its location is checked. A lines company’s own back-up generation (network back-up plant) is kept on file but never given a page.</p>
 
 <h3 id="facts">Facts and their sources</h3>
 <p>Each plant has one file in <a href={REPO + 'facilities/plants'}><code>facilities/plants/</code></a>. A file can hold these facts: other names, commissioned, closed, units, hydro scheme, geothermal field, river or lake, region, district, owner, previous owners, grid connection, other capacity ratings, the stations that make up the plant, and a short About text. Each fact holds a value, the source it comes from, a grade for that source and the date a person checked it. What other sources say is kept beside it for comparison, and never shown.</p>
@@ -174,7 +178,7 @@
 </div>
 <p>The largest limit is how much has been checked. {summary.reviewed} of the {summary.pages} pages have been checked in full. The others show every fact checked so far, and say at the top that checking isn’t finished. Previous owners, unit histories and closing dates are the facts most often missing, because older records are often in archives we couldn’t open.</p>
 <p>{summary.pages - summary.with_photo} pages have no photo yet, and show the aerial view alone. Aerial imagery can be several years old, so a plant built since the imagery was flown may not show on it. Each view names its collection and the years it was flown.</p>
-<p>Only plants in Elenz’s data have a page. Stations on local networks that the market data doesn’t show on their own, and stations that closed before 1997, have none.</p>
+<p>Stations with no Elenz data have pages only where we have researched them: mostly those of about 1 MW and over, plus a few smaller ones that are a place’s main supply or a landmark. Many small stations on local networks have no page yet, and stations that closed before 1997 mostly have none until we research their history. A page’s rating comes from a public source and may be on a different basis from Elenz’s installed capacity; the ⓘ note says which.</p>
 <p>Output for recent weeks is dispatch data. Some river chains are dispatched as one block: the generator must meet the chain’s total but can divide it between stations, so one station’s dispatch figure may differ from what it generated. The metered months replace it once the EA publishes them.</p>
 
 <h2 id="coverage">Historical coverage</h2>
@@ -185,7 +189,8 @@
 		<tbody>
 			<tr><td>August 1997</td><td>Output, capacity factors and installed capacity start, for plants connected to the grid.</td></tr>
 			<tr><td>April 1999</td><td>Output starts for most stations on local networks.</td></tr>
-			<tr><td>23 November 2026</td><td>The plant pages were published, one for each of the {summary.pages} plants the tracker shows.</td></tr>
+			<tr><td>23 November 2026</td><td>The plant pages were published, one for each of the plants the tracker shows.</td></tr>
+			<tr><td>30 November 2026</td><td>Pages of facts only were added for {summary.facts_only} stations with no Elenz data.</td></tr>
 		</tbody>
 	</table>
 </div>

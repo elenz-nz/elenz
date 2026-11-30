@@ -2,6 +2,7 @@
 
 slug = "kourarau"
 name = "Kourarau"
+fuel = "hydro"
 register = ["L022"]
 reviewed = ""
 to_check = [
@@ -10,7 +11,6 @@ to_check = [
   "Grid exit point: the EA's registry (GUEHMT, Oct 2026) has 1.002 MW of hydro on two ICPs at MST0331 (Masterton), which fits the two stations, but a grade A document placing them there is still needed (Powerco's AMP Table 12.82 lists only generators over 1 MW). On next-rebuild: the data doc's 'Masterton's 1.0 is likely Kourarau' can then be settled.",
   "Capacity: Trust House 910 kW combined (and '1 megawatt'); Engineering New Zealand's generators 700 + 250 kW (950 kW); Greater Wellington's 2001 consent report 'up to 1,100 kW'; MBIE and Wikipedia 1.0 MW. Which is the installed rating?",
   "Commissioned: Station B's year, 1925 (Engineering New Zealand: two years after A); Trust House's 'operated continuously since 1923'.",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published. Under 1 MW: a page as an exception (heritage-listed, running on its original machinery since 1923, and in the EA's registry data) (the team, 30 Nov 2026).",
 ]
 notes = [
   "Station leads round, Under 1 MW exceptions (30 Nov 2026): lead L022 (Kourarau A and B, 0.91 MW). Verified 30 Nov 2026 and kept as an exception: the Wairarapa's first publicly owned hydro scheme, a Category 2 historic place, still on its original machinery, and the only Under 1 MW lead that shows in the EA's data (the registry's two hydro ICPs at Masterton) (the Elenz team, 30 Nov 2026).",

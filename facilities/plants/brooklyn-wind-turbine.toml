@@ -2,13 +2,13 @@
 
 slug = "brooklyn-wind-turbine"
 name = "Brooklyn Wind Turbine"
+fuel = "wind"
 register = ["W011"]
 reviewed = ""
 to_check = [
   "Grid exit point: the EA's registry (GUEHMT, Oct 2026) has exactly 0.9 MW of wind on one ICP at CPK0111 (Central Park), and no other wind in Wellington Electricity's area, which fits this turbine, but a grade A document placing it there is still needed before it is named (Wellington Electricity's AMP names the turbine without a GXP). On next-rebuild: embedded_points.csv's CPK0111 row (wind) can then name it.",
   "Commissioned: April 2016 for the present turbine (Meridian, read in batch E); a dated Meridian release for its first output.",
   "Previous turbine: the original Vestas V27 of 225 kW (ECNZ with Wellington City Council, March 1993; removed in 2015): its own [[stations]] entry, or the notes only?",
-  "For the Elenz team: how a page without Elenz data looks, before this station is published. Under 1 MW: a page as an exception, as Wellington's landmark turbine and New Zealand's first (the team, 30 Nov 2026).",
 ]
 notes = [
   "Station leads round, Under 1 MW exceptions (30 Nov 2026): lead W011 (Brooklyn, 0.9 MW). Kept as an exception: Wellington's turbine, in a prominent spot above the city, and the site of New Zealand's first wind turbine (the Elenz team, 30 Nov 2026).",
