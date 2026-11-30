@@ -16,7 +16,7 @@
 	import { PLANTS_PUBLIC, islandName, fuelOf } from '#lib/plants/registry.js';
 	import { fmtMw, fmtCap } from '#lib/plants/history.js';
 	import { LIVE_URL } from '#lib/plants/live.js';
-	import { DEFAULTS, CLOSED, DATA, factsOnly, fuelsOf, fuelName, ownersOf, readSettings, writeSettings, filtered, pick, nowMw, dotSize, statusText, toggleFuel, onlyFuel, type Plant, type Settings } from '#lib/plants/list.js';
+	import { DEFAULTS, CLOSED, DATA, OTHER, factsOnly, fuelsOf, fuelName, ownersOf, readSettings, writeSettings, filtered, pick, nowMw, dotSize, statusText, toggleFuel, onlyFuel, type Plant, type Settings } from '#lib/plants/list.js';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -120,7 +120,7 @@
 		<div class="head">
 			<div class="intro">
 				<h1>Plants</h1>
-				<p class="sub">Every generating station Elenz tracks: {operating} operating and {closedN} closed. Each has a page with its output now, its history back to 1997 where the data has it, and facts with their sources. {factsN} more stations, on local networks or off the grid, have a page of facts only, marked <span class="fo">Facts only</span>: the market data doesn’t show their output on its own. <a href="/methods/plants">How the pages are put together</a></p>
+				<p class="sub">Every generating station Elenz tracks: {operating} operating and {closedN} closed. Each has a page with its output now, its history back to 1997 where the data has it, and facts with their sources.</p>
 			</div>
 			{#if !PLANTS_PUBLIC}
 				<div class="progress">
@@ -168,6 +168,16 @@
 				<label class="lab find">Find
 					<input type="search" placeholder="Plant name" bind:value={s.text} maxlength="40" autocomplete="off" />
 				</label>
+				<span class="ctl-tip"><InfoTip label="About the filters">
+					<p><strong>Fuel:</strong> tap a colour square to show or hide that fuel, or a fuel’s name to show it alone. All fuels shows every fuel again. The number is how many plants each has with the other filters applied.</p>
+					<p><strong>Island:</strong> the whole country, or one island. The Chatham Islands show only under New Zealand.</p>
+					<p><strong>Owner:</strong> the plant’s owner, grouped as on the tracker; smaller owners are under {OTHER}.</p>
+					<p><strong>Status:</strong> operating plants, or closed ones too, or closed ones alone.</p>
+					<p><strong>Data:</strong> all plants; only those in Elenz’s data, with output now and history back to 1997; or Facts only. A Facts only page ({factsN} of them) is for a station the market data doesn’t show on its own, on a local network or off the grid: it has its facts and sources, its rating from a public source, and a note on where its output shows up in Elenz, but no output figures.</p>
+					<p><strong>Find:</strong> plants whose name contains what you type. Clear puts every filter back.</p>
+					<p>The filters are kept in the page’s address, so a filtered view can be shared or bookmarked.</p>
+					<p><a href="/methods/plants">How the plant pages are put together</a></p>
+				</InfoTip></span>
 			</div>
 		</div>
 
@@ -336,6 +346,7 @@
 	.tbl { padding: 14px 0 6px; }
 	.p-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 0 16px; }
 	.p-head .p-tip { margin-left: auto; align-self: center; }
+	.ctl-tip { margin-left: auto; align-self: center; }
 	.scroll { overflow-x: auto; }
 	table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 720px; }
 	th { text-align: left; color: var(--muted); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
