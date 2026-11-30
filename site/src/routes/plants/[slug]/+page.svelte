@@ -132,7 +132,7 @@
 			<p class="checking" role="note">We’re still checking this page’s facts against their sources.{tracked ? ' The live and history figures are Elenz’s own.' : ''} <a href="/methods/plants#checking">How we check plant pages</a></p>
 		{/if}
 
-		{#snippet coords(at?: { lat: number; lon: number; name?: string })}{@const pt = at?.name ? at : p.location}<span class="num">{Math.abs(pt.lat).toFixed(3)}° S, {pt.lon.toFixed(3)}° E</span>{#if at?.name}{:else}{p.location.basis !== 'station' ? ` · ${p.location.basis}` : ''}{@render refs(p.location.refs)}{/if}{/snippet}
+		{#snippet coords(at?: { lat: number; lon: number; name?: string })}{@const pt = at?.name ? at : p.location}<span class="num">{Math.abs(pt.lat).toFixed(3)}° S, {Math.abs(pt.lon).toFixed(3)}° {pt.lon < 0 ? 'W' : 'E'}</span>{#if at?.name}{:else}{p.location.basis !== 'station' ? ` · ${p.location.basis}` : ''}{@render refs(p.location.refs)}{/if}{/snippet}
 
 		{#if p.images.length || p.location || operating}
 			<div class="top">

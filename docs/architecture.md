@@ -186,7 +186,7 @@ rating, shown as the Capacity fact; `fmtCap` in `history.js` keeps two significa
 (cogeneration of unknown fuel) is a fuel only these pages use (`EXTRA` in `registry.js`, muted colour). The index marks
 them "Facts only" with a Data filter (`data` in `list.js`, `?data=facts|elenz`), and has no Now figure for them. The
 Chatham Islands (island `CI`) sit east of 180°: the index map plots them at longitude + 360, off its default view, and
-the outline map leaves them out. Related links: a facts-only page lists the largest other plants of its fuel on its
+the outline map leaves them out; the page gives the point as ° W and draws no island locator (`Media.svelte`). Related links: a facts-only page lists the largest other plants of its fuel on its
 island, tracker plants included; a tracker plant's links stay among the tracker plants. Nothing in the tracker links to
 these pages (`plantHref` goes by the tracker's names), but they are in `slugs.json`, so the sitemap lists them.
 

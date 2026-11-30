@@ -461,6 +461,12 @@ test.describe('plant pages', () => {
     expect(history).toBe(0);   // no history to fetch
   });
 
+  test('the Chatham Islands page gives its point west of 180° and draws no island locator', async ({ page }) => {
+    await page.goto('/plants/chatham-islands');
+    await expect(page.locator('.photo figcaption')).toContainText('176.490° W');
+    await expect(page.locator('.photo .locator')).toHaveCount(0);
+  });
+
   test('the index marks the facts-only pages and filters them', async ({ page }) => {
     await page.goto('/plants?data=facts&q=amethyst');
     const row = page.locator('.tbl tbody tr');
