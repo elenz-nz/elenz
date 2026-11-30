@@ -66,6 +66,8 @@
 	const CLOCK = new Intl.DateTimeFormat('en-NZ', { timeZone: 'Pacific/Auckland', hour: 'numeric', minute: '2-digit', hour12: true });
 	const clockOf = (t: number) => CLOCK.format(t).replace(/\s?([ap])\.?m\.?/i, ' $1m').toLowerCase();
 	const mw = (v: number | null | undefined) => (v == null ? '–' : `${fmtMw(v)} MW`);
+	// a point as the plant pages give it: 38.123° S, 175.456° E (the Chatham Islands west of 180°)
+	const coords = (pt: { lat: number; lon: number }) => `${Math.abs(pt.lat).toFixed(3)}° S, ${Math.abs(pt.lon).toFixed(3)}° ${pt.lon < 0 ? 'W' : 'E'}`;
 	const cap = (v: number | null | undefined) => (v == null ? '–' : `${fmtCap(v)} MW`);
 	const nowOf = (p: Plant) => (p.status !== 'operating' || factsOnly(p) ? '–' : nowAt == null ? '' : mw(now.get(p.plant) ?? 0));
 
@@ -204,7 +206,7 @@
 							{#if sel.status === 'operating' && !factsOnly(sel)}<dt>Now</dt><dd class="num">{nowOf(sel) || '…'}</dd>{/if}
 							{#if sel.commissioned}<dt>Commissioned</dt><dd class="num">{sel.commissioned}</dd>{/if}
 							<dt>Status</dt><dd>{statusText(sel)}</dd>
-							<dt>Location</dt><dd>{#if !sel.pt}Not known yet{:else if sel.pt.checked}Checked{sel.pt.basis !== 'station' ? ` (${sel.pt.basis})` : ''}{:else}Not checked yet{sel.pt.basis === 'grid connection' ? ': shown at its grid connection' : ''}{/if}</dd>
+							<dt>Location</dt><dd>{#if !sel.pt}Not known yet{:else}<span class="num">{coords(sel.pt)}</span>{#if !sel.pt.checked}{' '}(not checked yet{sel.pt.basis === 'grid connection' ? ', at its grid connection' : ''}){:else if sel.pt.basis !== 'station'}{' '}({sel.pt.basis}){/if}{/if}</dd>
 						</dl>
 						<a class="link" href="/plants/{sel.slug}">Open {sel.name}’s page</a>
 					{:else}
@@ -316,7 +318,8 @@
 	.seg button[aria-pressed='true'] { background: var(--surface); border-color: var(--line); }
 	.lab { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--ink-2); min-width: 0; max-width: 100%; }
 	.lab select, .lab input[type='search'] { min-width: 0; max-width: 100%; font: inherit; font-size: 0.86rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 4px 8px; min-height: 32px; }
-	.find { margin-left: auto; }
+	/* no auto margin on Find: the ⓘ button after it takes the slack, so Find wraps to the left (a second auto margin
+	   centred it, test report 30 Nov 2026) */
 	.find input { width: 180px; }
 	.clear, .more { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--accent); border-radius: 4px; font-size: 0.8rem; font-weight: 600; padding: 3px 10px; min-height: 30px; }
 	.more { justify-self: start; margin: 0 16px 6px; padding: 5px 14px; }
