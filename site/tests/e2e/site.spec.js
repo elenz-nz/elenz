@@ -467,6 +467,25 @@ test.describe('plant pages', () => {
     await expect(page.locator('.photo .locator')).toHaveCount(0);
   });
 
+  test('the index\'s selected plant gives its point, and Find wraps to the left', async ({ page }) => {
+    await page.goto('/plants?plant=amethyst');
+    await expect(page.locator('#sel-h')).toContainText('Amethyst');
+    await expect(page.locator('dt:text-is("Location") + dd')).toHaveText(/^\d+\.\d{3}° S, \d+\.\d{3}° E$/);
+    await page.setViewportSize({ width: 900, height: 900 });
+    const row = await page.locator('.ctl .row').boundingBox();
+    const find = await page.locator('.find').boundingBox();
+    const data = await page.locator('.lab', { hasText: 'Data' }).boundingBox();
+    // once it wraps below the Data box, it starts at the row's left edge, not centred
+    for (const w of [900, 700, 600]) {
+      await page.setViewportSize({ width: w, height: 900 });
+      const r = await page.locator('.ctl .row').boundingBox();
+      const f = await page.locator('.find').boundingBox();
+      const d = await page.locator('.lab', { hasText: 'Data' }).boundingBox();
+      if (f.y > d.y + d.height / 2) expect(f.x - r.x, `at ${w} px`).toBeLessThan(4);
+    }
+    expect(row && find && data).toBeTruthy();
+  });
+
   test('the index marks the facts-only pages and filters them', async ({ page }) => {
     await page.goto('/plants?data=facts&q=amethyst');
     const row = page.locator('.tbl tbody tr');
