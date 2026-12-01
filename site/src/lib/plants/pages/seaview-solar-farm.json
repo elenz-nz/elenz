@@ -193,16 +193,16 @@
     "name": "Clandeboye Solar Farm"
    },
    {
+    "slug": "reefton-solar-farm",
+    "name": "Reefton Solar Farm"
+   },
+   {
     "slug": "ranui-solar-farm",
     "name": "Rānui Solar Farm"
    },
    {
     "slug": "ward-solar-farm",
     "name": "Ward Solar Farm"
-   },
-   {
-    "slug": "thongcaster-road-solar-farm",
-    "name": "Thongcaster Road Solar Farm"
    }
   ]
  }

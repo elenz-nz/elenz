@@ -160,16 +160,16 @@
     "name": "Clandeboye Solar Farm"
    },
    {
+    "slug": "reefton-solar-farm",
+    "name": "Reefton Solar Farm"
+   },
+   {
     "slug": "ward-solar-farm",
     "name": "Ward Solar Farm"
    },
    {
     "slug": "thongcaster-road-solar-farm",
     "name": "Thongcaster Road Solar Farm"
-   },
-   {
-    "slug": "gartartan-solar-farm",
-    "name": "Gartartan Solar Farm"
    }
   ]
  }

@@ -2965,6 +2965,32 @@
    "overview": "A 9 MW bioenergy plant in Auckland."
   },
   {
+   "slug": "reefton-solar-farm",
+   "name": "Reefton Solar Farm",
+   "plant": "",
+   "fuel": "solar",
+   "island": "SI",
+   "status": "operating",
+   "mw": 13.5,
+   "owner": "Other generators",
+   "commissioned": "2026",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -42.0854881,
+    "lon": 171.852419,
+    "basis": "whole site",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/reefton-solar-farm-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 13.5 MW solar farm on the West Coast, generating since 2026."
+  },
+  {
    "slug": "roaring-meg",
    "name": "Roaring Meg",
    "plant": "Roaring Meg",
