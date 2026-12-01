@@ -660,7 +660,7 @@ test.describe('plant index', () => {
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await expect(page.locator('.tbl tbody tr')).toHaveCount(20);
     await page.getByRole('button', { name: /^Show all \d+$/ }).click();
-    await expect(page.locator('.tbl tbody tr')).toHaveCount(172);   // closed plants wait for "Show closed" (101 tracker plants, 71 facts-only pages)
+    await expect(page.locator('.tbl tbody tr')).toHaveCount(173);   // closed plants wait for "Show closed" (101 tracker plants, 72 facts-only pages)
     await page.locator('.fuels').getByRole('button', { name: /^Geothermal/ }).click();
     await page.getByRole('group', { name: 'Island' }).getByRole('button', { name: 'North Island' }).click();
     await expect(page).toHaveURL(/fuel=geo/);
