@@ -2913,6 +2913,32 @@
    "overview": "A 17.2 MW solar farm in Northland, generating since 2025."
   },
   {
+   "slug": "rangimarie-solar-farm",
+   "name": "Rangimārie Solar Farm",
+   "plant": "",
+   "fuel": "solar",
+   "island": "NI",
+   "status": "operating",
+   "mw": 12.3,
+   "owner": "Other generators",
+   "commissioned": "2026",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -37.2754695,
+    "lon": 175.173909,
+    "basis": "whole site",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/rangimarie-solar-farm-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 12.3 MW solar farm in Waikato, generating since 2026."
+  },
+  {
    "slug": "rangipo",
    "name": "Rangipō",
    "plant": "Rangipō",
