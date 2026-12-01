@@ -235,6 +235,32 @@
    "overview": "A 1 MW waste heat plant in Hawke's Bay."
   },
   {
+   "slug": "awhitu-wind-farm",
+   "name": "Āwhitu Wind Farm",
+   "plant": "",
+   "fuel": "wind",
+   "island": "NI",
+   "status": "operating",
+   "mw": 2.0,
+   "owner": "Other generators",
+   "commissioned": "2020",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -37.26424313465458,
+    "lon": 174.6600967605829,
+    "basis": "a turbine",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/awhitu-wind-farm-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 2 MW wind farm in Auckland, generating since 2020."
+  },
+  {
    "slug": "ballance-mount-maunganui",
    "name": "Ballance Mount Maunganui",
    "plant": "",
@@ -1663,6 +1689,32 @@
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
    "overview": "A 24 MW solar farm in Northland, generating since 2023."
+  },
+  {
+   "slug": "komata-solar-farm",
+   "name": "Komata Solar Farm",
+   "plant": "",
+   "fuel": "solar",
+   "island": "NI",
+   "status": "operating",
+   "mw": 4.4,
+   "owner": "Other generators",
+   "commissioned": "2025",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -37.335518529709,
+    "lon": 175.65798893792322,
+    "basis": "whole site",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/komata-solar-farm-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 4.4 MW solar farm in Waikato, generating since 2025."
   },
   {
    "slug": "kowhai-park-solar-farm",
@@ -3535,6 +3587,32 @@
     "credit": "Photo: Elenz team, CC BY 4.0"
    },
    "overview": "A 93 MW wind farm in Manawatū-Whanganui, generating since 2007."
+  },
+  {
+   "slug": "tatuanui-solar-farm",
+   "name": "Tatuanui Solar Farm",
+   "plant": "",
+   "fuel": "solar",
+   "island": "NI",
+   "status": "operating",
+   "mw": 11.0,
+   "owner": "Other generators",
+   "commissioned": "2025",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -37.62876320489491,
+    "lon": 175.57356564894786,
+    "basis": "whole site",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/tatuanui-solar-farm-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "An 11 MW solar farm in Waikato, generating since 2025."
   },
   {
    "slug": "tauhara",

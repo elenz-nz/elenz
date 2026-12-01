@@ -1,0 +1,55 @@
+# Plant page facts for Tatuanui Solar Farm. How to check a plant: facilities/PLANTS.md.
+
+slug = "tatuanui-solar-farm"
+name = "Tatuanui Solar Farm"
+fuel = "solar"
+register = ["S048"]
+reviewed = ""
+to_check = [
+  "Owner: Harbour Infrastructure's page names no client (its logo is a placeholder). Who owns it, and is Harbour the builder or the owner?",
+  "\"Onsite solar farm\" (Harbour): does it supply a site behind the meter (a dairy factory nearby?) or export to Powerco's network?",
+  "First output: Harbour gives completion as December 2025; an exact date.",
+  "Grid exit point: Piako (PAO1101, 2.7 km away) or Waihou (WHU0331)? In the EA's registry Piako gained about 17.9 MW of solar in May 2026 and Waihou about 4.4 MW; in October 2026 about 8.9 MW moved from Piako to Waihou. Not placed until a document says.",
+  "Rating basis: 11 MWp (Harbour); its MWac.",
+  "Location: the point is the Elenz team's alone (LINZ's 2023–24 imagery predates the farm); check it on newer imagery.",
+]
+notes = [
+  "Added 1 Dec 2026 after a completeness review of the plant directory: not in the EA register, metered_plants.csv or the station leads.",
+  "Harbour Infrastructure's project page (read 1 Dec 2026): Tatuanui Solar Farm, Waikato, \"Operational\", completed December 2025, 11 MWp, 16 ha, NZ$15M, an onsite solar farm; no client named.",
+  "Point given by the Elenz team, 1 Dec 2026; LINZ's imagery (Waikato 0.3m Rural Aerial Photos (2023-2024)) predates the farm, so the point is the team's alone.",
+  "District and region from the point in Stats NZ's boundaries, 1 Dec 2026: Matamata-Piako District, Waikato Region; no other district within 2 km.",
+]
+
+[location]
+value = [-37.62876320489491, 175.57356564894786]
+basis = "whole site"
+source = "linz-aerial"
+grade = "B"
+checked = "2026-12-01"
+note = "given by the Elenz team, 1 Dec 2026; LINZ's imagery here (Waikato 0.3m Rural Aerial Photos (2023-2024)) predates the farm"
+
+[facts.commissioned]
+value = "2025"
+source = "harbour-tatuanui-solar"
+grade = "B"
+checked = "2026-12-01"
+note = "completed December 2025 (Harbour Infrastructure)"
+
+[facts.region]
+value = "Waikato"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = "2026-12-01"
+
+[facts.territorial_authority]
+value = "Matamata-Piako"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = "2026-12-01"
+
+[[ratings]]
+value = 11
+basis = "Harbour Infrastructure: 11 MWp (DC)"
+source = "harbour-tatuanui-solar"
+grade = "B"
+checked = "2026-12-01"

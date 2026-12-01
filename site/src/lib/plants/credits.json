@@ -1,8 +1,8 @@
 {
  "summary": {
-  "pages": 183,
+  "pages": 186,
   "reviewed": 88,
-  "facts_only": 73,
+  "facts_only": 76,
   "with_photo": 43,
   "photos": 59
  },
@@ -546,7 +546,7 @@
   },
   {
    "collection": "Auckland 0.075m Urban Aerial Photos (2024-2025)",
-   "pages": 13
+   "pages": 14
   },
   {
    "collection": "Bay of Plenty 0.1m Urban Aerial Photos (2023)",
@@ -606,6 +606,10 @@
   },
   {
    "collection": "Hamilton 0.05m Urban Aerial Photos (2025)",
+   "pages": 1
+  },
+  {
+   "collection": "Hauraki 0.125m Urban Aerial Photos (2025)",
    "pages": 1
   },
   {
@@ -734,7 +738,7 @@
   },
   {
    "collection": "Waikato 0.3m Rural Aerial Photos (2023-2024)",
-   "pages": 9
+   "pages": 10
   },
   {
    "collection": "Waikato District 0.1m Urban Aerial Photos (2021)",
