@@ -5,7 +5,7 @@
 	import GoodFor from '../GoodFor.svelte';
 	import References from '../References.svelte';
 	import {
-		COAL, GAS, GAS_FLEET, GAS_PLANT, GEO_ASSUMED, GEO_CONTACT, GEO_CONTACT_FY, GEO_DEFAULT, GEO_REPORTED, GEO_YEAR_COLS, GEO_YEARS, RANKINE_COAL_SHARE_GENESIS,
+		COAL, GAS, GAS_FLEET, GAS_PLANT, GEO_ASSUMED, GEO_CONTACT, GEO_CONTACT_FY, GEO_DEFAULT, GEO_REPORTED, GEO_SCALE, GEO_YEAR_COLS, GEO_YEARS, RANKINE_COAL_SHARE_GENESIS,
 		RANKINE_COAL_SHARE_MBIE, RANKINE_HEAT_RATE, STRATFORD_TCC, rankineFactor,
 	} from '#lib/tracker/emissions.js';
 	import { FUELS } from '#lib/tracker/fuels.js';
@@ -33,14 +33,17 @@
 	const GEO_NAMES: Record<string, string> = {
 		wairakei: 'Wairakei (whole site)', te_mihi: 'Te Mihi', poihipi: 'Poihipi', ohaaki: 'Ōhaaki', te_huka: 'Te Huka',
 		rotokawa: 'Rotokawa', nga_awa_purua: 'Ngā Awa Pūrua', mokai: 'Mokai', ngatamariki: 'Ngā Tamariki',
-		kawerau_kgl: 'Kawerau (KGL)', te_ahi_o_maui: 'Te Ahi O Maui', kawerau_onepu: 'Kawerau (Onepu): TOPP1 and GDL', ngawha_oec4: 'Ngāwhā (OEC4)',
+		kawerau_kgl: 'Kawerau (KGL)', te_ahi_o_maui: 'Te Ahi O Maui', kawerau_onepu: 'Kawerau (Onepu): TOPP1 and GDL', ngawha_oec4: 'Ngāwhā',
 		tauhara: 'Tauhara', te_huka_3: 'Te Huka 3', topp2: 'Kawerau (TOPP2)',
 	};
-	const geoRows = Object.entries(GEO_YEARS as Record<string, number[]>);
+	const geoRows = Object.entries(GEO_YEARS as Record<string, (number | null)[]>);
+	const geoScaleRows = Object.entries(GEO_SCALE as Record<string, number>);
 	// the published station factors' range, g/kWh → t/MWh (assumed figures left out)
 	const contactRows = Object.entries(GEO_CONTACT as Record<string, (number | null)[]>);
-	const geoAll = [...geoRows.flatMap(([, v]) => v), ...contactRows.flatMap(([, v]) => v.filter((x) => x !== null) as number[])];
+	const geoAll = [...geoRows.flatMap(([, v]) => v.filter((x) => x !== null) as number[]), ...contactRows.flatMap(([, v]) => v.filter((x) => x !== null) as number[])];
 	const geoRange = `${f2(Math.min(...geoAll) / 1000)}–${f2(Math.max(...geoAll) / 1000)}`;
+	// before 2010: each station's earliest figure times the year's scale; the highest that gives
+	const geoMaxScaled = Math.max(...geoRows.map(([, v]) => v.find((x) => x !== null) as number)) * Math.max(...geoScaleRows.map(([, k]) => k));
 	const assumed = Object.entries(GEO_ASSUMED as Record<string, number>).filter(([k]) => k in GEO_NAMES);
 	const GAS_NOTES: Record<string, string> = {
 		'Ōtāhuhu B': 'Combined cycle, 1999–2015', 'New Plymouth': 'Steam, gas and some oil, to 2008',
@@ -53,7 +56,7 @@
 	<ul>
 		<li>Figures cover power station emissions only. Half-hourly values rely on average factors, and Huntly’s coal share is a quarterly figure.</li>
 		<li>Intensity reads about 1.5–2% lower from January 2009, because other embedded generation joins the total and is mostly renewable.</li>
-		<li>Geothermal before 2020 uses 2020’s station factors, which probably understate it.</li>
+		<li>Geothermal before 2010 is scaled to the national inventory’s geothermal emissions, because no station figures are published for those years.</li>
 	</ul>
 	<p><a href="#limitations">Accuracy and limitations</a> has the detail.</p>
 </aside>
@@ -115,13 +118,13 @@
 			<tr><td>Coal/gas, Rankine (Huntly 1, 2 and 4)</td><td class="n">{f2(rankineFactor(0))}–{f2(rankineFactor(1))}</td><td>Set by quarter, from the share of their fuel that was coal (see <a href="#rankine">Huntly’s Rankine units</a>).</td></tr>
 			<tr><td>Gas</td><td class="n">{f2(GAS_FLEET)}</td><td>Today’s fleet average. Closed plants have their own factors (see <a href="#gas">Gas</a>).</td></tr>
 			<tr><td>Diesel (Whirinaki)</td><td class="n">{f2(diesel)}</td><td>Assumed, a typical factor for diesel turbines. Whirinaki’s heat rate is about 10.9 GJ/MWh (<a href={ref('stack2020')}>2020 stack report</a>), and <a href={ref('em6')}>em6</a> uses 0.76. It runs rarely.</td></tr>
-			<tr><td>Geothermal</td><td class="n">{geoRange}</td><td>Set for each station by year (see <a href="#geothermal">Geothermal</a>).</td></tr>
+			<tr><td>Geothermal</td><td class="n">{geoRange}</td><td>Set for each station by year (see <a href="#geothermal">Geothermal</a>). Before 2010 they are scaled to the national inventory, up to {f2(geoMaxScaled / 1000)}.</td></tr>
 			<tr><td>Bioenergy (Kinleith)</td><td class="n">0</td><td>Wood waste and black liquor release biogenic CO₂, counted as zero as in national inventories (<a href={ref('ipcc')}>IPCC guidelines</a>). The <a href={sourceHref('mfe')}>Ministry for the Environment</a> and <a href={ref('ojifs2025')}>Oji</a> report it separately.</td></tr>
 			<tr><td>Waste heat (Glenbrook)</td><td class="n">0</td><td>The fuel is <a href={ref('nzsteel')}>NZ Steel’s ironmaking gases</a>, whose emissions are counted with ironmaking. UN CDM methodology <a href={ref('acm0004')}>ACM0004</a> also counted waste-gas generation as zero.</td></tr>
 			<tr><td>Hydro, wind, grid solar and embedded solar</td><td class="n">0</td><td>Nothing is burned.</td></tr>
 			<tr><td>Other embedded generation: gas</td><td class="n">0.46</td><td>The fleet average for gas.</td></tr>
 			<tr><td>Other embedded generation: diesel</td><td class="n">{f2(diesel)}</td><td>The diesel factor.</td></tr>
-			<tr><td>Other embedded generation: geothermal</td><td class="n">{f2(GEO_DEFAULT / 1000)}</td><td>The 2023 fleet average, {GEO_DEFAULT} g CO₂e/kWh.</td></tr>
+			<tr><td>Other embedded generation: geothermal</td><td class="n">{f2(GEO_DEFAULT / 1000)}</td><td>The NZGA’s 2024 fleet average, {GEO_DEFAULT} g CO₂e/kWh.</td></tr>
 			<tr><td>Other embedded generation: hydro, wind, landfill gas and unclassified output</td><td class="n">0</td><td>Hydro and wind burn nothing, and landfill gas is biogenic. Unclassified output has no known fuel, so it has no factor.</td></tr>
 			<tr><td>Batteries</td><td class="n">0</td><td>Discharge only. The energy that charged them was counted when it was generated.</td></tr>
 		</tbody>
@@ -192,21 +195,21 @@
 </div>
 
 <h3 id="geothermal">Geothermal</h3>
-<p>Geothermal fluid carries CO₂ and some methane from underground. The amount varies widely between fields, and stations increasingly reinject it. Each station’s operational emissions come from the <a href={sourceHref('nzga')}>NZ Geothermal Association’s (NZGA’s) emissions working group</a> for <a href={ref('mclean2021')}>2020</a>, 2022 and <a href={ref('mclean2024')}>2023</a>. The 2022 figures are published as lifecycle emissions, so we take off the working group’s 10 g CO₂e/kWh allowance for the plant itself.</p>
-<p>Each year uses the newest figure published for that year or before it. Years before 2020 use 2020’s figures.</p>
+<p>Geothermal fluid carries CO₂ and some methane from underground. The amount varies widely between fields, and stations increasingly reinject it. Each station’s operational emissions come from the <a href={sourceHref('nzga')}>NZ Geothermal Association’s (NZGA’s) emissions working group</a>: 2010 to 2023 from <a href={ref('mclean2024')}>McLean and others (2024)</a>, table 3, and 2024 from the <a href={ref('nzga2025')}>working group’s 2025 presentation</a>. The paper calls its 2010 to 2013 figures patchy, because fewer stations reported, and treats 2014 onward as reliable.</p>
+<p>Each year uses that year’s figure. Where a station has no figure for a year, it uses its latest earlier one, or before its first figure its earliest. A dash in the table marks a year with no figure. Years after {GEO_YEAR_COLS[GEO_YEAR_COLS.length - 1]} use {GEO_YEAR_COLS[GEO_YEAR_COLS.length - 1]}’s figures until the next are published.</p>
 <div class="tbl">
 	<table>
 		<thead><tr><th>Station</th>{#each GEO_YEAR_COLS as y (y)}<th class="n">{y}</th>{/each}</tr></thead>
 		<tbody>
 			{#each geoRows as [k, v] (k)}
-				<tr><td>{GEO_NAMES[k] ?? k}</td>{#each v as x, i (i)}<td class="n">{x}</td>{/each}</tr>
+				<tr><td>{GEO_NAMES[k] ?? k}</td>{#each v as x, i (i)}<td class="n">{x ?? '–'}</td>{/each}</tr>
 			{/each}
 			{#each assumed as [k, v] (k)}
 				<tr class="sub"><td>{GEO_NAMES[k]} (assumed)</td><td class="n" colspan={GEO_YEAR_COLS.length}>{v}</td></tr>
 			{/each}
 			<tr class="sub"><td>Ngāwhā, from {GEO_REPORTED.ngawha_oec4.from}</td><td class="n" colspan={GEO_YEAR_COLS.length}>{GEO_REPORTED.ngawha_oec4.g}</td></tr>
 		</tbody>
-		<caption>g CO₂e/kWh, which equals kg CO₂e/MWh. Assumed figures are <a href={ref('times')}>TIMES-NZ’s</a>, until the NZGA publishes them. Kawerau (Onepu) is the NZGA’s <a href={ref('nzga2021')}>TOPP1</a> and <a href={ref('nzga2023')}>GDL</a> figures weighted by size (24 and 9 MW), with 2021’s in the 2020 column, the earliest found for both. <a href={ref('topenergy')}>Top Energy</a> reports 2024 as the first year all of Ngāwhā’s geothermal emissions were avoided. Ngāwhā’s OEC4 opened in 2021, and until 2023 it uses the field’s figure before reinjection. Any other station uses {GEO_DEFAULT}, the 2023 fleet average.</caption>
+		<caption>g CO₂e/kWh, which equals kg CO₂e/MWh. Assumed figures are <a href={ref('times')}>TIMES-NZ’s</a>, until the NZGA publishes them. Kawerau (Onepu) is the NZGA’s TOPP1 and GDL figures weighted by size (24 and 9 MW). GDL’s figures start in 2019, so 2017 and 2018 use its 2019 figure. Ngāwhā is OEC1–3 until 2021. Its OEC4 opened in 2021 and until 2023 uses the field’s figure before reinjection. <a href={ref('topenergy')}>Top Energy</a> reports 2024 as the first year all of Ngāwhā’s geothermal emissions were avoided. Any other station uses {GEO_DEFAULT}, the NZGA’s 2024 fleet average.</caption>
 	</table>
 </div>
 <p>From July 2022, Contact’s stations use Contact’s own figures from its <a href={ref('contact-gbp')}>green borrowing reports</a>, in place of the table above. They cover every Contact station except Ōhaaki, and show reinjection taking effect at Te Huka. <a href={ref('em6')}>em6</a> lists Tauhara at 80, close to its figure while commissioning.</p>
@@ -221,13 +224,27 @@
 		<caption>g CO₂e/kWh by year to June, rounded here. Until a new year is reported, the latest carries forward.</caption>
 	</table>
 </div>
-<p>Weighted by output, dispatched geothermal came to about 70 g CO₂e/kWh in 2021, 60 in 2023 and 50 in 2025.</p>
+<p>Weighted by output, geothermal in the history came to about 125 g CO₂e/kWh in 2010, 70 in 2020 and 50 in 2025.</p>
+<h4 id="geothermal-before-2010">Before 2010</h4>
+<p>No station figures are published before 2010. For each year from 1997 to 2009, every station keeps its earliest figure, and all of them are scaled by one number for that year. The scale makes geothermal intensity in the history equal the national figure: the <a href={sourceHref('inventory')}>national inventory’s</a> geothermal emissions, divided by <a href={sourceHref('mbie')}>MBIE’s</a> geothermal generation. The inventory counts geothermal as fugitive emissions (category 1.B.2.d), not under energy industries. We read it from <a href={sourceHref('mbie-ghg')}>MBIE’s annual emissions data table</a>, which gives the same 289.9 kt CO₂e for 1990 and 478.4 kt for 2024 as the inventory report.</p>
+<Calculations>
+	<p class="formula">Station factor (year before 2010) = the station’s earliest figure × scale for that year</p>
+	<p class="formula">Scale = (inventory geothermal emissions ÷ MBIE geothermal generation) ÷ history geothermal intensity with the earliest figures</p>
+	<div class="tbl">
+		<table>
+			<thead><tr><th>Year</th>{#each geoScaleRows as [y] (y)}<th class="n">{y}</th>{/each}</tr></thead>
+			<tbody><tr><td>Scale</td>{#each geoScaleRows as [y, k] (y)}<td class="n">{k.toFixed(2)}</td>{/each}</tr></tbody>
+		</table>
+	</div>
+	<p class="k">Worked example</p>
+	<p>In 2005 the inventory has 340.3 kt CO₂e of geothermal emissions and MBIE 2,981 GWh of geothermal generation, 114 g CO₂e/kWh. With their earliest figures, the history’s geothermal stations average 107 g CO₂e/kWh that year, so the scale is 114 ÷ 107 = {GEO_SCALE[2005].toFixed(2)}. Ōhaaki’s factor becomes 525 × {GEO_SCALE[2005].toFixed(2)} = {Math.round(525 * GEO_SCALE[2005])} g CO₂e/kWh.</p>
+</Calculations>
 
 <h2 id="interpretation"><span id="good-for"></span>How to interpret it</h2>
 <p>Intensity is a ratio, so it can fall while total emissions rise. A low figure means the electricity generated at that time came mostly from sources with low emissions. It doesn’t mean a new load would be met by those sources.</p>
 <GoodFor rows={[
 	{ use: 'Yearly or quarterly intensity, New Zealand', level: 'good', verdict: 'Huntly’s emissions come within ±5% of Genesis’s reported figures in 20 of 23 quarters, and fossil emissions follow the national inventory from year to year.' },
-	{ use: 'Trends over months and years', level: 'good', verdict: 'The same factors apply throughout, changing only where the evidence does.', why: 'Comparing across January 2009 carries a step of about 1.5–2%.' },
+	{ use: 'Trends over months and years', level: 'good', verdict: 'The same factors apply throughout, changing only where the evidence does.', why: 'Comparing across January 2009 carries a step of about 1.5–2%, and across January 2010 one of about 2 g CO₂e/kWh, where geothermal’s source changes.' },
 	{ use: 'Half-hourly intensity', level: 'ok', verdict: 'It uses average factors.', why: 'A plant’s real efficiency changes with how hard it runs, and Huntly’s coal share is a quarterly average.' },
 	{ use: 'One gas plant’s emissions', level: 'care', verdict: 'Today’s gas plants share one average factor, so a peaker reads cleaner than it is and Huntly 5 reads dirtier.' },
 	{ use: 'Whether Huntly burned coal or gas in a given week or hour', level: 'no', verdict: 'The market data doesn’t say. The quarter’s share applies to every hour of it.' },
@@ -242,14 +259,14 @@
 			<tr><td>Emissions intensity, all periods</td><td>Calculated estimate</td><td>Huntly’s emissions within ±5% of Genesis’s reports in 20 of 23 quarters, and −0.4% over the whole period</td></tr>
 			<tr><td>Rankine coal share, from July 2020</td><td>Published</td><td>Genesis’s quarterly figure for the three units together</td></tr>
 			<tr><td>Rankine coal share, before July 2020</td><td>Calculated estimate</td><td>Within a few points of Genesis’s share in most quarters where both exist</td></tr>
-			<tr><td>Geothermal factors, 2020 onward</td><td>Published</td><td>The NZGA’s and Contact’s station averages for a year</td></tr>
-			<tr><td>Geothermal factors, before 2020</td><td>Calculated estimate</td><td>Use 2020’s figures, which probably understate them, because reinjection was less common</td></tr>
+			<tr><td>Geothermal factors, 2010 onward</td><td>Published</td><td>The NZGA’s and Contact’s station averages for a year. 2010 to 2013 had fewer stations reporting.</td></tr>
+			<tr><td>Geothermal factors, before 2010</td><td>Calculated estimate</td><td>Geothermal in total matches the national inventory each year. How it splits between stations is our assumption.</td></tr>
 		</tbody>
 	</table>
 </div>
 
 <h3 id="checks">Checks against national figures</h3>
-<p>Coal, gas and diesel emissions in the history follow the <a href={sourceHref('inventory')}>national inventory’s</a> energy industries series from year to year, after taking out its roughly 1.2 Mt of refining and gas processing. The pattern matches too, including the 2001 and 2005–06 peaks, the 2007 dip and the 2011 low.</p>
+<p>Coal, gas and diesel emissions in the history follow the <a href={sourceHref('inventory')}>national inventory’s</a> energy industries series from year to year, after taking out its roughly 1.2 Mt of refining and gas processing. Geothermal isn’t in that series or in this comparison, because the inventory counts it as fugitive emissions. The pattern matches too, including the 2001 and 2005–06 peaks, the 2007 dip and the 2011 low.</p>
 <div class="tbl">
 	<table>
 		<thead><tr><th>Year</th><th class="n">Elenz (Mt CO₂e)</th><th class="n">National inventory (Mt CO₂e)</th></tr></thead>
@@ -262,13 +279,14 @@
 		</tbody>
 	</table>
 </div>
+<p>Geothermal is compared on its own. Before 2010 it matches the inventory by design (see <a href="#geothermal-before-2010">Before 2010</a>). From 2010, the NZGA’s station figures give a geothermal intensity 5–25% below the inventory’s in 2010 to 2019, and within 10% of it from 2020. The NZGA’s own totals are also below the inventory’s, for example 532 against 566 kt CO₂e in 2020 and 450 against 478 kt in 2024. We have found no document that explains the difference. So geothermal intensity steps down by about a tenth from 2009 to 2010, where the source changes, which is about 2 g CO₂e/kWh in New Zealand’s intensity.</p>
 <p>Applied to the dispatch data, the factors reproduce Genesis’s reported Huntly emissions, for the Rankines and units 5 and 6, within ±5% in 20 of 23 quarters since 2020. The dispatch data’s Rankine output matches Genesis’s reported Rankine output within 1–2% each quarter.</p>
 <p><a href={ref('em6')}>em6’s</a> factors are close where they cover the same plant. The Rankines are 1.01 t CO₂e/MWh on coal and 0.589 on gas, against {f2(rankineFactor(1))} and {f2(rankineFactor(0))} on Elenz. Huntly 5 is 0.40 against 0.41, and the Taranaki Combined Cycle is 0.40.</p>
 
 <h3 id="other-limits">Other limits</h3>
 <ul>
 	<li>The Rankines’ coal share is for the three units together and for a whole quarter. Within a quarter, a coal-heavy week and a gas-heavy week get the same factor.</li>
-	<li>Geothermal stations other than Contact’s and Ngāwhā carry 2023’s figures forward until newer ones are published.</li>
+	<li>Geothermal stations other than Contact’s and Ngāwhā carry {GEO_YEAR_COLS[GEO_YEAR_COLS.length - 1]}’s figures forward until newer ones are published.</li>
 	<li>Kinleith counts as zero, which leaves out the gas it burns. Oji calls its generation <a href={ref('oji-ea')}>biomass cogeneration</a>, but natural gas is <a href={ref('stack2020')}>cofired in the power boiler</a> to manage steam demand. Fossil fuels were 2.1 PJ of the 12.2 PJ the mill burned in <a href={ref('ojifs2025')}>2025</a>. We have found no document saying how much of that is behind its electricity. <a href={ref('em6')}>em6</a> uses 0.364 t CO₂e/MWh, from the generator, with no year or basis given. At that rate, Kinleith would have added about 2 g CO₂e/kWh to New Zealand’s intensity in 2024.</li>
 	<li>Kawerau (Onepu) uses the NZGA’s factors for TOPP1 and GDL, weighted by size. Transpower’s <a href={ref('tp-assumptions')}>Assumptions Book</a> places them behind <a href="/methods/generation#onepu">its meter</a> with two more geothermal units, TA2 and TA3. Its Appendix F gives the four 52–60 g CO₂e/kWh, about 56 weighted by size, the same as our factor from 2023, so we keep the NZGA’s yearly figures. <a href={ref('em6')}>em6</a> uses 0.06 t CO₂e/MWh for it.</li>
 	<li>Other embedded generation’s unclassified output has no factor. If some of it burns fossil fuel, intensity reads slightly low.</li>
@@ -281,10 +299,10 @@
 	<table>
 		<thead><tr><th>From</th><th>Change</th></tr></thead>
 		<tbody>
-			<tr><td>August 1997</td><td>Emissions intensity starts. The Rankines’ coal share comes from MBIE, and closed gas plants use their own factors.</td></tr>
+			<tr><td>August 1997</td><td>Emissions intensity starts. The Rankines’ coal share comes from MBIE, and closed gas plants use their own factors. Geothermal is scaled each year to the national inventory.</td></tr>
 			<tr><td>January 2009</td><td>Other embedded generation joins the total. It lowers intensity by about 1.5–2% a year, because it is mostly renewable. That is measured with a flat factor for geothermal, so it is approximate.</td></tr>
+			<tr><td>January 2010</td><td>The NZGA’s geothermal station factors start, one set a year, in place of the scaled ones. Geothermal intensity steps down by about a tenth.</td></tr>
 			<tr><td>January 2013</td><td>Kawerau (Onepu) joins geothermal.</td></tr>
-			<tr><td>2020</td><td>Geothermal station factors start. Earlier years use 2020’s figures.</td></tr>
 			<tr><td>July 2020</td><td>The Rankines’ coal share comes from Genesis’s reports.</td></tr>
 			<tr><td>July 2022</td><td>Contact’s stations use Contact’s own figures.</td></tr>
 			<tr><td>{GEO_REPORTED.ngawha_oec4.from}</td><td>Ngāwhā’s factor falls to {GEO_REPORTED.ngawha_oec4.g}.</td></tr>

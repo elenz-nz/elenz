@@ -178,11 +178,12 @@ burned for generation, and generation emissions. 25 quarters, FY21 Q1 (Jul–Sep
   The site uses 0.46 for all gas.
 - Check: Rankines, Huntly 5 and 6 modelled from the dispatch data reproduce Genesis's reported generation emissions
   within ±5% in 20 of 23 quarters, −0.4% overall. FY22 Q3 emissions were revised in a later report from 404 to 611 kt.
-- Geothermal: each station's operational emissions by year (NZGA emissions working group, McLean et al.: CY2020,
-  CY2022 published as lifecycle less 10 g/kWh, CY2023), the latest carried forward; Contact's stations use Contact's own figures from FY23 (GEO_CONTACT, green borrowing update reports; Tauhara was TIMES-NZ's assumed 32 until 2 Nov 2026), Ngāwhā 0 from 2024 (Top Energy); TOPP2 0
-  (TIMES-NZ assumptions) until published. Generation-weighted over the dispatch data: 2021 70, 2022 69, 2023 60,
-  2025 54 g/kWh (NZGA MW-weighted fleet including undispatched stations: 2020 69, 2023 57). Dispatched stations only:
-  Ngāwhā B (OEC4) is the only dispatched Ngāwhā plant; TOPP1, GDL and Ngāwhā A are on local networks; 'Wairakei' is
+- Geothermal: each station's operational emissions by year (NZGA emissions working group, McLean et al. 2024 Table 3
+  for CY2010-2023, the working group's Geothermal Week slides of 29 Jul 2025 for CY2024; see "Geothermal factors by
+  year" below), the latest carried forward; Contact's stations use Contact's own figures from FY23 (GEO_CONTACT, green borrowing update reports; Tauhara was TIMES-NZ's assumed 32 until 2 Nov 2026), Ngāwhā 0 from 2024 (Top Energy); TOPP2 0
+  (TIMES-NZ assumptions) until published. Generation-weighted over the metered history: 2010 126, 2020 69, 2021 72,
+  2023 61, 2025 49 g/kWh (NZGA MW-weighted fleet including undispatched stations: 2020 69, 2023 58, 2024 53). Ngāwhā
+  B (OEC4) is the only dispatched Ngāwhā plant; TOPP1, GDL and Ngāwhā A are on local networks; 'Wairakei' is
   the whole site.
 - See "Kawerau (Onepu)" below for KAW0112 ONU0, which this note first treated as bioenergy. As first written: Kawerau pulp mill cogeneration (KAW0112 ONU0, 'Carter Holt Harvey Energy Ltd CoGen' / 'Norske Skog CoGen', 53 MW,
   Oji): listed as geothermal, but runs ~35–45 MW steady, far more than the 10 MW geothermal mill turbine in the ISK
@@ -224,6 +225,64 @@ the mill in 2025), Kawerau (Onepu) (0.060, 0.054-0.068 here), Whareroa and Kapun
 MBIE doesn't document that its coal generation includes Glenbrook (Energy in New Zealand 2025 lists 0.68 PJ of waste heat separately and puts the mill's
 coal under other transformation); the case for it is that subtracting Glenbrook reproduces Genesis's figures.
 
+## Geothermal factors by year (`geothermal_history.py`, 1 Dec 2026)
+
+Replaces the shortcut that gave every year before 2020 the 2020 station factors (understating geothermal: NZGA's 2020
+annual review put the MW-weighted fleet at 73 g/kWh in CY2019 and 69 in CY2020, declining ~6%/yr).
+
+- **CY2010-2023:** McLean, Richardson, Hanik, Siega and Gibson (NZGW 2024, paper 044), Table 3, every station and
+  year as printed (blank cells null). The paper calls 2010-2013 patchy (8 stations or fewer) and 2014 on reliable.
+  Its 2020 and 2022 columns equal the site's earlier figures (from McLean & Richardson 2021 and the 2023 working group
+  update, lifecycle less 10), so nothing changed there. New: 2010-2019 and 2021, and TOPP1/GDL for 2017-2020 (Kawerau
+  (Onepu) 2020 is now 53, from TOPP1 57 and GDL 42, not 54 from 2021's lifecycle figures).
+- **CY2024:** "New Zealand's Geothermal Carbon Emissions: Mitigations and Emerging Opportunities", NZGA, Geothermal
+  Week 29 Jul 2025 (nzgeothermal.org.nz/downloads/2025-07-29-co2-group.pdf), slide 6 (operational, by station, read
+  from the bar labels): Ngāwhā OEC1-3 0, OEC4 0, Te Huka U1-2 4, Wairakei 19, Mokai 25, Te Mihi 31, Ngā Tamariki 39,
+  Poihipi 45, Tauhara 48, TOPP1 52, GDL 58, NAP 58, Rotokawa 61, TAOM 66, Kawerau (KGL) 110, Ōhaaki 301;
+  MW-weighted 53, median 47. Each label checks against slide 7 (lifecycle, +10): 10, 10, 14, 29, 35, 41, 49, 55, 58,
+  62, 68, 68, 71, 76, 120, 311. The 2024 Annual Aotearoa NZ Geothermal Review (Montague et al., NZGW 2025, paper 87)
+  quotes the same totals (450 kt, 53 and 47 g/kWh; Tauhara 48, Te Huka 4) but no station table. GEO_DEFAULT moves to 53.
+- **Not used:** NZGA lists Tauhara (Contact's own figures apply), TOPP1 and GDL separately (combined 24:9 as Kawerau
+  (Onepu); TA2/TA3 behind the same meter have no NZGA figure) and Ngāwhā OEC1-3/OEC4 separately (one 'Ngāwhā' here).
+  The site has TOPP2 (assumed 0), Kawerau TG1/TG2 (GEO_DEFAULT) and Te Huka 3 (Contact), which NZGA doesn't list.
+- **CY2025:** not found as of 1 Dec 2026 (no 2026 Geothermal Week CO2 slides on nzgeothermal.org.nz, and the NZGW
+  2026 proceedings weren't online).
+- **Before 2010** there are no station figures. Each station keeps its earliest figure and the fleet is scaled each
+  year (GEO_SCALE) so the history's geothermal intensity equals the inventory's geothermal emissions (1.B.2.d) over
+  MBIE's geothermal generation. The inventory series is read from MBIE's annual emissions data table (2026 edition,
+  sheet CO2-e, Fugitive Emissions / Geothermal), which reproduces the inventory (Volume 1, 2026: 289.9 kt in 1990,
+  478.4 in 2024; field-specific defaults to 2009, operators' unique emission factors from 2010). MfE's own Excel and
+  CRT files sit behind a bot wall that scripts can't pass. Generation: MBIE electricity data tables, sheet 2.
+- Result (`python3 analysis/geothermal_history.py plants.json annual-emissions-data-table-2026.xlsx
+  electricity-quarterly-webtable-june-2026.xlsx`, history from elenz.co.nz/data/history/plants.json, 1 Dec 2026):
+
+  | Year | Inventory kt | MBIE GWh | National g/kWh | History, earliest figures | Scale |
+  | --- | --- | --- | --- | --- | --- |
+  | 1997 | 354.2 | 2,130 | 166 | 168 (Aug-Dec only) | 0.99 |
+  | 1998 | 444.3 | 2,386 | 186 | 155 | 1.20 |
+  | 1999 | 417.0 | 2,636 | 158 | 142 | 1.12 |
+  | 2000 | 434.9 | 2,756 | 158 | 123 | 1.28 |
+  | 2001 | 345.5 | 2,678 | 129 | 124 | 1.04 |
+  | 2002 | 393.9 | 2,655 | 148 | 121 | 1.23 |
+  | 2003 | 348.8 | 2,595 | 134 | 115 | 1.17 |
+  | 2004 | 354.0 | 2,631 | 134 | 117 | 1.15 |
+  | 2005 | 340.3 | 2,981 | 114 | 107 | 1.06 |
+  | 2006 | 385.3 | 3,177 | 121 | 106 | 1.15 |
+  | 2007 | 351.8 | 3,354 | 105 | 110 | 0.96 |
+  | 2008 | 538.7 | 3,966 | 136 | 136 | 1.00 |
+  | 2009 | 761.0 | 4,589 | 166 | 136 | 1.22 |
+
+- From 2010 (NZGA figures, unscaled) the history reads below the inventory: national / history 1.12, 1.17, 1.12,
+  1.15 (2010-13), 1.30, 1.19, 1.08, 1.13, 1.06, 1.05 (2014-19), 1.05, 0.95, 0.90, 1.00, 1.01 (2020-24; 2021-22 high
+  here because Ngāwhā keeps 313 while OEC1-3 reinjected). NZGA's own totals are also below the inventory (Table 4
+  and the 2025 slides: 610 against 689 kt in 2017, 532/566 in 2020, 444/475 in 2023, 450/478 in 2024). No document
+  found explains the gap. So geothermal steps down by about a tenth at January 2010, where the basis changes.
+- Effect on New Zealand's intensity (history's geothermal emissions, new less old, over all metered generation; the
+  site's denominator also has embedded solar and other embedded generation, so slightly less): 1997-2008 +3.0 to
+  +6.0 g/kWh, 2009 +8.2, 2010-13 +4.4 to +5.8, 2014-16 +2.6 to +3.7, 2017-19 +0.7 to +1.5, 2020 0, 2021 -0.9,
+  2022-23 0, 2024 on -0.4 (CY2024 figures, GEO_DEFAULT 53). Geothermal itself: e.g. 2000 75 -> 157, 2009 92 -> 166,
+  2014 69 -> 85, 2019 70 -> 73.
+
 ## Metered history (`metered_check.py`, BUILD 6, 16 Oct 2026)
 
 History back to Aug 1997 comes from the EA's metering (`ingest/metered.py`, `facilities/metered_plants.csv`); the daily
@@ -260,7 +319,8 @@ Rotokawa, Ngāwhā and Mokai before their meters start, up to 15% below; thermal
 coal and more cogeneration). Hydro and wind have no step in 2009.
 
 **Emissions** (site factors, emissions.js) against the national inventory's "energy industries" (which also holds
-refining and gas processing, ~1.2 Mt): tracker coal + gas + diesel 4.4 Mt in 1998 against 5.6 - 1.2; 6.8 against 8.0 -
+refining and gas processing, ~1.2 Mt; geothermal is not in it, the inventory has it as fugitive emissions, 1.B.2.d, so
+this check never covered geothermal: see "Geothermal factors by year"): tracker coal + gas + diesel 4.4 Mt in 1998 against 5.6 - 1.2; 6.8 against 8.0 -
 1.2 in 2001; 8.8 against 10.3 - 1.2 in 2005; 8.2 against 9.7 - 1.2 in 2008; 5.3 against 6.9 - 1.2 in 2010. The year-to-
 year pattern matches (the 2001 and 2005-06 peaks, the 2007 dip, the 2011 low). Rankine coal share before FY21: MBIE
 quarterly generation from coal less Glenbrook's metered output, over the Rankines' metered output; over FY21-FY25 it
