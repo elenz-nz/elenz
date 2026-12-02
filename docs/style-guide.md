@@ -227,6 +227,7 @@ any cell that explains something needs a complete statement.
 - Don't use a code on its own. Give the plain name first and the code after it.
 - Don't use symbols such as "–" for a missing value. Say "Not applicable" or "Static".
 - Introduce each table with one sentence, and use a caption for its units or exceptions.
+- On a method page, a long reference table can sit behind a `TableToggle` button (`src/lib/methods/TableToggle.svelte`, used on Emissions since 3 Dec 2026). The button says what the table holds ("Show the factor for every source"), and the sentence before it says what's in it. Status tables and "How far to trust it" stay open.
 - Apply the same rules to registry fields, which become table cells on several pages.
 
 | Don't | Do |
