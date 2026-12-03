@@ -125,11 +125,14 @@
 
 	<main class="landing">
 		<section class="hero" aria-labelledby="land-h">
-			<div class="brand">
-				<Mark size={84} grow />
-				<h1 id="land-h" class="word">Elenz</h1>
-			</div>
-			<p class="tagline">New Zealand's electricity, live</p>
+			<!-- the heading is the whole lockup, so it says what the site is ("Elenz: New Zealand's electricity, live"),
+			     looking as the wordmark and tagline always have (design decision, 3 Dec 2026) -->
+			<h1 id="land-h" class="title">
+				<span class="brand">
+					<Mark size={84} grow />
+					<span class="word">Elenz</span></span><span class="vh">: </span>
+				<span class="tagline">New Zealand's electricity, live</span>
+			</h1>
 
 			<div class="live-fig" aria-live="polite">
 				{#if nz}
@@ -191,9 +194,10 @@
 	/* the first screen: brand and the live figure centred, the horizon along the bottom */
 	.hero { min-height: clamp(520px, calc(100svh - 72px), 860px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding-block: 12px 4px; position: relative; }
 	/* desktop: the full stacked logo, mark above the wordmark; phones: a compact lockup, mark beside it */
-	.brand { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-	.word { margin: 0; font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; }
-	.tagline { margin: 4px 0 0; color: var(--muted); font-size: 1.05rem; }
+	.title { margin: auto 0 0; display: flex; flex-direction: column; align-items: center; gap: 6px; font: inherit; }
+	.brand { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+	.word { display: block; margin: 0; font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; }
+	.tagline { display: block; margin: 4px 0 0; color: var(--muted); font-size: 1.05rem; }
 
 	.live-fig { margin-top: 40px; display: grid; justify-items: center; gap: 10px; width: min(100%, 640px); }
 	.big { margin: 0; font-family: var(--font-ui); font-weight: 800; line-height: 1; letter-spacing: -0.035em; }
@@ -258,6 +262,7 @@
 	   fits, and previews no taller than the screen (test report HOME-06, 29 Oct 2026) */
 	@media (max-height: 520px) and (orientation: landscape) {
 		.hero { min-height: calc(100svh - 56px); gap: 2px; padding-block: 4px 0; }
+		.title { gap: 2px; }
 		.brand { flex-direction: row; gap: 12px; }
 		.brand :global(svg) { width: 40px; height: 40px; }
 		.word { font-size: 1.8rem; }

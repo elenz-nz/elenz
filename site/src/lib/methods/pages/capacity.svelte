@@ -13,6 +13,11 @@
 	const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 	const when = (s: string) => { const [y, m] = s.split('-'); return `${MON[+m - 1]} ${y}`; };
 	const mw = (v: number) => (Number.isInteger(v) ? v.toLocaleString('en-NZ') : v.toFixed(1));
+	// the worked example in the Introduction, read from the table so it stays in step with it
+	const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+	const clydeRows = (CAPACITY.plants as unknown as { name: string; rows: [string | null, string | null, number][] }[]).find((p) => p.name === 'Clyde')!.rows;
+	const clyde = { from: clydeRows[0][2], to: clydeRows[clydeRows.length - 1][2],
+		since: ((s) => `${MONTH[+s.slice(5, 7) - 1]} ${s.slice(0, 4)}`)(clydeRows[clydeRows.length - 1][0]!) };
 	const dayAfter = (s: string) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); };
 	type P = { name: string; fuel: string; isl: string; rows: [string | null, string | null, number][] };
 	// a plant's capacity as steps: "585 → 700 (May 2002) → 800 (Jan 2008)", and when it closed
@@ -43,7 +48,8 @@
 </aside>
 
 <h2 id="introduction"><span id="use"></span>Introduction</h2>
-<p>Installed capacity is how much a plant can generate at once, in megawatts (MW). The Generation tab uses it for two things.</p>
+<p>Installed capacity, also called nameplate capacity, is the most electricity a plant can generate at once, in megawatts (MW). It is a rating of the plant’s equipment, so its output is usually lower. A rating can change over a plant’s life. Clyde Dam was built to produce {mw(clyde.from)} MW from its four units, the figure still on the Electricity Authority’s (EA’s) plant register. Since a consent change it can run to {mw(clyde.to)} MW, and Elenz uses that from {clyde.since}, when Clyde’s metered output first went past {mw(clyde.from)} MW.</p>
+<p>The Generation tab uses installed capacity for two things.</p>
 <p>A fuel’s capacity factor is its actual output as a share of what it would produce at full capacity over the same time. Geothermal runs close to flat out, so its capacity factor is high. Wind and solar follow the weather. Peaking gas plant and Huntly’s Rankine units run when they are needed, so theirs are low.</p>
 <p>Spare dispatchable capacity, also called headroom, is how much plant that can be called on wasn’t generating.</p>
 
@@ -54,7 +60,7 @@
 <h2 id="how-it-works">How it works</h2>
 
 <h3 id="table">The capacity table</h3>
-<p>Every plant the tracker shows has a row in <a href={REPO + 'facilities/plant_capacity.csv'}><code>facilities/plant_capacity.csv</code></a>, with its MW, the dates each figure applies and its source. Most rows come straight from the Electricity Authority’s (EA’s) plant register. The register gives each plant’s capacity today and not its history, and it misses some plants, so nearly half the rows are corrections.</p>
+<p>Every plant the tracker shows has a row in <a href={REPO + 'facilities/plant_capacity.csv'}><code>facilities/plant_capacity.csv</code></a>, with its MW, the dates each figure applies and its source. Most rows come straight from the EA’s plant register. The register gives each plant’s capacity today and not its history, and it misses some plants, so nearly half the rows are corrections.</p>
 <div class="tbl">
 	<table>
 		<thead><tr><th>Correction</th><th>Plants</th></tr></thead>

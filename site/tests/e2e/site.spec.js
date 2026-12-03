@@ -99,6 +99,28 @@ for (const path of Object.keys(SHOWS)) {
   });
 }
 
+// each page's one heading says what it shows, and the title the page sets once it runs is the one it was built with,
+// so search, link previews and the browser tab all read the same (design decision, 3 Dec 2026). The tracker tabs at
+// 320 px are covered by "fits a 320 px screen" below.
+const HEADINGS = {
+  '/': "Elenz: New Zealand's electricity, live",
+  '/now': "New Zealand's electricity, right now",
+  '/tracker': 'New Zealand electricity generation, live and since 1997',
+  '/tracker/prices': 'Live New Zealand wholesale electricity prices',
+};
+for (const [path, h1] of Object.entries(HEADINGS)) {
+  test(`${path} has one h1 that says what it shows, and keeps its title`, async ({ page }) => {
+    const res = await page.goto(path);
+    const built = (await res.text()).match(/<title>([^<]*)<\/title>/)[1].replaceAll('&#39;', "'");
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('h1')).toHaveText(h1);
+    await expect(page.locator('h1')).toBeVisible();
+    if (path.startsWith('/tracker')) await expect(page.locator('#mix-body tr, .cap-card .empty, .cap-card svg').first()).toBeAttached();
+    await page.waitForTimeout(500);
+    expect(await page.title()).toBe(built);
+  });
+}
+
 // the live week's embedded solar with no estimate (null: daylight with no irradiance, design decision 13 Nov 2026): the
 // last hour of the bundled tracker.json blanked as the live job writes it; the pages say "No estimate" and draw a gap
 const withoutRoof = async (page, n = 12) => {
@@ -792,7 +814,7 @@ test.describe('dashboards', () => {
   test("Now's line under its heading opens each dashboard, and neither sends a heartbeat off elenz.co.nz", async ({ page }) => {
     const beats = [];
     page.on('request', (r) => { if (r.url().includes('/data/beat')) beats.push(r.url()); });
-    for (const [name, path, shows] of [['big-number dashboard', '/dashboard', '.stage'], ['power landscape', '/landscape', '#cv']]) {
+    for (const [name, path, shows] of [['customisable dashboard', '/dashboard', '.stage'], ['power landscape', '/landscape', '#cv']]) {
       await page.goto('/now');
       await page.locator('.hero .lede').getByRole('link', { name }).click();
       await expect(page).toHaveURL(new RegExp(path + '$'));

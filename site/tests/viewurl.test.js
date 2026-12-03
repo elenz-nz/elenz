@@ -84,7 +84,10 @@ test('NZ times in the address, across the clock changes', () => {
 
 test('words for a view', () => {
   const end = endOfDay('2026-10-18');
-  assert.equal(describe('generation', {}), 'Electricity generation · New Zealand · last 24 hours');
+  assert.equal(describe('generation', {}), 'Live electricity generation · New Zealand · last 24 hours');
+  assert.equal(describe('prices', {}), 'Live wholesale electricity prices · New Zealand · last 24 hours');
+  assert.equal(describe('prices', { range: '7d', region: 'NI' }), 'Live wholesale electricity prices · North Island · last 7 days');
+  assert.equal(describe('prices', { range: 'all' }), 'Wholesale electricity prices · New Zealand · since 1997');   // history: not live
   assert.equal(describe('generation', { region: 'NI', range: '7d', fuel: 'wind', end }), 'Wind generation · North Island · 7 days to 18 Oct 2026');
   assert.equal(describe('generation', { by: 'owner', group: 'meridian' }), 'Meridian generation · New Zealand · last 24 hours');
   assert.equal(describe('generation', { by: 'scheme', group: 'manapouri', range: 'all' }), 'Manapōuri generation · New Zealand · since 1997');
@@ -122,7 +125,7 @@ test('zoom: the menu spans and a dragged span', () => {
   assert.deepEqual(readQuery('zoom=5h&x=1'), {});                          // not a span the menu offers
   assert.deepEqual(readQuery('zoom=2026-10-19T15:30~2026-10-19T13:05'), {}); // backwards
   assert.deepEqual(readQuery('zoom=2026-10-19~2026-10-20'), {});             // dates alone
-  assert.equal(describe('generation', { zoom: { span: 3 } }), 'Electricity generation · New Zealand · last 3 hours');
+  assert.equal(describe('generation', { zoom: { span: 3 } }), 'Live electricity generation · New Zealand · last 3 hours');
   assert.equal(describe('generation', { zoom: { span: 1 }, end: endOfDay('2026-10-18') }), 'Electricity generation · New Zealand · 1 hour to 18 Oct 2026');
   const z = readQuery('zoom=2026-10-19T13:05~2026-10-19T15:30').zoom;
   assert.equal(describe('generation', { range: '3d', zoom: z }), 'Electricity generation · New Zealand · 1:05 pm to 3:30 pm, 19 Oct 2026');
