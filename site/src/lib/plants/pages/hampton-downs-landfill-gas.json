@@ -2,6 +2,9 @@
  "slug": "hampton-downs-landfill-gas",
  "name": "Hampton Downs Landfill Gas",
  "plant": "",
+ "other_names": [
+  "Hampton PARRC"
+ ],
  "fuel": "bio",
  "island": "NI",
  "status": "operating",

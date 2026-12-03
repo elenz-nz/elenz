@@ -2,6 +2,9 @@
  "slug": "ruakaka-solar-farm",
  "name": "Ruakākā Solar Farm",
  "plant": "Ruakākā Solar Farm",
+ "other_names": [
+  "Ruakākā Energy Park Solar Farm"
+ ],
  "fuel": "solar",
  "island": "NI",
  "status": "pending",

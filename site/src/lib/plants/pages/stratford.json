@@ -2,6 +2,11 @@
  "slug": "stratford",
  "name": "Stratford",
  "plant": "Stratford",
+ "other_names": [
+  "Stratford Peakers",
+  "Taranaki Combined Cycle (TCC)"
+ ],
+ "wikidata": "Q7621980",
  "fuel": "gas",
  "island": "NI",
  "status": "operating",

@@ -2,6 +2,10 @@
  "slug": "nga-awa-purua",
  "name": "Ngā Awa Pūrua",
  "plant": "Ngā Awa Pūrua",
+ "other_names": [
+  "Rotokawa II"
+ ],
+ "wikidata": "Q7021804",
  "fuel": "geo",
  "island": "NI",
  "status": "operating",

@@ -2,6 +2,10 @@
  "slug": "mckee",
  "name": "McKee",
  "plant": "McKee",
+ "other_names": [
+  "McKee Power Plant"
+ ],
+ "wikidata": "Q6801737",
  "fuel": "gas",
  "island": "NI",
  "status": "operating",

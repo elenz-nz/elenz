@@ -2,6 +2,7 @@
  "slug": "waitaki",
  "name": "Waitaki",
  "plant": "Waitaki",
+ "other_names": [],
  "fuel": "hydro",
  "island": "SI",
  "status": "operating",

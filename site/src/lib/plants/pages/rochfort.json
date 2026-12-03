@@ -2,6 +2,9 @@
  "slug": "rochfort",
  "name": "Rochfort",
  "plant": "",
+ "other_names": [
+  "Lake Rochfort Scheme"
+ ],
  "fuel": "hydro",
  "island": "SI",
  "status": "operating",

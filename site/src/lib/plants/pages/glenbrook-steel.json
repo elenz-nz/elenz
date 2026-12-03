@@ -2,6 +2,10 @@
  "slug": "glenbrook-steel",
  "name": "Glenbrook Steel",
  "plant": "Glenbrook Steel",
+ "other_names": [
+  "Glenbrook Power Station"
+ ],
+ "wikidata": "Q5568199",
  "fuel": "waste",
  "island": "NI",
  "status": "operating",

@@ -2,6 +2,8 @@
  "slug": "te-uku",
  "name": "Te Uku",
  "plant": "Te Uku",
+ "other_names": [],
+ "wikidata": "Q7691000",
  "fuel": "wind",
  "island": "NI",
  "status": "operating",

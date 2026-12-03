@@ -2,6 +2,12 @@
  "slug": "waikaremoana",
  "name": "Waikaremoana",
  "plant": "Waikaremoana",
+ "other_names": [],
+ "wikidata": [
+  "Q61448290",
+  "Q140121649",
+  "Q140119415"
+ ],
  "fuel": "hydro",
  "island": "NI",
  "status": "operating",

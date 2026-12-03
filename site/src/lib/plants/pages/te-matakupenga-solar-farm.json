@@ -2,6 +2,9 @@
  "slug": "te-matakupenga-solar-farm",
  "name": "Te Matakupenga Solar Farm",
  "plant": "",
+ "other_names": [
+  "New Plymouth Airport Solar Farm"
+ ],
  "fuel": "solar",
  "island": "NI",
  "status": "operating",

@@ -2,6 +2,8 @@
  "slug": "aviemore",
  "name": "Aviemore",
  "plant": "Aviemore",
+ "other_names": [],
+ "wikidata": "Q81826971",
  "fuel": "hydro",
  "island": "SI",
  "status": "operating",

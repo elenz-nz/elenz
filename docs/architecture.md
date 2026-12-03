@@ -190,6 +190,17 @@ the outline map leaves them out; the page gives the point as ° W and draws no i
 island, tracker plants included; a tracker plant's links stay among the tracker plants. Nothing in the tracker links to
 these pages (`plantHref` goes by the tracker's names), but they are in `slugs.json`, so the sitemap lists them.
 
+Titles and structured data for search engines (design decision, 3 Dec 2026; Search Console showed people searching
+"clyde dam", "huntly power station nz", "dannevirke solar farm"): a page's `<title>` and link-preview title come from
+`pageTitle()` in `registry.js`: `titleName()` (the plant file's optional `title_name`, else the name with what it is
+added where the name doesn't already say: "Te Rere Hau Wind Farm", "Kawerau Power Station (Onepu)", "Tararua Wind Farm
+stage I"; bio, waste and cogen plants keep their name) and what the page offers ("live output and history", "output
+history", or "New Zealand power plants" for a facts-only page). The heading stays the plant's name. Each page also
+carries schema.org JSON-LD (`structured()`): the plant as a `Place` (title name and published other names as
+`alternateName`, checked point, region, installed MW, first photo, Wikidata as `sameAs`) and a `BreadcrumbList`. It is a
+data block, not a script, so the Content-Security-Policy doesn't apply; `ldJson()` escapes `<` so a name can't close it.
+`plant_pages.py` adds `title_name`, `other_names` (checked only, as a list) and `wikidata` to each page's JSON for these.
+
 The research page, `/plants/research` (`src/routes/plants/research/`, `src/lib/plants/research.js`, `xlsx.js`; design
 decision, 17 Nov 2026: it replaces the retired research workbook): private, for the Elenz team, and built from the same
 plant files, so what the team reviews is what the pages will publish. Its data is `src/lib/plants/research.json`, written

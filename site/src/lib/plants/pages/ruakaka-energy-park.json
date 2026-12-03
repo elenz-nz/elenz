@@ -2,6 +2,11 @@
  "slug": "ruakaka-energy-park",
  "name": "Ruakākā Battery",
  "plant": "Ruakākā Energy Park",
+ "other_names": [
+  "Ruakākā Energy Park",
+  "Ruakākā Battery Energy Storage System (BESS)"
+ ],
+ "wikidata": "Q133860797",
  "fuel": "batt",
  "island": "NI",
  "status": "operating",

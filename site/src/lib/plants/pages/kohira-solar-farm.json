@@ -2,6 +2,10 @@
  "slug": "kohira-solar-farm",
  "name": "Kohirā Solar Farm",
  "plant": "Kohirā Solar Farm",
+ "other_names": [
+  "Kaitaia Solar Farm"
+ ],
+ "wikidata": "Q122495380",
  "fuel": "solar",
  "island": "NI",
  "status": "operating",

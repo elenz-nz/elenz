@@ -2,6 +2,8 @@
  "slug": "rangitaiki-solar-farm",
  "name": "Rangitaiki Solar Farm",
  "plant": "Rangitaiki Solar Farm",
+ "other_names": [],
+ "wikidata": "Q125856182",
  "fuel": "solar",
  "island": "NI",
  "status": "operating",

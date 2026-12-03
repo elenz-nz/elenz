@@ -2,6 +2,8 @@
  "slug": "west-wind",
  "name": "West Wind",
  "plant": "West Wind",
+ "other_names": [],
+ "wikidata": "Q7249372",
  "fuel": "wind",
  "island": "NI",
  "status": "operating",

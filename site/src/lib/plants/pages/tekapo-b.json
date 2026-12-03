@@ -2,6 +2,10 @@
  "slug": "tekapo-b",
  "name": "Tekapo B",
  "plant": "Tekapo B",
+ "other_names": [
+  "Takapō B"
+ ],
+ "wikidata": "Q21037318",
  "fuel": "hydro",
  "island": "SI",
  "status": "operating",

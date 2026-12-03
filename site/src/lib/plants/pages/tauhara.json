@@ -2,6 +2,10 @@
  "slug": "tauhara",
  "name": "Tauhara",
  "plant": "Tauhara",
+ "other_names": [
+  "Tauhara 2"
+ ],
+ "wikidata": "Q7688687",
  "fuel": "geo",
  "island": "NI",
  "status": "operating",

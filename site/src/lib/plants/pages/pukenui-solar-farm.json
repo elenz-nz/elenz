@@ -2,6 +2,8 @@
  "slug": "pukenui-solar-farm",
  "name": "Pukenui Solar Farm",
  "plant": "Pukenui Solar Farm",
+ "other_names": [],
+ "wikidata": "Q107547911",
  "fuel": "solar",
  "island": "NI",
  "status": "operating",

@@ -3,6 +3,7 @@
 slug = "huntly-6"
 plant = "Huntly 6"
 name = "Huntly 6"
+title_name = "Huntly Power Station Unit 6"
 register = ["T024"]
 wikidata = "Q5945709"
 osm = ["way/167293886"]

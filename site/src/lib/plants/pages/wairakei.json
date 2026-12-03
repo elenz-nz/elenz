@@ -2,6 +2,8 @@
  "slug": "wairakei",
  "name": "Wairākei",
  "plant": "Wairakei",
+ "other_names": [],
+ "wikidata": "Q3434500",
  "fuel": "geo",
  "island": "NI",
  "status": "operating",

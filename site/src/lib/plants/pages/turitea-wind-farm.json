@@ -2,6 +2,8 @@
  "slug": "turitea-wind-farm",
  "name": "Turitea Wind Farm",
  "plant": "Turitea Wind Farm",
+ "other_names": [],
+ "wikidata": "Q7854981",
  "fuel": "wind",
  "island": "NI",
  "status": "operating",

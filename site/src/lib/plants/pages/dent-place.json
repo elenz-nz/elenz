@@ -2,6 +2,9 @@
  "slug": "dent-place",
  "name": "Dent Place",
  "plant": "",
+ "other_names": [
+  "Dent Place Generation site"
+ ],
  "fuel": "gas",
  "island": "NI",
  "status": "operating",

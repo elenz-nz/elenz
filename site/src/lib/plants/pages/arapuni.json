@@ -2,6 +2,8 @@
  "slug": "arapuni",
  "name": "Arapuni",
  "plant": "Arapuni",
+ "other_names": [],
+ "wikidata": "Q4784238",
  "fuel": "hydro",
  "island": "NI",
  "status": "operating",

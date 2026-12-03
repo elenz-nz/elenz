@@ -197,6 +197,14 @@ def output_line(p, status, closed_year):
             'href': '/methods/other-embedded', 'link': 'How other embedded generation is estimated'}
 
 
+def other_names(e):
+    """A published other_names fact as a list: its value is a list, or one string with names split by '; '."""
+    if not e or not pf.published(e):
+        return []
+    v = e['value']
+    return [x.strip() for x in (v if isinstance(v, list) else str(v).split(';')) if str(x).strip()]
+
+
 def page(s, p, cap, meta, srcs, images, aerials, chosen):
     rs = cap.get(p.get('plant'), [])
     m = meta.get(p.get('plant'), {})
@@ -262,6 +270,12 @@ def page(s, p, cap, meta, srcs, images, aerials, chosen):
         fuel, island, status = p['fuel'], island_of(p), 'closed' if closed_year else 'operating'
     return {
         'slug': s, 'name': p['name'], 'plant': p.get('plant', ''),
+        # for search engines (design decision, 3 Dec 2026): the name the page's <title> leads with where people search
+        # for the plant by another name ('Clyde Dam and Power Station'), the plant's published other names and its
+        # Wikidata item, for the page's structured data (#lib/plants/registry.js titleName, structured)
+        **({'title_name': p['title_name'].strip()} if p.get('title_name') else {}),
+        'other_names': other_names(facts_in.get('other_names')),
+        **({'wikidata': p['wikidata']} if p.get('wikidata') else {}),
         'fuel': fuel, 'island': island, 'status': status,
         'mw': mw,
         'steps': [{'from': r['start'] or None, 'to': r['end'] or None, 'mw': float(r['mw']), 'sources': source_links(r['source'])}

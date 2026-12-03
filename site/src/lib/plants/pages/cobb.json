@@ -2,6 +2,8 @@
  "slug": "cobb",
  "name": "Cobb",
  "plant": "Cobb",
+ "other_names": [],
+ "wikidata": "Q5138774",
  "fuel": "hydro",
  "island": "SI",
  "status": "operating",

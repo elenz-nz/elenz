@@ -2,6 +2,9 @@
  "slug": "brooklyn-wind-turbine",
  "name": "Brooklyn Wind Turbine",
  "plant": "",
+ "other_names": [
+  "Moe-i-te-rā"
+ ],
  "fuel": "wind",
  "island": "NI",
  "status": "operating",

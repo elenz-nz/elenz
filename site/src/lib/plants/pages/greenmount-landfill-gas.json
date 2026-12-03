@@ -2,6 +2,7 @@
  "slug": "greenmount-landfill-gas",
  "name": "Greenmount landfill gas",
  "plant": "",
+ "other_names": [],
  "fuel": "bio",
  "island": "NI",
  "status": "operating",

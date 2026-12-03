@@ -2,6 +2,10 @@
  "slug": "kawerau-onepu",
  "name": "Kawerau (Onepu)",
  "plant": "Kawerau (Onepu)",
+ "other_names": [
+  "Carter Holt Harvey Energy Ltd CoGen",
+  "Norske Skog CoGen"
+ ],
  "fuel": "geo",
  "island": "NI",
  "status": "operating",

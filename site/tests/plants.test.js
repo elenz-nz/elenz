@@ -7,7 +7,8 @@ import { toView, islandBox } from '#lib/plants/map.js';
 import { readSettings, writeSettings, pick, filtered, fuelsOf, ownersOf, dotSize, statusText, toggleFuel, onlyFuel, DEFAULTS } from '#lib/plants/list.js';
 import INDEX from '#lib/plants/index.json' with { type: 'json' };
 import { PTS, NI, SI, VIEW } from '#lib/home/nzmap.js';
-import { plantHref, PLANTS_PUBLIC } from '#lib/plants/registry.js';
+import { plantHref, PLANTS_PUBLIC, titleName, pageTitle, structured, ldJson } from '#lib/plants/registry.js';
+import CLYDE from '#lib/plants/pages/clyde.json' with { type: 'json' };
 import MANAPOURI from '#lib/plants/pages/manapouri.json' with { type: 'json' };
 
 const STEPS = [{ from: null, to: '2002-04-30', mw: 585 }, { from: '2002-05-01', to: '2007-12-31', mw: 700 }, { from: '2008-01-01', to: null, mw: 800 }];
@@ -204,4 +205,41 @@ test('each plant page\'s views and facts have their own keys (a repeated key sto
       assert.equal(new Set(list).size, list.length, `${p.slug}: ${what} repeat a key (${list.join(', ')})`);
     }
   }
+});
+
+test('a page\'s title names the plant the way people search for it', () => {
+  const t = (name, fuel, extra = {}) => titleName({ name, fuel, ...extra });
+  assert.equal(t('Manapōuri', 'hydro'), 'Manapōuri Power Station');
+  assert.equal(t('Te Rere Hau', 'wind'), 'Te Rere Hau Wind Farm');
+  assert.equal(t('Dannevirke Solar Farm', 'solar'), 'Dannevirke Solar Farm');
+  assert.equal(t('West Wind', 'wind'), 'West Wind');
+  assert.equal(t('Bream Bay Peaker', 'diesel'), 'Bream Bay Peaker');
+  assert.equal(t('Rotohiko', 'batt'), 'Rotohiko Battery');
+  assert.equal(t('Kinleith', 'bio'), 'Kinleith');
+  assert.equal(t('Tararua stage I', 'wind'), 'Tararua Wind Farm stage I');
+  assert.equal(t('Kaiwera Downs (Stage 2)', 'wind'), 'Kaiwera Downs Wind Farm (Stage 2)');
+  assert.equal(t('Kawerau (Onepu)', 'geo'), 'Kawerau Power Station (Onepu)');
+  assert.equal(t('Wheao and Flaxy', 'hydro'), 'Wheao and Flaxy Power Stations');
+  assert.equal(t('Huntly Rankines', 'coal', { title_name: 'Huntly Power Station (Rankine units)' }), 'Huntly Power Station (Rankine units)');
+  assert.equal(pageTitle(CLYDE), 'Clyde Dam and Power Station: live output and history');
+  assert.equal(pageTitle({ name: 'Arnold', fuel: 'hydro', status: 'operating', elenz: false }), 'Arnold Power Station · New Zealand power plants');
+  assert.equal(pageTitle({ name: 'Ōtāhuhu B', fuel: 'gas', status: 'closed' }), 'Ōtāhuhu B Power Station: output history');
+});
+
+test('a plant page\'s structured data: the plant as a place, and its breadcrumb', () => {
+  const d = structured(CLYDE, 'https://elenz.co.nz', 'https://elenz.co.nz/plants/clyde.webp');
+  const [place, crumbs] = d['@graph'];
+  assert.equal(d['@context'], 'https://schema.org');
+  assert.equal(place['@type'], 'Place');
+  assert.equal(place.name, 'Clyde');
+  assert.deepEqual(place.alternateName, ['Clyde Dam and Power Station', 'Clyde Dam']);
+  assert.equal(place.url, 'https://elenz.co.nz/plants/clyde');
+  assert.deepEqual(place.sameAs, ['https://www.wikidata.org/wiki/Q1103620']);
+  assert.equal(place.address.addressRegion, 'Otago');
+  assert.equal(place.geo.latitude, CLYDE.location.lat);
+  assert.equal(place.additionalProperty[0].value, CLYDE.mw);
+  assert.deepEqual(crumbs.itemListElement.map((x) => x.name), ['Plants', 'Hydro', 'Clyde']);
+  // a name can't close the script block it sits in
+  assert.ok(!ldJson({ name: '</script><b>' }).includes('</'));
+  assert.deepEqual(JSON.parse(ldJson({ name: '</script>' })), { name: '</script>' });
 });

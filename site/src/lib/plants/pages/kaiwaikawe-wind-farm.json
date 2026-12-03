@@ -2,6 +2,10 @@
  "slug": "kaiwaikawe-wind-farm",
  "name": "Kaiwaikawe Wind Farm",
  "plant": "Kaiwaikawe Wind Farm",
+ "other_names": [
+  "Omamari"
+ ],
+ "wikidata": "Q108122994",
  "fuel": "wind",
  "island": "NI",
  "status": "operating",

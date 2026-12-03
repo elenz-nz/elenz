@@ -56,3 +56,67 @@ export function description(p) {
   // a long name ("Fonterra Dairy – Whareroa") would pass 160 characters: drop the second "its"
   return full.length <= 160 ? full : full.replace(', its capacity factor', ', capacity factor');
 }
+
+// ---------- search engines (design decision, 3 Dec 2026) ----------
+// People search for a plant with what it is in the words ("clyde dam", "huntly power station", "dannevirke solar
+// farm"), so a page's <title> names the plant that way: the plant file's `title_name` where people know it by another
+// name, otherwise its name with what it is added where the name doesn't already say.
+const SUFFIX = { hydro: 'Power Station', geo: 'Power Station', gas: 'Power Station', coal: 'Power Station',
+  diesel: 'Power Station', wind: 'Wind Farm', solar: 'Solar Farm', batt: 'Battery' };
+// a name with one of these words already says what it is ("West Wind", "Falls Dam Hydro", "Bream Bay Peaker")
+const SAYS = /\b(farm|station|stations|battery|plant|peaker|peakers|turbine|array|power|hydro|wind|solar|cogeneration|landfill)\b/i;
+
+/** The plant's name as its page's title uses it: "Clyde Dam and Power Station", "Te Rere Hau Wind Farm",
+ *  "Tararua Wind Farm stage I", "Kawerau Power Station (Onepu)", "Kaniere Forks and McKays Creek Power Stations". */
+export function titleName(p) {
+  if (p.title_name) return p.title_name;
+  const add = SUFFIX[p.fuel];
+  if (!add || SAYS.test(p.name) || / at /.test(p.name)) return p.name;
+  const plural = / and /.test(p.name) && add === 'Power Station' ? 'Power Stations' : add;
+  // a stage or a part in brackets goes after what it is: "Tararua stage I" -> "Tararua Wind Farm stage I",
+  // "Kawerau (Onepu)" -> "Kawerau Power Station (Onepu)"
+  const m = p.name.match(/^(.*?)(\s+(?:stage\b.*|\([^)]*\)))$/i);
+  return m ? `${m[1]} ${plural}${m[2]}` : `${p.name} ${plural}`;
+}
+
+/** The page's title, before " · ELENZ": what the page offers, after the name. */
+export function pageTitle(p) {
+  const n = titleName(p);
+  if (p.elenz === false || p.status === 'pending') return `${n} · New Zealand power plants`;
+  return p.status === 'operating' ? `${n}: live output and history` : `${n}: output history`;
+}
+
+/** The page's structured data (schema.org JSON-LD) for search engines: the plant as a Place, and the page's
+ *  breadcrumb. `site` is the site's address; `photo` a photo's address, if the page has one. */
+export function structured(p, site, photo) {
+  const url = `${site}/plants/${p.slug}`;
+  const names = [...new Set([titleName(p), ...(p.other_names ?? [])])].filter((n) => n !== p.name);
+  const wd = p.wikidata ? [].concat(p.wikidata).map((q) => `https://www.wikidata.org/wiki/${q}`) : [];
+  const region = p.facts?.find((f) => f.k === 'region')?.value;
+  const place = {
+    '@type': 'Place',
+    '@id': `${url}#plant`,
+    name: p.name,
+    ...(names.length ? { alternateName: names } : {}),
+    description: description(p),
+    url,
+    ...(photo ? { image: photo } : {}),
+    ...(p.location ? { geo: { '@type': 'GeoCoordinates', latitude: p.location.lat, longitude: p.location.lon } } : {}),
+    address: { '@type': 'PostalAddress', ...(region ? { addressRegion: region } : {}), addressCountry: 'NZ' },
+    ...(p.mw ? { additionalProperty: [{ '@type': 'PropertyValue', name: 'Installed capacity', value: p.mw, unitText: 'MW' }] } : {}),
+    ...(wd.length ? { sameAs: wd } : {})
+  };
+  const fuel = fuelOf(p.fuel);
+  const crumbs = {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Plants', item: `${site}/plants` },
+      { '@type': 'ListItem', position: 2, name: fuel.name, item: `${site}/plants?fuel=${p.fuel}` },
+      { '@type': 'ListItem', position: 3, name: p.name, item: url }
+    ]
+  };
+  return { '@context': 'https://schema.org', '@graph': [place, crumbs] };
+}
+
+/** JSON for a <script type="application/ld+json">, safe inside HTML ("<" escaped, so no "</script>" can close it). */
+export const ldJson = (o) => JSON.stringify(o).replace(/</g, '\\u003c');

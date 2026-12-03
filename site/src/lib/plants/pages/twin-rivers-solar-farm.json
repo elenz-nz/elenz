@@ -2,6 +2,8 @@
  "slug": "twin-rivers-solar-farm",
  "name": "Twin Rivers Solar Farm",
  "plant": "Twin Rivers Solar Farm",
+ "other_names": [],
+ "wikidata": "Q130302252",
  "fuel": "solar",
  "island": "NI",
  "status": "operating",

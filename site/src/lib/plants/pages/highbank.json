@@ -2,6 +2,8 @@
  "slug": "highbank",
  "name": "Highbank",
  "plant": "Highbank",
+ "other_names": [],
+ "wikidata": "Q131745148",
  "fuel": "hydro",
  "island": "SI",
  "status": "operating",

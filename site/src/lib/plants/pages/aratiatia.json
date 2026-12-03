@@ -2,6 +2,8 @@
  "slug": "aratiatia",
  "name": "Aratiatia",
  "plant": "Aratiatia",
+ "other_names": [],
+ "wikidata": "Q4784425",
  "fuel": "hydro",
  "island": "NI",
  "status": "operating",

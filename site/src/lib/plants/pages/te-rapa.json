@@ -2,6 +2,10 @@
  "slug": "te-rapa",
  "name": "Te Rapa",
  "plant": "Te Rapa",
+ "other_names": [
+  "Te Rapa cogeneration plant"
+ ],
+ "wikidata": "Q7690951",
  "fuel": "gas",
  "island": "NI",
  "status": "closed",

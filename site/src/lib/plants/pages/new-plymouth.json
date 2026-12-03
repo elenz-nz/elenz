@@ -2,6 +2,8 @@
  "slug": "new-plymouth",
  "name": "New Plymouth",
  "plant": "New Plymouth",
+ "other_names": [],
+ "wikidata": "Q2944688",
  "fuel": "gas",
  "island": "NI",
  "status": "closed",

@@ -2,6 +2,11 @@
  "slug": "speedy-s-road",
  "name": "Speedy's Road",
  "plant": "",
+ "other_names": [
+  "Marokopa",
+  "Speedies Road",
+  "Te Anga"
+ ],
  "fuel": "hydro",
  "island": "NI",
  "status": "operating",

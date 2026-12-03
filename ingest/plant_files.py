@@ -35,7 +35,7 @@ FACT_KEYS = {'other_names', 'commissioned', 'closed', 'units', 'scheme', 'field'
              'territorial_authority', 'owner', 'previous_owners', 'about'}
 # The other fact-shaped entries: [location] and [grid_connection] (value = [lat, lon]), [[ratings]] (value = MW),
 # [[stations]] (value = the station's name; location = [lat, lon], the station's own point read from the LINZ aerial).
-TOP_KEYS = {'slug', 'plant', 'name', 'register', 'reviewed', 'to_check', 'notes', 'osm', 'wikidata', 'photo_leads',
+TOP_KEYS = {'slug', 'plant', 'name', 'title_name', 'register', 'reviewed', 'to_check', 'notes', 'osm', 'wikidata', 'photo_leads',
             'facts', 'location', 'grid_connection', 'ratings', 'stations', 'main_station', 'fuel', 'page', 'supply'}
 # A file with no Elenz data (no `plant`) gives its page's header itself (design decision, 30 Nov 2026): `fuel`, one of
 # these; `page = false` for a file that is never published (network backup plant); `supply = "off-grid"` for a station
@@ -143,6 +143,8 @@ def check():
             problems.append(f'{where}: slug must match the file name')
         if not p.get('name'):
             problems.append(f'{where}: no name')
+        if 'title_name' in p and not (isinstance(p['title_name'], str) and p['title_name'].strip()):
+            problems.append(f'{where}: title_name must be a non-empty string')
         if p.get('plant') and slug(p['plant']) != s:
             problems.append(f'{where}: the slug must be the tracker\'s slug for {p["plant"]!r} ({slug(p["plant"])})')
         if not p.get('plant') and slug(p.get('name', '')) != s:

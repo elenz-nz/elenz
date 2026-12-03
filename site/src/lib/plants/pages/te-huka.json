@@ -2,6 +2,11 @@
  "slug": "te-huka",
  "name": "Te Huka",
  "plant": "Te Huka",
+ "other_names": [
+  "Tauhara One",
+  "Centennial Drive binary"
+ ],
+ "wikidata": "Q7690821",
  "fuel": "geo",
  "island": "NI",
  "status": "operating",
