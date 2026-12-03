@@ -814,7 +814,7 @@ test.describe('dashboards', () => {
   test("Now's line under its heading opens each dashboard, and neither sends a heartbeat off elenz.co.nz", async ({ page }) => {
     const beats = [];
     page.on('request', (r) => { if (r.url().includes('/data/beat')) beats.push(r.url()); });
-    for (const [name, path, shows] of [['big-number dashboard', '/dashboard', '.stage'], ['power landscape', '/landscape', '#cv']]) {
+    for (const [name, path, shows] of [['customisable dashboard', '/dashboard', '.stage'], ['power landscape', '/landscape', '#cv']]) {
       await page.goto('/now');
       await page.locator('.hero .lede').getByRole('link', { name }).click();
       await expect(page).toHaveURL(new RegExp(path + '$'));

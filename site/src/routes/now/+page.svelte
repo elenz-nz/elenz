@@ -138,7 +138,7 @@
 			<div>
 				<h1 id="home-h">New Zealand's electricity, right now</h1>
 				<p class="lede">We show New Zealand's live generation mix, demand, wholesale prices, renewable share and HVDC transfer, updated every 5 minutes from Electricity Authority data.</p>
-				<p class="lede">On a wall screen? Try the <a href="/dashboard">big-number dashboard</a> or the <a href="/landscape">power landscape</a> for kids.</p>
+				<p class="lede">Try the <a href="/dashboard">customisable dashboard</a> or the <a href="/landscape">power landscape</a> for kids.</p>
 				<noscript><p class="lede">The live figures need JavaScript turned on. <a href="/methods">Data and methods</a> and <a href="/about">About</a> work without it.</p></noscript>
 			</div>
 			<div class="status js-only">
