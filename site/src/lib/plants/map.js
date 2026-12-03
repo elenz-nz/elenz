@@ -50,6 +50,11 @@ export function islandBox(path, pad = 8) {
   return [x0, y0, Math.max(...xs) + pad - x0, Math.max(...ys) + pad - y0];
 }
 
+/** How far both plant maps zoom in (the index's and a plant page's): as close as LINZ's own Basemaps viewer goes on
+ *  its aerial imagery in most places. Past the aerial's 19 its tiles are drawn enlarged; the topolite basemap's vector
+ *  tiles stay sharp. The maps stopped at 15 and 16 until a test report of 4 Dec 2026. */
+export const MAX_ZOOM = 20;
+
 /** LINZ Basemaps' aerial tiles as a MapLibre raster source (Toitū Te Whenua LINZ, CC BY 4.0), for the Satellite view. */
 export const aerialSource = (key) => ({
   type: 'raster', tileSize: 256, maxzoom: 19,

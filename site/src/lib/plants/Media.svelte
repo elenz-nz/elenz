@@ -10,7 +10,7 @@
 	import { untrack, type Snippet } from 'svelte';
 	import { LINZ_BASEMAPS_KEY } from '$app/env/public';
 	import { VIEW, NI as NI_PATH, SI as SI_PATH } from '#lib/home/nzmap.js';
-	import { toView, islandBox, aerialSource } from './map.js';
+	import { toView, islandBox, aerialSource, MAX_ZOOM } from './map.js';
 
 	type Photo = { file: string; title: string; author: string; source_url: string; licence: string; licence_url: string; focus?: string };
 	type View = { k: string; file: string; across: number; imagery: string; name?: string; lat?: number; lon?: number };
@@ -126,7 +126,7 @@
 			ml.setWorkerUrl(worker.default);
 			map = new ml.Map({
 				container: el, style: `https://basemaps.linz.govt.nz/v1/styles/topolite-v2.json?api=${KEY}`, center: at, zoom: 11,
-				minZoom: 5, maxZoom: 16, dragRotate: false, pitchWithRotate: false, cooperativeGestures: true, attributionControl: false
+				minZoom: 5, maxZoom: MAX_ZOOM, dragRotate: false, pitchWithRotate: false, cooperativeGestures: true, attributionControl: false
 			});
 			map.touchZoomRotate.disableRotation();
 			map.addControl(new ml.NavigationControl({ showCompass: false }), 'top-left');

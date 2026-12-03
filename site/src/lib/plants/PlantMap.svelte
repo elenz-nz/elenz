@@ -8,7 +8,7 @@
 	import { onMount, untrack } from 'svelte';
 	import { LINZ_BASEMAPS_KEY } from '$app/env/public';
 	import { VIEW, NI as NI_PATH, SI as SI_PATH } from '#lib/home/nzmap.js';
-	import { toView, aerialSource } from './map.js';
+	import { toView, aerialSource, MAX_ZOOM } from './map.js';
 	import { dotSize, fuelName, shownFuel, type Plant } from './list.js';
 	import { fuelOf } from './registry.js';
 	import { fmtMw } from './history.js';
@@ -122,7 +122,7 @@
 			ml.setWorkerUrl(worker.default);
 			map = new ml.Map({
 				container: box, style: STYLE, bounds: view(), fitBoundsOptions: { padding: 12 }, maxBounds: [[160, -50], [185, -31]],
-				minZoom: 3.5, maxZoom: 15, dragRotate: false, pitchWithRotate: false, attributionControl: false,
+				minZoom: 3.5, maxZoom: MAX_ZOOM, dragRotate: false, pitchWithRotate: false, attributionControl: false,
 				cooperativeGestures: false
 			});
 			map.touchZoomRotate.disableRotation();

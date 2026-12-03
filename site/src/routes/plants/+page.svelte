@@ -135,7 +135,8 @@
 		<div class="head">
 			<div class="intro">
 				<h1>Plants</h1>
-				<p class="sub">Every generating station Elenz tracks: {operating} operating and {closedN} closed. Each has a page with its output now, its history back to 1997 where the data has it, and facts with their sources.</p>
+				<!-- every count from the index's rows, so the text keeps up as plants are added (test report, 4 Dec 2026) -->
+				<p class="sub">{plants.length} generating stations, each with a page of facts and their sources. Elenz tracks {tracked.length} of them ({operating} operating, {closedN} closed), with their output now and history back to 1997 where the data has it. The other {factsN} don’t show on their own in the market data: most are on local networks, a few off the grid or closed before 1997.</p>
 			</div>
 			{#if !PLANTS_PUBLIC}
 				<div class="progress">

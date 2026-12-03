@@ -686,6 +686,8 @@ test.describe('plant index', () => {
   test('filters keep to the address, and a dot opens its plant in the panel', async ({ page }) => {
     await page.goto('/plants');
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    // the opening line's counts come from the index's rows, so it keeps up as plants are added
+    await expect(page.locator('.intro .sub')).toHaveText(/^\d+ generating stations, .* Elenz tracks \d+ of them \(\d+ operating, \d+ closed\).* The other \d+ don’t show/);
     await expect(page.locator('.tbl tbody tr')).toHaveCount(20);
     await page.getByRole('button', { name: /^Show all \d+$/ }).click();
     await expect(page.locator('.tbl tbody tr')).toHaveCount(177);   // closed plants wait for "Show closed" (101 tracker plants, 76 facts-only pages)
