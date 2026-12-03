@@ -13,7 +13,9 @@
 	import DownloadMenu from '#lib/site/DownloadMenu.svelte';
 	import { barHeight } from '#lib/site/sticky.js';
 	import ResetButton from '#lib/site/ResetButton.svelte';
-	import { FOLD_DEFAULT } from '#lib/site/viewurl.js';
+	import { FOLD_DEFAULT, describe } from '#lib/site/viewurl.js';
+
+	const TITLE = `${describe('generation', {})} · ELENZ`;
 
 	type Meta = { intervals: number; expected: number; end: number; api_from: number | null; built: number };
 
@@ -213,13 +215,20 @@
 {/snippet}
 
 <svelte:head>
-	<title>Tracker · ELENZ</title>
+	<!-- the default view's own title (describe in #lib/site/viewurl.js), so the title before and after the page starts and
+	     the link preview's all match; a linked view gets its own from the Worker -->
+	<title>{TITLE}</title>
 	<meta name="description" content="New Zealand's electricity generation by fuel, plant, owner or hydro scheme, with prices, demand, HVDC transfer and emissions, live and back to 1997." />
-	<Preview title="Electricity generation, prices and demand · ELENZ Tracker" description="New Zealand's electricity generation by fuel, plant, owner or hydro scheme, with prices, demand, HVDC transfer and emissions, live and back to 1997." path="/tracker" />
+	<Preview title={TITLE} description="New Zealand's electricity generation by fuel, plant, owner or hydro scheme, with prices, demand, HVDC transfer and emissions, live and back to 1997." path="/tracker" />
 </svelte:head>
 
 <div class="wrap wide">
-	<Masthead heading />
+	<Masthead />
+	<!-- what the tab shows, in plain words and prerendered, for readers and search (design decision, 3 Dec 2026) -->
+	<header class="tab-intro">
+		<h1>New Zealand electricity generation, live and since 1997</h1>
+		<p>Where New Zealand's electricity comes from, by fuel, plant, owner or hydro scheme. We update it every 5 minutes, with prices, demand, HVDC transfer and emissions, and history back to August 1997.</p>
+	</header>
 	<TrackerTabs>
 		<div class="status js-only">
 			<span class="tstatus" role="status">{status}</span>
@@ -437,6 +446,11 @@
 	<!-- follows the mouse over the charts; the summary panel carries the same values for keyboard and screen readers -->
 	<div class="tip" id="tip" aria-hidden="true" hidden></div>
 
+	<section class="tab-about" aria-labelledby="about-gen">
+		<h2 id="about-gen">About the generation figures</h2>
+		<p>The live week comes from the market's 5-minute dispatch. Earlier dates use metered output, which the Electricity Authority (EA) publishes about six weeks behind. Hatched layers are calculated estimates: embedded solar, and other embedded generation on local networks from 2009.</p>
+		<p>For the last 12 months in figures, read <a href="/articles/electricity-generation-nz">Electricity generation in New Zealand</a>. <a href="/methods/generation">How generation is built</a> has the method.</p>
+	</section>
 
 	<SiteFooter />
 </div>

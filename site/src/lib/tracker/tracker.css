@@ -123,6 +123,14 @@ button:focus-visible, .charts:focus-visible { outline: 2px solid var(--accent); 
 .info-pop .asof { color: var(--ink); font-weight: 600; font-size: 0.82rem; }
 
 .notice { margin: 0; color: var(--ink-2); font-size: 0.86rem; max-width: 78ch; }
+/* the tracker tabs' own heading and one-line intro (prerendered, visually quiet), and the short About under the charts */
+.tab-intro { display: grid; gap: 2px; margin-bottom: -4px; }
+.tab-intro h1 { margin: 0; font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; color: var(--ink); }
+.tab-intro p { margin: 0; color: var(--ink-2); font-size: 0.86rem; max-width: 100ch; }
+.tab-about { display: grid; gap: 6px; max-width: 80ch; padding-top: 10px; border-top: 1px solid var(--line); }
+.tab-about h2 { margin: 0; font-size: 0.95rem; font-weight: 600; }
+.tab-about p { margin: 0; color: var(--ink-2); font-size: 0.86rem; line-height: 1.5; }
+.tab-about a { color: var(--accent); }
 .tstatus { color: var(--ink-2); }
 .tstatus:empty { display: none; }
 .tstatus { font-size: 0.8rem; }

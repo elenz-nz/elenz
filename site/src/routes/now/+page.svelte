@@ -123,9 +123,10 @@
 </script>
 
 <svelte:head>
-	<title>ELENZ · New Zealand's electricity, right now</title>
+	<!-- topic first, as people search for it (design decision, 3 Dec 2026) -->
+	<title>New Zealand electricity now: live generation, demand and prices · ELENZ</title>
 	<meta name="description" content="New Zealand's electricity right now: demand, prices, the generation mix, renewable share, emissions and the HVDC link, live." />
-	<Preview title="New Zealand's electricity, right now · ELENZ" description="New Zealand's electricity right now: demand, prices, the generation mix, renewable share, emissions and the HVDC link, live." path="/now" />
+	<Preview title="New Zealand electricity now: live generation, demand and prices · ELENZ" description="New Zealand's electricity right now: demand, prices, the generation mix, renewable share, emissions and the HVDC link, live." path="/now" />
 </svelte:head>
 
 <div class="wrap wide">
@@ -136,6 +137,7 @@
 		<section class="hero" aria-labelledby="home-h">
 			<div>
 				<h1 id="home-h">New Zealand's electricity, right now</h1>
+				<p class="lede">We show New Zealand's live generation mix, demand, wholesale prices, renewable share and HVDC transfer, updated every 5 minutes from Electricity Authority data.</p>
 				<p class="lede">On a wall screen? Try the <a href="/dashboard">big-number dashboard</a> or the <a href="/landscape">power landscape</a> for kids.</p>
 				<noscript><p class="lede">The live figures need JavaScript turned on. <a href="/methods">Data and methods</a> and <a href="/about">About</a> work without it.</p></noscript>
 			</div>
@@ -314,6 +316,7 @@
 	.hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; padding-block: 6px 2px; }
 	.hero h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.02em; line-height: 1.15; }
 	.lede { margin: 6px 0 0; color: var(--ink-2); max-width: 70ch; }
+	.lede + .lede { margin-top: 2px; }
 	.lede a, .cta { color: var(--accent); font-weight: 600; }
 	/* on the right, and when the heading wraps, on its own row against the right edge, so its panel opens on screen (test report TRK-11, 6 Nov 2026) */
 	.status { margin-left: auto; }

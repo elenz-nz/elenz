@@ -211,6 +211,10 @@ export function describe(tab, v, names = {}) {
   else if (z) when = daily || ymd(z.from) !== ymd(z.to - 1) ? spanText(z.from, z.to - 1) : `${clockText(z.from)} to ${clockText(z.to)}, ${dayText(z.from)}`;
   else if (v.end == null || range === 'all') when = RANGE_LAST[range];
   else when = RANGE_LEN[range] ? `${RANGE_LEN[range]} to ${dayText(v.end - 1)}` : dayText(v.end - 1);
+  // the latest data on a short range is live: the two plain views say so first, as people search for them
+  // ("live wholesale electricity prices"; design decision, 3 Dec 2026). A plant, fuel or group keeps its own name first.
+  const live = v.t == null && v.end == null && (!z || z.span) && !daily;
+  if (live && (tab === 'prices' || what.startsWith('Electricity generation'))) what = 'Live ' + what[0].toLowerCase() + what.slice(1);
   return [what, REGION_NAME[v.region || 'NZ'], when].join(' · ');
 }
 

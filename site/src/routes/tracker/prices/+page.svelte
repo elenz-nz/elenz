@@ -35,6 +35,8 @@
 		heat, priceScale, niceTicks, CAP, money, signedMoney, clock, dayLabel, dateLabel, monthLabel, shortDate, timeTicks, nzParts
 	} from '#lib/prices/data.js';
 
+	// the default view's title (describe), before the page starts too: the same words setTitle gives it
+	const TITLE = `${describe('prices', {})} · ELENZ`;
 	const DATA_URL = '/data/tracker.json';
 	const LIVE_MINUTES = 15;
 	const SCALES = [
@@ -787,13 +789,20 @@
 <svelte:window bind:innerHeight={winH} onclick={(e) => { closeInfo(e); spanOutside(e); }} onkeydown={(e) => { closeInfo(e); spanOutside(e); }} onscroll={() => (spanOpen = false)} />
 
 <svelte:head>
-	<title>Prices · Tracker · ELENZ</title>
+	<!-- the default view's own title (describe in #lib/site/viewurl.js), so the title before and after the page starts and
+	     the link preview's all match; a linked view gets its own from the Worker -->
+	<title>{TITLE}</title>
 	<meta name="description" content="New Zealand wholesale electricity prices at six grid nodes, every 5 minutes: the gap between the islands, the price each fuel earned, and spikes back to 1997." />
-	<Preview title="Wholesale electricity prices · ELENZ Tracker" description="New Zealand wholesale electricity prices at six grid nodes, every 5 minutes: the gap between the islands, the price each fuel earned, and spikes back to 1997." path="/tracker/prices" />
+	<Preview title={TITLE} description="New Zealand wholesale electricity prices at six grid nodes, every 5 minutes: the gap between the islands, the price each fuel earned, and spikes back to 1997." path="/tracker/prices" />
 </svelte:head>
 
 <div class="wrap wide">
-	<Masthead heading />
+	<Masthead />
+	<!-- what the tab shows, in plain words and prerendered, for readers and search (design decision, 3 Dec 2026) -->
+	<header class="tab-intro">
+		<h1>Live New Zealand wholesale electricity prices</h1>
+		<p>Wholesale electricity prices at six nodes on the national grid, from Ōtāhuhu to Invercargill, including Haywards and Benmore. We update them every 5 minutes, with history back to 1997.</p>
+	</header>
 	<TrackerTabs>
 		<div class="status js-only">
 			<span class="tstatus" role="status">{status}</span>
@@ -1175,7 +1184,11 @@
 		</section>
 	</div>
 
-	<p class="more">How these charts are made: <a href="/methods/prices#scales">price scales</a> · <a href="/methods/prices#dispatch">dispatch and final prices</a> · <a href="/methods/prices#derived">averages, spread and shading</a></p>
+	<section class="tab-about" aria-labelledby="about-prices">
+		<h2 id="about-prices">About wholesale prices</h2>
+		<p>The wholesale market sets a price every 5 minutes at each node, a point on the national grid where electricity is priced. Prices are in dollars per megawatt-hour ($/MWh). $100/MWh is 10c a kWh, before lines and retail charges. We use Haywards and Benmore as reference prices because they sit at the two ends of the HVDC link.</p>
+		<p>The live week shows 5-minute dispatch prices from the Electricity Authority's real-time feed. Earlier dates show the EA's final prices, the prices the market settles on, usually published the next day. <a href="/methods/prices">How wholesale prices are shown</a> covers the <a href="/methods/prices#scales">price scales</a>, <a href="/methods/prices#dispatch">dispatch and final prices</a>, and <a href="/methods/prices#derived">averages, spread and shading</a>.</p>
+	</section>
 
 	<SiteFooter />
 </div>
@@ -1211,7 +1224,6 @@
 	.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; align-items: flex-start; padding-right: 28px; }
 	.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; max-width: 100%; }
 	.tools .seg { flex-wrap: wrap; }   /* six nodes don't fit a phone's width in one row */
-	.more { margin: 2px 2px 0; color: var(--muted); font-size: 0.8rem; }
 	/* until the data arrives: room for what's coming, at each part's height on 1D, so the page doesn't jump when it does */
 	.layout.waiting #charts { min-height: 371px; }
 	.layout.waiting #charts-more { min-height: 365px; }
@@ -1220,7 +1232,6 @@
 	.card.cap-card.waiting { min-height: 364px; }
 	@media (max-width: 560px) { .layout.waiting #charts { min-height: 395px; } }
 	@media (max-width: 440px) { .layout.waiting #charts-more { min-height: 414px; } }
-	.more a { color: inherit; }
 	/* big screens: the two cards split down the centre, as on the Generation tab */
 	@media (min-width: 1600px) {
 		.p-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

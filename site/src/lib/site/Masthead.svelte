@@ -5,9 +5,10 @@
 	import { ARTICLES_PUBLIC } from '#lib/articles/registry.js';
 	import { PLANTS_PUBLIC } from '#lib/plants/registry.js';
 
-	// the tracker's masthead carries the page's h1; other pages use their own heading
+	// every page has its own h1, so the wordmark here is a <p> (the tracker's tabs had only the wordmark as their h1
+	// until Dec 2026: their headings now say what each tab shows, for search)
 	// the landing page shows the mark large in its own hero, so its masthead is just the navigation
-	let { heading = false, brand = true }: { heading?: boolean; brand?: boolean } = $props();
+	let { brand = true }: { brand?: boolean } = $props();
 
 	// light/dark: follows the device until the reader picks one, which is remembered (app.html applies it before paint)
 	const KEY = 'elenz-theme';
@@ -34,7 +35,7 @@
 	<a class="brand" href="/">
 		<Mark size={32} />
 		<div>
-			<svelte:element this={heading ? 'h1' : 'p'} class="name">Elenz</svelte:element>
+			<p class="name">Elenz</p>
 			<p>New Zealand's electricity</p>
 		</div>
 	</a>
