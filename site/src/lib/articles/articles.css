@@ -104,6 +104,7 @@
 .ch-axisword { fill: var(--ink-2); font-size: 11px; font-weight: 700; font-family: var(--font-ui); letter-spacing: 0.04em; text-transform: uppercase; }
 .ch-line.thin { stroke-width: 1.5; }
 .ch-line.emph { stroke-width: 3; }
+.ch-line.halo { stroke: var(--surface); stroke-width: 5; }   /* under a line drawn in front of columns */
 .ch-dot.small { stroke-width: 1.5; }
 
 .ch-mark { stroke-width: 3; stroke-linecap: round; }

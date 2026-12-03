@@ -1,7 +1,7 @@
 <script module lang="ts">
 	export const meta = {
 		title: 'Spring 2026: the cleanest spring on record, and two islands apart on price',
-		dek: 'The grid was 98.1% renewable from September to November, the most of any spring in our records. Full southern lakes and low northern ones pushed the HVDC to its limit, and North Island wholesale prices averaged twice the South’s.',
+		dek: 'The grid was 98.1% renewable from September to November, the most of any spring in our records. With southern lakes full, northern ones low and the HVDC at its limit, then cut back by planned outages, North Island wholesale prices averaged twice the South’s.',
 		description: "Spring 2026 in New Zealand's electricity: the most renewable spring on record, and the widest North–South price gap of any spring since 1997.",
 		date: '2026-12-03',
 		kind: 'Quarterly review',
@@ -16,6 +16,7 @@
 	import Record from '#lib/articles/Record.svelte';
 	import Figure from '#lib/articles/Figure.svelte';
 	import Note from '#lib/articles/Note.svelte';
+	import InfoTip from '#lib/site/InfoTip.svelte';
 	import Stats from '#lib/articles/Stats.svelte';
 	import Columns from '#lib/articles/charts/Columns.svelte';
 	import Lines from '#lib/articles/charts/Lines.svelte';
@@ -46,9 +47,8 @@
 
 <ReviewCover data={cover} season="Spring" year={2026} range="1 September – 30 November 2026" />
 
-<Note title="Provisional figures">
-	<p>September and October use the Electricity Authority's metered data. November uses dispatch data, the figures the market runs on in real time, with final prices. We'll update this review once the EA publishes November's metered data, expected in mid-January 2027. Generation, hydro and HVDC figures for November may move a little then; prices won't.</p>
-</Note>
+<p class="provisional"><strong>Provisional:</strong> we'll update this review when November's metered data arrives in mid&#8209;January.
+	<InfoTip label="About the provisional figures">September and October use the Electricity Authority's metered data. November uses dispatch data, the figures the market runs on in real time, with final prices. Generation, hydro and HVDC figures for November may move a little when the metered data arrives; prices won't.</InfoTip></p>
 
 <p>This review covers spring 2026, from 1 September to 30 November, and compares it with every spring since our records began in 1997. Figures are averaged over trading periods, the half-hours the wholesale market is settled in.</p>
 
@@ -82,7 +82,7 @@
 	</table>
 </Figure>
 
-<p>The two islands' prices were separated in <strong>46%</strong> of this spring's trading periods. Only spring 2012 had more, 50%, when the HVDC link between the islands was running without Pole 1 and before Pole 3 entered service. Last spring the figure was 1%.</p>
+<p>The two islands' prices were separated in <strong>46%</strong> of this spring's trading periods. Only spring 2012 had more, 50%, when the HVDC link between the islands was running on a single pole at a little over half of today's capacity: its oldest pole had been retired that August, and its replacement entered service in May 2013. Last spring the figure was 1%.</p>
 
 <Figure caption="Share of each spring's trading periods with the islands' prices separated" source="EA final energy prices; separated: Haywards more than 30% and more than $5 above Benmore">
 	<Columns cats={years} xlabels={every5} series={[{ name: 'Separated', tok: '--f-hvdc', values: D.sep }]}
@@ -102,15 +102,17 @@
 
 <p>North Island wind didn't fill the gap. It fell from 1,083 GWh last spring to 954 GWh, with Harapaki, Waipipi and Tararua all down, though Kaiwaikawe in Northland added 19 GWh. So the North Island leaned on the HVDC, which sent a net 1,442 GWh north, the most of any spring except 2002.</p>
 
-<p>The link wasn't broken. The EA's weekly trading conduct reports from July to October describe northward flow at or near its limit in most weeks, with the HVDC setting how much reserve the North Island needed. When the link is full, cheap South Island water can't get across, and the North Island price is set by what the North Island has left.</p>
+<p>Two things held the link back. Through September and early October it was simply full: the EA's weekly trading conduct reports describe northward flow at or near its limit, at times with only 30 MW to spare. Then from 12 October, planned outages of transmission equipment near the Haywards and Benmore substations reduced its northward capacity in most weeks to the end of November. The EA put the price separation of 22–28 November down to those outages.</p>
+
+<p>Prices were separated in 40% of trading periods before 12 October and 51% from then on. When the link is full, cheap South Island water can't get across, and the North Island price is set by what the North Island has left.</p>
 
 <h2>The most renewable spring in our records</h2>
-<p>Renewables supplied <strong>98.1%</strong> of grid generation this spring, up from 96.0% last spring and 95.4% in 2022, the previous best springs. The summer of 2025–26 was higher still, at 98.6% from November to January.</p>
+<p>Renewables supplied <strong>98.1%</strong> of grid generation this spring, up from 96.0% last spring and 95.4% in 2022, the previous best springs. Of every season in our records, only last summer, December 2025 to February 2026, was more renewable, at 98.4%.</p>
 
 <Figure caption="Renewable share of grid generation each spring, with fossil generation as a line" source="EA metered generation (November 2026 from dispatch); fossil: gas, Huntly's coal/gas Rankine units and diesel">
 	<Columns cats={years} xlabels={every5} series={[{ name: 'Renewable share', tok: '--g-ren', values: D.ren }]}
 		colors={hi(D.years, { 2026: '--accent' }, '--g-ren')} tops={D.years.map((y, i) => (y === 2026 ? `${D.ren[i]}%` : null))}
-		line={{ name: 'Fossil generation', tok: '--f-gas', values: D.fossil, unit: 'GWh', fmt: (v) => `${num(v)} GWh` }}
+		line={{ name: 'Fossil generation', tok: '--f-gas', values: D.fossil, unit: 'GWh', fmt: (v) => `${num(v)} GWh`, front: true }}
 		unit="%" height={250} fmt={(v) => `${v.toFixed(1)}%`} label="Spring" />
 </Figure>
 
@@ -158,5 +160,10 @@
 <ul>
 	<li>Electricity Authority, <a href="https://www.emi.ea.govt.nz/Wholesale/Datasets">EMI wholesale datasets</a> (CC BY 4.0): metered and dispatched generation, final prices, HVDC flows</li>
 	<li>Meridian Energy, <a href="https://www.nzx.com/announcements/483776">monthly operating report for October 2026</a> (NZX, 16 November 2026): hydro storage by island</li>
-	<li>Electricity Authority, <a href="https://www.ea.govt.nz/documents/11097/Trading_conduct_report_-_11_October_2026.pdf">trading conduct report, 11–17 October 2026</a>, and the weekly reports before it</li>
+	<li>Electricity Authority, <a href="https://www.ea.govt.nz/data-and-insights/trading-conduct-reports/">weekly trading conduct reports</a>, 30 August to 28 November 2026: HVDC flow and capacity, and the planned outages from 12 October (<a href="https://www.ea.govt.nz/documents/11097/Trading_conduct_report_-_11_October_2026.pdf">11–17 October</a>, <a href="https://www.ea.govt.nz/documents/11295/Trading_conduct_report_-_22_November_2026.pdf">22–28 November</a>)</li>
+	<li>Transpower and Wikipedia's <a href="https://en.wikipedia.org/wiki/HVDC_Inter-Island">HVDC Inter-Island</a> history: Pole 1 retired 1 August 2012, Pole 3 in service 29 May 2013</li>
 </ul>
+
+<style>
+	.provisional { padding: 0.5rem 0.75rem; border-left: 3px solid var(--muted); background: var(--grid); border-radius: 4px; font-size: 0.92em; }
+</style>

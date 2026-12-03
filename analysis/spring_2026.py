@@ -123,14 +123,28 @@ def main():
     for k in ('geo', 'wind', 'solar'):
         F[f'{k}_rank'] = [(y, rows[y][k]) for y in ranks(k)]
     F['coal_rankine_2026'] = r26['coal']
-    # the summer before, November 2025 to January 2026, for comparison
-    su = df['2025-11':'2026-01']
-    e = {k: gwh(su[f'NZ_{k}'].clip(lower=0)) for k in GEN}
-    F['ren_nov2025_jan2026'] = round(100 * sum(e[k] for k in REN) / sum(e.values()), 1)
+    # every season since 1997 (summer = December to February, named by its January), from the site's daily history
+    p = os.path.join(ROOT, 'data', 'articles', 'day.json')
+    fetch(f'{SITE}/day.json', p)
+    dd = json.load(open(p))
+    di = pd.to_datetime(dd['t'], unit='ms', utc=True).tz_convert(NZ)
+    de = pd.DataFrame({k: (np.nan_to_num(np.array(dd['NI'][k], float)) + np.nan_to_num(np.array(dd['SI'][k], float))).clip(0)
+                       * np.array(dd['h']) / 1000 for k in GEN}, index=di)[:'2026-11-30']
+    name = {12: 'summer', 1: 'summer', 2: 'summer', 3: 'autumn', 4: 'autumn', 5: 'autumn',
+            6: 'winter', 7: 'winter', 8: 'winter', 9: 'spring', 10: 'spring', 11: 'spring'}
+    key = [f"{name[t.month]} {t.year + 1 if t.month == 12 else t.year}" for t in de.index]
+    gs = de.groupby(key)
+    gs_sum = gs.sum()[gs.size() >= 89]   # whole seasons only
+    share = (100 * gs_sum[REN].sum(axis=1) / gs_sum[GEN].sum(axis=1)).sort_values(ascending=False)
+    F['seasons_ren_rank'] = [(k, round(float(v), 1)) for k, v in share.head(4).items()]
 
     # ---- the three months of spring 2026
     th = df.NZ_coal + df.NZ_gas + df.NZ_diesel
     s26 = df[spring(df.index, 2026)]
+    # separation before and after the planned outages that reduced HVDC capacity from 12 October (EA trading conduct
+    # reports, 11-17 October to 22-28 November)
+    F['sep_before_12oct'] = round(100 * float(sep['2026-09-01':'2026-10-11'].mean()))
+    F['sep_from_12oct'] = round(100 * float(sep['2026-10-12':'2026-11-30'].mean()))
     F['days_fossil_under_50'] = int((th[s26.index].resample('D').mean() < 50).sum())
     mon = []
     for m in ('2026-09', '2026-10', '2026-11'):

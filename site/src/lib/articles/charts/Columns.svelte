@@ -7,8 +7,9 @@
 	import { linear, ticks, nice, num, compact, barPath } from './util';
 
 	type Series = { name: string; tok: string; values: number[] };
-	// an optional thin line drawn behind the columns, on its own right-hand axis starting at zero
-	type Line = { name: string; tok: string; values: number[]; unit: string; fmt: (v: number) => string };
+	// an optional thin line on its own right-hand axis starting at zero, drawn behind the columns (or in front, with
+	// `front`, where the columns would hide it)
+	type Line = { name: string; tok: string; values: number[]; unit: string; fmt: (v: number) => string; front?: boolean };
 	// optional marks on the same axis as the columns: a short level line across each column (e.g. a comparison price)
 	type Mark = { name: string; tok: string; values: number[]; fmt: (v: number) => string };
 	let {
@@ -127,13 +128,16 @@
 					{/each}
 				{/if}
 				{#if hover >= 0}<rect class="ch-band" x={band * hover} y="0" width={band} height={ph} />{/if}
-				{#if line}
-					<path class="ch-line thin" style="stroke: var({line.tok})" d={line.values.map((v, i) => `${i ? 'L' : 'M'}${band * i + band / 2},${yr(v)}`).join('')} />
-					{#each line.values as v, i}<circle class="ch-dot small" cx={band * i + band / 2} cy={yr(v)} r="3" style="fill: var({line.tok})" />{/each}
-				{/if}
+				{#snippet lineMarks(l: Line)}
+					{#if l.front}<path class="ch-line halo" d={l.values.map((v, i) => `${i ? 'L' : 'M'}${band * i + band / 2},${yr(v)}`).join('')} />{/if}
+					<path class="ch-line" class:thin={!l.front} style="stroke: var({l.tok})" d={l.values.map((v, i) => `${i ? 'L' : 'M'}${band * i + band / 2},${yr(v)}`).join('')} />
+					{#each l.values as v, i}<circle class="ch-dot small" cx={band * i + band / 2} cy={yr(v)} r="3" style="fill: var({l.tok})" />{/each}
+				{/snippet}
+				{#if line && !line.front}{@render lineMarks(line)}{/if}
 				{#each bars as b}
 					<path d={b.d} style="fill: var({b.tok})" class:dim={hover >= 0 && hover !== b.i} />
 				{/each}
+				{#if line?.front}{@render lineMarks(line)}{/if}
 				{#if marks}
 					{#each marks.values as v, i}
 						{@const x0 = band * i + (band - gw) / 2}
