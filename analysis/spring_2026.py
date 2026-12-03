@@ -195,19 +195,71 @@ def main():
     dsp = s26.NZ_solar
     F['solar_max_spring'] = (int(dsp.max()), str(dsp.idxmax()))
 
-    # ---- records set in spring 2026 (records.json, final data only)
+    # ---- records set in spring 2026 (records.json): official ones on final data (generation to 31 October), and
+    # November's provisional ones from dispatch data. A provisional record is listed only when records.json marks it
+    # beyond the record by more than its dispatch margin ('prov', not 'near') and it beats the record by 2% or more
+    # (closer ones may not survive the metered data).
     p = os.path.join(ROOT, 'data', 'articles', 'records.json')
     fetch(f'{SITE}/records.json', p)
     rec = json.load(open(p))
-    t0 = pd.Timestamp('2026-09-01', tz=NZ).timestamp() * 1000
-    got = []
-    for name, r in rec['records'].items():
-        for isl, x in r.items():
-            if isinstance(x, dict) and 't' in x and x['t'] >= t0:
-                got.append((name, isl, x['v'], str(pd.Timestamp(x['t'], unit='ms', tz='UTC').tz_convert(NZ)),
-                            x.get('prev') and (x['prev'][1], str(pd.Timestamp(x['prev'][0], unit='ms', tz='UTC').tz_convert(NZ)))))
-    F['records'] = got
     F['records_final_to'] = {k: str(pd.Timestamp(v, unit='ms', tz='UTC').tz_convert(NZ)) for k, v in rec['final_to'].items()}
+    t0 = pd.Timestamp('2026-09-01', tz=NZ).timestamp() * 1000
+    t1 = pd.Timestamp('2026-12-01', tz=NZ).timestamp() * 1000
+    LAB = {'ren_max': 'Renewable share', 'fossil_min': 'Least fossil fuel', 'wind_max': 'Wind', 'solar_max': 'Grid solar',
+           'roof_max': 'Embedded solar (estimated)', 'ren_month_max': 'Renewable share'}
+    ISL = {'NZ': 'New Zealand', 'NI': 'North Island', 'SI': 'South Island'}
+    ORDER = ['ren_max', 'fossil_min', 'wind_max', 'solar_max', 'roof_max']
+    HOURS = lambda per, t: {'day': 24, 'week': 168}.get(per) or pd.Timestamp(t, unit='ms', tz='UTC').tz_convert(NZ).days_in_month * 24
+
+    def when(per, t):
+        x = pd.Timestamp(t, unit='ms', tz='UTC').tz_convert(NZ)
+        if per == 'tp':
+            return x.strftime('%-I:%M %p, %a %-d %b').replace('AM', 'am').replace('PM', 'pm')
+        return {'day': x.strftime('%a %-d %b'), 'week': 'from ' + x.strftime('%a %-d %b'), 'month': x.strftime('%B')}[per]
+
+    def value(k, per, v, t):
+        if k.startswith('ren'):
+            return f'{v:.1f}%'
+        if per == 'tp':
+            return f'{v:,.0f}\u00a0MW'
+        return f'{v * HOURS(per, t) / 1000:,.1f}\u00a0GWh'   # the record's average MW as the period's energy
+
+    def prev(k, per, x):
+        if not x.get('prev'):
+            return ''
+        pt, pv = x['prev']
+        same = pd.Timestamp(pt, unit='ms', tz='UTC').tz_convert(NZ)
+        ds = same.strftime('%-d %b %Y') if same.year != 2026 else same.strftime('%-d %b')
+        if per == 'month':
+            ds = same.strftime('%B %Y')
+        elif per == 'week':
+            ds = 'week of ' + ds
+        return f"{value(k, per, pv, pt)}, {ds}"
+
+    groups = [('tp', rec['records'])] + [(per, rec['periods'][per]) for per in ('day', 'week', 'month')]
+    final, prov = [], []
+    for per, R in groups:
+        for k in ORDER:
+            for r in ('NZ', 'NI', 'SI'):
+                x = R.get(k, {}).get(r)
+                if not isinstance(x, dict):
+                    continue
+                if t0 <= x['t'] < t1:
+                    final.append({'per': per, 'k': k, 'r': r, 'label': f'{LAB[k]}, {ISL[r]}', 'value': value(k, per, x['v'], x['t']),
+                                  'when': when(per, x['t']), 'prev': prev(k, per, x), 'v': x['v']})
+                pv = x.get('prov')
+                if pv and t0 <= pv['t'] < t1:
+                    better = (pv['v'] - x['v']) if not k.startswith('fossil') else (x['v'] - pv['v'])
+                    if better / abs(x['v']) >= 0.02:
+                        prov.append({'per': per, 'k': k, 'r': r, 'label': f'{LAB[k]}, {ISL[r]}', 'value': value(k, per, pv['v'], pv['t']),
+                                     'when': when(per, pv['t']), 'prev': value(k, per, x['v'], x['t']), 'v': pv['v'],
+                                     'by': round(100 * better / abs(x['v']), 1)})
+    J['rec_final'], J['rec_prov'] = final, prov
+    F['rec_final'] = [(f['per'], f['label'], f['value'], f['when'], f['prev']) for f in final]
+    F['rec_prov'] = [(f['per'], f['label'], f['value'], f['when'], 'record ' + f['prev'], f"+{f['by']}%") for f in prov]
+    F['rec_near_or_close'] = [(per, k, r, x[tag]['v'], x['v']) for per, R in groups for k, rr in R.items() for r, x in rr.items()
+                              if isinstance(x, dict) for tag in ('prov', 'near') if tag in x and t0 <= x[tag]['t'] < t1
+                              and not any(q['per'] == per and q['k'] == k and q['r'] == r for q in prov)]
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(J, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))

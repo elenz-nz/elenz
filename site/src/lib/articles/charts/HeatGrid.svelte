@@ -26,14 +26,19 @@
 	const height = $derived(m.t + days.length * rowH + m.b);
 	const cw = $derived((w - m.l - m.r) / cols);
 
-	// ramp end points (RGB), faint to strong, per theme
-	const RAMP = { light: [[234, 242, 251], [11, 52, 102]], dark: [[30, 46, 66], [168, 210, 248]] };
+	// ramp stops (RGB), faint to strong, per theme: through a full blue in the middle, so the bands stay blue all the
+	// way to the near-black (light) or near-white (dark) top band
+	const RAMP = {
+		light: [[234, 242, 251], [55, 138, 221], [4, 16, 34]],
+		dark: [[30, 46, 66], [55, 138, 221], [240, 247, 255]],
+	};
 	const steps = $derived(bands.length + 1);
 	const colours = $derived.by(() => {
-		const [a, b] = dark ? RAMP.dark : RAMP.light;
+		const st = dark ? RAMP.dark : RAMP.light;
 		return Array.from({ length: steps }, (_, k) => {
-			const t = steps === 1 ? 1 : k / (steps - 1);
-			return `rgb(${a.map((c, j) => Math.round(c + (b[j] - c) * t)).join(',')})`;
+			const t = (steps === 1 ? 1 : k / (steps - 1)) * (st.length - 1);
+			const i = Math.min(st.length - 2, Math.floor(t)), f = t - i;
+			return `rgb(${st[i].map((c, j) => Math.round(c + (st[i + 1][j] - c) * f)).join(',')})`;
 		});
 	});
 	const bandOf = (v: number) => { let k = 0; while (k < bands.length && v > bands[k]) k++; return k; };

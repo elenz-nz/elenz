@@ -14,13 +14,14 @@
 	type Mark = { name: string; tok: string; values: number[]; fmt: (v: number) => string };
 	let {
 		cats, series, stacked = false, percent = false, colors = [], tops = [], unit = '', height = 260,
-		fmt = (v: number) => num(v), label = 'Category', legend = undefined, table = true, xlabels = undefined, line = undefined, marks = undefined, dividers = false, emph = -1,
+		fmt = (v: number) => num(v), label = 'Category', legend = undefined, table = true, xlabels = undefined, line = undefined, marks = undefined, dividers = false, emph = -1, legendUnits = false,
 	}: {
 		cats: string[]; series: Series[]; stacked?: boolean; percent?: boolean; colors?: (string | null)[];
 		tops?: (string | null)[]; unit?: string; height?: number; fmt?: (v: number) => string; label?: string;
 		legend?: boolean; table?: boolean; xlabels?: (string | null)[]; line?: Line; marks?: Mark;
 		dividers?: boolean;   // thin vertical lines between categories, so each group of columns reads as one
 		emph?: number;        // a category drawn at full strength, the others paler (-1: none)
+		legendUnits?: boolean;   // put each axis's unit in the legend, e.g. "Renewable share (%, left)"
 	} = $props();
 
 	let w = $state(680);
@@ -106,8 +107,8 @@
 	})());
 	const showLegend = $derived(legend ?? (series.length > 1 || !!line || !!marks));
 	const legendItems = $derived([
-		...series.map((s) => ({ name: line ? `${s.name} (left)` : s.name, tok: s.tok })),
-		...(line ? [{ name: `${line.name} (right)`, tok: line.tok, kind: 'line' as const }] : []),
+		...series.map((s) => ({ name: line ? `${s.name} (${legendUnits && unit ? `${unit}, ` : ''}left)` : s.name, tok: s.tok })),
+		...(line ? [{ name: `${line.name} (${legendUnits ? `${line.unit}, ` : ''}right)`, tok: line.tok, kind: 'line' as const }] : []),
 		...(marks ? [{ name: marks.name, tok: marks.tok, kind: 'line' as const }] : []),
 	]);
 </script>

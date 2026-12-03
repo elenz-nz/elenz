@@ -44,6 +44,12 @@
 	const gapFmt = (v: number) => (v < 0 ? `−$${Math.abs(v)}` : `$${v}`) + '/MWh';
 	const signed = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(0)}%`;
 
+	// records tables: New Zealand-wide rows (the renewable share trading period record has its own callout)
+	const PER: { [k: string]: string } = { tp: 'Trading period', day: 'Day', week: 'Week', month: 'Month' };
+	const strip = (l: string) => l.replace(/, New Zealand$/, '');
+	const recFinal = D.rec_final.filter((r) => r.r === 'NZ' && !(r.per === 'tp' && r.k === 'ren_max')).map((r) => ({ ...r, label: strip(r.label) }));
+	const recProv = D.rec_prov.filter((r) => r.r === 'NZ').map((r) => ({ ...r, label: strip(r.label) }));
+
 	const MON = new Intl.DateTimeFormat('en-NZ', { month: 'long', timeZone: 'UTC' });
 	const monthName = (m: string) => MON.format(new Date(m + '-01T00:00:00Z'));
 
@@ -93,7 +99,7 @@
 <p>Seen trading period by trading period, the split started in daytime and evening runs in late September, then grew longer and wider after 12 October, and by late November often lasted all day.</p>
 
 <Figure caption="How much dearer Haywards was than Benmore in every trading period, 1 September (top) to 30 November 2026; the dashed line marks 12 October, when planned outages began reducing HVDC capacity" source="EA final energy prices (EMI); outages from the EA's weekly trading conduct reports" wide>
-	<HeatGrid days={D.heat.days} values={D.heat.gap} bands={[5, 15, 30, 50, 75, 100, 150]} marks={heatMarks} dayFmt={heatDay}
+	<HeatGrid days={D.heat.days} values={D.heat.gap} bands={[5, 15, 30, 50, 75, 100, 150]} rowH={6} marks={heatMarks} dayFmt={heatDay}
 		fmt={gapFmt} valueName="Haywards minus Benmore" bandLabel={(lo, hi) => (lo === null ? `$${hi} or less` : hi === null ? `over $${lo}` : `$${lo}–${hi}`)}
 		label="Price gap between Haywards and Benmore by day and time of day, spring 2026: small in early September, appearing in daytime and evening runs from late September, and wider and longer from 12 October." />
 </Figure>
@@ -109,9 +115,9 @@
 <h2>Water in the south, not the north</h2>
 <p>The split followed the water. South Island hydro stations generated <strong>5,096 GWh</strong> this spring, 19% above its average spring and the most in our records. North Island hydro gave <strong>1,277 GWh</strong>, 30% below its average and the least, a third less than last spring. By 9 November South Island storage was 140% of its historical average and North Island storage 83%, according to Meridian's operating report for October.</p>
 
-<Figure caption="Each spring's hydro generation by island, above or below that island's average spring (1997–2025: South Island 4,291 GWh, North Island 1,817 GWh)" source="EA metered generation (November 2026 from dispatch)">
+<Figure caption="Each spring's hydro generation by island, above or below that island's average spring (1997–2025: North Island 1,817 GWh, South Island 4,291 GWh)" source="EA metered generation (November 2026 from dispatch)">
 	<Columns cats={years} xlabels={every5} dividers emph={D.years.length - 1}
-		series={[{ name: 'South Island', tok: '--p-si', values: D.hydro_anom.SI }, { name: 'North Island', tok: '--p-ni', values: D.hydro_anom.NI }]}
+		series={[{ name: 'North Island', tok: '--p-ni', values: D.hydro_anom.NI }, { name: 'South Island', tok: '--p-si', values: D.hydro_anom.SI }]}
 		unit="% against average" height={260} fmt={(v) => signed(v)} label="Spring" />
 </Figure>
 
@@ -128,7 +134,7 @@
 	<Columns cats={years} xlabels={every5} series={[{ name: 'Renewable share', tok: '--g-ren', values: D.ren }]}
 		colors={hi(D.years, { 2026: '--accent' }, '--g-ren')} tops={D.years.map((y, i) => (y === 2026 ? `${D.ren[i]}%` : null))}
 		line={{ name: 'Fossil generation', tok: '--f-gas', values: D.fossil, unit: 'GWh', fmt: (v) => `${num(v)} GWh`, front: true }}
-		unit="%" height={250} fmt={(v) => `${v.toFixed(1)}%`} label="Spring" />
+		unit="%" legendUnits height={250} fmt={(v) => `${v.toFixed(1)}%`} label="Spring" />
 </Figure>
 
 <p>Fossil generation fell to <strong>199 GWh</strong>, half of last spring's 412 GWh and the least of any spring in our records. Huntly's Rankine units made 36 GWh of it. On 30 of the 91 days, gas, coal and diesel together averaged under 50 MW.</p>
@@ -148,24 +154,35 @@
 </Figure>
 
 <h2>Records</h2>
-<p>New Zealand's renewable share reached <strong>99.4%</strong> at 9:00 am on Saturday 5 September, a trading period record. The North Island set its own, 99.0%, at 10:00 am on Thursday 29 October.</p>
+<p>New Zealand's renewable share reached <strong>99.4%</strong> at 9:00 am on Saturday 5 September, a trading period record. Saturday 3 October was the most renewable day in our records, at 99.2%, the week from 28 September the most renewable week and September the most renewable month. These records count rooftop solar and other embedded generation, as our <a href="/records">Records</a> page does, so their shares differ a little from the grid-only figures above.</p>
 
 <Record label="Renewable share, New Zealand" value="99.4" unit="%" when="9:00 am Saturday 5 September 2026" previous="99.3% at 3:30 am on 20 September 2024" fuel="--g-ren" />
 
-<Figure caption="Trading period records set this spring, on final data to 31 October" source="Elenz records, from EA metered generation">
+<Figure caption="New Zealand records set in September and October, on final data" source="Elenz records, from EA metered generation; daily, weekly and monthly records as energy (the Records page shows them as average MW)">
 	<table>
-		<thead><tr><th>Record</th><th class="n">Value</th><th>When</th><th>Previous record</th></tr></thead>
+		<thead><tr><th>Period</th><th>Record</th><th class="n">Value</th><th>When</th><th>Previous record</th></tr></thead>
 		<tbody>
-			<tr><td>Wind, New Zealand</td><td class="n">1,120&nbsp;MW</td><td>7:30 pm, Sat 19 Sep</td><td>1,106 MW, half an hour earlier</td></tr>
-			<tr><td>Wind, South Island</td><td class="n">248&nbsp;MW</td><td>10:30 pm, Thu 29 Oct</td><td>247 MW, the same day</td></tr>
-			<tr><td>Grid solar, New Zealand</td><td class="n">593&nbsp;MW</td><td>2:00 pm, Sun 18 Oct</td><td>591 MW, half an hour earlier</td></tr>
-			<tr><td>Grid solar, North Island</td><td class="n">392&nbsp;MW</td><td>1:30 pm, Mon 19 Oct</td><td>390 MW, the day before</td></tr>
-			<tr><td>Rooftop and other embedded solar (estimated)</td><td class="n">763&nbsp;MW</td><td>1:00 pm, Fri 23 Oct</td><td>761 MW, half an hour earlier</td></tr>
+			{#each recFinal as r}
+				<tr><td>{PER[r.per]}</td><td>{r.label}</td><td class="n">{r.value}</td><td>{r.when}</td><td>{r.prev}</td></tr>
+			{/each}
 		</tbody>
 	</table>
 </Figure>
 
-<p>November's dispatch data puts grid solar at 595 MW at 2:30 pm on Friday 27 November, which would beat October's record. We'll confirm it when November's metered data arrives. See every record on <a href="/records">Records</a>.</p>
+<p>November's dispatch data points to more solar records: grid solar's best day, week and month, and its best trading period in the South Island, 221 MW at 1:00 pm on Friday 27 November. We list only those at least 2% beyond the record, as closer ones may not survive the metered data.</p>
+
+<Figure caption="Provisional New Zealand records in November, from dispatch data, to be confirmed in mid-January" source="Elenz records, from EA dispatch data; records as energy (the Records page shows them as average MW)">
+	<table>
+		<thead><tr><th>Period</th><th>Record</th><th class="n">Value</th><th>When</th><th>Record now</th></tr></thead>
+		<tbody>
+			{#each recProv as r}
+				<tr><td>{PER[r.per]}</td><td>{r.label}</td><td class="n">{r.value}</td><td>{r.when}</td><td>{r.prev}</td></tr>
+			{/each}
+		</tbody>
+	</table>
+</Figure>
+
+<p>Island records are on <a href="/records">Records</a>.</p>
 
 <Note title="How these figures are measured">
 	<p>Generation is grid generation: dispatched and metered power stations, not rooftop solar. The renewable share counts geothermal, hydro, wind and solar against those plus gas, Huntly's coal/gas Rankine units and diesel, as in our Winter 2026 review. Prices are averages of the EA's final prices over every trading period, in dollars of the day. HVDC figures are metered flows for September and October and our estimate from the South Island's dispatch balance for November.</p>
