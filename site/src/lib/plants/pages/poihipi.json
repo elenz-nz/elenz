@@ -2,6 +2,10 @@
  "slug": "poihipi",
  "name": "Poihipi",
  "plant": "Poihipi",
+ "other_names": [
+  "Poihipi Road"
+ ],
+ "wikidata": "Q7207841",
  "fuel": "geo",
  "island": "NI",
  "status": "operating",

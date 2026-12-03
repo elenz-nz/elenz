@@ -2,6 +2,8 @@
  "slug": "lauriston-solar-farm",
  "name": "Lauriston Solar Farm",
  "plant": "Lauriston Solar Farm",
+ "other_names": [],
+ "wikidata": "Q125563903",
  "fuel": "solar",
  "island": "SI",
  "status": "operating",

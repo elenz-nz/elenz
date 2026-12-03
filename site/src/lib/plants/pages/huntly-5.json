@@ -2,6 +2,12 @@
  "slug": "huntly-5",
  "name": "Huntly 5",
  "plant": "Huntly 5",
+ "title_name": "Huntly Power Station Unit 5",
+ "other_names": [
+  "Huntly Unit 5",
+  "e3p (Energy Efficiency Enhancement Project)"
+ ],
+ "wikidata": "Q5945709",
  "fuel": "gas",
  "island": "NI",
  "status": "operating",

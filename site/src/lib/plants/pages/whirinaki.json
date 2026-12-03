@@ -2,6 +2,10 @@
  "slug": "whirinaki",
  "name": "Whirinaki",
  "plant": "Whirinaki",
+ "other_names": [
+  "Whirinaki Peaker Plant"
+ ],
+ "wikidata": "Q288300",
  "fuel": "diesel",
  "island": "NI",
  "status": "operating",

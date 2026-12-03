@@ -2,6 +2,12 @@
  "slug": "huntly-6",
  "name": "Huntly 6",
  "plant": "Huntly 6",
+ "title_name": "Huntly Power Station Unit 6",
+ "other_names": [
+  "Huntly Unit 6",
+  "Huntly P40"
+ ],
+ "wikidata": "Q5945709",
  "fuel": "gas",
  "island": "NI",
  "status": "operating",

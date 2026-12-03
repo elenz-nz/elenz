@@ -2,6 +2,9 @@
  "slug": "redvale-landfill-gas",
  "name": "Redvale Landfill Gas",
  "plant": "",
+ "other_names": [
+  "Redvale Landfill & Energy Park"
+ ],
  "fuel": "bio",
  "island": "NI",
  "status": "operating",

@@ -2,6 +2,8 @@
  "slug": "whakamaru",
  "name": "Whakamaru",
  "plant": "Whakamaru",
+ "other_names": [],
+ "wikidata": "Q12010561",
  "fuel": "hydro",
  "island": "NI",
  "status": "operating",

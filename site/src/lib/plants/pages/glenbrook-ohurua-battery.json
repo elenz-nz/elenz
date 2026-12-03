@@ -2,6 +2,9 @@
  "slug": "glenbrook-ohurua-battery",
  "name": "Glenbrook-Ohurua Battery",
  "plant": "Glenbrook-Ohurua Battery",
+ "other_names": [
+  "Glenbrook Ohurua Battery 1"
+ ],
  "fuel": "batt",
  "island": "NI",
  "status": "operating",

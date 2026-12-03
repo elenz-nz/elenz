@@ -2,6 +2,11 @@
  "slug": "clyde",
  "name": "Clyde",
  "plant": "Clyde",
+ "title_name": "Clyde Dam and Power Station",
+ "other_names": [
+  "Clyde Dam"
+ ],
+ "wikidata": "Q1103620",
  "fuel": "hydro",
  "island": "SI",
  "status": "operating",
@@ -42,7 +47,7 @@
  "scheme": "Clutha",
  "metered": null,
  "checking": false,
- "checked": "2026-11-18",
+ "checked": "2026-12-03",
  "about": {
   "text": "Clyde holds back Lake Dunstan on the Clutha River and is New Zealand's largest concrete gravity dam, with about a million cubic metres of concrete in the dam and another 200,000 in the powerhouse. The government chose a high dam at Clyde in 1976 and passed special legislation in 1982 to get it built. The dam was finished in 1990, but extensive work to stabilise the Cromwell Gorge, which the lake would fill, held up commissioning until 1992. Built to produce 432 MW from its four units, the station is now rated at 464 MW.",
   "refs": [
@@ -52,6 +57,15 @@
   ]
  },
  "facts": [
+  {
+   "k": "other_names",
+   "label": "Other names",
+   "value": "Clyde Dam",
+   "refs": [
+    4
+   ],
+   "note": "the dam's name, often used for the station built into it"
+  },
   {
    "k": "commissioned",
    "label": "Commissioned",
@@ -75,7 +89,7 @@
    "label": "Scheme",
    "value": "Clutha Mata Au Hydro Scheme",
    "refs": [
-    4
+    5
    ],
    "note": "with Roxburgh downstream"
   },
@@ -92,7 +106,7 @@
    "label": "Region",
    "value": "Otago",
    "refs": [
-    5
+    6
    ]
   },
   {
@@ -100,7 +114,7 @@
    "label": "District",
    "value": "Central Otago",
    "refs": [
-    6
+    7
    ]
   },
   {
@@ -108,7 +122,7 @@
    "label": "Owner",
    "value": "Contact Energy",
    "refs": [
-    7,
+    8,
     1
    ],
    "note": "Contact Energy Limited"
@@ -118,9 +132,9 @@
    "label": "Previous owners",
    "value": "New Zealand Government (while being built), to 1987; Electricity Corporation of New Zealand (ECNZ), 1987–96",
    "refs": [
-    8,
+    9,
     3,
-    9
+    10
    ],
    "note": "ECNZ took over the Crown's generation on 1 April 1987, and the station was finished for it; ECNZ sold Clyde to Contact Energy, then a new state-owned enterprise, on 1 February 1996 (agreement of 13 November 1995). Contact was privatised in 1999."
   },
@@ -129,7 +143,7 @@
    "label": "Other ratings",
    "refs": [
     3,
-    7
+    8
    ],
    "value": "432 MW (The EA register's nameplate: the station's original output, from four units)"
   },
@@ -138,8 +152,8 @@
    "label": "Connection point",
    "value": "Clyde (CYD2201)",
    "refs": [
-    10,
-    11
+    11,
+    12
    ]
   }
  ],
@@ -148,7 +162,7 @@
   "lon": 169.306344,
   "basis": "station",
   "refs": [
-   11
+   12
   ]
  },
  "images": [
@@ -193,55 +207,62 @@
   },
   {
    "n": 4,
+   "title": "Wikidata item Q1103620",
+   "publisher": "Wikidata",
+   "url": "https://www.wikidata.org/wiki/Q1103620",
+   "opened": "2026-11-18"
+  },
+  {
+   "n": 5,
    "title": "Clutha Mata Au Hydro Scheme",
    "publisher": "Contact Energy",
    "url": "https://contact.co.nz/about-us/sustainability/our-projects/hydro/clutha-hydro-scheme",
    "opened": "2026-11-18"
   },
   {
-   "n": 5,
+   "n": 6,
    "title": "Regional Council 2025 (boundaries)",
    "publisher": "Stats NZ",
    "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Regional_Council_2025/FeatureServer",
    "opened": "2026-11-19"
   },
   {
-   "n": 6,
+   "n": 7,
    "title": "Territorial Authority 2026 (boundaries)",
    "publisher": "Stats NZ",
    "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Territorial_Authority_2026/FeatureServer",
    "opened": "2026-11-19"
   },
   {
-   "n": 7,
+   "n": 8,
    "title": "Dispatched generation plant (DispatchedGenerationPlant.csv)",
    "publisher": "Electricity Authority",
    "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/Generation/GenerationFleet/Existing",
    "opened": "2026-11-19"
   },
   {
-   "n": 8,
+   "n": 9,
    "title": "New Zealand Gazette, 27 November 1995, issue 140: ECNZ information for disclosure",
    "publisher": "New Zealand Gazette (Victoria University of Wellington Library archive)",
    "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1995/1995%20ISSUE%20140.pdf",
    "opened": "2026-11-19"
   },
   {
-   "n": 9,
+   "n": 10,
    "title": "New Zealand Gazette, 2 December 1996, issue 174: ECNZ financial statements",
    "publisher": "New Zealand Gazette (Victoria University of Wellington Library archive)",
    "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1996/1996%20ISSUE%20174.pdf",
    "opened": "2026-11-19"
   },
   {
-   "n": 10,
+   "n": 11,
    "title": "Network supply points table",
    "publisher": "Electricity Authority",
    "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/MappingsAndGeospatial/NetworkSupplyPointsTable",
    "opened": "2026-11-19"
   },
   {
-   "n": 11,
+   "n": 12,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

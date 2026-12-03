@@ -2,6 +2,9 @@
  "slug": "talla-burn",
  "name": "Talla Burn",
  "plant": "",
+ "other_names": [
+  "Paul Wilson Station (the powerhouse)"
+ ],
  "fuel": "hydro",
  "island": "SI",
  "status": "operating",

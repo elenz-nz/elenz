@@ -2,6 +2,10 @@
  "slug": "southdown",
  "name": "Southdown",
  "plant": "Southdown",
+ "other_names": [
+  "Southdown Co-generation Facility"
+ ],
+ "wikidata": "Q12002141",
  "fuel": "gas",
  "island": "NI",
  "status": "closed",

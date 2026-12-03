@@ -2,6 +2,10 @@
  "slug": "waipipi",
  "name": "Waipipi",
  "plant": "Waipipi",
+ "other_names": [
+  "Waverley Wind Farm"
+ ],
+ "wikidata": "Q28180573",
  "fuel": "wind",
  "island": "NI",
  "status": "operating",

@@ -2,6 +2,10 @@
  "slug": "te-puna-mauri-o-omaru-at-ruawai",
  "name": "Te Puna Mauri ō Omaru at Ruawai",
  "plant": "Te Puna Mauri ō Omaru at Ruawai",
+ "other_names": [
+  "Ruawai solar farm"
+ ],
+ "wikidata": "Q132019984",
  "fuel": "solar",
  "island": "NI",
  "status": "operating",

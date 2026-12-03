@@ -2,6 +2,10 @@
  "slug": "te-huka-3",
  "name": "Te Huka 3",
  "plant": "Te Huka 3",
+ "other_names": [
+  "Te Huka Unit 3"
+ ],
+ "wikidata": "Q7690821",
  "fuel": "geo",
  "island": "NI",
  "status": "operating",

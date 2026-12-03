@@ -2,6 +2,8 @@
  "slug": "white-hill",
  "name": "White Hill",
  "plant": "White Hill",
+ "other_names": [],
+ "wikidata": "Q7994795",
  "fuel": "wind",
  "island": "SI",
  "status": "operating",

@@ -2,6 +2,8 @@
  "slug": "roxburgh",
  "name": "Roxburgh",
  "plant": "Roxburgh",
+ "other_names": [],
+ "wikidata": "Q1246704",
  "fuel": "hydro",
  "island": "SI",
  "status": "operating",

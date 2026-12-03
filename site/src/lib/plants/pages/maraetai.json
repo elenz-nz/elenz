@@ -2,6 +2,8 @@
  "slug": "maraetai",
  "name": "Maraetai",
  "plant": "Maraetai",
+ "other_names": [],
+ "wikidata": "Q11988091",
  "fuel": "hydro",
  "island": "NI",
  "status": "operating",

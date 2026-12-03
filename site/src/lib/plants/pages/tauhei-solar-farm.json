@@ -2,6 +2,8 @@
  "slug": "tauhei-solar-farm",
  "name": "Tauhei Solar Farm",
  "plant": "Tauhei Solar Farm",
+ "other_names": [],
+ "wikidata": "Q115803980",
  "fuel": "solar",
  "island": "NI",
  "status": "operating",

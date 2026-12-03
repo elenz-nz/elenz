@@ -2,6 +2,9 @@
  "slug": "whitford-landfill-gas",
  "name": "Whitford Landfill Gas",
  "plant": "",
+ "other_names": [
+  "Whitford Landfill & Energy Park"
+ ],
  "fuel": "bio",
  "island": "NI",
  "status": "operating",

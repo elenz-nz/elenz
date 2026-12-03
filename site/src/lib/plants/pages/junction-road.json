@@ -2,6 +2,9 @@
  "slug": "junction-road",
  "name": "Junction Road",
  "plant": "Junction Road",
+ "other_names": [
+  "Junction Road Power Plant"
+ ],
  "fuel": "gas",
  "island": "NI",
  "status": "operating",

@@ -33,6 +33,8 @@ run on every push, in `checks.yml`).
 slug = "arapuni"          # the tracker's slug for the plant (the file name)
 plant = "Arapuni"         # the plant's name in Elenz's data; left out for a station with no Elenz data
 name = "Arapuni"          # the page's name, with macrons
+title_name = "..."        # optional: the name the page's <title> leads with where people search for the plant by another
+                          # name ("Clyde Dam and Power Station"); left out, the title adds what it is to the name
 register = ["H002"]       # the workbook's station IDs, for reference
 wikidata = "Q4784238"
 osm = ["relation/11009688"]   # OpenStreetMap feature IDs: a pointer only (see Locations)

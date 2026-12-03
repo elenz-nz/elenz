@@ -2,6 +2,11 @@
  "slug": "papareireia",
  "name": "Papareireiā",
  "plant": "Papareireiā",
+ "other_names": [
+  "Ryman Healthcare Solar Farm",
+  "Golden Stairs Solar Farm"
+ ],
+ "wikidata": "Q137460644",
  "fuel": "solar",
  "island": "NI",
  "status": "operating",

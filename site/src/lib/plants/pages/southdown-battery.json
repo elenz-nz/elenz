@@ -2,6 +2,7 @@
  "slug": "southdown-battery",
  "name": "Southdown Battery",
  "plant": "Southdown Battery",
+ "other_names": [],
  "fuel": "batt",
  "island": "NI",
  "status": "closed",

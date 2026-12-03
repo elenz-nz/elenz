@@ -2,6 +2,8 @@
  "slug": "patea",
  "name": "Pātea",
  "plant": "Pātea",
+ "other_names": [],
+ "wikidata": "Q7144392",
  "fuel": "hydro",
  "island": "NI",
  "status": "operating",

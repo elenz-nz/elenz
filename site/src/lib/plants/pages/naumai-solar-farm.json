@@ -2,6 +2,7 @@
  "slug": "naumai-solar-farm",
  "name": "Naumai Solar Farm",
  "plant": "",
+ "other_names": [],
  "fuel": "solar",
  "island": "NI",
  "status": "operating",

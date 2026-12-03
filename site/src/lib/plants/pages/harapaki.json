@@ -2,6 +2,8 @@
  "slug": "harapaki",
  "name": "Harapaki",
  "plant": "Harapaki",
+ "other_names": [],
+ "wikidata": "Q5684897",
  "fuel": "wind",
  "island": "NI",
  "status": "operating",

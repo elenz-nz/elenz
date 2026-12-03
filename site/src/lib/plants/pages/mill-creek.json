@@ -2,6 +2,8 @@
  "slug": "mill-creek",
  "name": "Mill Creek",
  "plant": "Mill Creek",
+ "other_names": [],
+ "wikidata": "Q6858304",
  "fuel": "wind",
  "island": "NI",
  "status": "operating",

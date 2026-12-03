@@ -18,7 +18,8 @@
 	import Bars from '#lib/plants/Bars.svelte';
 	import CapSteps from '#lib/plants/CapSteps.svelte';
 	import Spark from '#lib/plants/Spark.svelte';
-	import { PLANTS_PUBLIC, STATUS, subtitle, description, fuelOf, kinds, islandName } from '#lib/plants/registry.js';
+	import { PLANTS_PUBLIC, STATUS, subtitle, description, fuelOf, kinds, islandName, pageTitle, structured, ldJson } from '#lib/plants/registry.js';
+	import { SITE_URL } from '#lib/site/viewurl.js';
 	import { HISTORY_URL, plantMonths, years, lastMonths, latestYear, bestYear, capChanges, monthName, fmtGwh, fmtPct, fmtMw, fmtCap } from '#lib/plants/history.js';
 	import { LIVE_URL, livePlant } from '#lib/plants/live.js';
 	import type { PageProps } from './$types';
@@ -102,10 +103,12 @@
 </script>
 
 <svelte:head>
-	<title>{p.name} · Plants · ELENZ</title>
+	<title>{pageTitle(p)} · ELENZ</title>
 	<meta name="description" content={description(p)} />
 	{#if !PLANTS_PUBLIC}<meta name="robots" content="noindex" />{/if}
-	<Preview title="{p.name} · New Zealand power plants" description={description(p)} path="/plants/{p.slug}" />
+	<Preview title={pageTitle(p)} description={description(p)} path="/plants/{p.slug}" />
+	<!-- structured data for search engines (design decision, 3 Dec 2026): a data block, not a script, so the CSP doesn't apply -->
+	{@html `<script type="application/ld+json">${ldJson(structured(p, SITE_URL, p.images[0] ? `${SITE_URL}/plants/${p.images[0].file}` : null))}</` + `script>`}
 </svelte:head>
 
 {#snippet refs(ns: number[])}{#each ns as n}<sup class="ref"><a href="#src-{n}">[{n}]</a></sup>{/each}{/snippet}

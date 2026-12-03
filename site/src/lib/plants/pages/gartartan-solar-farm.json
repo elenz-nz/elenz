@@ -2,6 +2,10 @@
  "slug": "gartartan-solar-farm",
  "name": "Gartartan Solar Farm",
  "plant": "",
+ "other_names": [
+  "Willowby solar farm",
+  "Ashburton Solar Farm"
+ ],
  "fuel": "solar",
  "island": "SI",
  "status": "operating",

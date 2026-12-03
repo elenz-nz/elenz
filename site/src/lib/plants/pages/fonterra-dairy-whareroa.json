@@ -2,6 +2,9 @@
  "slug": "fonterra-dairy-whareroa",
  "name": "Whareroa Cogeneration Plant",
  "plant": "Fonterra Dairy - Whareroa",
+ "other_names": [
+  "Fonterra Dairy - Whareroa"
+ ],
  "fuel": "gas",
  "island": "NI",
  "status": "operating",

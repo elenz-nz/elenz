@@ -2,6 +2,7 @@
  "slug": "taiohi-solar-farm",
  "name": "Taiohi Solar Farm",
  "plant": "Taiohi Solar Farm",
+ "other_names": [],
  "fuel": "solar",
  "island": "NI",
  "status": "operating",

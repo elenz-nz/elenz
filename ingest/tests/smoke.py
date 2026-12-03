@@ -116,6 +116,10 @@ check(plant_pages.point({'location': loc('wd'), 'grid_connection': grid}, srcs) 
 check(plant_pages.point({'location': loc('osm'), 'grid_connection': grid}, srcs)['basis'] == 'grid connection',
       'plant index: an OpenStreetMap point is never used; the grid connection is')
 check(plant_pages.point({'location': loc('osm')}, srcs) is None, 'plant index: no public point, no dot')
+# other names for the page's structured data (plant_pages.other_names): checked only, a list or one string split by ';'
+check(plant_pages.other_names({'value': ['A', 'B'], 'checked': '2026-12-03'}) == ['A', 'B'], 'plant other names: a list')
+check(plant_pages.other_names({'value': 'A; B', 'checked': '2026-12-03'}) == ['A', 'B'], 'plant other names: split on ;')
+check(plant_pages.other_names({'value': 'A', 'checked': ''}) == [], 'plant other names: unchecked, none')
 # aerial views (plant_pages.aerial_on): only while centred on the plant file's location
 check(plant_pages.aerial_on({'lat': '-45.5', 'lon': '167.3'}, loc('wd', '2026-11-18')), 'plant aerials: centred on the location')
 check(not plant_pages.aerial_on({'lat': '-45.5', 'lon': '167.31'}, loc('wd', '2026-11-18')), 'plant aerials: an old point is stale')

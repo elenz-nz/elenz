@@ -2,6 +2,9 @@
  "slug": "mangahewa",
  "name": "Mangahewa",
  "plant": "",
+ "other_names": [
+  "McKee (Mangahewa)"
+ ],
  "fuel": "gas",
  "island": "NI",
  "status": "operating",
