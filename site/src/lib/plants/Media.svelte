@@ -20,7 +20,7 @@
 	} = $props();
 
 	const KEY = LINZ_BASEMAPS_KEY;
-	const LABEL: Record<string, string> = { site: 'Site', close: 'Close', wide: 'Wide', map: 'Map' };
+	const LABEL: Record<string, string> = { site: 'Site image', close: 'Close', wide: 'Wide', map: 'Map' };
 	const hasPhotos = $derived(images.length > 0);
 	const hasLoc = $derived(!!location);
 	// A plant of several stations lists one site view of each (each with its name): they are stepped through with arrows, like
@@ -129,7 +129,7 @@
 				minZoom: 5, maxZoom: MAX_ZOOM, dragRotate: false, pitchWithRotate: false, cooperativeGestures: true, attributionControl: false
 			});
 			map.touchZoomRotate.disableRotation();
-			map.addControl(new ml.NavigationControl({ showCompass: false }), 'top-left');
+			map.addControl(new ml.NavigationControl({ showCompass: false }), 'top-right');   // under the switches, as on the index (test report, 4 Dec 2026)
 			map.on('error', (e: any) => { if (mapState !== 'ready' && /style|Failed to fetch|40[13]/i.test(String(e?.error?.message ?? ''))) fail(); });
 			map.on('load', () => {
 				map.addSource('aerial', aerialSource(KEY));
@@ -299,6 +299,8 @@
 	.lightbox .shut:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 	@media (max-width: 600px) { .lightbox .stage { padding: 56px 0 0; } .lightbox .cap { padding: 0 12px; } }
 	.basemap { position: absolute; top: 46px; right: 8px; left: auto; bottom: auto; z-index: 2; background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / 0.3); }
+	/* the map's zoom buttons sit on the right under both switches (MapLibre adds its own 10 px margin) */
+	.loc :global(.maplibregl-ctrl-top-right) { top: 76px; }
 	.views { position: absolute; top: 8px; right: 8px; background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / 0.3); }
 	.locator { position: absolute; left: 8px; bottom: 8px; width: auto; height: 34%; max-height: 120px; aspect-ratio: auto;
 		background: rgb(255 255 255 / 0.9); border-radius: 4px; padding: 4px; box-shadow: 0 1px 3px rgb(0 0 0 / 0.3); pointer-events: none; }

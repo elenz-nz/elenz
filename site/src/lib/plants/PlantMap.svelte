@@ -184,7 +184,7 @@
 <div class="pmap" class:live={mode !== 'outline'}>
 	<div class="ml" bind:this={box} aria-label="Map of the plants. The table below lists the same plants." role="region"></div>
 	{#if mode === 'map'}
-		<div class="bm" role="group" aria-label="Map style">
+		<div class="bm seg" role="group" aria-label="Map style">
 			<button type="button" aria-pressed={base === 'map'} onclick={() => (base = 'map')}>Map</button>
 			<button type="button" aria-pressed={base === 'sat'} onclick={() => (base = 'sat')}>Satellite</button>
 		</div>
@@ -218,10 +218,9 @@
 	.dot.closed { background: var(--surface); border: 2px solid var(--c); }
 	.dot.on { box-shadow: 0 0 0 2.5px var(--ink); opacity: 1; z-index: 1; }
 	.dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; z-index: 2; }
-	.bm { position: absolute; top: 10px; left: 10px; z-index: 2; display: flex; background: var(--surface); border-radius: 4px; box-shadow: 0 1px 3px rgb(0 0 0 / 0.3); overflow: hidden; }
-	.bm button { font: 0.8rem/1 var(--font-ui); padding: 7px 10px; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
-	.bm button[aria-pressed='true'] { background: var(--ink); color: var(--surface); }
-	.bm button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+	/* the Map/Satellite switch: the site's segmented control (.seg in tracker.css), as on a plant page's map (test
+	   report, 4 Dec 2026: the chosen button boxed, rather than filled dark) */
+	.bm { position: absolute; top: 10px; left: 10px; z-index: 2; background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / 0.3); }
 	.cap { margin: 6px 4px 0; color: var(--muted); font-size: 0.76rem; line-height: 1.45; }
 	@media (max-width: 600px) {
 		.cap { font-size: 0.66rem; line-height: 1.35; }
