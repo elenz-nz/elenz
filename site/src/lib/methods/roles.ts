@@ -56,10 +56,11 @@ export const ROLES: Record<string, Record<string, [string, string]>> = {
 	},
 	emissions: {
 		genesis: ['From July 2020: published', 'The Rankines’ coal share each quarter, and the reported emissions the coal factor is fitted to.'],
-		mbie: ['Before July 2020: calculated estimate', 'Generation from coal, from which we work out the Rankines’ coal share.'],
+		mbie: ['Before July 2020: calculated estimate', 'Generation from coal, from which we work out the Rankines’ coal share, and geothermal generation, which sets geothermal factors before 2010.'],
+		'mbie-ghg': ['Before 2010: calculated estimate', 'Geothermal emissions by year, as in the national inventory, which set geothermal factors before 2010.'],
 		mfe: ['All periods: published', 'The natural gas factor, 54.1 kg CO₂e/GJ.'],
-		nzga: ['All periods: published', 'Each geothermal station’s operational emissions, for the years the working group has published.'],
-		inventory: ['Check', 'National emissions from energy industries, compared with the history’s yearly emissions.'],
+		nzga: ['From 2010: published', 'Each geothermal station’s operational emissions, for the years the working group has published.'],
+		inventory: ['Check', 'National emissions from energy industries, and fugitive emissions from geothermal, compared with the history’s yearly emissions.'],
 	},
 	'price-explainer': {
 		final: ['Last 28 days: final price', 'The usual price for each half-hour of the week, and the year median.'],

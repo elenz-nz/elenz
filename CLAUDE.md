@@ -138,7 +138,7 @@ Live at https://elenz.co.nz: live data every 5 minutes, history since Aug 1997 (
 Plant pages (`/plants/<slug>`, 110) went public on 23 Nov 2026. Next: the fuller map, a hydro panel, offer stacks and downloads.
 
 Recurring upkeep: add Genesis's Rankine coal share to `emissions.js` each quarter (performance report ~3 weeks
-after quarter end; FY27 Q1 (23%) added 24 Oct 2026, FY27 Q2 due late Jan 2027); add each year's NZGA geothermal figures (NZ Geothermal Workshop,
+after quarter end; FY27 Q1 (23%) added 24 Oct 2026, FY27 Q2 due late Jan 2027); add each year's NZGA geothermal figures (`GEO_YEARS`; working group slides at Geothermal Week, July/August, or the NZ Geothermal Workshop,
 November) and Contact's station figures (`GEO_CONTACT`, green borrowing update report, about September); renew the Worker's `GITHUB_TOKEN` before it expires (~Oct 2027).
 
 Terms: the EA confirmed by email (21 Oct 2026) that the EMI datasets and the API are CC BY 4.0, covering republishing,

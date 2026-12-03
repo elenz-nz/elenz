@@ -14,7 +14,7 @@
 		['Plants and network', 'plants-network', ['register', 'nsp', 'shapes', 'linz-dem', 'linz-basemaps', 'guehmt', 'capacity']],
 		['Plant pages', 'plant-pages', ['plant-files', 'commons', 'statsnz-boundaries']],
 		['Weather', 'weather', ['satellite', 'era5', 'forecast']],
-		['Emissions and national statistics', 'emissions-statistics', ['genesis', 'mbie', 'mfe', 'nzga', 'inventory']],
+		['Emissions and national statistics', 'emissions-statistics', ['genesis', 'mbie', 'mbie-ghg', 'mfe', 'nzga', 'inventory']],
 	];
 	const byId = Object.fromEntries(SOURCES.map((s) => [s.id, s]));
 	// the table at the top: each figure's datasets by what they do for it, read from its Data sources section
