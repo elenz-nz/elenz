@@ -3,6 +3,7 @@
 slug = "chatham-islands"
 name = "Chatham Islands"
 fuel = "diesel"
+fuels_also = ["wind", "batt"]   # Point Durham's turbines and the Sandstone battery (since November 2025)
 supply = "off-grid"
 register = ["W028", "W023"]
 osm = ["way/1456882011", "relation/14080606"]

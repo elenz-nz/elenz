@@ -496,26 +496,32 @@ test.describe('plant pages', () => {
     await page.setViewportSize({ width: 900, height: 900 });
     const row = await page.locator('.ctl .row').boundingBox();
     const find = await page.locator('.find').boundingBox();
-    const data = await page.locator('.lab', { hasText: 'Data' }).boundingBox();
+    const data = await page.locator('.lab', { hasText: 'Output' }).boundingBox();
     // once it wraps below the Data box, it starts at the row's left edge, not centred
     for (const w of [900, 700, 600]) {
       await page.setViewportSize({ width: w, height: 900 });
       const r = await page.locator('.ctl .row').boundingBox();
       const f = await page.locator('.find').boundingBox();
-      const d = await page.locator('.lab', { hasText: 'Data' }).boundingBox();
+      const d = await page.locator('.lab', { hasText: 'Output' }).boundingBox();
       if (f.y > d.y + d.height / 2) expect(f.x - r.x, `at ${w} px`).toBeLessThan(4);
     }
     expect(row && find && data).toBeTruthy();
   });
 
-  test('the index marks the facts-only pages and filters them', async ({ page }) => {
+  test('the index filters the plants Elenz doesn\'t track, and finds plants by fuel and other names', async ({ page }) => {
     await page.goto('/plants?data=facts&q=amethyst');
     const row = page.locator('.tbl tbody tr');
     await expect(row).toHaveCount(1);
-    await expect(row).toContainText('Facts only');
+    await expect(row).not.toContainText('Facts only');   // no tag: the Output filter does that job
     await expect(row).toContainText('7.6 MW');
-    await page.goto('/plants?data=elenz&q=a');
-    await expect(page.locator('.tbl tbody .fo')).toHaveCount(0);
+    await expect(page.locator('.lab', { hasText: 'Output' }).locator('select')).toHaveValue('facts');
+    await page.goto('/plants?fuel=wind&q=chatham');
+    await expect(row).toHaveCount(1);
+    await expect(row.locator('.c-name')).toContainText('Chatham Islands');
+    await page.goto('/plants?q=tcc');
+    await expect(row).toHaveCount(1);
+    await expect(row.locator('.c-name')).toContainText('Stratford');
+    await expect(row.locator('.aka')).toContainText('Taranaki Combined Cycle');
     await page.goto('/plants?data=facts&closed=only');
     await expect(page.locator('.tbl tbody tr')).toHaveCount(1);   // Ōkere Falls, closed 1939
     await expect(page.locator('.tbl tbody tr')).toContainText('Closed 1939');
@@ -680,6 +686,8 @@ test.describe('plant index', () => {
   test('filters keep to the address, and a dot opens its plant in the panel', async ({ page }) => {
     await page.goto('/plants');
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    // the opening line's counts come from the index's rows, so it keeps up as plants are added
+    await expect(page.locator('.intro .sub')).toHaveText(/^\d+ generating stations, .* Elenz tracks \d+ of them \(\d+ operating, \d+ closed\).* The other \d+ don’t show/);
     await expect(page.locator('.tbl tbody tr')).toHaveCount(20);
     await page.getByRole('button', { name: /^Show all \d+$/ }).click();
     await expect(page.locator('.tbl tbody tr')).toHaveCount(177);   // closed plants wait for "Show closed" (101 tracker plants, 76 facts-only pages)
@@ -700,6 +708,14 @@ test.describe('plant index', () => {
     await page.reload();
     await expect(page.locator('#sel-h')).toHaveText('Wairākei');
     await expect(page.locator('.fuels .fb.alone')).toContainText('Geothermal');
+  });
+
+  test('on a phone a dot brings its plant\'s card into view below the map', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 760 });
+    await page.goto('/plants?fuel=hydro&island=SI');
+    await page.locator('.outline .dot[aria-label^="Manapōuri,"]').click();
+    await expect(page.locator('#sel-h')).toHaveText('Manapōuri');
+    await expect(page.locator('.selcard')).toBeInViewport({ ratio: 0.3 });
   });
 
   test('the fuel squares mix fuels, and the dots can show output now', async ({ page }) => {

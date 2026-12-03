@@ -466,6 +466,13 @@ def index(plants, pages, meta, srcs):
                      'commissioned': first_year(com['value']) if com and pf.published(com) else None,
                      'closed': (max(ends)[:4] if ends else first_year(p['facts']['closed']['value'])) if pg['status'] == 'closed' else None,
                      'reviewed': bool(p.get('reviewed')), 'elenz': pg['elenz'], 'pt': point(p, srcs), 'thumb': thumb(pg)})
+        # the index's Find matches these too (Taranaki Combined Cycle finds Stratford), and a fuel filter its other fuels
+        aka = [n for n in [pg.get('title_name'), *pg['other_names']] if n and n != pg['name']]
+        if aka:
+            rows[-1]['aka'] = list(dict.fromkeys(aka))
+        also = [k for k in p.get('fuels_also', []) if k != pg['fuel']]
+        if also:
+            rows[-1]['also'] = also
         rows[-1]['overview'] = overview(pg, rows[-1]['closed'])
     rows.sort(key=lambda r: pf.slug(r['name']))
     return {'plants': rows}

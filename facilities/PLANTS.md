@@ -209,8 +209,8 @@ Design decision, 30 Nov 2026: a plant file without `plant` gets a public page on
 it has `page = false`. The page is facts only: no Now panel, history or capacity chart, and no figures of Elenz's own.
 In their place an "In Elenz's data" panel says where the station's output shows up: off the grid (`supply =
 "off-grid"`), closed before 1997 (a Closed fact), part of the embedded solar estimate (`fuel = "solar"`) or part of
-other embedded generation, at its grid exit point where `[grid_connection]` is published. The plants index marks these
-pages "Facts only" and its Data filter shows or hides them. Embedded meter data doesn't stand in for a chart: a grid
+other embedded generation, at its grid exit point where `[grid_connection]` is published. The plants index's Output filter
+("Not tracked") shows or hides them. Embedded meter data doesn't stand in for a chart: a grid
 exit point's injection covers every plant behind it, so it isn't the station's output.
 
 The header comes from the file, as the tracker's data has nothing for it:
@@ -221,6 +221,13 @@ fuel = "hydro"            # hydro, geo, wind, solar, gas, coal, diesel, batt, bi
 supply = "off-grid"       # optional: not connected to the national grid (an island's or isolated area's own supply,
                           # a stand-alone station)
 page = false              # optional: never published (network backup plant)
+```
+
+Any plant file, with Elenz data or not, may also list the site's other fuels, so the index finds it under each
+(design decision, 4 Dec 2026):
+
+```toml
+fuels_also = ["wind", "batt"]   # the Chatham Islands: diesel, with Point Durham's turbines and the Sandstone battery
 ```
 
 - **Island** follows the region fact (`SI` for Tasman to Southland, `NI` otherwise; `CI` for a point east of 180°, the

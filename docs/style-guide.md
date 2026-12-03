@@ -104,7 +104,7 @@ Use one term for one thing.
 | Metered history | The months built from metered data | "the metering", "metered months" as a general term |
 | Recent dispatch data | History built from daily dispatch files | "the recent weeks" without saying which data |
 | Live week | The last 7 days from the real-time feed | "live data" for anything older |
-| Facts only | A plant page for a station with no Elenz data (the index's tag and Data filter); its MW is its Capacity, a published rating, not "installed" | "no data", "stub" |
+| Not tracked | A plant with no Elenz data, as the index's Output filter and selected-plant card say ("Tracked by Elenz" for the rest); its page is facts only, and its MW is its Capacity, a published rating, not "installed" | "facts only" on the index, "no data", "stub", "dispatched" (metered embedded plants are tracked but not dispatched) |
 | History | All half-hourly data behind the live views, metered and recent | Using it to mean metered data only |
 | Grid solar | Solar farms that the market dispatches | "grid-scale solar", "dispatched solar" as a label |
 | Embedded solar | Solar on local networks that isn't dispatched | "rooftop solar" for the whole category |

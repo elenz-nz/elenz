@@ -183,12 +183,31 @@ estimate, or in other embedded generation at its grid exit point. The page leave
 capacity chart (it fetches neither tracker.json nor the history) and shows that line as "In Elenz's data" instead. Its
 header comes from the file (`fuel`, the region's island, status from a Closed fact) and its MW from its first published
 rating, shown as the Capacity fact; `fmtCap` in `history.js` keeps two significant figures under 1 MW. `cogen`
-(cogeneration of unknown fuel) is a fuel only these pages use (`EXTRA` in `registry.js`, muted colour). The index marks
-them "Facts only" with a Data filter (`data` in `list.js`, `?data=facts|elenz`), and has no Now figure for them. The
+(cogeneration of unknown fuel) is a fuel only these pages use (`EXTRA` in `registry.js`, muted colour). The index's
+Output filter ("Tracked by Elenz", "Not tracked"; `data` in `list.js`, `?data=facts|elenz`, keys kept from its old
+name, Data) shows or hides them, and it has no Now figure for them; the table carries no tag for them (test report,
+4 Dec 2026: the filter does that job, and "Facts only" read badly). Not "dispatched": metered embedded plants are
+tracked without being dispatched. The
 Chatham Islands (island `CI`) sit east of 180°: the index map plots them at longitude + 360, off its default view, and
 the outline map leaves them out; the page gives the point as ° W and draws no island locator (`Media.svelte`). Related links: a facts-only page lists the largest other plants of its fuel on its
 island, tracker plants included; a tracker plant's links stay among the tracker plants. Nothing in the tracker links to
 these pages (`plantHref` goes by the tracker's names), but they are in `slugs.json`, so the sitemap lists them.
+
+The index (design decision and test report, 4 Dec 2026): its rows carry `aka` (the page's `title_name` and published
+other names) for Find, which matches them as it does the name and shows the name it matched beside the plant ("TCC"
+finds Stratford); and `also`, a plant file's `fuels_also`, the site's other fuels. A fuel filter shows a plant under any
+of its fuels, drawn in the colour of the fuel filtered on when its main one is off (`shownFuel` in `list.js`); the
+Chatham Islands are diesel with wind and a battery. The map's dot radius grows with zoom from the key's size at the
+country view (`radius()` in `PlantMap.svelte`: at least 6 px at zoom 9, 9 px at 12), an unseen `hit` layer gives every
+dot a tap target 22 px across, and the map pans to a plant only when it is newly picked (reading the rows in that effect
+had it jump back every time the live data refreshed). A dot tapped while the plant's card is out of sight (below the map
+on a phone) scrolls the card into view. The index's opening line counts its rows (all, tracked, operating, closed, not
+tracked), so it needs no editing as plants are added. Both plant maps zoom to `MAX_ZOOM` in `map.js` (20, as LINZ's own
+viewer on its aerial; the aerial tiles are drawn enlarged past their 19). Both maps' Map/Satellite switches are the site's
+segmented control (`.seg`, the chosen button boxed), and both put MapLibre's zoom buttons top right: on a plant page
+under its two switches (test report, 4 Dec 2026). MapLibre's buttons follow the site's theme: the surface and line colours,
+and the zoom icons as masks filled with `--ink` (rules at the end of `tracker.css`); the index's all-of-New-Zealand
+button uses `--ink` too.
 
 Titles and structured data for search engines (design decision, 3 Dec 2026; Search Console showed people searching
 "clyde dam", "huntly power station nz", "dannevirke solar farm"): a page's `<title>` and link-preview title come from
@@ -244,7 +263,7 @@ snap), with arrows and "1 of 3" when there is more than one; each credited under
 tab. A click or tap on a photo (or the corner button) opens all the plant's photos uncropped in a native `<dialog>` (design
 decision, 22 Nov 2026: the frame crops to 1000:640, which cuts tall photos hard): arrows, the arrow keys, a swipe, Esc, each photo
 credited; closing leaves the strip on the photo last viewed. `plant_images.csv`'s optional `focus` ("50% 12%", across then down)
-sets `object-position` for the cropped frame, so a tall photo's subject stays in view; blank centres it. Location: one LINZ aerial view, labelled Site (design decision, 22 Nov 2026: three views were too much on a page; the Elenz team chose the best of Site, Close and Wide, about 450 m, 1 km and 7.5 km across, for each plant, listed in `facilities/plant_aerial_choice.csv`, which `plant_pages.py` reads; a plant without a row shows all three, keyed `site`, `close` and `wide` (a repeated key stops the page hydrating; a test checks every page); all three images are still made and kept by `analysis/plant_aerials.py`; credited with the imagery collection, Toitū Te Whenua LINZ, CC BY 4.0) and, for a plant of several stations, a site view of each station that has its own checked point (design decision, 22 Nov 2026: `[[stations]]` entries with `location`; `analysis/plant_aerials.py` makes `<slug>-s<n>.webp`, n the station's place in the list, rows `s<n>` in `plant_aerials.csv`; a station standing on the plant's own point is the plant's view, so it gets no second image). The pictures step with the photos' ‹ › arrows, the arrow keys and a swipe (a second scroll-snap strip in `Media.svelte`), with "1 of 3" and the station's name on the picture (`name`, `lat`, `lon` on each `aerial` entry, in station order, from `plant_pages.aerial_views()`); the caption and coordinates follow the station shown, and Site and Map stay the two views. The main site comes first, so it is what a visitor sees on opening (design decision, 22 Nov 2026): the plant's own point (its station, or the whole site), unless the plant file's `main_station` names another station with a checked point; the rest follow in station order. A station without its image yet is left out of the arrows; one picture shows as before, with no name and, with the
+sets `object-position` for the cropped frame, so a tall photo's subject stays in view; blank centres it. Location: one LINZ aerial view, labelled Site image (Site until a test report of 4 Dec 2026) (design decision, 22 Nov 2026: three views were too much on a page; the Elenz team chose the best of Site, Close and Wide, about 450 m, 1 km and 7.5 km across, for each plant, listed in `facilities/plant_aerial_choice.csv`, which `plant_pages.py` reads; a plant without a row shows all three, keyed `site`, `close` and `wide` (a repeated key stops the page hydrating; a test checks every page); all three images are still made and kept by `analysis/plant_aerials.py`; credited with the imagery collection, Toitū Te Whenua LINZ, CC BY 4.0) and, for a plant of several stations, a site view of each station that has its own checked point (design decision, 22 Nov 2026: `[[stations]]` entries with `location`; `analysis/plant_aerials.py` makes `<slug>-s<n>.webp`, n the station's place in the list, rows `s<n>` in `plant_aerials.csv`; a station standing on the plant's own point is the plant's view, so it gets no second image). The pictures step with the photos' ‹ › arrows, the arrow keys and a swipe (a second scroll-snap strip in `Media.svelte`), with "1 of 3" and the station's name on the picture (`name`, `lat`, `lon` on each `aerial` entry, in station order, from `plant_pages.aerial_views()`); the caption and coordinates follow the station shown, and Site and Map stay the two views. The main site comes first, so it is what a visitor sees on opening (design decision, 22 Nov 2026): the plant's own point (its station, or the whole site), unless the plant file's `main_station` names another station with a checked point; the rest follow in station order. A station without its image yet is left out of the arrows; one picture shows as before, with no name and, with the
 LINZ key, a Map view (the index's MapLibre and `topolite-v2` style, loaded only when Map is chosen, centred on the point,
 with cooperative gestures so it doesn't catch the page's scrolling), a Map / Satellite switch just under the Site / Map switch, only while Map is chosen (design decision, 22 Nov 2026: LINZ's aerial tiles as a raster layer over the basemap, `aerialSource()` in `map.js`, shown or hidden without reloading the map), a small locator of the plant's island in the corner
 (`islandBox()` in `map.js` frames the one island's outline: the whole-country map was hard to read in light mode), and

@@ -5,15 +5,17 @@
 	// worker) loads only on this page, after the first paint. Without a LINZ key (LINZ_BASEMAPS_KEY, a build variable in
 	// src/env.ts, never committed), without WebGL, or if the basemap fails, the page keeps the drawn outline map it is
 	// prerendered with (#lib/home/nzmap.js, as the plant pages' location panel). docs/architecture.md, Plant pages.
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { LINZ_BASEMAPS_KEY } from '$app/env/public';
 	import { VIEW, NI as NI_PATH, SI as SI_PATH } from '#lib/home/nzmap.js';
-	import { toView, aerialSource } from './map.js';
-	import { dotSize, fuelName, type Plant } from './list.js';
+	import { toView, aerialSource, MAX_ZOOM } from './map.js';
+	import { dotSize, fuelName, shownFuel, type Plant } from './list.js';
 	import { fuelOf } from './registry.js';
 	import { fmtMw } from './history.js';
 
-	let { plants, sel = '', island = '', sizes = null, onpick }: { plants: Plant[]; sel?: string; island?: string; sizes?: Map<string, number> | null; onpick: (slug: string) => void } = $props();
+	let { plants, sel = '', island = '', fuels = null, sizes = null, onpick }: { plants: Plant[]; sel?: string; island?: string; fuels?: string[] | null; sizes?: Map<string, number> | null; onpick: (slug: string) => void } = $props();
+	// a plant with other fuels takes the colour of the one filtered on (#lib/plants/list.js shownFuel)
+	const fuelAt = (p: Plant) => shownFuel(p, fuels);
 	const mwOf = (p: Plant) => (sizes ? sizes.get(p.slug) ?? 0 : p.mw ?? 0);
 
 	const KEY = LINZ_BASEMAPS_KEY;
@@ -31,6 +33,9 @@
 	let map: any = null;
 	let ml: any = null;
 	let colours: Record<string, string> = {};
+	let css: CSSStyleDeclaration | null = null;
+	// each fuel's colour from its CSS token, read once it's first needed (the filters can bring in any fuel later)
+	const colourOf = (k: string) => colours[k] ?? (css ? (colours[k] = css.getPropertyValue(fuelOf(k).tok).trim() || '#7a8a89') : '#7a8a89');
 	let base = $state<'map' | 'sat'>('map');
 	// Satellite: LINZ's aerial tiles drawn over the topolite basemap and under the plants' dots
 	$effect(() => {
@@ -38,7 +43,7 @@
 		if (mode === 'map' && map?.getLayer('aerial')) map.setLayoutProperty('aerial', 'visibility', b === 'sat' ? 'visible' : 'none');
 	});
 
-	const label = (p: Plant) => `${p.name}, ${fuelName(p.fuel).toLowerCase()}${p.mw != null ? `, ${fmtMw(p.mw)} MW` : ''}${sizes && p.status === 'operating' ? `, ${fmtMw(sizes.get(p.slug) ?? 0)} MW now` : ''}${p.status === 'closed' ? ', closed' : ''}${p.pt && !p.pt.checked ? ' (location not checked yet)' : ''}`;
+	const label = (p: Plant) => `${p.name}, ${fuelName(fuelAt(p)).toLowerCase()}${p.mw != null ? `, ${fmtMw(p.mw)} MW` : ''}${sizes && p.status === 'operating' ? `, ${fmtMw(sizes.get(p.slug) ?? 0)} MW now` : ''}${p.status === 'closed' ? ', closed' : ''}${p.pt && !p.pt.checked ? ' (location not checked yet)' : ''}`;
 	const shown = $derived(plants.filter((p) => p.pt));
 	// the outline map: largest first, so small dots sit on top
 	const dots = $derived(shown.filter((p) => p.pt!.lon > 0).sort((a, b) => mwOf(b) - mwOf(a)).map((p) => {
@@ -52,7 +57,7 @@
 			features: list.slice().sort((a, b) => mwOf(b) - mwOf(a)).map((p) => ({
 				type: 'Feature', id: p.slug,
 				geometry: { type: 'Point', coordinates: [east(p.pt!.lon), p.pt!.lat] },
-				properties: { slug: p.slug, name: p.name, r: dotSize(mwOf(p)) / 2, c: colours[p.fuel] ?? '#7a8a89', closed: p.status === 'closed' ? 1 : 0,
+				properties: { slug: p.slug, name: p.name, r: dotSize(mwOf(p)) / 2, c: colourOf(fuelAt(p)), closed: p.status === 'closed' ? 1 : 0,
 					draft: p.pt!.checked ? 0 : 1, tip: label(p) }
 			}))
 		};
@@ -63,11 +68,16 @@
 		const data = features(shown);
 		if (mode === 'map' && map) map.getSource('plants')?.setData(data);
 	});
+	// Pan to a newly picked plant only when it is picked: the live data's refresh rebuilds `shown`, and reading it here
+	// had the map jump back to the plant every few minutes after it was panned away (test report, 4 Dec 2026)
+	let panned = '';
 	$effect(() => {
-		const s = sel;
-		if (mode !== 'map' || !map) return;
+		const s = sel, m = mode;
+		if (m !== 'map' || !map) return;
 		map.setFilter('sel', ['==', ['get', 'slug'], s]);
-		const p = shown.find((q) => q.slug === s);
+		if (s === panned) return;
+		panned = s;
+		const p = untrack(() => shown.find((q) => q.slug === s));
 		if (p && !map.getBounds().contains([east(p.pt!.lon), p.pt!.lat])) map.easeTo({ center: [east(p.pt!.lon), p.pt!.lat], duration: 600 });
 	});
 	// an island filter frames that island; back to both, the whole country
@@ -79,6 +89,18 @@
 		map.fitBounds(view(), { padding: 12, duration: 600 });
 	});
 
+	// a dot's radius on the map: its key size (dotSize) at the country view, growing as the map zooms in so the smallest
+	// stay big enough to see and tap (test report, 4 Dec 2026): small dots grow most, the largest by a fifth at most
+	// (a zoom expression may only sit at the top of one, so `least` goes inside each stop)
+	function radius(extra: number, least = 0) {
+		const r = ['get', 'r'];
+		const at = (v: any) => ['max', ['+', v, extra], least];
+		return ['interpolate', ['linear'], ['zoom'],
+			6, at(r),
+			9, at(['max', ['*', r, 1.1], 6]),
+			12, at(['max', ['*', r, 1.2], 9])];
+	}
+
 	function webgl() {
 		try { const c = document.createElement('canvas'); return !!c.getContext('webgl2'); } catch { return false; }
 	}
@@ -87,8 +109,7 @@
 		if (!KEY || !webgl()) return;
 		let gone = false;
 		mode = 'loading';
-		const css = getComputedStyle(document.documentElement);
-		for (const p of plants) colours[p.fuel] ??= css.getPropertyValue(fuelOf(p.fuel).tok).trim() || '#7a8a89';
+		css = getComputedStyle(document.documentElement);
 		const ink = css.getPropertyValue('--ink').trim() || '#132020';
 		(async () => {
 			const [lib, worker] = await Promise.all([
@@ -101,7 +122,7 @@
 			ml.setWorkerUrl(worker.default);
 			map = new ml.Map({
 				container: box, style: STYLE, bounds: view(), fitBoundsOptions: { padding: 12 }, maxBounds: [[160, -50], [185, -31]],
-				minZoom: 3.5, maxZoom: 15, dragRotate: false, pitchWithRotate: false, attributionControl: false,
+				minZoom: 3.5, maxZoom: MAX_ZOOM, dragRotate: false, pitchWithRotate: false, attributionControl: false,
 				cooperativeGestures: false
 			});
 			map.touchZoomRotate.disableRotation();
@@ -124,7 +145,7 @@
 				map.addLayer({ id: 'aerial', type: 'raster', source: 'aerial', layout: { visibility: base === 'sat' ? 'visible' : 'none' } });
 				map.addSource('plants', { type: 'geojson', data: features(shown) });
 				map.addLayer({ id: 'plants', type: 'circle', source: 'plants', paint: {
-					'circle-radius': ['get', 'r'],
+					'circle-radius': radius(0),
 					'circle-color': ['case', ['==', ['get', 'closed'], 1], '#ffffff', ['get', 'c']],
 					'circle-opacity': ['case', ['==', ['get', 'draft'], 1], 0.55, 0.9],
 					'circle-stroke-color': ['case', ['==', ['get', 'closed'], 1], ['get', 'c'], '#ffffff'],
@@ -132,16 +153,20 @@
 					'circle-stroke-opacity': ['case', ['==', ['get', 'draft'], 1], 0.7, 1]
 				} });
 				map.addLayer({ id: 'sel', type: 'circle', source: 'plants', filter: ['==', ['get', 'slug'], sel], paint: {
-					'circle-radius': ['+', ['get', 'r'], 3], 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': ink, 'circle-stroke-width': 2.5
+					'circle-radius': radius(3), 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': ink, 'circle-stroke-width': 2.5
+				} });
+				// a tap target at least 22 px across over every dot (a 10 MW dot is 9 px), unseen
+				map.addLayer({ id: 'hit', type: 'circle', source: 'plants', paint: {
+					'circle-radius': radius(0, 11), 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-width': 0
 				} });
 				const tip = new ml.Popup({ closeButton: false, closeOnClick: false, offset: 10, className: 'plant-tip' });
-				map.on('mousemove', 'plants', (e: any) => {
+				map.on('mousemove', 'hit', (e: any) => {
 					map.getCanvas().style.cursor = 'pointer';
 					const f = e.features[0];
 					tip.setLngLat(f.geometry.coordinates).setText(f.properties.tip).addTo(map);
 				});
-				map.on('mouseleave', 'plants', () => { map.getCanvas().style.cursor = ''; tip.remove(); });
-				map.on('click', 'plants', (e: any) => onpick(e.features[0].properties.slug));
+				map.on('mouseleave', 'hit', () => { map.getCanvas().style.cursor = ''; tip.remove(); });
+				map.on('click', 'hit', (e: any) => onpick(e.features[0].properties.slug));
 				framed = island;
 				mode = 'map';
 			});
@@ -159,7 +184,7 @@
 <div class="pmap" class:live={mode !== 'outline'}>
 	<div class="ml" bind:this={box} aria-label="Map of the plants. The table below lists the same plants." role="region"></div>
 	{#if mode === 'map'}
-		<div class="bm" role="group" aria-label="Map style">
+		<div class="bm seg" role="group" aria-label="Map style">
 			<button type="button" aria-pressed={base === 'map'} onclick={() => (base = 'map')}>Map</button>
 			<button type="button" aria-pressed={base === 'sat'} onclick={() => (base = 'sat')}>Satellite</button>
 		</div>
@@ -169,7 +194,7 @@
 			<svg viewBox="0 0 {VIEW.w} {VIEW.h}" aria-hidden="true"><path d={NI_PATH} /><path d={SI_PATH} /></svg>
 			{#each dots as d (d.p.slug)}
 				<button type="button" class="dot" class:closed={d.p.status === 'closed'} class:draft={!d.p.pt!.checked} class:on={d.p.slug === sel}
-					style="left:{d.x}%;top:{d.y}%;--d:{d.d}px;--c:var({fuelOf(d.p.fuel).tok})" aria-label={label(d.p)} title={label(d.p)}
+					style="left:{d.x}%;top:{d.y}%;--d:{d.d}px;--c:var({fuelOf(fuelAt(d.p)).tok})" aria-label={label(d.p)} title={label(d.p)}
 					onclick={() => onpick(d.p.slug)}></button>
 			{/each}
 		</div>
@@ -193,14 +218,13 @@
 	.dot.closed { background: var(--surface); border: 2px solid var(--c); }
 	.dot.on { box-shadow: 0 0 0 2.5px var(--ink); opacity: 1; z-index: 1; }
 	.dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; z-index: 2; }
-	.bm { position: absolute; top: 10px; left: 10px; z-index: 2; display: flex; background: var(--surface); border-radius: 4px; box-shadow: 0 1px 3px rgb(0 0 0 / 0.3); overflow: hidden; }
-	.bm button { font: 0.8rem/1 var(--font-ui); padding: 7px 10px; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
-	.bm button[aria-pressed='true'] { background: var(--ink); color: var(--surface); }
-	.bm button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+	/* the Map/Satellite switch: the site's segmented control (.seg in tracker.css), as on a plant page's map (test
+	   report, 4 Dec 2026: the chosen button boxed, rather than filled dark) */
+	.bm { position: absolute; top: 10px; left: 10px; z-index: 2; background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / 0.3); }
 	.cap { margin: 6px 4px 0; color: var(--muted); font-size: 0.76rem; line-height: 1.45; }
 	@media (max-width: 600px) {
 		.cap { font-size: 0.66rem; line-height: 1.35; }
 	}
-	.pmap :global(.nz-all) { display: grid; place-items: center; color: #333; }
+	.pmap :global(.nz-all) { display: grid; place-items: center; color: var(--ink); }   /* themed with the zoom buttons (tracker.css) */
 	.pmap :global(.plant-tip .maplibregl-popup-content) { font: 0.82rem/1.35 var(--font-ui); padding: 5px 9px; color: #132020; }
 </style>
