@@ -1,0 +1,162 @@
+<script module lang="ts">
+	export const meta = {
+		title: 'Spring 2026: the cleanest spring on record, and two islands apart on price',
+		dek: 'The grid was 98.1% renewable from September to November, the most of any spring in our records. Full southern lakes and low northern ones pushed the HVDC to its limit, and North Island wholesale prices averaged twice the South’s.',
+		description: "Spring 2026 in New Zealand's electricity: the most renewable spring on record, and the widest North–South price gap of any spring since 1997.",
+		date: '2026-12-03',
+		kind: 'Quarterly review',
+		image: '/articles/spring-2026.png',
+		imageLight: '/articles/spring-2026-light.png',
+	} as const;
+</script>
+
+<script lang="ts">
+	// Figures from analysis/spring_2026.py, which also writes the chart data in ../data/spring-2026.json.
+	// Provisional: November 2026 is dispatch data until its metered data lands (mid-January 2027); rerun then.
+	import Record from '#lib/articles/Record.svelte';
+	import Figure from '#lib/articles/Figure.svelte';
+	import Note from '#lib/articles/Note.svelte';
+	import Stats from '#lib/articles/Stats.svelte';
+	import Columns from '#lib/articles/charts/Columns.svelte';
+	import Lines from '#lib/articles/charts/Lines.svelte';
+	import { num } from '#lib/articles/charts/util.js';
+	import D from '#lib/articles/data/spring-2026.json';
+	import ReviewCover from '#lib/articles/ReviewCover.svelte';
+	import cover from '#lib/articles/covers/spring-2026.json';
+
+	const years = D.years.map(String);
+	const yearTicks = [2000, 2005, 2010, 2015, 2020, 2025];
+	const hi = (ys: number[], picks: { [y: number]: string }, rest = '--f-hvdc') => ys.map((y) => picks[y] ?? rest);
+	const every5 = D.years.map((y) => (y % 5 === 0 ? String(y) : null));
+
+	// daily prices through the season, x = day number from 1 September
+	const DAY = new Intl.DateTimeFormat('en-NZ', { day: 'numeric', month: 'short', timeZone: 'Pacific/Auckland' });
+	const dayX = D.daily.t.map((_, i) => i);
+	const dayLabel = (i: number) => DAY.format(new Date(D.daily.t[Math.round(i)] ?? D.daily.t[0]));
+	const monthStarts = D.daily.t.map((t, i) => (new Date(t).toLocaleDateString('en-NZ', { day: 'numeric', timeZone: 'Pacific/Auckland' }) === '1' ? i : -1)).filter((i) => i >= 0);
+
+	const MON = new Intl.DateTimeFormat('en-NZ', { month: 'long', timeZone: 'UTC' });
+	const monthName = (m: string) => MON.format(new Date(m + '-01T00:00:00Z'));
+
+	const SMON = new Intl.DateTimeFormat('en-NZ', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+	const solarCats = D.solar_months.map((s) => SMON.format(new Date(s.m + '-01T00:00:00Z')));
+	const solarX = D.solar_months.map((s) => (s.m.endsWith('-01') ? s.m.slice(0, 4) : s.m.endsWith('-07') ? 'Jul' : null));
+	const solarTops = D.solar_months.map((s) => (s.m === '2026-11' || s.m === '2025-11' ? s.gwh.toFixed(1) : null));
+</script>
+
+<ReviewCover data={cover} season="Spring" year={2026} range="1 September – 30 November 2026" />
+
+<Note title="Provisional figures">
+	<p>September and October use the Electricity Authority's metered data. November uses dispatch data, the figures the market runs on in real time, with final prices. We'll update this review once the EA publishes November's metered data, expected in mid-January 2027. Generation, hydro and HVDC figures for November may move a little then; prices won't.</p>
+</Note>
+
+<p>This review covers spring 2026, from 1 September to 30 November, and compares it with every spring since our records began in 1997. Figures are averaged over trading periods, the half-hours the wholesale market is settled in.</p>
+
+<Stats items={[
+	{ label: 'Renewable share', value: '98.1%', note: 'of grid generation, the most of any spring', tok: '--g-ren' },
+	{ label: 'Haywards price', value: '$47', unit: '/MWh', note: 'average, North Island reference node', tok: '--p-ni' },
+	{ label: 'Benmore price', value: '$22', unit: '/MWh', note: 'average, South Island reference node', tok: '--p-si' },
+	{ label: 'Grid solar', value: '302', unit: 'GWh', note: 'three times last spring', tok: '--f-solar' },
+]} />
+
+<h2>Two islands, two prices</h2>
+<p>Wholesale power at Haywards, near Wellington, averaged <strong>$47.41/MWh</strong> this spring. At Benmore, in the Waitaki valley, it averaged <strong>$22.22/MWh</strong>. North Island power cost 2.1 times as much, the widest ratio of any spring in our records. The next widest was spring 2012, at 2.0.</p>
+
+<p>The gap grew through the season. In September and October Benmore held at about $23/MWh while Haywards climbed. In November Haywards averaged $59.26/MWh, 2.9 times Benmore's $20.43, the widest monthly gap since November 2012.</p>
+
+<Figure caption="Daily average wholesale price at the two island reference nodes, 1 September to 30 November 2026" source="EA final energy prices (EMI), averaged over each day's trading periods">
+	<Lines xs={dayX} xzero xticks={monthStarts} xfmt={dayLabel} titleFmt={dayLabel} unit="$/MWh" height={260}
+		series={[{ name: 'Haywards (North Island)', tok: '--p-ni', values: D.daily.HAY }, { name: 'Benmore (South Island)', tok: '--p-si', values: D.daily.BEN }]}
+		fmt={(v) => `$${v.toFixed(0)}/MWh`} ytick={(v) => `$${num(v)}`}
+		legend={[{ name: 'Haywards (North Island)', tok: '--p-ni', kind: 'line' }, { name: 'Benmore (South Island)', tok: '--p-si', kind: 'line' }]} />
+</Figure>
+
+<Figure caption="Spring 2026 month by month" source="EA final energy prices; a trading period counts as separated when Haywards is more than 30% and more than $5 above Benmore">
+	<table>
+		<thead><tr><th>Month</th><th class="n">Haywards</th><th class="n">Benmore</th><th class="n">Trading periods separated</th></tr></thead>
+		<tbody>
+			{#each D.months as m}
+				<tr><td>{monthName(m.m)}</td><td class="n">${m.HAY.toFixed(2)}/MWh</td><td class="n">${m.BEN.toFixed(2)}/MWh</td><td class="n">{m.sep}%</td></tr>
+			{/each}
+		</tbody>
+	</table>
+</Figure>
+
+<p>The two islands' prices were separated in <strong>46%</strong> of this spring's trading periods. Only spring 2012 had more, 50%, when the HVDC link between the islands was running without Pole 1 and before Pole 3 entered service. Last spring the figure was 1%.</p>
+
+<Figure caption="Share of each spring's trading periods with the islands' prices separated" source="EA final energy prices; separated: Haywards more than 30% and more than $5 above Benmore">
+	<Columns cats={years} xlabels={every5} series={[{ name: 'Separated', tok: '--f-hvdc', values: D.sep }]}
+		colors={hi(D.years, { 2026: '--accent', 2012: '--f-gas' })} tops={D.years.map((y, i) => (y === 2026 || y === 2012 ? `${D.sep[i].toFixed(0)}%` : null))}
+		unit="% of trading periods" height={230} fmt={(v) => `${v.toFixed(1)}%`} label="Spring" />
+</Figure>
+
+<h2>Water in the south, not the north</h2>
+<p>The split followed the water. South Island hydro stations generated <strong>5,096 GWh</strong> this spring, the most of any spring in our records. North Island hydro gave <strong>1,277 GWh</strong>, the least, and a third less than last spring. By 9 November South Island storage was 140% of its historical average and North Island storage 83%, according to Meridian's operating report for October.</p>
+
+<Figure caption="Hydro generation each spring by island" source="EA metered generation (November 2026 from dispatch)">
+	<Lines xs={D.years} xzero={false} xticks={yearTicks} xfmt={(v) => String(v)} titleFmt={(v) => `Spring ${v}`} unit="GWh" height={260}
+		series={[{ name: 'South Island', tok: '--p-si', values: D.hydro.SI }, { name: 'North Island', tok: '--p-ni', values: D.hydro.NI }]}
+		fmt={(v) => `${num(v)} GWh`} marks={[{ i: D.years.length - 1, series: 0, label: 'Most' }, { i: D.years.length - 1, series: 1, label: 'Least' }]}
+		legend={[{ name: 'South Island', tok: '--p-si', kind: 'line' }, { name: 'North Island', tok: '--p-ni', kind: 'line' }]} />
+</Figure>
+
+<p>North Island wind didn't fill the gap. It fell from 1,083 GWh last spring to 954 GWh, with Harapaki, Waipipi and Tararua all down, though Kaiwaikawe in Northland added 19 GWh. So the North Island leaned on the HVDC, which sent a net 1,442 GWh north, the most of any spring except 2002.</p>
+
+<p>The link wasn't broken. The EA's weekly trading conduct reports from July to October describe northward flow at or near its limit in most weeks, with the HVDC setting how much reserve the North Island needed. When the link is full, cheap South Island water can't get across, and the North Island price is set by what the North Island has left.</p>
+
+<h2>The most renewable spring in our records</h2>
+<p>Renewables supplied <strong>98.1%</strong> of grid generation this spring, up from 96.0% last spring and 95.4% in 2022, the previous best springs. The summer of 2025–26 was higher still, at 98.6% from November to January.</p>
+
+<Figure caption="Renewable share of grid generation each spring, with fossil generation as a line" source="EA metered generation (November 2026 from dispatch); fossil: gas, Huntly's coal/gas Rankine units and diesel">
+	<Columns cats={years} xlabels={every5} series={[{ name: 'Renewable share', tok: '--g-ren', values: D.ren }]}
+		colors={hi(D.years, { 2026: '--accent' }, '--g-ren')} tops={D.years.map((y, i) => (y === 2026 ? `${D.ren[i]}%` : null))}
+		line={{ name: 'Fossil generation', tok: '--f-gas', values: D.fossil, unit: 'GWh', fmt: (v) => `${num(v)} GWh` }}
+		unit="%" height={250} fmt={(v) => `${v.toFixed(1)}%`} label="Spring" />
+</Figure>
+
+<p>Fossil generation fell to <strong>199 GWh</strong>, half of last spring's 412 GWh and the least of any spring in our records. Huntly's Rankine units made 36 GWh of it. On 30 of the 91 days, gas, coal and diesel together averaged under 50 MW.</p>
+
+<p>Demand barely moved, at 9,976 GWh against 10,036 GWh last spring, so the growth went into replacing fossil fuel and North Island hydro:</p>
+
+<ul>
+	<li><strong>Geothermal</strong> rose 158 GWh to 2,293 GWh, 22% of generation and the most of any spring.</li>
+	<li><strong>Grid solar</strong> tripled, from 99 GWh to 302 GWh. Tauhei (61 GWh) and Omeheu (16 GWh) in the North Island and Kōwhai Park (56 GWh) in the South Island weren't running last spring.</li>
+	<li><strong>Wind</strong> held at 1,215 GWh, just ahead of last spring. Kaiwera Downs stage 2 in Southland added 153 GWh, more than doubling South Island wind to 261 GWh, while North Island farms gave less.</li>
+	<li><strong>Batteries</strong> discharged 32 GWh, four times last spring's 8 GWh.</li>
+</ul>
+
+<Figure caption="Grid solar generation each month since January 2024" source="EA metered generation (dispatched solar farms only, not rooftops; November 2026 from dispatch)">
+	<Columns cats={solarCats} xlabels={solarX} series={[{ name: 'Grid solar', tok: '--f-solar', values: D.solar_months.map((s) => s.gwh) }]} tops={solarTops}
+		unit="GWh" height={230} fmt={(v) => `${v.toFixed(1)} GWh`} label="Month" />
+</Figure>
+
+<h2>Records</h2>
+<p>New Zealand's renewable share reached <strong>99.4%</strong> at 9:00 am on Saturday 5 September, a trading period record. The North Island set its own, 99.0%, at 10:00 am on Thursday 29 October.</p>
+
+<Record label="Renewable share, New Zealand" value="99.4" unit="%" when="9:00 am Saturday 5 September 2026" previous="99.3% at 3:30 am on 20 September 2024" fuel="--g-ren" />
+
+<Figure caption="Trading period records set this spring, on final data to 31 October" source="Elenz records, from EA metered generation">
+	<table>
+		<thead><tr><th>Record</th><th class="n">Value</th><th>When</th><th>Previous record</th></tr></thead>
+		<tbody>
+			<tr><td>Wind, New Zealand</td><td class="n">1,120&nbsp;MW</td><td>7:30 pm, Sat 19 Sep</td><td>1,106 MW, half an hour earlier</td></tr>
+			<tr><td>Wind, South Island</td><td class="n">248&nbsp;MW</td><td>10:30 pm, Thu 29 Oct</td><td>247 MW, the same day</td></tr>
+			<tr><td>Grid solar, New Zealand</td><td class="n">593&nbsp;MW</td><td>2:00 pm, Sun 18 Oct</td><td>591 MW, half an hour earlier</td></tr>
+			<tr><td>Grid solar, North Island</td><td class="n">392&nbsp;MW</td><td>1:30 pm, Mon 19 Oct</td><td>390 MW, the day before</td></tr>
+			<tr><td>Rooftop and other embedded solar (estimated)</td><td class="n">763&nbsp;MW</td><td>1:00 pm, Fri 23 Oct</td><td>761 MW, half an hour earlier</td></tr>
+		</tbody>
+	</table>
+</Figure>
+
+<p>November's dispatch data puts grid solar at 595 MW at 2:30 pm on Friday 27 November, which would beat October's record. We'll confirm it when November's metered data arrives. See every record on <a href="/records">Records</a>.</p>
+
+<Note title="How these figures are measured">
+	<p>Generation is grid generation: dispatched and metered power stations, not rooftop solar. The renewable share counts geothermal, hydro, wind and solar against those plus gas, Huntly's coal/gas Rankine units and diesel, as in our Winter 2026 review. Prices are averages of the EA's final prices over every trading period, in dollars of the day. HVDC figures are metered flows for September and October and our estimate from the South Island's dispatch balance for November.</p>
+</Note>
+
+<h2>Sources</h2>
+<ul>
+	<li>Electricity Authority, <a href="https://www.emi.ea.govt.nz/Wholesale/Datasets">EMI wholesale datasets</a> (CC BY 4.0): metered and dispatched generation, final prices, HVDC flows</li>
+	<li>Meridian Energy, <a href="https://www.nzx.com/announcements/483776">monthly operating report for October 2026</a> (NZX, 16 November 2026): hydro storage by island</li>
+	<li>Electricity Authority, <a href="https://www.ea.govt.nz/documents/11097/Trading_conduct_report_-_11_October_2026.pdf">trading conduct report, 11–17 October 2026</a>, and the weekly reports before it</li>
+</ul>

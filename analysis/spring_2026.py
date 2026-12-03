@@ -1,0 +1,187 @@
+"""Figures and chart data for the article "Spring 2026" (site/src/lib/articles/posts/spring-2026.svelte).
+
+Spring is 1 September to 30 November. Spring 2026 is compared with every spring since our records began in 1997;
+"spring 2025" etc. mean the same three months of that year. All figures are half-hourly (trading periods).
+
+Provisional: September and October 2026 are the EA's metered data; November 2026 is dispatch data with final prices,
+and its HVDC transfer is the history's island-balance estimate until metered flows arrive. Rerun this once November's
+metered data is in the history (mid-January 2027) and update the article's figures and its `updated` date.
+
+Inputs (downloaded into data/articles/hist/hh/ if missing): the site's half-hourly history
+(https://elenz.co.nz/data/history/hh/YYYY-MM.json), and records.json for the records table.
+
+Output: site/src/lib/articles/data/spring-2026.json, plus the figures quoted in the text, printed.
+
+  python3 analysis/spring_2026.py
+"""
+import json, os
+from urllib.request import Request, urlopen
+
+import numpy as np
+import pandas as pd
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HH = os.path.join(ROOT, 'data', 'articles', 'hist', 'hh')
+OUT = os.path.join(ROOT, 'site', 'src', 'lib', 'articles', 'data', 'spring-2026.json')
+SITE = 'https://elenz.co.nz/data/history'
+NZ = 'Pacific/Auckland'
+YEARS = list(range(1997, 2027))
+GEN = ['geo', 'coal', 'gas', 'diesel', 'hydro', 'wind', 'solar']   # grid generation, as in the Winter 2026 review
+REN = ['geo', 'hydro', 'wind', 'solar']
+FOSSIL = ['coal', 'gas', 'diesel']
+SPRING = [9, 10, 11]
+
+
+def fetch(url, path):
+    if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with urlopen(Request(url, headers={'User-Agent': 'elenz-analysis'}), timeout=120) as r, open(path, 'wb') as f:
+            f.write(r.read())
+
+
+def months():
+    out = [f'{y}-{m:02d}' for y in YEARS for m in SPRING]
+    out += [f'{y}-{m:02d}' for y in (2024, 2025, 2026) for m in range(1, 13) if f'{y}-{m:02d}' <= '2026-11']
+    return sorted(set(out))
+
+
+def load():
+    frames, plants, meta = [], {}, {}
+    for m in months():
+        p = os.path.join(HH, f'{m}.json')
+        fetch(f'{SITE}/hh/{m}.json', p)
+        d = json.load(open(p))
+        meta[m] = d.get('meta', {})
+        idx = pd.to_datetime(d['t0'] + np.arange(d['N']) * d['step'], unit='ms', utc=True).tz_convert(NZ)
+        frames.append(pd.DataFrame({f'{i}_{k}': v for i in ('NI', 'SI') for k, v in d[i].items()
+                                    if isinstance(v, list) and len(v) == d['N']}, index=idx))
+        for q in d['plants']:
+            plants.setdefault((q['name'], q['fuel'], q['isl']), []).append(pd.Series(q['s'], index=idx[:len(q['s'])]))
+    df = pd.concat(frames).sort_index()
+    df = df[~df.index.duplicated()]
+    for k in GEN + ['batt', 'metered', 'roof']:
+        df[f'NZ_{k}'] = df[f'NI_{k}'].fillna(0) + df[f'SI_{k}'].fillna(0)
+    P = {}
+    for k, v in plants.items():
+        s = pd.concat(v)
+        P[k] = s[~s.index.duplicated()]
+    return df, pd.DataFrame(P).reindex(df.index), meta
+
+
+def spring(idx, y):
+    return (idx.year == y) & idx.month.isin(SPRING)
+
+
+def gwh(s):
+    return float(s.sum()) / 2 / 1000
+
+
+def main():
+    df, P, meta = load()
+    F = {'source_by_month': {m: meta[m].get('source') for m in ('2026-09', '2026-10', '2026-11')},
+         'hvdc_metered_by_month': {m: meta[m].get('hvdc_metered') for m in ('2026-09', '2026-10', '2026-11')}}
+    J = {'years': YEARS}
+
+    # ---- every spring since 1997
+    sep = (df.NI_price > 1.3 * df.SI_price) & (df.NI_price - df.SI_price > 5)   # separated, as in the Two islands notes
+    rows = {}
+    for y in YEARS:
+        g = df[spring(df.index, y)]
+        e = {k: gwh(g[f'NZ_{k}'].clip(lower=0)) for k in GEN}
+        tot = sum(e.values())
+        rows[y] = {
+            'ren': round(100 * sum(e[k] for k in REN) / tot, 1),
+            'fossil': round(sum(e[k] for k in FOSSIL)),
+            'tot': round(tot),
+            **{k: round(v) for k, v in e.items()},
+            'NI_hydro': round(gwh(g.NI_hydro)), 'SI_hydro': round(gwh(g.SI_hydro)),
+            'NI_wind': round(gwh(g.NI_wind)), 'SI_wind': round(gwh(g.SI_wind)),
+            'HAY': round(float(g.NI_price.mean()), 2), 'BEN': round(float(g.SI_price.mean()), 2),
+            'sep': round(100 * float(sep[g.index].mean()), 1),
+            'hvdc': round(gwh(g.NI_hvdc)),
+            'demand': round(gwh(g.NZ_metered)),
+            'batt': round(gwh(g.NZ_batt.clip(lower=0)), 1),
+            'roof': round(gwh(g.NZ_roof)),
+        }
+    J['ren'] = [rows[y]['ren'] for y in YEARS]
+    J['fossil'] = [rows[y]['fossil'] for y in YEARS]
+    J['hydro'] = {'NI': [rows[y]['NI_hydro'] for y in YEARS], 'SI': [rows[y]['SI_hydro'] for y in YEARS]}
+    J['sep'] = [rows[y]['sep'] for y in YEARS]
+    J['price'] = {'HAY': [rows[y]['HAY'] for y in YEARS], 'BEN': [rows[y]['BEN'] for y in YEARS]}
+    F['springs'] = {y: rows[y] for y in (2012, 2021, 2022, 2023, 2024, 2025, 2026)}
+
+    r26, r25 = rows[2026], rows[2025]
+    ranks = lambda key, rev=True: [y for y in sorted(YEARS, key=lambda y: rows[y][key], reverse=rev)][:4]
+    F['ren_rank'] = [(y, rows[y]['ren']) for y in ranks('ren')]
+    F['fossil_lowest'] = [(y, rows[y]['fossil']) for y in ranks('fossil', False)]
+    F['SI_hydro_rank'] = [(y, rows[y]['SI_hydro']) for y in ranks('SI_hydro')]
+    F['NI_hydro_lowest'] = [(y, rows[y]['NI_hydro']) for y in ranks('NI_hydro', False)]
+    F['sep_rank'] = [(y, rows[y]['sep']) for y in ranks('sep')]
+    F['ratio_rank'] = sorted(((round(rows[y]['HAY'] / rows[y]['BEN'], 2), y) for y in YEARS), reverse=True)[:4]
+    F['hvdc_rank'] = [(y, rows[y]['hvdc']) for y in ranks('hvdc')]
+    F['BEN_lowest_since'] = max(y for y in YEARS if y < 2026 and rows[y]['BEN'] <= r26['BEN'])
+    for k in ('geo', 'wind', 'solar'):
+        F[f'{k}_rank'] = [(y, rows[y][k]) for y in ranks(k)]
+    F['coal_rankine_2026'] = r26['coal']
+    # the summer before, November 2025 to January 2026, for comparison
+    su = df['2025-11':'2026-01']
+    e = {k: gwh(su[f'NZ_{k}'].clip(lower=0)) for k in GEN}
+    F['ren_nov2025_jan2026'] = round(100 * sum(e[k] for k in REN) / sum(e.values()), 1)
+
+    # ---- the three months of spring 2026
+    th = df.NZ_coal + df.NZ_gas + df.NZ_diesel
+    s26 = df[spring(df.index, 2026)]
+    F['days_fossil_under_50'] = int((th[s26.index].resample('D').mean() < 50).sum())
+    mon = []
+    for m in ('2026-09', '2026-10', '2026-11'):
+        g = df.loc[m]
+        mon.append({'m': m, 'HAY': round(float(g.NI_price.mean()), 2), 'BEN': round(float(g.SI_price.mean()), 2),
+                    'sep': round(100 * float(sep[g.index].mean())), 'hvdc': round(gwh(g.NI_hvdc))})
+    J['months'] = mon
+    F['months'] = mon
+    mp = df[['NI_price', 'SI_price']].resample('MS').mean()
+    mp['ratio'] = mp.NI_price / mp.SI_price
+    F['nov_ratio'] = round(float(mp.ratio['2026-11'].iloc[0]), 2)
+    F['month_ratio_rank'] = [(str(k.date())[:7], round(float(v), 2)) for k, v in mp.ratio.sort_values(ascending=False).head(5).items()]
+
+    # daily average prices through spring 2026
+    d = s26[['NI_price', 'SI_price']].resample('D').mean()
+    J['daily'] = {'t': [int(t.timestamp() * 1000) for t in d.index], 'HAY': [round(float(v), 1) for v in d.NI_price],
+                  'BEN': [round(float(v), 1) for v in d.SI_price]}
+
+    # ---- grid solar each month since Jan 2024, and the farms behind spring's growth
+    sol = df.NZ_solar['2024-01':'2026-11']
+    ms = sol.resample('MS').sum() / 2 / 1000
+    J['solar_months'] = [{'m': k.strftime('%Y-%m'), 'gwh': round(float(v), 1)} for k, v in ms.items()]
+    ch = []
+    for (name, fuel, isl) in P.columns:
+        if fuel in ('wind', 'solar'):
+            x = P[(name, fuel, isl)]
+            a, b = gwh(x[spring(x.index, 2026)]), gwh(x[spring(x.index, 2025)])
+            if abs(a - b) > 15:
+                ch.append((round(a - b), name, fuel, isl, round(b), round(a)))
+    F['wind_solar_changes'] = sorted(ch, reverse=True)
+    dsp = s26.NZ_solar
+    F['solar_max_spring'] = (int(dsp.max()), str(dsp.idxmax()))
+
+    # ---- records set in spring 2026 (records.json, final data only)
+    p = os.path.join(ROOT, 'data', 'articles', 'records.json')
+    fetch(f'{SITE}/records.json', p)
+    rec = json.load(open(p))
+    t0 = pd.Timestamp('2026-09-01', tz=NZ).timestamp() * 1000
+    got = []
+    for name, r in rec['records'].items():
+        for isl, x in r.items():
+            if isinstance(x, dict) and 't' in x and x['t'] >= t0:
+                got.append((name, isl, x['v'], str(pd.Timestamp(x['t'], unit='ms', tz='UTC').tz_convert(NZ)),
+                            x.get('prev') and (x['prev'][1], str(pd.Timestamp(x['prev'][0], unit='ms', tz='UTC').tz_convert(NZ)))))
+    F['records'] = got
+    F['records_final_to'] = {k: str(pd.Timestamp(v, unit='ms', tz='UTC').tz_convert(NZ)) for k, v in rec['final_to'].items()}
+
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    json.dump(J, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
+    print(json.dumps(F, indent=1, ensure_ascii=False, default=str))
+
+
+if __name__ == '__main__':
+    main()
