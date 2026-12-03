@@ -105,14 +105,14 @@
 
 <p>The gap grew through the season. In September and October Benmore held at about $23/MWh while Haywards climbed. In November Haywards averaged $59.26/MWh, 2.9 times Benmore's $20.43, the widest monthly gap since November 2012.</p>
 
-<Figure caption="Daily average wholesale price at the two island reference nodes, 1 September to 30 November 2026" source="EA final energy prices (EMI), averaged over each day's trading periods">
+<Figure caption="Daily average wholesale price, Haywards and Benmore" note="1 September to 30 November 2026." source="EA final energy prices (EMI), averaged over each day's trading periods">
 	<Lines xs={dayX} xzero xticks={monthStarts} xfmt={dayLabel} titleFmt={dayLabel} unit="$/MWh" height={260}
 		series={[{ name: 'Haywards (North Island)', tok: '--p-ni', values: D.daily.HAY }, { name: 'Benmore (South Island)', tok: '--p-si', values: D.daily.BEN }]}
 		fmt={(v) => `$${v.toFixed(0)}/MWh`} ytick={(v) => `$${num(v)}`}
 		legend={[{ name: 'Haywards (North Island)', tok: '--p-ni', kind: 'line' }, { name: 'Benmore (South Island)', tok: '--p-si', kind: 'line' }]} />
 </Figure>
 
-<Figure caption="Spring 2026 month by month" source="EA final energy prices; a trading period counts as separated when Haywards is more than 30% and more than $5 above Benmore">
+<Figure caption="Spring 2026 month by month" note="Separated: Haywards more than 30% and more than $5 above Benmore." source="EA final energy prices; a trading period counts as separated when Haywards is more than 30% and more than $5 above Benmore">
 	<table>
 		<thead><tr><th>Month</th><th class="n">Haywards</th><th class="n">Benmore</th><th class="n">Trading periods separated</th></tr></thead>
 		<tbody>
@@ -123,46 +123,45 @@
 	</table>
 </Figure>
 
-<p>Seen trading period by trading period, the split started in daytime and evening runs in late September, then grew longer and wider after 12 October, and by late November often lasted all day.</p>
+<p>We count a trading period as separated when Haywards is more than 30% and more than $5 above Benmore. The islands were separated in <strong>46%</strong> of this spring's trading periods, against 1% last spring. Only spring 2012 had more (50%), when the HVDC link between the islands was running on a single pole at a little over half of today's capacity: its oldest pole had been retired that August, and its replacement entered service in May 2013.</p>
 
-<Figure caption="How much dearer Haywards was than Benmore in every trading period, 1 September (top) to 30 November 2026; the dashed line marks 12 October, when planned outages began reducing HVDC capacity" source="EA final energy prices (EMI); outages from the EA's weekly trading conduct reports" wide>
-	<HeatGrid days={D.heat.days} values={D.heat.gap} bands={[5, 15, 30, 50, 75, 100, 150]} rowH={6} marks={heatMarks} dayFmt={heatDay}
-		fmt={gapFmt} valueName="Haywards minus Benmore" bandLabel={(lo, hi) => (lo === null ? `$${hi} or less` : hi === null ? `over $${lo}` : `$${lo}–${hi}`)}
-		label="Price gap between Haywards and Benmore by day and time of day, spring 2026: small in early September, appearing in daytime and evening runs from late September, and wider and longer from 12 October." />
-</Figure>
-
-<p>The two islands' prices were separated in <strong>46%</strong> of this spring's trading periods. Only spring 2012 had more (50%), when the HVDC link between the islands was running on a single pole at a little over half of today's capacity: its oldest pole had been retired that August, and its replacement entered service in May 2013. Last spring the figure was 1%.</p>
-
-<Figure caption="Share of each spring's trading periods with the islands' prices separated" source="EA final energy prices; separated: Haywards more than 30% and more than $5 above Benmore">
+<Figure caption="Trading periods with the islands' prices separated, each spring" note="Spring 2012 and spring 2026 picked out." source="EA final energy prices; separated: Haywards more than 30% and more than $5 above Benmore">
 	<Columns cats={years} xlabels={every5} series={[{ name: 'Separated', tok: '--f-hvdc', values: D.sep }]}
 		colors={hi(D.years, { 2026: '--accent', 2012: '--f-gas' })} tops={D.years.map((y, i) => (y === 2026 || y === 2012 ? `${D.sep[i].toFixed(0)}%` : null))}
 		unit="% of trading periods" height={230} fmt={(v) => `${v.toFixed(1)}%`} label="Spring" />
 </Figure>
 
+<p>Seen trading period by trading period, the split started in daytime and evening runs in late September, grew longer and wider after 12 October, and by late November often lasted all day.</p>
+
+<Figure caption="How much dearer Haywards was than Benmore, every trading period" note="1 September (top) to 30 November 2026. The dashed line marks 12 October, when planned outages began reducing the HVDC's capacity." source="EA final energy prices (EMI); outages from the EA's weekly trading conduct reports" wide>
+	<HeatGrid days={D.heat.days} values={D.heat.gap} bands={[5, 15, 30, 50, 75, 100, 150]} rowH={6} marks={heatMarks} dayFmt={heatDay}
+		fmt={gapFmt} valueName="Haywards minus Benmore" bandLabel={(lo, hi) => (lo === null ? `$${hi} or less` : hi === null ? `over $${lo}` : `$${lo}–${hi}`)}
+		label="Price gap between Haywards and Benmore by day and time of day, spring 2026: small in early September, appearing in daytime and evening runs from late September, and wider and longer from 12 October." />
+</Figure>
+
 <h2>Water in the south, not the north</h2>
 <p>The split followed the water. South Island hydro stations generated <strong>5,096 GWh</strong> this spring, 19% above its average spring and the most in our records. North Island hydro gave <strong>1,277 GWh</strong>, 30% below its average and the least in our records. By 9 November South Island storage was 140% of its historical average and North Island storage 83%, according to Meridian's operating report for October.</p>
 
-<Figure caption="Each spring's hydro generation by island, above or below that island's average spring (1997–2025: North Island 1,817 GWh, South Island 4,291 GWh)" source="EA metered generation (November 2026 from dispatch)">
+<Figure caption="Hydro generation by island, against each island's average spring" note="Averages for 1997–2025: North Island 1,817 GWh, South Island 4,291 GWh." source="EA metered generation (November 2026 from dispatch)">
 	<Columns cats={years} xlabels={every5} dividers emph={D.years.length - 1}
 		series={[{ name: 'North Island', tok: '--p-ni', values: D.hydro_anom.NI }, { name: 'South Island', tok: '--p-si', values: D.hydro_anom.SI }]}
 		unit="% against average" height={260} fmt={(v) => signed(v)} label="Spring" />
 </Figure>
 
-<p>North Island wind didn't fill the gap. It fell from 1,083 GWh last spring to 954 GWh, with Harapaki, Waipipi and Tararua all down, though Kaiwaikawe in Northland added 19 GWh.</p>
+<p>North Island wind didn't make up for it. It fell from 1,083 GWh last spring to 954 GWh, with Harapaki, Waipipi and Tararua all down, though Kaiwaikawe in Northland added 19 GWh.</p>
 
 <p>So what filled the gap? Against last spring, North Island hydro, wind, gas and coal, and cogeneration made 1,043 GWh less between them, while the island's demand rose 58 GWh. The HVDC brought 839 GWh more north than last spring, a net 1,442 GWh in all, the most of any spring except 2002. The North Island's own geothermal, grid solar and batteries made up the rest.</p>
 
-<Figure caption="What changed in the North Island's supply, spring 2026 against spring 2025" source="EA metered generation and HVDC flows (November 2026 from dispatch, its HVDC estimated); HVDC import is the net transfer north; cogeneration is bioenergy and waste heat together">
+<Figure caption="What changed in the North Island's supply" note="Spring 2026 against spring 2025. HVDC import is the net transfer north; cogeneration is bioenergy and waste heat." source="EA metered generation and HVDC flows (November 2026 from dispatch, its HVDC estimated); HVDC import is the net transfer north; cogeneration is bioenergy and waste heat together">
 	<HBars rows={niRows} fmt={gwhSigned} label="Source" valueLabel="Change on spring 2025" />
 </Figure>
 
-<p>Two things held the link back. Through September and early October it was simply full: the EA's weekly trading conduct reports describe northward flow at or near its limit, at times with only 30 MW to spare. Then from 12 October, planned outages of transmission equipment near the Haywards and Benmore substations reduced its northward capacity in most weeks to the end of November. The EA put the price separation of 22–28 November down to those outages.</p>
+<h2>A link at its limit</h2>
+<p>Two things held the link back. Through September and early October it was simply full: the EA's weekly trading conduct reports describe northward flow at or near its limit, at times with only 30 MW to spare. Then from 12 October, planned outages of transmission equipment near the Haywards and Benmore substations reduced its northward capacity in most weeks to the end of November. The EA put the price separation of 22–28 November down to those outages. Prices were separated in 40% of trading periods before 12 October and 51% from then on.</p>
 
-<p>Prices were separated in 40% of trading periods before 12 October and 51% from then on. When the link is full, cheap South Island water can't get across, and the North Island price is set by what the North Island has left.</p>
+<p>When the link is full, cheap South Island water can't get across, and the North Island price is set by what the North Island has left. The widest gap of the season, at 7:30 pm on Wednesday 4 November, shows how. In the South Island, hydro offered at $10/MWh or less covered all of the island's own demand plus about 840 MW sent north, 2,897 MW in all, and Benmore cleared at $10.04/MWh, with another 128 MW offered at that price left unused. In the North Island, 2,535 MW had to come from the island's own plant. The offer that met the last of it was Aratiatia's hydro at $280/MWh, and the Haywards price cleared at $252.53/MWh.</p>
 
-<p>The widest gap of the season came at 7:30 pm on Wednesday 4 November. In the South Island, hydro offered at $10/MWh or less covered all 2,897 MW the island needed, about 840 MW of it sent north, and Benmore cleared at $10.04/MWh, with another 128 MW offered at that price or less left unused. In the North Island, 2,535 MW had to come from the island's own plant. The offer that met the last of it was Aratiatia's hydro at $280/MWh, and Haywards cleared at $252.53/MWh.</p>
-
-<Figure caption="Every energy offer in each island at 7:30 pm on Wednesday 4 November, cheapest first, with the generation each island needed and its price" source="EA final offers (Wholesale/BidsAndOffers), capped at each unit's maximum output and, for wind and solar, its forecast potential; generation from dispatch data. Prices come from the market model, reserves included, so they don't always equal a single offer." wide>
+<Figure caption="Every energy offer in each island, cheapest first" note="7:30 pm on Wednesday 4 November 2026, with the generation each island needed and its price." source="EA final offers (Wholesale/BidsAndOffers), capped at each unit's maximum output and, for wind and solar, its forecast potential; generation from dispatch data. Prices come from the market model, reserves included, so they don't always equal a single offer." wide>
 	<div class="stacks">
 	<Legend items={stackKey} />
 	<OfferStack title="North Island" blocks={D.stacks.NI.blocks as [string, number, number][]} fuels={STACK_FUELS} load={D.stacks.NI.load} price={D.stacks.NI.price} priceName="Haywards" xmax={stackMax} ymax={400} />
@@ -173,7 +172,7 @@
 <h2>The most renewable spring in our records</h2>
 <p>Renewables supplied <strong>98.1%</strong> of grid generation this spring, up from 96.0% last spring and 95.4% in 2022, the previous best springs. Of every season in our records, only last summer, December 2025 to February 2026, was more renewable, at 98.4%.</p>
 
-<Figure caption="Renewable share of grid generation each spring, with fossil generation as a line" source="EA metered generation (November 2026 from dispatch); fossil: gas, Huntly's coal/gas Rankine units and diesel">
+<Figure caption="Renewable share of grid generation each spring" note="With fossil generation as a line." source="EA metered generation (November 2026 from dispatch); fossil: gas, Huntly's coal/gas Rankine units and diesel">
 	<Columns cats={years} xlabels={every5} series={[{ name: 'Renewable share', tok: '--g-ren', values: D.ren }]}
 		colors={hi(D.years, { 2026: '--accent' }, '--g-ren')} tops={D.years.map((y, i) => (y === 2026 ? `${D.ren[i]}%` : null))}
 		line={{ name: 'Fossil generation', tok: '--f-gas', values: D.fossil, unit: 'GWh', fmt: (v) => `${num(v)} GWh`, front: true }}
@@ -191,7 +190,7 @@
 	<li><strong>Batteries</strong> discharged 32 GWh, four times last spring's 8 GWh.</li>
 </ul>
 
-<Figure caption="Grid solar generation each month since January 2024" source="EA metered generation (dispatched solar farms only, not rooftops; November 2026 from dispatch)">
+<Figure caption="Grid solar generation each month since January 2024" note="Solar farms only, not rooftops." source="EA metered generation (dispatched solar farms only, not rooftops; November 2026 from dispatch)">
 	<Columns cats={solarCats} xlabels={solarX} series={[{ name: 'Grid solar', tok: '--f-solar', values: D.solar_months.map((s) => s.gwh) }]} tops={solarTops}
 		unit="GWh" height={230} fmt={(v) => `${v.toFixed(1)} GWh`} label="Month" />
 </Figure>
@@ -201,7 +200,7 @@
 
 <Record label="Renewable share, New Zealand" value="99.4" unit="%" when="9:00 am Saturday 5 September 2026" previous="99.3% at 3:30 am on 20 September 2024" fuel="--g-ren" />
 
-<Figure caption="New Zealand records set in September and October, on final data" source="Elenz records, from EA metered generation; daily, weekly and monthly records as energy (the Records page shows them as average MW)">
+<Figure caption="New Zealand records set in September and October" note="On final data." source="Elenz records, from EA metered generation; daily, weekly and monthly records as energy (the Records page shows them as average MW)">
 	<table class="rec-table">
 		<thead><tr><th>Record</th><th>Value</th><th>When</th><th>Previous record</th></tr></thead>
 		{#each recFinal as g}
@@ -217,7 +216,7 @@
 
 <p>November's dispatch data points to more solar records: grid solar's best day, week and month, and its best trading period in the South Island, 221 MW at 1:00 pm on Friday 27 November. We list only those at least 2% beyond the record, as closer ones may not survive the metered data.</p>
 
-<Figure caption="Provisional New Zealand records in November, from dispatch data, to be confirmed in mid-January" source="Elenz records, from EA dispatch data; records as energy (the Records page shows them as average MW)">
+<Figure caption="Provisional New Zealand records in November" note="From dispatch data, to be confirmed in mid-January." source="Elenz records, from EA dispatch data; records as energy (the Records page shows them as average MW)">
 	<table class="rec-table">
 		<thead><tr><th>Record</th><th>Value</th><th>When</th><th>Previous record</th></tr></thead>
 		{#each recProv as g}
