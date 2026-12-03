@@ -137,7 +137,7 @@
 
 <p>The link also spent far longer running hard. It carried 1,000 MW or more for 184 trading periods this winter. In the previous five winters combined it did so for 44, all of them in 2023. Two years earlier the picture was reversed: in the dry South Island winter of 2024 the link sent a net 258 GWh south.</p>
 
-<Figure caption="How long the link ran at each level: every trading period of each winter, sorted by transfer, with the highest northward transfer at the right (each winter has 4,416 trading periods)" source="EMI metered HVDC flows, mid-link">
+<Figure caption="How long the link ran at each level" note="Every trading period of each winter, sorted by transfer, with the highest northward transfer at the right (each winter has 4,416 trading periods)." source="EMI metered HVDC flows, mid-link">
 	<Lines xs={D.hvdc_duration_tp} series={durSeries} reverse xfmt={(v) => num(v)} xtitle="Trading periods at or above each level"
 		titleFmt={(v) => `${num(v)} trading periods at or above`} fmt={(v) => `${num(Math.abs(v))} MW ${v < 0 ? 'south' : 'north'}`}
 		ytick={(v) => `${num(Math.abs(v))} MW`} ytop="North" ybottom="South" left={66} height={310}
@@ -172,7 +172,7 @@
 <h2>The cleanest of the six winters</h2>
 <p>Renewables supplied <strong>{renPct[5]}%</strong> of grid generation this winter, up from {renPct[4]}% in 2025 and {renPct[3]}% in the dry winter of 2024. Gas generation fell to 258 GWh, about a quarter of last winter's and a sixth of 2021's. Huntly's Rankine units added 188 GWh. On 49 days thermal output averaged under 200 MW; in the five earlier winters that happened seven times.</p>
 
-<Figure caption="Winter generation by fuel, as shares of the total; renewable share above each column" source="EA metered generation; diesel (under 0.2%) left out">
+<Figure caption="Winter generation by fuel, as shares of the total" note="Renewable share above each column." source="EA metered generation; diesel (under 0.2%) left out">
 	<Columns cats={years} series={mixSeries} stacked percent tops={renPct.map((v) => `${v}%`)} height={280} label="Winter" fmt={gwh} />
 </Figure>
 

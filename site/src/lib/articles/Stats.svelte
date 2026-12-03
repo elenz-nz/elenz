@@ -17,7 +17,7 @@
 
 <style>
 	.a-stats { margin: 4px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-	.a-stats > div { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 4px; padding: 10px 12px 11px; display: grid; gap: 2px; align-content: start; }
+	.a-stats > div { background: var(--surface); border: 1px solid var(--c); border-radius: 4px; padding: 10px 12px 11px; display: grid; gap: 2px; align-content: start; }
 	dt { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
 	dd { margin: 0; }
 	.sv { font-size: 1.65rem; font-weight: 650; letter-spacing: -0.02em; color: var(--ink); line-height: 1.15; }

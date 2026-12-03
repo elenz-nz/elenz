@@ -7,17 +7,21 @@
 	import { linear, ticks, nice, num, compact, barPath } from './util';
 
 	type Series = { name: string; tok: string; values: number[] };
-	// an optional thin line drawn behind the columns, on its own right-hand axis starting at zero
-	type Line = { name: string; tok: string; values: number[]; unit: string; fmt: (v: number) => string };
+	// an optional thin line on its own right-hand axis starting at zero, drawn behind the columns (or in front, with
+	// `front`, where the columns would hide it)
+	type Line = { name: string; tok: string; values: number[]; unit: string; fmt: (v: number) => string; front?: boolean };
 	// optional marks on the same axis as the columns: a short level line across each column (e.g. a comparison price)
 	type Mark = { name: string; tok: string; values: number[]; fmt: (v: number) => string };
 	let {
 		cats, series, stacked = false, percent = false, colors = [], tops = [], unit = '', height = 260,
-		fmt = (v: number) => num(v), label = 'Category', legend = undefined, table = true, xlabels = undefined, line = undefined, marks = undefined,
+		fmt = (v: number) => num(v), label = 'Category', legend = undefined, table = true, xlabels = undefined, line = undefined, marks = undefined, dividers = false, emph = -1, legendUnits = false,
 	}: {
 		cats: string[]; series: Series[]; stacked?: boolean; percent?: boolean; colors?: (string | null)[];
 		tops?: (string | null)[]; unit?: string; height?: number; fmt?: (v: number) => string; label?: string;
 		legend?: boolean; table?: boolean; xlabels?: (string | null)[]; line?: Line; marks?: Mark;
+		dividers?: boolean;   // thin vertical lines between categories, so each group of columns reads as one
+		emph?: number;        // a category drawn at full strength, the others paler (-1: none)
+		legendUnits?: boolean;   // put each axis's unit in the legend, e.g. "Renewable share (%, left)"
 	} = $props();
 
 	let w = $state(680);
@@ -103,8 +107,8 @@
 	})());
 	const showLegend = $derived(legend ?? (series.length > 1 || !!line || !!marks));
 	const legendItems = $derived([
-		...series.map((s) => ({ name: line ? `${s.name} (left)` : s.name, tok: s.tok })),
-		...(line ? [{ name: `${line.name} (right)`, tok: line.tok, kind: 'line' as const }] : []),
+		...series.map((s) => ({ name: line ? `${s.name} (${legendUnits && unit ? `${unit}, ` : ''}left)` : s.name, tok: s.tok })),
+		...(line ? [{ name: `${line.name} (${legendUnits ? `${line.unit}, ` : ''}right)`, tok: line.tok, kind: 'line' as const }] : []),
 		...(marks ? [{ name: marks.name, tok: marks.tok, kind: 'line' as const }] : []),
 	]);
 </script>
@@ -127,13 +131,19 @@
 					{/each}
 				{/if}
 				{#if hover >= 0}<rect class="ch-band" x={band * hover} y="0" width={band} height={ph} />{/if}
-				{#if line}
-					<path class="ch-line thin" style="stroke: var({line.tok})" d={line.values.map((v, i) => `${i ? 'L' : 'M'}${band * i + band / 2},${yr(v)}`).join('')} />
-					{#each line.values as v, i}<circle class="ch-dot small" cx={band * i + band / 2} cy={yr(v)} r="3" style="fill: var({line.tok})" />{/each}
+				{#snippet lineMarks(l: Line)}
+					{#if l.front}<path class="ch-line halo" d={l.values.map((v, i) => `${i ? 'L' : 'M'}${band * i + band / 2},${yr(v)}`).join('')} />{/if}
+					<path class="ch-line thin" style="stroke: var({l.tok})" d={l.values.map((v, i) => `${i ? 'L' : 'M'}${band * i + band / 2},${yr(v)}`).join('')} />
+					{#each l.values as v, i}<circle class="ch-dot small" cx={band * i + band / 2} cy={yr(v)} r={l.front ? 2.5 : 3} style="fill: var({l.tok})" />{/each}
+				{/snippet}
+				{#if line && !line.front}{@render lineMarks(line)}{/if}
+				{#if dividers}
+					{#each cats as _, i}{#if i > 0}<line class="ch-divider" x1={band * i} x2={band * i} y1="0" y2={ph} />{/if}{/each}
 				{/if}
 				{#each bars as b}
-					<path d={b.d} style="fill: var({b.tok})" class:dim={hover >= 0 && hover !== b.i} />
+					<path d={b.d} style="fill: var({b.tok})" class:dim={hover >= 0 && hover !== b.i} class:soft={emph >= 0 && b.i !== emph} />
 				{/each}
+				{#if line?.front}{@render lineMarks(line)}{/if}
 				{#if marks}
 					{#each marks.values as v, i}
 						{@const x0 = band * i + (band - gw) / 2}

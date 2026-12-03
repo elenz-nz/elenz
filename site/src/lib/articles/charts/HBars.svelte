@@ -20,8 +20,17 @@
 	const m = $derived({ l: narrow ? (labelWidth ?? 104) : Math.max(132, labelWidth ?? 0), r: 54, t: 6, b: 24 });
 	const pw = $derived(Math.max(80, w - m.l - m.r));
 	const ph = $derived(rows.length * rowH);
-	// a little headroom past the longest bar on each side, so its value label fits inside the plot
-	const ext = $derived(nice(Math.min(0, ...rows.map((r) => r.value)) * 1.25, max ?? Math.max(0, ...rows.map((r) => r.value)) * 1.25, 5));
+	// a little headroom past the longest bar on each side, so its value label fits inside the plot. On phones the plot
+	// is too narrow for a fixed 25%: there the room is sized from the labels themselves (about 6.5 px a character), so a
+	// value at the end of a long negative bar doesn't run into the row labels (test report, 3 Dec 2026)
+	const ext = $derived.by(() => {
+		const lo0 = Math.min(0, ...rows.map((r) => r.value)), hi0 = max ?? Math.max(0, ...rows.map((r) => r.value));
+		if (!narrow) return nice(lo0 * 1.25, max ?? hi0 * 1.25, 5);
+		const px = (r: Row) => fmt(r.value).length * 6.5 + 10;
+		const padL = Math.max(0, ...rows.filter((r) => r.value < 0).map(px)), padR = max ? 0 : Math.max(0, ...rows.filter((r) => r.value > 0).map(px));
+		const k = Math.max(1e-9, (pw - padL - padR) / Math.max(1e-9, hi0 - lo0));
+		return [lo0 - padL / k, hi0 + padR / k];
+	});
 	const x = $derived(linear(ext[0], ext[1], 0, pw));
 	const xt = $derived(ticks(ext[0], ext[1], narrow ? 4 : 6));
 	let hover = $state(-1);

@@ -148,7 +148,7 @@
 <h2>Installed capacity isn’t output</h2>
 <p>A station’s capacity is the most it can generate at once. Its capacity factor is what it actually generated over a period, as a share of what it would have generated at full capacity throughout. The sources differ widely.</p>
 
-<Figure caption="Capacity factor by source: generation from 1 November 2025 to 31 October 2026 as a share of installed capacity" source="EA metered generation; installed capacity from the EA plant register and Elenz’s capacity table. Embedded solar is a calculated estimate. Grid solar includes farms that started generating during the year.">
+<Figure caption="Capacity factor by source" note="Generation from 1 November 2025 to 31 October 2026 as a share of installed capacity." source="EA metered generation; installed capacity from the EA plant register and Elenz’s capacity table. Embedded solar is a calculated estimate. Grid solar includes farms that started generating during the year.">
 	<HBars rows={cfRows} fmt={(v) => `${v.toFixed(0)}%`} max={100} label="Source" valueLabel="Capacity factor" labelWidth={150} />
 </Figure>
 
@@ -170,7 +170,7 @@
 <h2>Through the year</h2>
 <p>The mix shifts with the seasons. The renewable share was lowest from March to June 2026, when gas generation rose to 235 GWh in April and the renewable share fell to 91.4%. In September 2026 it reached <strong>98.0%</strong>, the <a href="/records/ren_max?period=month">highest of any month</a> in our records.</p>
 
-<Figure caption="Generation by source each month, November 2025 to October 2026, with the renewable share above each month, to the nearest percent" source="EA metered generation. Solar includes embedded solar, and Other includes other embedded generation, both calculated estimates. Other is also waste heat, bioenergy and diesel." wide>
+<Figure caption="Generation by source each month, November 2025 to October 2026" note="Renewable share above each month, to the nearest percent." source="EA metered generation. Solar includes embedded solar, and Other includes other embedded generation, both calculated estimates. Other is also waste heat, bioenergy and diesel." wide>
 	<Columns cats={D.months} xlabels={monthX} series={monthSeries} stacked tops={D.ren_monthly.map((v) => `${Math.round(v)}%`)}
 		unit="GWh" height={300} fmt={gwh} label="Month" />
 </Figure>
