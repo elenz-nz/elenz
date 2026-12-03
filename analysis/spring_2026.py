@@ -225,16 +225,7 @@ def main():
         return f'{v * HOURS(per, t) / 1000:,.1f}\u00a0GWh'   # the record's average MW as the period's energy
 
     def prev(k, per, x):
-        if not x.get('prev'):
-            return ''
-        pt, pv = x['prev']
-        same = pd.Timestamp(pt, unit='ms', tz='UTC').tz_convert(NZ)
-        ds = same.strftime('%-d %b %Y') if same.year != 2026 else same.strftime('%-d %b')
-        if per == 'month':
-            ds = same.strftime('%B %Y')
-        elif per == 'week':
-            ds = 'week of ' + ds
-        return f"{value(k, per, pv, pt)}, {ds}"
+        return value(k, per, x['prev'][1], x['prev'][0]) if x.get('prev') else ''
 
     groups = [('tp', rec['records'])] + [(per, rec['periods'][per]) for per in ('day', 'week', 'month')]
     final, prov = [], []

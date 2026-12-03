@@ -47,8 +47,13 @@
 	// records tables: New Zealand-wide rows (the renewable share trading period record has its own callout)
 	const PER: { [k: string]: string } = { tp: 'Trading period', day: 'Day', week: 'Week', month: 'Month' };
 	const strip = (l: string) => l.replace(/, New Zealand$/, '');
-	const recFinal = D.rec_final.filter((r) => r.r === 'NZ' && !(r.per === 'tp' && r.k === 'ren_max')).map((r) => ({ ...r, label: strip(r.label) }));
-	const recProv = D.rec_prov.filter((r) => r.r === 'NZ').map((r) => ({ ...r, label: strip(r.label) }));
+	type RecRow = { per: string; k: string; label: string; value: string; when: string; prev: string };
+	// grouped by period, each row linking to its page on Records (?period= for days, weeks and months)
+	const byPeriod = (rows: RecRow[]) => ['tp', 'day', 'week', 'month']
+		.map((p) => ({ p, rows: rows.filter((r) => r.per === p).map((r) => ({ ...r, label: strip(r.label), href: `/records/${r.k}${p === 'tp' ? '' : `?period=${p}`}` })) }))
+		.filter((g) => g.rows.length);
+	const recFinal = byPeriod(D.rec_final.filter((r) => r.r === 'NZ' && !(r.per === 'tp' && r.k === 'ren_max')));
+	const recProv = byPeriod(D.rec_prov.filter((r) => r.r === 'NZ'));
 
 	const MON = new Intl.DateTimeFormat('en-NZ', { month: 'long', timeZone: 'UTC' });
 	const monthName = (m: string) => MON.format(new Date(m + '-01T00:00:00Z'));
@@ -104,7 +109,7 @@
 		label="Price gap between Haywards and Benmore by day and time of day, spring 2026: small in early September, appearing in daytime and evening runs from late September, and wider and longer from 12 October." />
 </Figure>
 
-<p>The two islands' prices were separated in <strong>46%</strong> of this spring's trading periods. Only spring 2012 had more, 50%, when the HVDC link between the islands was running on a single pole at a little over half of today's capacity: its oldest pole had been retired that August, and its replacement entered service in May 2013. Last spring the figure was 1%.</p>
+<p>The two islands' prices were separated in <strong>46%</strong> of this spring's trading periods. Only spring 2012 had more (50%), when the HVDC link between the islands was running on a single pole at a little over half of today's capacity: its oldest pole had been retired that August, and its replacement entered service in May 2013. Last spring the figure was 1%.</p>
 
 <Figure caption="Share of each spring's trading periods with the islands' prices separated" source="EA final energy prices; separated: Haywards more than 30% and more than $5 above Benmore">
 	<Columns cats={years} xlabels={every5} series={[{ name: 'Separated', tok: '--f-hvdc', values: D.sep }]}
@@ -159,26 +164,32 @@
 <Record label="Renewable share, New Zealand" value="99.4" unit="%" when="9:00 am Saturday 5 September 2026" previous="99.3% at 3:30 am on 20 September 2024" fuel="--g-ren" />
 
 <Figure caption="New Zealand records set in September and October, on final data" source="Elenz records, from EA metered generation; daily, weekly and monthly records as energy (the Records page shows them as average MW)">
-	<table>
-		<thead><tr><th>Period</th><th>Record</th><th class="n">Value</th><th>When</th><th>Previous record</th></tr></thead>
-		<tbody>
-			{#each recFinal as r}
-				<tr><td>{PER[r.per]}</td><td>{r.label}</td><td class="n">{r.value}</td><td>{r.when}</td><td>{r.prev}</td></tr>
-			{/each}
-		</tbody>
+	<table class="rec-table">
+		<thead><tr><th>Record</th><th>Value</th><th>When</th><th>Previous record</th></tr></thead>
+		{#each recFinal as g}
+			<tbody>
+				<tr class="rec-sub"><th colspan="4" scope="rowgroup">{PER[g.p]}</th></tr>
+				{#each g.rows as r}
+					<tr><td><a href={r.href}>{r.label}</a></td><td>{r.value}</td><td>{r.when}</td><td>{r.prev}</td></tr>
+				{/each}
+			</tbody>
+		{/each}
 	</table>
 </Figure>
 
 <p>November's dispatch data points to more solar records: grid solar's best day, week and month, and its best trading period in the South Island, 221 MW at 1:00 pm on Friday 27 November. We list only those at least 2% beyond the record, as closer ones may not survive the metered data.</p>
 
 <Figure caption="Provisional New Zealand records in November, from dispatch data, to be confirmed in mid-January" source="Elenz records, from EA dispatch data; records as energy (the Records page shows them as average MW)">
-	<table>
-		<thead><tr><th>Period</th><th>Record</th><th class="n">Value</th><th>When</th><th>Record now</th></tr></thead>
-		<tbody>
-			{#each recProv as r}
-				<tr><td>{PER[r.per]}</td><td>{r.label}</td><td class="n">{r.value}</td><td>{r.when}</td><td>{r.prev}</td></tr>
-			{/each}
-		</tbody>
+	<table class="rec-table">
+		<thead><tr><th>Record</th><th>Value</th><th>When</th><th>Previous record</th></tr></thead>
+		{#each recProv as g}
+			<tbody>
+				<tr class="rec-sub"><th colspan="4" scope="rowgroup">{PER[g.p]}</th></tr>
+				{#each g.rows as r}
+					<tr><td><a href={r.href}>{r.label}</a></td><td>{r.value}</td><td>{r.when}</td><td>{r.prev}</td></tr>
+				{/each}
+			</tbody>
+		{/each}
 	</table>
 </Figure>
 
@@ -198,4 +209,9 @@
 
 <style>
 	.provisional { width: fit-content; max-width: 100%; padding: 0.4rem 0.75rem; font-size: 0.85em; border-left: 3px solid var(--muted); background: var(--grid); border-radius: 4px; }
+	.rec-table td, .rec-table th { text-align: left; }
+	.rec-table .rec-sub th { padding-top: 0.9rem; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--grid); }
+	.rec-table tbody:first-of-type .rec-sub th { padding-top: 0.4rem; }
+	.rec-table td { font-family: inherit; }
+	.rec-table td:nth-child(2), .rec-table td:nth-child(4) { white-space: nowrap; }
 </style>
