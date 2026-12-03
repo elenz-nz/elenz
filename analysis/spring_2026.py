@@ -158,6 +158,23 @@ def main():
     F['nov_ratio'] = round(float(mp.ratio['2026-11'].iloc[0]), 2)
     F['month_ratio_rank'] = [(str(k.date())[:7], round(float(v), 2)) for k, v in mp.ratio.sort_values(ascending=False).head(5).items()]
 
+    # every trading period of spring 2026: Haywards minus Benmore, by day (rows) and clock time (48 half-hours from
+    # midnight; the two missing on 27 September, when daylight saving began, stay empty)
+    gap = (s26.NI_price - s26.SI_price)
+    days = sorted(set(gap.index.date))
+    grid = {d: [None] * 48 for d in days}
+    for t, v in gap.items():
+        grid[t.date()][t.hour * 2 + t.minute // 30] = int(round(float(v)))
+    J['heat'] = {'days': [str(d) for d in days], 'gap': [grid[d] for d in days]}
+    F['heat_max_gap'] = (float(gap.max()), str(gap.idxmax()))
+
+    # hydro by island each spring against that island's 1997-2025 spring average
+    base = {i: float(np.mean([rows[y][f'{i}_hydro'] for y in YEARS if y < 2026])) for i in ('NI', 'SI')}
+    J['hydro_anom'] = {i: [round(100 * (rows[y][f'{i}_hydro'] / base[i] - 1), 1) for y in YEARS] for i in ('NI', 'SI')}
+    F['hydro_base'] = {i: round(v) for i, v in base.items()}
+    F['hydro_anom_2026'] = {i: J['hydro_anom'][i][-1] for i in ('NI', 'SI')}
+    F['hydro_anom_extremes'] = {'SI_max': max(zip(J['hydro_anom']['SI'], YEARS)), 'NI_min': min(zip(J['hydro_anom']['NI'], YEARS))}
+
     # daily average prices through spring 2026
     d = s26[['NI_price', 'SI_price']].resample('D').mean()
     J['daily'] = {'t': [int(t.timestamp() * 1000) for t in d.index], 'HAY': [round(float(v), 1) for v in d.NI_price],

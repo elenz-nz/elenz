@@ -20,6 +20,7 @@
 	import Stats from '#lib/articles/Stats.svelte';
 	import Columns from '#lib/articles/charts/Columns.svelte';
 	import Lines from '#lib/articles/charts/Lines.svelte';
+	import HeatGrid from '#lib/articles/charts/HeatGrid.svelte';
 	import { num } from '#lib/articles/charts/util.js';
 	import D from '#lib/articles/data/spring-2026.json';
 	import ReviewCover from '#lib/articles/ReviewCover.svelte';
@@ -35,6 +36,13 @@
 	const dayX = D.daily.t.map((_, i) => i);
 	const dayLabel = (i: number) => DAY.format(new Date(D.daily.t[Math.round(i)] ?? D.daily.t[0]));
 	const monthStarts = D.daily.t.map((t, i) => (new Date(t).toLocaleDateString('en-NZ', { day: 'numeric', timeZone: 'Pacific/Auckland' }) === '1' ? i : -1)).filter((i) => i >= 0);
+
+	// heat map rows: labels for the first of each month and the start of the planned HVDC outages
+	const heatMarks = D.heat.days.flatMap((d, i) => d.endsWith('-01') ? [{ i, label: DAY.format(new Date(d + 'T12:00:00+13:00')) }]
+		: d === '2026-10-12' ? [{ i, label: '12 Oct', line: true }] : []);
+	const heatDay = (d: string) => new Intl.DateTimeFormat('en-NZ', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Pacific/Auckland' }).format(new Date(d + 'T12:00:00+13:00'));
+	const gapFmt = (v: number) => (v < 0 ? `−$${Math.abs(v)}` : `$${v}`) + '/MWh';
+	const signed = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(0)}%`;
 
 	const MON = new Intl.DateTimeFormat('en-NZ', { month: 'long', timeZone: 'UTC' });
 	const monthName = (m: string) => MON.format(new Date(m + '-01T00:00:00Z'));
@@ -82,6 +90,14 @@
 	</table>
 </Figure>
 
+<p>Seen trading period by trading period, the split started in daytime and evening runs in late September, then grew longer and wider after 12 October, and by late November often lasted all day.</p>
+
+<Figure caption="How much dearer Haywards was than Benmore in every trading period, 1 September (top) to 30 November 2026; the dashed line marks 12 October, when planned outages began reducing HVDC capacity" source="EA final energy prices (EMI); outages from the EA's weekly trading conduct reports" wide>
+	<HeatGrid days={D.heat.days} values={D.heat.gap} bands={[5, 15, 30, 50, 75, 100, 150]} marks={heatMarks} dayFmt={heatDay}
+		fmt={gapFmt} valueName="Haywards minus Benmore" bandLabel={(lo, hi) => (lo === null ? `$${hi} or less` : hi === null ? `over $${lo}` : `$${lo}–${hi}`)}
+		label="Price gap between Haywards and Benmore by day and time of day, spring 2026: small in early September, appearing in daytime and evening runs from late September, and wider and longer from 12 October." />
+</Figure>
+
 <p>The two islands' prices were separated in <strong>46%</strong> of this spring's trading periods. Only spring 2012 had more, 50%, when the HVDC link between the islands was running on a single pole at a little over half of today's capacity: its oldest pole had been retired that August, and its replacement entered service in May 2013. Last spring the figure was 1%.</p>
 
 <Figure caption="Share of each spring's trading periods with the islands' prices separated" source="EA final energy prices; separated: Haywards more than 30% and more than $5 above Benmore">
@@ -91,13 +107,12 @@
 </Figure>
 
 <h2>Water in the south, not the north</h2>
-<p>The split followed the water. South Island hydro stations generated <strong>5,096 GWh</strong> this spring, the most of any spring in our records. North Island hydro gave <strong>1,277 GWh</strong>, the least, and a third less than last spring. By 9 November South Island storage was 140% of its historical average and North Island storage 83%, according to Meridian's operating report for October.</p>
+<p>The split followed the water. South Island hydro stations generated <strong>5,096 GWh</strong> this spring, 19% above its average spring and the most in our records. North Island hydro gave <strong>1,277 GWh</strong>, 30% below its average and the least, a third less than last spring. By 9 November South Island storage was 140% of its historical average and North Island storage 83%, according to Meridian's operating report for October.</p>
 
-<Figure caption="Hydro generation each spring by island" source="EA metered generation (November 2026 from dispatch)">
-	<Lines xs={D.years} xzero={false} xticks={yearTicks} xfmt={(v) => String(v)} titleFmt={(v) => `Spring ${v}`} unit="GWh" height={260}
-		series={[{ name: 'South Island', tok: '--p-si', values: D.hydro.SI }, { name: 'North Island', tok: '--p-ni', values: D.hydro.NI }]}
-		fmt={(v) => `${num(v)} GWh`} marks={[{ i: D.years.length - 1, series: 0, label: 'Most' }, { i: D.years.length - 1, series: 1, label: 'Least' }]}
-		legend={[{ name: 'South Island', tok: '--p-si', kind: 'line' }, { name: 'North Island', tok: '--p-ni', kind: 'line' }]} />
+<Figure caption="Each spring's hydro generation by island, above or below that island's average spring (1997–2025: South Island 4,291 GWh, North Island 1,817 GWh)" source="EA metered generation (November 2026 from dispatch)">
+	<Columns cats={years} xlabels={every5} dividers emph={D.years.length - 1}
+		series={[{ name: 'South Island', tok: '--p-si', values: D.hydro_anom.SI }, { name: 'North Island', tok: '--p-ni', values: D.hydro_anom.NI }]}
+		unit="% against average" height={260} fmt={(v) => signed(v)} label="Spring" />
 </Figure>
 
 <p>North Island wind didn't fill the gap. It fell from 1,083 GWh last spring to 954 GWh, with Harapaki, Waipipi and Tararua all down, though Kaiwaikawe in Northland added 19 GWh. So the North Island leaned on the HVDC, which sent a net 1,442 GWh north, the most of any spring except 2002.</p>

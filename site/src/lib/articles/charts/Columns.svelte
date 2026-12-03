@@ -14,11 +14,13 @@
 	type Mark = { name: string; tok: string; values: number[]; fmt: (v: number) => string };
 	let {
 		cats, series, stacked = false, percent = false, colors = [], tops = [], unit = '', height = 260,
-		fmt = (v: number) => num(v), label = 'Category', legend = undefined, table = true, xlabels = undefined, line = undefined, marks = undefined,
+		fmt = (v: number) => num(v), label = 'Category', legend = undefined, table = true, xlabels = undefined, line = undefined, marks = undefined, dividers = false, emph = -1,
 	}: {
 		cats: string[]; series: Series[]; stacked?: boolean; percent?: boolean; colors?: (string | null)[];
 		tops?: (string | null)[]; unit?: string; height?: number; fmt?: (v: number) => string; label?: string;
 		legend?: boolean; table?: boolean; xlabels?: (string | null)[]; line?: Line; marks?: Mark;
+		dividers?: boolean;   // thin vertical lines between categories, so each group of columns reads as one
+		emph?: number;        // a category drawn at full strength, the others paler (-1: none)
 	} = $props();
 
 	let w = $state(680);
@@ -134,8 +136,11 @@
 					{#each l.values as v, i}<circle class="ch-dot small" cx={band * i + band / 2} cy={yr(v)} r={l.front ? 2.5 : 3} style="fill: var({l.tok})" />{/each}
 				{/snippet}
 				{#if line && !line.front}{@render lineMarks(line)}{/if}
+				{#if dividers}
+					{#each cats as _, i}{#if i > 0}<line class="ch-divider" x1={band * i} x2={band * i} y1="0" y2={ph} />{/if}{/each}
+				{/if}
 				{#each bars as b}
-					<path d={b.d} style="fill: var({b.tok})" class:dim={hover >= 0 && hover !== b.i} />
+					<path d={b.d} style="fill: var({b.tok})" class:dim={hover >= 0 && hover !== b.i} class:soft={emph >= 0 && b.i !== emph} />
 				{/each}
 				{#if line?.front}{@render lineMarks(line)}{/if}
 				{#if marks}
