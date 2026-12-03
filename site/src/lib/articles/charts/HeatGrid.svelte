@@ -93,8 +93,10 @@
 		{#each legend as l}<span><i style="background:{l.c}"></i>{l.name}</span>{/each}
 	</div>
 	<div class="ch-plot" style="height:{height}px">
-		<canvas bind:this={canvas} style="width:{w}px; height:{height}px" role="img" aria-label={label}
-			onpointermove={pick} onpointerdown={pick} onpointerleave={leaveFor(() => (hover = null))}></canvas>
+		<div role="img" aria-label={label}>
+			<canvas bind:this={canvas} style="width:{w}px; height:{height}px" aria-hidden="true"
+				onpointermove={pick} onpointerdown={pick} onpointerleave={leaveFor(() => (hover = null))}></canvas>
+		</div>
 		<svg class="hg-axes" width={w} {height} aria-hidden="true">
 			{#each xticks as [j, t]}<text class="ch-tick" x={m.l + j * cw} y={m.t - 7}>{t}</text>{/each}
 			{#each marks as mk}

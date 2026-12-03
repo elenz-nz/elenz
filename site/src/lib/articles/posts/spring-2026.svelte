@@ -1,7 +1,7 @@
 <script module lang="ts">
 	export const meta = {
-		title: 'Spring 2026: the cleanest spring on record, and two islands apart on price',
-		dek: 'The grid was 98.1% renewable from September to November, the most of any spring in our records. With southern lakes full, northern ones low and the HVDC at its limit, then cut back by planned outages, North Island wholesale prices averaged twice the South’s.',
+		title: 'Spring 2026: cleanest on record, split on price',
+		dek: 'The grid was 98.1% renewable from September to November, the most of any spring in our records. With southern lakes full, northern ones low and the HVDC at its limit, North Island wholesale prices averaged twice the South’s.',
 		description: "Spring 2026 in New Zealand's electricity: the most renewable spring on record, and the widest North–South price gap of any spring since 1997.",
 		date: '2026-12-03',
 		kind: 'Quarterly review',
@@ -21,6 +21,9 @@
 	import Columns from '#lib/articles/charts/Columns.svelte';
 	import Lines from '#lib/articles/charts/Lines.svelte';
 	import HeatGrid from '#lib/articles/charts/HeatGrid.svelte';
+	import HBars from '#lib/articles/charts/HBars.svelte';
+	import OfferStack from '#lib/articles/charts/OfferStack.svelte';
+	import Legend from '#lib/articles/charts/Legend.svelte';
 	import { num } from '#lib/articles/charts/util.js';
 	import D from '#lib/articles/data/spring-2026.json';
 	import ReviewCover from '#lib/articles/ReviewCover.svelte';
@@ -54,6 +57,25 @@
 		.filter((g) => g.rows.length);
 	const recFinal = byPeriod(D.rec_final.filter((r) => r.r === 'NZ' && !(r.per === 'tp' && r.k === 'ren_max')));
 	const recProv = byPeriod(D.rec_prov.filter((r) => r.r === 'NZ'));
+
+	// what filled the North Island's gap: change on spring 2025 by source
+	const NI_TOK: { [k: string]: string } = { 'HVDC import': '--f-hvdc', Geothermal: '--f-geo', 'Grid solar': '--f-solar',
+		Batteries: '--f-batt', Cogeneration: '--f-bio', Wind: '--f-wind', 'Gas and coal': '--f-gas', Hydro: '--f-hydro' };
+	const niRows = D.ni_bridge.map((r) => ({ label: r.name, value: r.gwh, tok: NI_TOK[r.name] ?? '--muted' }));
+	const gwhSigned = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${num(Math.abs(v))} GWh`;
+
+	// the offer stacks at the widest gap of the season
+	const STACK_FUELS = [
+		{ k: 'geo', name: 'Geothermal', tok: '--f-geo' }, { k: 'hydro', name: 'Hydro', tok: '--f-hydro' },
+		{ k: 'wind', name: 'Wind', tok: '--f-wind' }, { k: 'solar', name: 'Solar', tok: '--f-solar' },
+		{ k: 'batt', name: 'Battery', tok: '--f-batt' }, { k: 'bio', name: 'Bioenergy', tok: '--f-bio' },
+		{ k: 'waste', name: 'Waste heat', tok: '--f-waste' }, { k: 'gas', name: 'Gas', tok: '--f-gas' },
+		{ k: 'coal', name: 'Coal/gas, Rankine', tok: '--f-coal' }, { k: 'diesel', name: 'Diesel', tok: '--f-diesel' },
+	];
+	const stackKey = STACK_FUELS.filter((f) => (['NI', 'SI'] as const).some((i) => D.stacks[i].blocks.some((b) => b[0] === f.k)))
+		.map((f) => ({ name: f.name, tok: f.tok }));
+	// a little room past the last 500 MW tick, so its label isn't clipped
+	const stackMax = Math.ceil(Math.max(...(['NI', 'SI'] as const).map((i) => D.stacks[i].blocks.reduce((a, b) => a + (b[2] as number), 0))) / 500) * 500 + 150;
 
 	const MON = new Intl.DateTimeFormat('en-NZ', { month: 'long', timeZone: 'UTC' });
 	const monthName = (m: string) => MON.format(new Date(m + '-01T00:00:00Z'));
@@ -118,7 +140,7 @@
 </Figure>
 
 <h2>Water in the south, not the north</h2>
-<p>The split followed the water. South Island hydro stations generated <strong>5,096 GWh</strong> this spring, 19% above its average spring and the most in our records. North Island hydro gave <strong>1,277 GWh</strong>, 30% below its average and the least, a third less than last spring. By 9 November South Island storage was 140% of its historical average and North Island storage 83%, according to Meridian's operating report for October.</p>
+<p>The split followed the water. South Island hydro stations generated <strong>5,096 GWh</strong> this spring, 19% above its average spring and the most in our records. North Island hydro gave <strong>1,277 GWh</strong>, 30% below its average and the least in our records. By 9 November South Island storage was 140% of its historical average and North Island storage 83%, according to Meridian's operating report for October.</p>
 
 <Figure caption="Each spring's hydro generation by island, above or below that island's average spring (1997–2025: North Island 1,817 GWh, South Island 4,291 GWh)" source="EA metered generation (November 2026 from dispatch)">
 	<Columns cats={years} xlabels={every5} dividers emph={D.years.length - 1}
@@ -126,11 +148,27 @@
 		unit="% against average" height={260} fmt={(v) => signed(v)} label="Spring" />
 </Figure>
 
-<p>North Island wind didn't fill the gap. It fell from 1,083 GWh last spring to 954 GWh, with Harapaki, Waipipi and Tararua all down, though Kaiwaikawe in Northland added 19 GWh. So the North Island leaned on the HVDC, which sent a net 1,442 GWh north, the most of any spring except 2002.</p>
+<p>North Island wind didn't fill the gap. It fell from 1,083 GWh last spring to 954 GWh, with Harapaki, Waipipi and Tararua all down, though Kaiwaikawe in Northland added 19 GWh.</p>
+
+<p>So what filled the gap? Against last spring, North Island hydro, wind, gas and coal, and cogeneration made 1,043 GWh less between them, while the island's demand rose 58 GWh. The HVDC brought 839 GWh more north than last spring, a net 1,442 GWh in all, the most of any spring except 2002. The North Island's own geothermal, grid solar and batteries made up the rest.</p>
+
+<Figure caption="What changed in the North Island's supply, spring 2026 against spring 2025" source="EA metered generation and HVDC flows (November 2026 from dispatch, its HVDC estimated); HVDC import is the net transfer north; cogeneration is bioenergy and waste heat together">
+	<HBars rows={niRows} fmt={gwhSigned} label="Source" valueLabel="Change on spring 2025" />
+</Figure>
 
 <p>Two things held the link back. Through September and early October it was simply full: the EA's weekly trading conduct reports describe northward flow at or near its limit, at times with only 30 MW to spare. Then from 12 October, planned outages of transmission equipment near the Haywards and Benmore substations reduced its northward capacity in most weeks to the end of November. The EA put the price separation of 22–28 November down to those outages.</p>
 
 <p>Prices were separated in 40% of trading periods before 12 October and 51% from then on. When the link is full, cheap South Island water can't get across, and the North Island price is set by what the North Island has left.</p>
+
+<p>The widest gap of the season came at 7:30 pm on Wednesday 4 November. In the South Island, hydro offered at $10/MWh or less covered all 2,897 MW the island needed, about 840 MW of it sent north, and Benmore cleared at $10.04/MWh, with another 128 MW offered at that price or less left unused. In the North Island, 2,535 MW had to come from the island's own plant. The offer that met the last of it was Aratiatia's hydro at $280/MWh, and Haywards cleared at $252.53/MWh.</p>
+
+<Figure caption="Every energy offer in each island at 7:30 pm on Wednesday 4 November, cheapest first, with the generation each island needed and its price" source="EA final offers (Wholesale/BidsAndOffers), capped at each unit's maximum output and, for wind and solar, its forecast potential; generation from dispatch data. Prices come from the market model, reserves included, so they don't always equal a single offer." wide>
+	<div class="stacks">
+	<Legend items={stackKey} />
+	<OfferStack title="North Island" blocks={D.stacks.NI.blocks as [string, number, number][]} fuels={STACK_FUELS} load={D.stacks.NI.load} price={D.stacks.NI.price} priceName="Haywards" xmax={stackMax} ymax={400} />
+	<OfferStack title="South Island" blocks={D.stacks.SI.blocks as [string, number, number][]} fuels={STACK_FUELS} load={D.stacks.SI.load} price={D.stacks.SI.price} priceName="Benmore" xmax={stackMax} ymax={400} />
+	</div>
+</Figure>
 
 <h2>The most renewable spring in our records</h2>
 <p>Renewables supplied <strong>98.1%</strong> of grid generation this spring, up from 96.0% last spring and 95.4% in 2022, the previous best springs. Of every season in our records, only last summer, December 2025 to February 2026, was more renewable, at 98.4%.</p>
@@ -208,10 +246,11 @@
 </ul>
 
 <style>
-	.provisional { width: fit-content; max-width: 100%; padding: 0.4rem 0.75rem; font-size: 0.85em; border-left: 3px solid var(--muted); background: var(--grid); border-radius: 4px; }
+	.provisional { width: fit-content; max-width: 100%; padding: 0.4rem 0.75rem; font-size: 0.85em; border: 1px solid var(--line); border-radius: 4px; }
 	.rec-table td, .rec-table th { text-align: left; }
 	.rec-table .rec-sub th { padding-top: 0.9rem; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--grid); }
 	.rec-table tbody:first-of-type .rec-sub th { padding-top: 0.4rem; }
 	.rec-table td { font-family: inherit; }
 	.rec-table td:nth-child(2), .rec-table td:nth-child(4) { white-space: nowrap; }
+	.stacks { display: grid; gap: 22px; }
 </style>

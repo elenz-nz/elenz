@@ -14,7 +14,7 @@ Output: site/src/lib/articles/data/spring-2026.json, plus the figures quoted in 
 
   python3 analysis/spring_2026.py
 """
-import json, os
+import json, os, sys
 from urllib.request import Request, urlopen
 
 import numpy as np
@@ -174,6 +174,62 @@ def main():
     F['hydro_base'] = {i: round(v) for i, v in base.items()}
     F['hydro_anom_2026'] = {i: J['hydro_anom'][i][-1] for i in ('NI', 'SI')}
     F['hydro_anom_extremes'] = {'SI_max': max(zip(J['hydro_anom']['SI'], YEARS)), 'NI_min': min(zip(J['hydro_anom']['NI'], YEARS))}
+
+    # ---- what filled the North Island's gap: spring 2026 against spring 2025, North Island generation by source and
+    # the HVDC's net transfer north (GWh). Bioenergy and waste heat are one group (cogeneration): some plants moved
+    # between the two in the history, and Glenbrook's waste heat fell when its arc furnace replaced two kilns.
+    def ni(y):
+        g = df[spring(df.index, y)]
+        e = {k: gwh(g[f'NI_{k}'].clip(lower=0)) for k in GEN + ['bio', 'waste', 'batt']}
+        return {'Hydro': e['hydro'], 'Wind': e['wind'], 'Gas and coal': e['gas'] + e['coal'] + e['diesel'],
+                'Cogeneration': e['bio'] + e['waste'], 'Geothermal': e['geo'], 'Grid solar': e['solar'], 'Batteries': e['batt'],
+                'HVDC import': gwh(g.NI_hvdc)}, gwh(g.NI_metered)
+    a, da = ni(2025)
+    b, db = ni(2026)
+    J['ni_bridge'] = sorted(({'name': k, 'gwh': round(b[k] - a[k])} for k in a), key=lambda r: -r['gwh'])
+    F['ni_bridge'] = {r['name']: r['gwh'] for r in J['ni_bridge']}
+    F['ni_lost'] = round(sum(min(0, b[k] - a[k]) for k in a))
+    F['ni_gained'] = round(sum(max(0, b[k] - a[k]) for k in a))
+    F['ni_demand'] = (round(da), round(db), round(db - da))
+    F['ni_supply_2025_2026'] = ({k: round(v) for k, v in a.items()}, {k: round(v) for k, v in b.items()})
+
+    # ---- the offer stacks behind the widest gap of the season: each island's energy offers in that trading period
+    # (final offers, capped by each unit's maximum output and, for wind and solar, its forecast potential, as in
+    # wholesale_prices.py), with the generation each island needed and its reference price
+    sys.path.insert(0, os.path.join(ROOT, 'analysis'))
+    from wholesale_prices import offer_stack   # noqa: E402
+    from common import island_of   # noqa: E402
+    from metered import islands   # noqa: E402
+    tmax = gap.idxmax()
+    day = str(tmax.date())
+    tp = int((tmax - pd.Timestamp(day, tz=NZ)).total_seconds() // 1800) + 1
+    st = offer_stack(day, tp)
+    isl_tab = islands()
+    st['isl'] = [island_of(p, isl_tab) for p in st.PointOfConnection]
+    row = df.loc[tmax]
+    J['stacks'] = {'label': tmax.strftime('%-I:%M %p, %A %-d %B').replace('PM', 'pm').replace('AM', 'am'), 'tp': tp}
+    for i in ('NI', 'SI'):
+        d = st[st.isl == i].copy()
+        need = float(sum(max(0.0, row[f'{i}_{k}']) for k in GEN + ['bio', 'waste', 'batt']))
+        d['cum'] = d.mw.cumsum()
+        at = d.iloc[min(np.searchsorted(d.cum.values, need), len(d) - 1)]
+        d['pr'] = d.DollarsPerMegawattHour.round(2)
+        blocks = []
+        for r in d.itertuples():
+            if blocks and blocks[-1][0] == r.fuel and blocks[-1][1] == r.pr:
+                blocks[-1][2] += r.mw
+            else:
+                blocks.append([r.fuel, float(r.pr), float(r.mw)])
+        price = float(row[f'{i}_price'])
+        J['stacks'][i] = {'load': round(need), 'price': round(price, 2), 'blocks': [[x[0], x[1], round(x[2], 1)] for x in blocks]}
+        cheap = d[d.DollarsPerMegawattHour <= price]
+        F[f'stack_{i}'] = {'when': str(tmax), 'tp': tp, 'generation': round(need), 'price': round(price, 2),
+                           'offer_at_generation': (round(float(at.DollarsPerMegawattHour), 2), at.plant, at.fuel),
+                           'offered': round(float(d.mw.sum())), 'offered_at_or_below_price': round(float(cheap.mw.sum())),
+                           'offered_under_10': round(float(d[d.DollarsPerMegawattHour < 10].mw.sum())),
+                           'unused_under_price': round(float(cheap.mw.sum()) - need),
+                           'by_fuel_under_10': d[d.DollarsPerMegawattHour < 10].groupby('fuel').mw.sum().round(0).to_dict()}
+    F['stack_hvdc'] = round(float(row['NI_hvdc']))
 
     # daily average prices through spring 2026
     d = s26[['NI_price', 'SI_price']].resample('D').mean()
