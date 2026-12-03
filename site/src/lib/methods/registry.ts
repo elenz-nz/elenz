@@ -133,7 +133,7 @@ export const TOPICS: Topic[] = [
 		title: 'Plant pages',
 		summary: 'What each plant’s page shows: its facts and where each comes from, its photos and aerial views, and Elenz’s own figures for the plant.',
 		shownOn: [['Plants', '/plants']],
-		reviewed: '2026-11-30',
+		reviewed: '2026-12-04',
 		code: ['facilities/PLANTS.md', 'ingest/plant_files.py', 'ingest/plant_pages.py', 'ingest/plant_history.py', 'site/src/lib/plants/history.js', 'facilities/plant_sources.csv', 'facilities/plant_images.csv', 'facilities/plant_aerials.csv'],
 	},
 	{

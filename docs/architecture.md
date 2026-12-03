@@ -183,12 +183,25 @@ estimate, or in other embedded generation at its grid exit point. The page leave
 capacity chart (it fetches neither tracker.json nor the history) and shows that line as "In Elenz's data" instead. Its
 header comes from the file (`fuel`, the region's island, status from a Closed fact) and its MW from its first published
 rating, shown as the Capacity fact; `fmtCap` in `history.js` keeps two significant figures under 1 MW. `cogen`
-(cogeneration of unknown fuel) is a fuel only these pages use (`EXTRA` in `registry.js`, muted colour). The index marks
-them "Facts only" with a Data filter (`data` in `list.js`, `?data=facts|elenz`), and has no Now figure for them. The
+(cogeneration of unknown fuel) is a fuel only these pages use (`EXTRA` in `registry.js`, muted colour). The index's
+Output filter ("Tracked by Elenz", "Not tracked"; `data` in `list.js`, `?data=facts|elenz`, keys kept from its old
+name, Data) shows or hides them, and it has no Now figure for them; the table carries no tag for them (test report,
+4 Dec 2026: the filter does that job, and "Facts only" read badly). Not "dispatched": metered embedded plants are
+tracked without being dispatched. The
 Chatham Islands (island `CI`) sit east of 180°: the index map plots them at longitude + 360, off its default view, and
 the outline map leaves them out; the page gives the point as ° W and draws no island locator (`Media.svelte`). Related links: a facts-only page lists the largest other plants of its fuel on its
 island, tracker plants included; a tracker plant's links stay among the tracker plants. Nothing in the tracker links to
 these pages (`plantHref` goes by the tracker's names), but they are in `slugs.json`, so the sitemap lists them.
+
+The index (design decision and test report, 4 Dec 2026): its rows carry `aka` (the page's `title_name` and published
+other names) for Find, which matches them as it does the name and shows the name it matched beside the plant ("TCC"
+finds Stratford); and `also`, a plant file's `fuels_also`, the site's other fuels. A fuel filter shows a plant under any
+of its fuels, drawn in the colour of the fuel filtered on when its main one is off (`shownFuel` in `list.js`); the
+Chatham Islands are diesel with wind and a battery. The map's dot radius grows with zoom from the key's size at the
+country view (`radius()` in `PlantMap.svelte`: at least 6 px at zoom 9, 9 px at 12), an unseen `hit` layer gives every
+dot a tap target 22 px across, and the map pans to a plant only when it is newly picked (reading the rows in that effect
+had it jump back every time the live data refreshed). A dot tapped while the plant's card is out of sight (below the map
+on a phone) scrolls the card into view.
 
 Titles and structured data for search engines (design decision, 3 Dec 2026; Search Console showed people searching
 "clyde dam", "huntly power station nz", "dannevirke solar farm"): a page's `<title>` and link-preview title come from

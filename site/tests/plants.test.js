@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { plantMonths, years, lastMonths, latestYear, bestYear, capAt, hoursIn, capChanges, fmtGwh, fmtMw, fmtCap } from '#lib/plants/history.js';
 import { livePlant } from '#lib/plants/live.js';
 import { toView, islandBox } from '#lib/plants/map.js';
-import { readSettings, writeSettings, pick, filtered, fuelsOf, ownersOf, dotSize, statusText, toggleFuel, onlyFuel, DEFAULTS } from '#lib/plants/list.js';
+import { readSettings, writeSettings, pick, filtered, fuelsOf, ownersOf, dotSize, statusText, toggleFuel, onlyFuel, shownFuel, akaHit, DEFAULTS } from '#lib/plants/list.js';
 import INDEX from '#lib/plants/index.json' with { type: 'json' };
 import { PTS, NI, SI, VIEW } from '#lib/home/nzmap.js';
 import { plantHref, PLANTS_PUBLIC, titleName, pageTitle, structured, ldJson } from '#lib/plants/registry.js';
@@ -89,7 +89,7 @@ const ROWS = [
   { slug: 'sun', name: 'Sunny', plant: 'Sunny', fuel: 'solar', island: 'NI', status: 'operating', mw: 20, owner: 'Other generators', commissioned: null, closed: null, reviewed: false, pt: null }
 ];
 
-test('the index: the Data filter splits the tracker\'s plants from the facts-only pages, and round-trips', () => {
+test('the index: the Output filter splits the tracker\'s plants from the facts-only pages, and round-trips', () => {
   const rows = [...ROWS.map((p) => ({ ...p, elenz: true })), { ...ROWS[3], slug: 'small', name: 'Small', plant: '', mw: 4.4, elenz: false }];
   assert.deepEqual(pick(rows, DEFAULTS).map((p) => p.slug), ['big', 'oho', 'sun', 'small']);
   assert.deepEqual(pick(rows, { ...DEFAULTS, data: 'facts' }).map((p) => p.slug), ['small']);
@@ -97,6 +97,26 @@ test('the index: the Data filter splits the tracker\'s plants from the facts-onl
   assert.equal(writeSettings({ ...DEFAULTS, data: 'facts' }), '?data=facts');
   assert.equal(readSettings('?data=facts', rows).data, 'facts');
   assert.equal(readSettings('?data=nonsense', rows).data, '');
+});
+
+test('the index: a plant with other fuels shows under each, in the colour of the fuel filtered on', () => {
+  const isl = { slug: 'isl', name: 'Island', plant: '', fuel: 'diesel', also: ['wind', 'batt'], island: 'CI', status: 'operating', mw: 2, owner: 'Other generators', commissioned: null, closed: null, reviewed: false, elenz: false, pt: null };
+  const rows = [...ROWS, isl];
+  assert.ok(pick(rows, { ...DEFAULTS, fuels: ['wind'] }).some((p) => p.slug === 'isl'));
+  assert.ok(pick(rows, { ...DEFAULTS, fuels: ['diesel'] }).some((p) => p.slug === 'isl'));
+  assert.ok(!pick(rows, { ...DEFAULTS, fuels: ['hydro'] }).some((p) => p.slug === 'isl'));
+  assert.equal(shownFuel(isl, null), 'diesel');
+  assert.equal(shownFuel(isl, ['wind']), 'wind');
+  assert.equal(shownFuel(isl, ['wind', 'diesel']), 'diesel');   // its main fuel wins when it is on
+  assert.ok(fuelsOf(rows).some((f) => f.k === 'batt'));
+  assert.deepEqual(readSettings('?fuel=batt', rows).fuels, ['batt']);
+});
+
+test('the index: Find matches a plant\'s other names and says which', () => {
+  const rows = [...ROWS, { ...ROWS[2], slug: 'strat', name: 'Stratford', status: 'operating', aka: ['Stratford Peakers', 'Taranaki Combined Cycle (TCC)'] }];
+  assert.deepEqual(pick(rows, { ...DEFAULTS, text: 'tcc' }).map((p) => p.slug), ['strat']);
+  assert.equal(akaHit(rows[4], 'taranaki'), 'Taranaki Combined Cycle (TCC)');
+  assert.equal(akaHit(rows[4], 'strat'), null);   // the name itself matched
 });
 
 test('a capacity under 1 MW keeps two significant figures', () => {

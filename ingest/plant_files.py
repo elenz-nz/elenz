@@ -36,11 +36,15 @@ FACT_KEYS = {'other_names', 'commissioned', 'closed', 'units', 'scheme', 'field'
 # The other fact-shaped entries: [location] and [grid_connection] (value = [lat, lon]), [[ratings]] (value = MW),
 # [[stations]] (value = the station's name; location = [lat, lon], the station's own point read from the LINZ aerial).
 TOP_KEYS = {'slug', 'plant', 'name', 'title_name', 'register', 'reviewed', 'to_check', 'notes', 'osm', 'wikidata', 'photo_leads',
-            'facts', 'location', 'grid_connection', 'ratings', 'stations', 'main_station', 'fuel', 'page', 'supply'}
+            'facts', 'location', 'grid_connection', 'ratings', 'stations', 'main_station', 'fuel', 'page', 'supply',
+            'fuels_also'}
 # A file with no Elenz data (no `plant`) gives its page's header itself (design decision, 30 Nov 2026): `fuel`, one of
 # these; `page = false` for a file that is never published (network backup plant); `supply = "off-grid"` for a station
 # that isn't connected to the national grid (an island's or isolated area's own supply, or a stand-alone station).
 # A tracker plant's header comes from Elenz's own data, so it takes none of the three.
+# `fuels_also` (any plant): the site's other fuels, beyond its main one (the Chatham Islands' wind and battery beside
+# their diesel; solar farms with batteries to come). The plants index lists the plant under each of them when a fuel is
+# filtered, shown in that fuel's colour (design decision, 4 Dec 2026).
 NO_DATA_FUELS = {'hydro', 'geo', 'wind', 'solar', 'gas', 'coal', 'diesel', 'batt', 'bio', 'waste', 'cogen'}
 SUPPLY = {'off-grid'}
 GRADES = {'A', 'B', 'C'}
@@ -157,6 +161,9 @@ def check():
             problems.append(f'{where}: a station with no Elenz data needs fuel, one of {", ".join(sorted(NO_DATA_FUELS))}')
         if 'page' in p and p['page'] is not False:
             problems.append(f'{where}: page is either left out or false (never published)')
+        also = p.get('fuels_also', [])
+        if not isinstance(also, list) or any(k not in NO_DATA_FUELS for k in also) or len(set(also)) != len(also):
+            problems.append(f'{where}: fuels_also is a list of fuels, each one of {", ".join(sorted(NO_DATA_FUELS))}, no repeats')
         if 'supply' in p and p['supply'] not in SUPPLY:
             problems.append(f'{where}: supply must be one of {", ".join(sorted(SUPPLY))}')
         if p.get('reviewed') and not is_date(p['reviewed']):

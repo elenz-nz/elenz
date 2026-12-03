@@ -388,6 +388,9 @@
     "file": "aerial/brooklyn-wind-turbine-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Moe-i-te-rā"
+   ],
    "overview": "A 0.9 MW wind farm in Wellington, generating since 2016."
   },
   {
@@ -414,6 +417,10 @@
     "file": "aerial/chatham-islands-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "also": [
+    "wind",
+    "batt"
+   ],
    "overview": "A diesel station in the Chatham Islands."
   },
   {
@@ -518,6 +525,10 @@
     "file": "clyde.webp",
     "credit": "Photo: Ulrich Lange, CC BY 3.0"
    },
+   "aka": [
+    "Clyde Dam and Power Station",
+    "Clyde Dam"
+   ],
    "overview": "A 464 MW hydro station on the Clutha River in Otago, generating since 1992."
   },
   {
@@ -674,6 +685,9 @@
     "file": "aerial/dent-place-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Dent Place Generation site"
+   ],
    "overview": "A 5 MW gas-fired station in Auckland, generating since 2008."
   },
   {
@@ -778,6 +792,9 @@
     "file": "aerial/fairfield-solar-farm-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Talleys Fairfield solar farm"
+   ],
    "overview": "A 4.4 MW solar farm in Canterbury."
   },
   {
@@ -882,6 +899,10 @@
     "file": "aerial/gartartan-solar-farm-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Willowby solar farm",
+    "Ashburton Solar Farm"
+   ],
    "overview": "A 6.5 MW solar farm in Canterbury, generating since 2024."
   },
   {
@@ -908,6 +929,9 @@
     "file": "aerial/glenbrook-ohurua-battery-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Glenbrook Ohurua Battery 1"
+   ],
    "overview": "A 100 MW battery in Auckland, in service since 2026."
   },
   {
@@ -934,6 +958,9 @@
     "file": "aerial/glenbrook-steel-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Glenbrook Power Station"
+   ],
    "overview": "A 112 MW waste heat plant in Auckland, generating since 1987."
   },
   {
@@ -986,6 +1013,9 @@
     "file": "aerial/hampton-downs-landfill-gas-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Hampton PARRC"
+   ],
    "overview": "A 7 MW bioenergy plant in Waikato."
   },
   {
@@ -1168,6 +1198,11 @@
     "file": "huntly-rankines.webp",
     "credit": "Photo: Follash, Public domain"
    },
+   "aka": [
+    "Huntly Power Station Unit 5",
+    "Huntly Unit 5",
+    "e3p (Energy Efficiency Enhancement Project)"
+   ],
    "overview": "A 403 MW gas-fired station in Waikato, generating since 2007."
   },
   {
@@ -1194,6 +1229,11 @@
     "file": "huntly-rankines.webp",
     "credit": "Photo: Follash, Public domain"
    },
+   "aka": [
+    "Huntly Power Station Unit 6",
+    "Huntly Unit 6",
+    "Huntly P40"
+   ],
    "overview": "A 50 MW gas-fired station in Waikato, generating since 2004."
   },
   {
@@ -1220,6 +1260,9 @@
     "file": "aerial/huntly-battery-site.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Huntly BESS"
+   ],
    "overview": "A 100 MW battery in Waikato, in service since 2026."
   },
   {
@@ -1246,6 +1289,9 @@
     "file": "huntly-rankines.webp",
     "credit": "Photo: Follash, Public domain"
    },
+   "aka": [
+    "Huntly Power Station (Rankine units)"
+   ],
    "overview": "A 750 MW coal and gas station in Waikato, generating since 1982."
   },
   {
@@ -1298,6 +1344,9 @@
     "file": "aerial/junction-road-site.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Junction Road Power Plant"
+   ],
    "overview": "A 100 MW gas-fired station in Taranaki, generating since 2020."
   },
   {
@@ -1350,6 +1399,9 @@
     "file": "aerial/kaiwaikawe-wind-farm-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Omamari"
+   ],
    "overview": "A 77 MW wind farm in Northland, generating since 2026."
   },
   {
@@ -1558,6 +1610,10 @@
     "file": "aerial/kawerau-onepu-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Carter Holt Harvey Energy Ltd CoGen",
+    "Norske Skog CoGen"
+   ],
    "overview": "A 53 MW geothermal station in the Bay of Plenty."
   },
   {
@@ -1688,6 +1744,9 @@
     "file": "aerial/kohira-solar-farm-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Kaitaia Solar Farm"
+   ],
    "overview": "A 24 MW solar farm in Northland, generating since 2023."
   },
   {
@@ -1948,6 +2007,9 @@
     "file": "aerial/mangahewa-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "McKee (Mangahewa)"
+   ],
    "overview": "A 9 MW gas-fired station in Taranaki, generating since 2008."
   },
   {
@@ -2156,6 +2218,9 @@
     "file": "aerial/mckee-site.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "McKee Power Plant"
+   ],
    "overview": "A 100 MW gas-fired station in Taranaki, generating since 2012."
   },
   {
@@ -2390,6 +2455,9 @@
     "file": "aerial/nga-awa-purua-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Rotokawa II"
+   ],
    "overview": "A 148 MW geothermal station on the Rotokawa geothermal field in Waikato, generating since 2010."
   },
   {
@@ -2806,6 +2874,10 @@
     "file": "aerial/papareireia-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Ryman Healthcare Solar Farm",
+    "Golden Stairs Solar Farm"
+   ],
    "overview": "A 17.6 MW solar farm in Northland, generating since 2025."
   },
   {
@@ -2884,6 +2956,9 @@
     "file": "aerial/poihipi-site.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Poihipi Road"
+   ],
    "overview": "A 51 MW geothermal station on the Wairākei geothermal field in Waikato, generating since 1997."
   },
   {
@@ -3040,6 +3115,9 @@
     "file": "aerial/redvale-landfill-gas-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Redvale Landfill & Energy Park"
+   ],
    "overview": "A 9 MW bioenergy plant in Auckland."
   },
   {
@@ -3118,6 +3196,9 @@
     "file": "aerial/rochfort-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Lake Rochfort Scheme"
+   ],
    "overview": "A 4.2 MW hydro station on the West Coast, generating since 2013."
   },
   {
@@ -3248,6 +3329,10 @@
     "file": "aerial/ruakaka-energy-park-site.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Ruakākā Energy Park",
+    "Ruakākā Battery Energy Storage System (BESS)"
+   ],
    "overview": "A 100 MW battery in Northland, in service since 2025."
   },
   {
@@ -3274,6 +3359,9 @@
     "file": "aerial/ruakaka-solar-farm-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Ruakākā Energy Park Solar Farm"
+   ],
    "overview": "A 120 MW solar farm in Northland, not generating yet."
   },
   {
@@ -3326,6 +3414,9 @@
     "file": "southdown.webp",
     "credit": "Photo: russellstreet (Flickr), CC BY-SA 2.0"
    },
+   "aka": [
+    "Southdown Co-generation Facility"
+   ],
    "overview": "A 180 MW gas-fired station in Auckland, generating from 1996 to 2015; now closed."
   },
   {
@@ -3404,6 +3495,11 @@
     "file": "aerial/speedy-s-road-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Marokopa",
+    "Speedies Road",
+    "Te Anga"
+   ],
    "overview": "A 2.2 MW hydro station on the Tawarau River in Waikato, generating since 2011."
   },
   {
@@ -3456,6 +3552,10 @@
     "file": "aerial/stratford-site.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Stratford Peakers",
+    "Taranaki Combined Cycle (TCC)"
+   ],
    "overview": "A 212 MW gas-fired station in Taranaki, generating since 1976."
   },
   {
@@ -3534,6 +3634,9 @@
     "file": "aerial/talla-burn-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Paul Wilson Station (the powerhouse)"
+   ],
    "overview": "A 2.4 MW hydro station in Otago, generating since 2010."
   },
   {
@@ -3664,6 +3767,9 @@
     "file": "aerial/tauhara-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Tauhara 2"
+   ],
    "overview": "A 174 MW geothermal station on the Tauhara geothermal field in Waikato, generating since 2024."
   },
   {
@@ -3794,6 +3900,10 @@
     "file": "aerial/te-huka-site.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Tauhara One",
+    "Centennial Drive binary"
+   ],
    "overview": "A 30 MW geothermal station on the Tauhara geothermal field in Waikato, generating since 2010."
   },
   {
@@ -3820,6 +3930,9 @@
     "file": "aerial/te-huka-3-site.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Te Huka Unit 3"
+   ],
    "overview": "A 54 MW geothermal station on the Tauhara geothermal field in Waikato, generating since 2024."
   },
   {
@@ -3872,6 +3985,9 @@
     "file": "aerial/te-matakupenga-solar-farm-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "New Plymouth Airport Solar Farm"
+   ],
    "overview": "A 10 MW solar farm in Taranaki."
   },
   {
@@ -3924,6 +4040,9 @@
     "file": "aerial/te-puna-mauri-o-omaru-at-ruawai-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Ruawai solar farm"
+   ],
    "overview": "A 20 MW solar farm in Northland, generating since 2024."
   },
   {
@@ -3950,6 +4069,9 @@
     "file": "aerial/te-rapa-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Te Rapa cogeneration plant"
+   ],
    "overview": "A 48 MW gas-fired station in Waikato, generating from 1999 to 2023; now closed."
   },
   {
@@ -4028,6 +4150,9 @@
     "file": "tekapo-a.webp",
     "credit": "Photo: Philipp Weigell, CC BY-SA 4.0"
    },
+   "aka": [
+    "Takapō A"
+   ],
    "overview": "A 30 MW hydro station in Canterbury, generating since 1951."
   },
   {
@@ -4054,6 +4179,9 @@
     "file": "tekapo-b.webp",
     "credit": "Photo: Pseudopanax at English Wikipedia, Public domain"
    },
+   "aka": [
+    "Takapō B"
+   ],
    "overview": "A 160 MW hydro station in Canterbury, generating since 1977."
   },
   {
@@ -4236,6 +4364,9 @@
     "file": "aerial/wahapo-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Okarito Forks"
+   ],
    "overview": "A 3 MW hydro station on the West Coast, generating since 1960."
   },
   {
@@ -4340,6 +4471,9 @@
     "file": "aerial/waingawa-solar-farm-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Norfolk Road Solar Farm"
+   ],
    "overview": "A 4.7 MW solar farm in Wellington, generating since 2025."
   },
   {
@@ -4392,6 +4526,9 @@
     "file": "waipipi.webp",
     "credit": "Photo: Majorconvenience, CC BY-SA 4.0"
    },
+   "aka": [
+    "Waverley Wind Farm"
+   ],
    "overview": "A 133 MW wind farm in Taranaki, generating since 2020."
   },
   {
@@ -4730,6 +4867,9 @@
     "file": "aerial/fonterra-dairy-whareroa-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Fonterra Dairy - Whareroa"
+   ],
    "overview": "A 68 MW gas-fired station in Taranaki, generating since 1996."
   },
   {
@@ -4782,6 +4922,9 @@
     "file": "aerial/whirinaki-site.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Whirinaki Peaker Plant"
+   ],
    "overview": "A 156 MW diesel station in Hawke's Bay, generating since 2004."
   },
   {
@@ -4834,6 +4977,9 @@
     "file": "aerial/whitford-landfill-gas-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
+   "aka": [
+    "Whitford Landfill & Energy Park"
+   ],
    "overview": "A 5 MW bioenergy plant in Auckland."
   },
   {

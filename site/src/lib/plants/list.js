@@ -15,8 +15,9 @@ const TEXT_SORT = new Set(['name', 'fuel', 'island', 'owner']);   // A to Z firs
 /** @typedef {{ kind: string, file: string, credit: string }} Thumb */
 /** @typedef {{ slug: string, name: string, plant: string, fuel: string, island: string, status: string, mw: number | null,
  *   owner: string, commissioned: string | null, closed: string | null, reviewed: boolean, elenz?: boolean, pt: Point | null,
- *   thumb?: Thumb | null, overview?: string }} Plant */
-/** fuels: the fuels shown, null for all of them ([] shows none). closed: '' operating only, 'all' with the closed ones,
+ *   thumb?: Thumb | null, overview?: string, aka?: string[], also?: string[] }} Plant */
+/** fuels: the fuels shown, null for all of them ([] shows none); a plant with other fuels (`also`) shows under any of its
+ *  fuels (design decision, 4 Dec 2026). closed: '' operating only, 'all' with the closed ones,
  *  'only' the closed ones alone. data: '' every plant, 'elenz' the plants in Elenz's data, 'facts' the stations with no
  *  Elenz data (their pages are facts only: design decision, 30 Nov 2026). size: what a map dot's size shows, installed
  *  MW or output now.
@@ -25,13 +26,23 @@ const TEXT_SORT = new Set(['name', 'fuel', 'island', 'owner']);   // A to Z firs
 
 export const DEFAULTS = /** @type {Settings} */ ({ fuels: null, island: '', owner: '', closed: '', data: '', text: '', by: 'mw', asc: false, sel: '', size: 'mw' });
 export const CLOSED = { '': 'Operating', all: 'Operating and closed', only: 'Closed only' };
-export const DATA = { '': 'All plants', elenz: 'In Elenz’s data', facts: 'Facts only' };
+// the Output filter (named Data until 4 Dec 2026; the address keeps its old keys so links still work). Not "dispatched":
+// Elenz's metered embedded plants aren't dispatched either, yet have output figures (test report, 4 Dec 2026).
+export const DATA = { '': 'All plants', elenz: 'Tracked by Elenz', facts: 'Not tracked' };
 /** True for a station with no Elenz data (a page of facts, with no live panel or history). */
 export const factsOnly = (/** @type {Plant} */ p) => p.elenz === false;
 
+/** Every fuel a plant has: its main one first, then its others. */
+export const fuelsAt = (/** @type {Plant} */ p) => (p.also?.length ? [p.fuel, ...p.also] : [p.fuel]);
+/** True if the plant shows with these fuels on (null: all of them). */
+export const hasFuel = (/** @type {Plant} */ p, /** @type {string[] | null} */ fuels) => !fuels || fuelsAt(p).some((k) => fuels.includes(k));
+/** The fuel a plant shows as (its colour and name): its main one, unless only its other fuels are filtered on. */
+export const shownFuel = (/** @type {Plant} */ p, /** @type {string[] | null} */ fuels) =>
+  !fuels || fuels.includes(p.fuel) ? p.fuel : (p.also ?? []).find((k) => fuels.includes(k)) ?? p.fuel;
+
 /** The fuels present, in filter order: [{k, name, tok}]. */
 export function fuelsOf(/** @type {Plant[]} */ plants) {
-  const have = new Set(plants.map((p) => p.fuel));
+  const have = new Set(plants.flatMap(fuelsAt));
   const order = [...FUEL_ORDER, ...[...have].filter((k) => !FUEL_ORDER.includes(k)).sort()];
   return order.filter((k) => have.has(k)).map((k) => ({ k, name: fuelName(k), tok: fuelOf(k).tok }));
 }
@@ -48,7 +59,7 @@ export function ownersOf(/** @type {Plant[]} */ plants) {
 export function readSettings(/** @type {string} */ search, /** @type {Plant[]} */ plants) {
   const q = new URLSearchParams(search || '');
   const get = (/** @type {string} */ k) => q.get(k) || '';
-  const fuels = new Set(plants.map((p) => p.fuel)), owners = new Set(plants.map((p) => slug(p.owner)));
+  const fuels = new Set(plants.flatMap(fuelsAt)), owners = new Set(plants.map((p) => slug(p.owner)));
   const slugs = new Set(plants.map((p) => p.slug));
   const [by, dir] = get('sort').split('-');
   const ok = by in SORTS;
@@ -85,21 +96,31 @@ export function writeSettings(/** @type {Settings} */ s) {
 
 const norm = (/** @type {any} */ x) => String(x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
+/** True if the text is in the plant's name or one of its other names (Find; macrons and case don't matter). */
+export const matches = (/** @type {Plant} */ p, /** @type {string} */ text) => {
+  const t = norm(text.trim());
+  return !t || norm(p.name).includes(t) || (p.aka ?? []).some((n) => norm(n).includes(t));
+};
+/** The other name Find matched, when the plant's own name doesn't hold the text (shown beside the name). */
+export const akaHit = (/** @type {Plant} */ p, /** @type {string} */ text) => {
+  const t = norm(text.trim());
+  return !t || norm(p.name).includes(t) ? null : (p.aka ?? []).find((n) => norm(n).includes(t)) ?? null;
+};
+
 /** Plants passing every filter but fuel (the fuel buttons count these). */
 export function filtered(/** @type {Plant[]} */ plants, /** @type {Settings} */ s) {
-  const text = norm(s.text.trim());
   return plants.filter((p) => (s.closed === 'all' || (p.status === 'closed') === (s.closed === 'only')) && (!s.island || p.island === s.island)
     && (!s.owner || slug(p.owner) === s.owner) && (!s.data || factsOnly(p) === (s.data === 'facts'))
-    && (!text || norm(p.name).includes(text)));
+    && matches(p, s.text));
 }
 
 /** The table's rows: the filters, then the sort (largest installed MW breaks ties, then the name). */
 export function pick(/** @type {Plant[]} */ plants, /** @type {Settings} */ s, /** @type {Map<string, number>} */ now = new Map()) {
-  const rows = filtered(plants, s).filter((p) => !s.fuels || s.fuels.includes(p.fuel));
+  const rows = filtered(plants, s).filter((p) => hasFuel(p, s.fuels));
   const val = (/** @type {Plant} */ p) => {
     switch (s.by) {
       case 'name': return norm(p.name);
-      case 'fuel': return norm(fuelName(p.fuel));
+      case 'fuel': return norm(fuelName(shownFuel(p, s.fuels)));
       case 'island': return p.island;
       case 'owner': return p.owner === OTHER ? '￿' : norm(p.owner);
       case 'now': return p.status === 'closed' ? null : now.get(p.plant) ?? null;
