@@ -130,8 +130,8 @@
 				{#if hover >= 0}<rect class="ch-band" x={band * hover} y="0" width={band} height={ph} />{/if}
 				{#snippet lineMarks(l: Line)}
 					{#if l.front}<path class="ch-line halo" d={l.values.map((v, i) => `${i ? 'L' : 'M'}${band * i + band / 2},${yr(v)}`).join('')} />{/if}
-					<path class="ch-line" class:thin={!l.front} style="stroke: var({l.tok})" d={l.values.map((v, i) => `${i ? 'L' : 'M'}${band * i + band / 2},${yr(v)}`).join('')} />
-					{#each l.values as v, i}<circle class="ch-dot small" cx={band * i + band / 2} cy={yr(v)} r="3" style="fill: var({l.tok})" />{/each}
+					<path class="ch-line thin" style="stroke: var({l.tok})" d={l.values.map((v, i) => `${i ? 'L' : 'M'}${band * i + band / 2},${yr(v)}`).join('')} />
+					{#each l.values as v, i}<circle class="ch-dot small" cx={band * i + band / 2} cy={yr(v)} r={l.front ? 2.5 : 3} style="fill: var({l.tok})" />{/each}
 				{/snippet}
 				{#if line && !line.front}{@render lineMarks(line)}{/if}
 				{#each bars as b}

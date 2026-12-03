@@ -47,7 +47,7 @@
 
 <ReviewCover data={cover} season="Spring" year={2026} range="1 September – 30 November 2026" />
 
-<p class="provisional"><strong>Provisional:</strong> we'll update this review when November's metered data arrives in mid&#8209;January.
+<p class="provisional"><strong>Provisional:</strong> we'll update this in mid&#8209;January, once November's metered data is in.
 	<InfoTip label="About the provisional figures">September and October use the Electricity Authority's metered data. November uses dispatch data, the figures the market runs on in real time, with final prices. Generation, hydro and HVDC figures for November may move a little when the metered data arrives; prices won't.</InfoTip></p>
 
 <p>This review covers spring 2026, from 1 September to 30 November, and compares it with every spring since our records began in 1997. Figures are averaged over trading periods, the half-hours the wholesale market is settled in.</p>
@@ -165,5 +165,5 @@
 </ul>
 
 <style>
-	.provisional { padding: 0.5rem 0.75rem; border-left: 3px solid var(--muted); background: var(--grid); border-radius: 4px; font-size: 0.92em; }
+	.provisional { width: fit-content; max-width: 100%; padding: 0.4rem 0.75rem; font-size: 0.85em; border-left: 3px solid var(--muted); background: var(--grid); border-radius: 4px; }
 </style>
