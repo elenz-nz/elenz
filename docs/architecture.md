@@ -205,7 +205,9 @@ on a phone) scrolls the card into view. The index's opening line counts its rows
 tracked), so it needs no editing as plants are added. Both plant maps zoom to `MAX_ZOOM` in `map.js` (20, as LINZ's own
 viewer on its aerial; the aerial tiles are drawn enlarged past their 19). Both maps' Map/Satellite switches are the site's
 segmented control (`.seg`, the chosen button boxed), and both put MapLibre's zoom buttons top right: on a plant page
-under its two switches (test report, 4 Dec 2026).
+under its two switches (test report, 4 Dec 2026). MapLibre's buttons follow the site's theme: the surface and line colours,
+and the zoom icons as masks filled with `--ink` (rules at the end of `tracker.css`); the index's all-of-New-Zealand
+button uses `--ink` too.
 
 Titles and structured data for search engines (design decision, 3 Dec 2026; Search Console showed people searching
 "clyde dam", "huntly power station nz", "dannevirke solar farm"): a page's `<title>` and link-preview title come from

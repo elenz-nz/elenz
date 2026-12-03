@@ -225,6 +225,6 @@
 	@media (max-width: 600px) {
 		.cap { font-size: 0.66rem; line-height: 1.35; }
 	}
-	.pmap :global(.nz-all) { display: grid; place-items: center; color: #333; }
+	.pmap :global(.nz-all) { display: grid; place-items: center; color: var(--ink); }   /* themed with the zoom buttons (tracker.css) */
 	.pmap :global(.plant-tip .maplibregl-popup-content) { font: 0.82rem/1.35 var(--font-ui); padding: 5px 9px; color: #132020; }
 </style>
