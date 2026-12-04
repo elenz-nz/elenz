@@ -22,6 +22,39 @@
 		mq.addEventListener('change', follow);
 		return () => mq.removeEventListener('change', follow);
 	});
+	// a tap on a link that drifts before the finger lifts (test report, 4 Dec 2026): past the browser's tap distance
+	// (about 15 px) it sent no click, so nothing opened and the link stayed shaded, as if selected. The links only pan
+	// vertically (`touch-action: pan-y` in tracker.css), so a sideways drift isn't taken as a scroll; and a touch that
+	// lifts close to where it started, without the browser's click following, opens the link it started on.
+	let head: HTMLElement;
+	onMount(() => {
+		let from: HTMLAnchorElement | null = null;
+		let x0 = 0, y0 = 0, t0 = 0, clicked = false;
+		const down = (e: PointerEvent) => {
+			from = e.pointerType === 'mouse' ? null : (e.target as Element).closest('a');
+			x0 = e.clientX; y0 = e.clientY; t0 = e.timeStamp; clicked = false;
+		};
+		const up = (e: PointerEvent) => {
+			const a = from;
+			from = null;
+			if (!a) return;
+			// a deliberate move away (the shade under the links' row, the next link but one) or a long press
+			if (Math.abs(e.clientX - x0) > 60 || Math.abs(e.clientY - y0) > 24 || e.timeStamp - t0 > 800) return;
+			setTimeout(() => { if (!clicked && a.isConnected) a.click(); }, 120);
+		};
+		const click = () => { clicked = true; };
+		const cancel = () => { from = null; };
+		head.addEventListener('pointerdown', down);
+		head.addEventListener('pointerup', up);
+		head.addEventListener('pointercancel', cancel);
+		head.addEventListener('click', click, true);
+		return () => {
+			head.removeEventListener('pointerdown', down);
+			head.removeEventListener('pointerup', up);
+			head.removeEventListener('pointercancel', cancel);
+			head.removeEventListener('click', click, true);
+		};
+	});
 	function toggleTheme() {
 		dark = !dark;
 		document.documentElement.dataset.theme = dark ? 'dark' : 'light';
@@ -30,7 +63,7 @@
 </script>
 
 <div class="mast-wrap">
-<header class="masthead" class:bare={!brand}>
+<header class="masthead" class:bare={!brand} bind:this={head}>
 	{#if brand}
 	<a class="brand" href="/">
 		<Mark size={32} />

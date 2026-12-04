@@ -72,7 +72,12 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 .mast-r { margin-left: auto; display: flex; align-items: center; gap: 6px; }
 .pages { display: flex; gap: 2px; }
 .pages a { color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 6px 11px; border-radius: 4px; }
-.pages a:hover { color: var(--ink); background: var(--grid); }
+/* on touch screens: a tap that drifts sideways stays a tap (Masthead.svelte opens the link it started on), a long press
+   doesn't select the link's words, and the hover shade isn't left on a link after a tap (phones keep :hover until the
+   next tap, so a cancelled tap looked selected; test report, 4 Dec 2026); the press shows while the finger is down */
+.masthead .brand, .pages a { touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { .pages a:hover { color: var(--ink); background: var(--grid); } }
+.pages a:active { color: var(--ink); background: var(--grid); }
 .pages a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 4px 4px 0 0; }
 .pill { display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; height: 30px; padding: 0 9px 0 8px; border: 1px solid transparent; border-radius: 4px; font: inherit; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; background: var(--accent-soft); color: var(--accent); }
 .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid currentColor; }
