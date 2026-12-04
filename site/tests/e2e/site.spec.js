@@ -1017,3 +1017,28 @@ test.describe('Content-Security-Policy', () => {
     expect(dl.suggestedFilename()).toMatch(/\.png$/);
   });
 });
+
+// A tap on a masthead link that drifts before the finger lifts opened nothing past the browser's tap distance, and the
+// link stayed shaded as if selected (test report, 4 Dec 2026). A sideways drift now opens the link the touch started on;
+// a long drag away doesn't. Touches are sent through Chromium's DevTools protocol, so this runs on phone-chrome only.
+test('a masthead tap that drifts sideways still opens the link', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone-chrome', 'touch input through the DevTools protocol');
+  const cdp = await page.context().newCDPSession(page);
+  const swipe = async (dx) => {
+    const box = await page.locator('nav.pages a[href="/records"]').boundingBox();
+    const x = box.x + box.width / 2, y = box.y + box.height / 2;
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+    for (let i = 1; i <= 5; i++) {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + (dx * i) / 5, y }] });
+      await page.waitForTimeout(16);
+    }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  };
+  await page.goto('/about');
+  await page.waitForLoadState('networkidle');
+  await swipe(100);
+  await page.waitForTimeout(600);
+  await expect(page, 'a long drag away opens nothing').toHaveURL(/\/about$/);
+  await swipe(40);
+  await expect(page).toHaveURL(/\/records$/);
+});
