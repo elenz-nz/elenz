@@ -24,6 +24,9 @@
 //             ?key=<SCREENS_KEY>, else the not-found page; on previews without a key, so a batch's preview shows it.
 //  notes:     /data/plant-notes, the Elenz team's own notes on each plant, written on the research page and kept in KV
 //             (worker/notes.js); every request needs SCREENS_KEY, on every host.
+//  feed:      GET /data/now.json, the live data feed for Home Assistant and the like (site/src/lib/site/feed.js): the
+//             newest interval of tracker.json in about 1.5 KB, worked out once per tracker.json version and kept in the
+//             Cache API, so polling never parses the whole file.
 //  tests:     worker/tests/worker.test.js runs this file in Cloudflare's own runtime (cd worker && npm ci && npm test).
 import { readQuery, writeQuery, describe, SITE_URL } from '../site/src/lib/site/viewurl.js';
 import { RECORD_PAGE, RECORD_IMAGE, recordPage, recordImage } from './og.js';
@@ -31,6 +34,7 @@ import { BEAT_URL, readBeat } from '../site/src/lib/site/beat.js';
 import { SCREENS_URL, screens, keyMatches } from './screens.js';
 import { NOTES_URL, plantNotes } from './notes.js';
 import { readUpTo } from './body.js';
+import { FEED_URL, FEED_VERSION, feed, restamp } from '../site/src/lib/site/feed.js';
 
 const WORKFLOWS = 'https://api.github.com/repos/elenz-nz/elenz/actions/workflows';
 const HISTORY_CRON = '40 */6 * * *'; // must match wrangler.jsonc
@@ -158,6 +162,49 @@ const unavailable = () => new Response('{"error":"not available right now"}', {
   headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'retry-after': '300' },
 });
 
+// ---------- the live data feed ----------
+// /data/now.json (design decision, 4 Dec 2026; /guide#feed). tracker.json is ~1 MB, so the feed is worked out once per
+// version (the live job's tag, KV metadata) and kept in this data centre's cache under that version; a request reads
+// only the tag, then the small cached body, and sets its age. Where the Cache API keeps nothing (a preview's
+// workers.dev address), it is worked out each time. No KV data, or KV refusing the read: 503, never the bundled
+// snapshot, which would be days old.
+const FEED_HEADERS = {
+  'content-type': 'application/json; charset=utf-8',
+  // Home Assistant polls; new data comes every 5 minutes
+  'cache-control': 'public, max-age=60',
+  'access-control-allow-origin': '*',
+};
+async function liveFeed(request, env, ctx) {
+  if (!['GET', 'HEAD'].includes(request.method)) return new Response(null, { status: 405, headers: { allow: 'GET, HEAD' } });
+  const tag = await kv(() => env.DATA.getWithMetadata('tracker.json', { type: 'stream', cacheTtl: 30 }), false);
+  if (!tag || !tag.value) return unavailable();
+  const v = tag.metadata && tag.metadata.v;
+  const store = typeof caches !== 'undefined' ? caches.default : null;
+  const key = v && store ? new Request(`${SITE_URL}/__feed/v${FEED_VERSION}/${encodeURIComponent(v)}`) : null;
+  let body = null;
+  if (key) {
+    const hit = await store.match(key).catch(() => null);
+    if (hit) body = await hit.json().catch(() => null);
+  }
+  if (body) await tag.value.cancel();
+  else {
+    let D;
+    try {
+      D = await new Response(tag.value).json();
+      body = feed(D);
+    } catch (e) {
+      console.log(`feed not made: ${e && e.message}`);
+      return unavailable();
+    }
+    if (key) {
+      const put = store.put(key, new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json', 'cache-control': 'max-age=900' } }));
+      if (ctx && ctx.waitUntil) ctx.waitUntil(put.catch(() => {})); else await put.catch(() => {});
+    }
+  }
+  const text = JSON.stringify(restamp(body));
+  return new Response(request.method === 'HEAD' ? null : text, { headers: FEED_HEADERS });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -229,6 +276,7 @@ async function serve(request, env, url, ctx) {
       headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
     });
   }
+  if (url.pathname === FEED_URL && env.DATA) return liveFeed(request, env, ctx);
   if (url.pathname === '/data/tracker.json' && env.DATA) {
     // the live job stores a version tag with the file (KV metadata, same write): sent as the ETag, so a browser
     // that already has this version gets 304 Not Modified (no body) instead of ~110 KB. Weak, because Cloudflare
