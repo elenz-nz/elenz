@@ -3,7 +3,50 @@
 	// tracker's How to panels are one line each and link here (test reports GRP-06, CHT-13): keep them in step.
 	import Preview from '#lib/site/Preview.svelte';
 	import Shot from '#lib/methods/Shot.svelte';
-	const DESC = 'How to use Elenz: every control on the tracker, Now, Records and the two dashboards, with tips for reading, sharing and downloading the charts.';
+	const DESC = 'How to use Elenz: every control on the tracker, Now, Records and the two dashboards, and the live data feed for Home Assistant.';
+	// the live data feed's Home Assistant example (#feed); kept here as a string, since Svelte reads {{ }} as its own
+	const HA = `rest:
+  - resource: https://elenz.co.nz/data/now.json
+    scan_interval: 300
+    sensor:
+      - name: NZ renewable share
+        unique_id: elenz_nz_renewable_pct
+        value_template: "{{ value_json.nz.renewable_pct }}"
+        availability: "{{ value_json.nz.renewable_pct is not none }}"
+        unit_of_measurement: "%"
+        state_class: measurement
+      - name: NZ grid emissions
+        unique_id: elenz_nz_emissions
+        value_template: "{{ value_json.nz.emissions_g_per_kwh }}"
+        availability: "{{ value_json.nz.emissions_g_per_kwh is not none }}"
+        unit_of_measurement: "g/kWh"
+        state_class: measurement
+      - name: North Island wholesale price
+        unique_id: elenz_ni_price
+        value_template: "{{ value_json.ni.price_nzd_per_mwh }}"
+        availability: "{{ value_json.ni.price_nzd_per_mwh is not none }}"
+        unit_of_measurement: "NZD/MWh"
+        state_class: measurement
+      - name: HVDC northward
+        unique_id: elenz_hvdc_northward
+        value_template: "{{ value_json.hvdc.northward_mw }}"
+        unit_of_measurement: "MW"
+        device_class: power
+        state_class: measurement`;
+	// Copy for the example: the text is long to select on a phone. Failing the clipboard, the example is selected for the
+	// phone's own Copy.
+	let copied = $state(false);
+	let haPre = $state<HTMLElement>();
+	async function copyHa() {
+		try {
+			await navigator.clipboard.writeText(HA);
+			copied = true;
+			setTimeout(() => (copied = false), 2000);
+		} catch {
+			const r = document.createRange();
+			if (haPre) { r.selectNodeContents(haPre); getSelection()?.removeAllRanges(); getSelection()?.addRange(r); }
+		}
+	}
 </script>
 
 <svelte:head>
@@ -114,7 +157,7 @@
 			<dt>Put it on a wall screen</dt>
 			<dd>Copy wall-screen link gives the screen alone, with no buttons: open it in the wall screen’s browser and turn on that browser’s full screen (F11 on most computers). On the page itself, Full screen does the same; the X in the corner leaves it, and fades after 3 seconds. Keep screen on stops the display sleeping while the page is open; with a wall-screen link, set the device’s own screen timeout instead.</dd>
 			<dt id="dashboard-embed">Show it inside another page</dt>
-			<dd>The dashboard and the power landscape can be shown inside another page or app, such as a Home Assistant dashboard. Copy the wall-screen link and paste it as the page’s address: in Home Assistant, add a Webpage card and paste it as the URL. The link carries the layout, so it shows the same values wherever it opens.</dd>
+			<dd>The dashboard and the power landscape can be shown inside another page or app, such as a Home Assistant dashboard. Copy the wall-screen link and paste it as the page’s address: in Home Assistant, add a Webpage card and paste it as the URL. The link carries the layout, so it shows the same values wherever it opens. For the figures as Home Assistant sensors, use the <a href="#feed">live data feed</a>.</dd>
 		</dl>
 
 		<h2 id="landscape">Power landscape</h2>
@@ -152,6 +195,45 @@
 			</table>
 		</div>
 
+		<h2 id="feed">Live data feed</h2>
+		<p>The newest 5-minute figures, as a small file for Home Assistant and other apps that check a web address on a timer: <a href="https://elenz.co.nz/data/now.json" rel="external"><code>https://elenz.co.nz/data/now.json</code></a>. Its figures are the Now page’s. It’s free and needs no key.</p>
+		<dl>
+			<dt>Add it to Home Assistant</dt>
+			<dd>Paste the example below into your <code>configuration.yaml</code> and restart Home Assistant, then add the new sensors to a dashboard. Change the names, or add sensors for any figure in the table further down, using its path (such as <code>value_json.si.fuels_mw.hydro</code>).</dd>
+			<dt>How often to check</dt>
+			<dd>New figures arrive every 5 minutes, about 2 minutes after each 5-minute mark, so check every 5 minutes (<code>scan_interval: 300</code>). Checking more often won’t bring them sooner.</dd>
+			<dt>When a figure is missing</dt>
+			<dd>A figure we can’t work out is <code>null</code>. The renewable share, emissions and the inverter and synchronous shares need the embedded solar estimate, so they are <code>null</code> when it isn’t available. The <code>availability</code> lines in the example then show the sensor as unavailable rather than as an error. <code>status</code> reads <code>delayed</code> once the newest figures are more than 15 minutes old.</dd>
+			<dt>Credit</dt>
+			<dd>The figures come from the Electricity Authority’s data under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. If you show them to other people, such as on a public page or in an app, include the line in <code>credit</code>. For your own dashboard, nothing more is needed.</dd>
+		</dl>
+		<div class="ha">
+			<button type="button" class="ha-copy js-only" onclick={copyHa}>{copied ? 'Copied' : 'Copy'}</button>
+			<pre class="formula" aria-label="Home Assistant example" bind:this={haPre}><code>{HA}</code></pre>
+		</div>
+
+		<h3 id="feed-fields">What’s in it</h3>
+		<p>Every region (<code>nz</code>, <code>ni</code>, <code>si</code>) has the same figures; only the islands have a price. MW are whole numbers, percentages have one decimal place.</p>
+		<div class="tbl">
+			<table>
+				<thead><tr><th>Field</th><th>What it is</th></tr></thead>
+				<tbody>
+					<tr><td><code>time</code></td><td>When the 5-minute interval began, NZ time with its offset (<code>+13:00</code> in daylight saving time).</td></tr>
+					<tr><td><code>status</code>, <code>age_minutes</code></td><td><code>live</code>, or <code>delayed</code> once the figures are more than 15 minutes old; and how many minutes old they are.</td></tr>
+					<tr><td><code>generation_mw</code></td><td>All generation, including embedded solar, other embedded generation and battery discharge.</td></tr>
+					<tr><td><code>demand_mw</code></td><td><a href="/methods/demand">Grid demand</a>: the electricity taken from the national grid.</td></tr>
+					<tr><td><code>renewable_pct</code></td><td>The <a href="/methods/groupings">renewable share</a> of generation (battery discharge left out).</td></tr>
+					<tr><td><code>inverter_pct</code>, <code>synchronous_pct</code></td><td>Shares of generation: <a href="/methods/groupings">inverter-based</a> (wind, solar and battery discharge) and synchronous (everything else).</td></tr>
+					<tr><td><code>emissions_g_per_kwh</code></td><td><a href="/methods/emissions">Emissions intensity</a> of generation, in grams of CO₂e a kilowatt-hour.</td></tr>
+					<tr><td><code>price_nzd_per_mwh</code></td><td>The island’s wholesale price, in dollars a megawatt-hour: Haywards for the North Island, Benmore for the South.</td></tr>
+					<tr><td><code>fuels_mw</code></td><td>Generation by fuel: <code>hydro</code>, <code>geothermal</code>, <code>wind</code>, <code>solar_grid</code>, <code>solar_embedded</code> (a calculated estimate), <code>other_embedded</code> (estimated), <code>bioenergy</code>, <code>waste_heat</code>, <code>gas</code>, <code>coal_gas_rankine</code> (Huntly’s Rankine units), <code>diesel</code> and <code>battery</code> (discharge).</td></tr>
+					<tr><td><code>prices_nzd_per_mwh</code></td><td>Wholesale prices at the six nodes on the Prices tab, north to south: Ōtāhuhu, Whakamaru, Haywards, Benmore, Islington and Invercargill.</td></tr>
+					<tr><td><code>hvdc</code></td><td>The HVDC link between the islands: <code>mw</code> and <code>direction</code> (<code>north</code>, <code>south</code> or <code>none</code>), and <code>northward_mw</code>, negative when power flows south.</td></tr>
+					<tr><td><code>version</code></td><td>The feed’s version. We add new fields as the site grows but don’t rename or remove any; a change that would break a sensor gets a new version number.</td></tr>
+				</tbody>
+			</table>
+		</div>
+
 		<h2 id="everywhere">Everywhere</h2>
 		<dl>
 			<dt>Light and dark</dt>
@@ -163,6 +245,12 @@
 </main>
 
 <style>
+	.ha { position: relative; min-width: 0; max-width: 100%; }
+	.ha pre { max-width: 100%; }
+	.ha-copy { position: absolute; top: 8px; right: 8px; font: inherit; font-size: 0.8rem; font-weight: 600; min-height: 32px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); cursor: pointer; }
+	.ha-copy:hover { background: var(--accent-soft); }
+	pre.formula { white-space: pre; }
+	pre.formula code { background: none; padding: 0; border: 0; font-size: inherit; }
 	.shots3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
 	@media (max-width: 640px) { .shots3 { grid-template-columns: minmax(0, 1fr); max-width: 300px; } }
 </style>

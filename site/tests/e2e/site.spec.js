@@ -765,6 +765,20 @@ for (const width of [2800, 3400]) {
   });
 }
 
+// the live data feed's section in Using Elenz (/guide#feed, design decision 4 Dec 2026)
+test('the feed\'s Home Assistant example copies whole, ready to paste', async ({ page, context, browserName }) => {
+  test.skip(browserName !== 'chromium', 'clipboard permissions are Chromium\'s');
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/guide#feed');
+  const copy = page.locator('.ha-copy');
+  await copy.click();
+  await expect(copy).toHaveText('Copied');
+  const text = await page.evaluate(() => navigator.clipboard.readText());
+  expect(text).toMatch(/^rest:\n  - resource: https:\/\/elenz\.co\.nz\/data\/now\.json\n/);
+  expect(text).toContain('value_template: "{{ value_json.nz.renewable_pct }}"');
+  expect(text).toBe(await page.locator('#feed ~ .ha pre').innerText());
+});
+
 test.describe('on a phone', () => {
   test.beforeEach(({}, testInfo) => test.skip(!isPhone(testInfo), 'phones only'));
 
@@ -777,7 +791,8 @@ test.describe('on a phone', () => {
     });
   }
 
-  for (const path of ['/', '/now', '/tracker', '/tracker/prices', '/records', '/articles', '/about', '/plants/manapouri', '/plants/chatham-islands']) {
+  // /guide: the live data feed's example scrolls inside its box (#feed)
+  for (const path of ['/', '/now', '/tracker', '/tracker/prices', '/records', '/articles', '/about', '/guide', '/plants/manapouri', '/plants/chatham-islands']) {
     test(`${path} fits the screen`, async ({ page }) => {
       await page.goto(path);
       await expect.poll(() => page.evaluate(sticksOut), { message: 'what sticks out past the side of the screen' }).toBe('');

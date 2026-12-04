@@ -138,6 +138,70 @@ test('tracker.json falls back to the bundled snapshot: KV empty, or refusing rea
   assert.deepEqual(await r.json(), { snapshot: true });
 });
 
+// a small tracker.json for the feed: an hour of 5-minute data ending `end`
+function tracker(end, hydro = 500) {
+  const N = 12, z = () => new Array(N).fill(0), c = (v) => new Array(N).fill(v);
+  const isl = (h, price) => ({ geo: z(), bio: z(), waste: z(), coal: z(), gas: c(100), diesel: z(), hydro: c(h), wind: c(200), solar: z(), batt: z(),
+    roof: c(50), roofU: c(5), metered: c(1500), underlying: c(1550), tiwai: z(), price: c(price), hvdc: z() });
+  return { t0: end - (N - 1) * 300e3, step: 300e3, N, NI: isl(hydro, 120), SI: isl(1500, 80), hvdcN: c(-300), plants: [], meta: { end }, nodes: { OTA: c(130) } };
+}
+const saveTracker = (D, v = 'feed1') => kv.put('tracker.json', JSON.stringify(D), { metadata: { v, end: D.meta.end } });
+const fiveMin = (ms) => Math.floor(ms / 300e3) * 300e3;
+
+test('/data/now.json: the newest interval in a few hundred bytes, open to any site', async () => {
+  const end = fiveMin(Date.now()) - 300e3;
+  await saveTracker(tracker(end));
+  const r = await get('/data/now.json');
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get('content-type'), 'application/json; charset=utf-8');
+  assert.equal(r.headers.get('cache-control'), 'public, max-age=60');
+  assert.equal(r.headers.get('access-control-allow-origin'), '*');
+  const text = await r.text(), f = JSON.parse(text);
+  assert.ok(text.length < 2000, `${text.length} bytes`);
+  assert.equal(f.version, 1);
+  assert.equal(f.status, 'live');
+  assert.ok(f.age_minutes >= 5 && f.age_minutes <= 10, String(f.age_minutes));
+  assert.equal(Date.parse(f.time), end);
+  assert.equal(f.ni.fuels_mw.hydro, 500);
+  assert.equal(f.nz.demand_mw, 3000);
+  assert.deepEqual(f.hvdc, { mw: 300, direction: 'south', northward_mw: -300 });
+  assert.equal(f.prices_nzd_per_mwh.otahuhu, 130);
+  assert.match(f.credit, /Electricity Authority.*CC BY 4\.0/);
+  assert.equal((await get('/data/now.json', {}, 'https://branch-elenz.elenz.workers.dev')).headers.get('x-robots-tag'), 'noindex');
+});
+
+test('/data/now.json follows a new tracker.json version, and says when the data is delayed', async () => {
+  const end = fiveMin(Date.now()) - 300e3;
+  await saveTracker(tracker(end, 500), 'feedA');
+  assert.equal((await (await get('/data/now.json')).json()).ni.fuels_mw.hydro, 500);
+  await saveTracker(tracker(end, 700), 'feedB');
+  assert.equal((await (await get('/data/now.json')).json()).ni.fuels_mw.hydro, 700);
+  // the same version again reads the same body (kept in the cache under its version)
+  assert.equal((await (await get('/data/now.json')).json()).ni.fuels_mw.hydro, 700);
+  const old = fiveMin(Date.now()) - 3600e3;
+  await saveTracker(tracker(old), 'feedC');
+  const f = await (await get('/data/now.json')).json();
+  assert.equal(f.status, 'delayed');
+  assert.ok(f.age_minutes >= 60, String(f.age_minutes));
+});
+
+test('/data/now.json is 503 with no live data or KV refusing reads, never the bundled snapshot; GET and HEAD only', async () => {
+  const empty = await get('/data/now.json');
+  assert.equal(empty.status, 503);
+  assert.equal(empty.headers.get('cache-control'), 'no-store');
+  await saveTracker(tracker(fiveMin(Date.now())));
+  assert.equal((await get('/data/now.json', down)).status, 503);
+  await kv.put('tracker.json', 'not json', { metadata: { v: 'broken', end: Date.now() } });
+  assert.equal((await get('/data/now.json')).status, 503);
+  await saveTracker(tracker(fiveMin(Date.now())), 'feedD');
+  const head = await mf.dispatchFetch('https://elenz.co.nz/data/now.json', { method: 'HEAD' });
+  assert.equal(head.status, 200);
+  assert.equal(await head.text(), '');
+  const post = await mf.dispatchFetch('https://elenz.co.nz/data/now.json', { method: 'POST', body: '{}' });
+  assert.equal(post.status, 405);
+  assert.equal(post.headers.get('allow'), 'GET, HEAD');
+});
+
 test('history files come from KV under an allowed name only', async () => {
   await kv.put('hist/hh/2026-10.json', '{"month":true}');
   const r = await get('/data/history/hh/2026-10.json');
@@ -218,7 +282,7 @@ test('every response carries the security headers, the same list as _headers', a
   const listed = Object.fromEntries(file.trim().split('\n').map((l) => l.trim().split(/: (.*)/s).slice(0, 2)));
   assert.deepEqual(listed, want);
   await saveLive();
-  for (const path of ['/data/tracker.json', '/data/health', '/data/history/hh/1990-01.json', '/tracker', '/tracker?region=NI', '/nowhere']) {
+  for (const path of ['/data/tracker.json', '/data/now.json', '/data/health', '/data/history/hh/1990-01.json', '/tracker', '/tracker?region=NI', '/nowhere']) {
     const r = await get(path);
     for (const [k, v] of Object.entries(want)) assert.equal(r.headers.get(k), v, `${k} on ${path}`);
     await r.arrayBuffer();
