@@ -13,7 +13,7 @@
  "scheme": null,
  "metered": null,
  "checking": true,
- "checked": "2026-11-28",
+ "checked": "2026-12-05",
  "about": null,
  "facts": [
   {
@@ -68,10 +68,22 @@
    "note": "Manawa Energy (formerly Trustpower) until Contact bought it in July 2025"
   },
   {
+   "k": "previous_owners",
+   "label": "Previous owners",
+   "value": "Taranaki Electric Power Board, which built it, 1927–93; Taranaki Energy, 1993–95; Powerco, 1995–98; Trustpower (Manawa Energy from 2022), 1998–2025",
+   "refs": [
+    5,
+    6,
+    7,
+    4
+   ],
+   "note": "Powerco sold its hydro stations to TrustPower after the 1998 reforms; Contact bought Manawa on 11 July 2025"
+  },
+  {
    "k": "ratings",
    "label": "Other ratings",
    "refs": [
-    5
+    8
    ],
    "value": "4.8 MW (Powerco's AMP: distributed generation over 1 MW (Table 12.82))"
   },
@@ -80,8 +92,8 @@
    "label": "Connection point",
    "value": "Stratford (SFD0331)",
    "refs": [
-    6,
-    5
+    9,
+    8
    ]
   }
  ],
@@ -90,7 +102,7 @@
   "lon": 174.38173,
   "basis": "station",
   "refs": [
-   7
+   10
   ]
  },
  "images": [],
@@ -133,20 +145,41 @@
   },
   {
    "n": 5,
+   "title": "Motukawa Power Station",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Motukawa_Power_Station",
+   "opened": "2026-12-05"
+  },
+  {
+   "n": 6,
+   "title": "Powerco",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Powerco",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 7,
+   "title": "Update on retail sale and Manawa Energy launch (NZX, 2 May 2022)",
+   "publisher": "Trustpower (Manawa Energy)",
+   "url": "https://www.nzx.com/announcements/391276",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 8,
    "title": "Electricity Asset Management Plan 2026 (27 March 2026)",
    "publisher": "Powerco",
    "url": "https://www.powerco.co.nz/-/media/project/powerco/powerco-documents/who-we-are---pricing-and-disclosures/disclosures/electricity-disclosures/2-electricity-asset-management-plans/2026-electricity-asset-management-plan-27-march-2026.pdf",
    "opened": "2026-11-28"
   },
   {
-   "n": 6,
+   "n": 9,
    "title": "Network supply points table",
    "publisher": "Electricity Authority",
    "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/MappingsAndGeospatial/NetworkSupplyPointsTable",
    "opened": "2026-11-19"
   },
   {
-   "n": 7,
+   "n": 10,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

@@ -13,6 +13,7 @@ to_check = [
   "Read Wikipedia's Piriaka Power Station article in full (the API refused it on 26 Nov 2026).",
 ]
 notes = [
+  "Previous owners (history round, 5 Dec 2026), a lead: Contact says it was built to supply Taumarunui borough; the Taumarunui Borough Council's electricity department merged into the King Country Electric Power Board in 1989 (Gazette 1989, issue 185, p. 5224), whose undertaking vested in King Country Energy on 30 June 1993. Publish once a source says the borough owned Piriaka.",
   "Station leads round, batch A (26 Nov 2026): lead H018 (Piriaka, 1 MW, King Country Energy). Not in the EA register or metered_plants.csv under any code; other embedded at ONG0331 (embedded_points.csv).",
   "Contact: built to supply Taumarunui borough; a second powerhouse with a horizontal Kaplan turbine, built in 1971, doubled its output.",
   "Point given by the Elenz team and confirmed on the station buildings on the LINZ aerial, 26 Nov 2026 (Manawatū-Whanganui 0.3m Rural Aerial Photos (2021-2022)); Wikipedia's point is 1.5 km away, on an island in the river.",

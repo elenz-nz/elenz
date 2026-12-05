@@ -71,6 +71,13 @@ grade = "A"
 checked = "2026-11-26"
 note = "Contact Energy holds 75% of King Country Energy (since 2025) and runs the station"
 
+[facts.previous_owners]
+value = "Wairere Electric Power Board, which built it, to 1978; Waitomo Electric Power Board, 1978–93; Waitomo Energy Services, 1993–99"
+source = ["kce-waitomo-2022", "wp-wairere", "kce-our-story"]
+grade = "B"
+checked = "2026-12-05"
+note = "the Wairere board proposed it in 1958 and it generated from 1963; it passed with Wairere to the Waitomo board (1978), Waitomo Energy Services and King Country Energy"
+
 [[ratings]]
 value = 1.9
 basis = "Contact: maximum capacity"

@@ -8,7 +8,6 @@ wikidata = "Q62004824"
 reviewed = ""
 to_check = [
   "Commissioned: Contact gives 1962; find the first unit's date (Wikipedia's article covers the construction).",
-  "For the history round: owners over time (the King Country Electric Power Board built it; King Country Energy since the 1999 split; Trustpower/Manawa operating it from 2016, Contact from 2025).",
 ]
 notes = [
   "Station leads round, batch A (26 Nov 2026): lead H017 (Kuratau, 6 MW, King Country Energy). Not in the EA register or metered_plants.csv under any code; other embedded at ONG0331 (embedded_points.csv).",
@@ -70,6 +69,13 @@ source = ["kce-waitomo-2022", "kce-our-story"]
 grade = "A"
 checked = "2026-11-26"
 note = "Contact Energy holds 75% of King Country Energy (since 2025) and runs the station"
+
+[facts.previous_owners]
+value = "King Country Electric Power Board, which built it, 1962–93"
+source = ["kcpowertrust-history", "kce-vesting-1993"]
+grade = "A"
+checked = "2026-12-05"
+note = "the board's undertaking vested in King Country Energy on 30 June 1993 (Energy Companies (King Country Energy Limited) Vesting Order 1993)"
 
 [[ratings]]
 value = 6

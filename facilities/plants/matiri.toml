@@ -66,6 +66,13 @@ grade = "A"
 checked = "2026-11-26"
 note = "through the Southern Generation partnership, wholly Pioneer's since May 2024"
 
+[facts.previous_owners]
+value = "Southern Generation Limited Partnership, 2020–24"
+source = ["wp-matiri", "scoop-pioneer-sglp-2024"]
+grade = "A"
+checked = "2026-12-05"
+note = "transferred to the partnership on commissioning (11 December 2020); Pioneer took full ownership of the partnership in May 2024"
+
 [[ratings]]
 value = 5
 basis = "Pioneer: power station"

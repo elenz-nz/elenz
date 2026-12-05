@@ -67,6 +67,13 @@ grade = "A"
 checked = "2026-11-28"
 note = "Manawa Energy (formerly Trustpower) until Contact bought it in July 2025"
 
+[facts.previous_owners]
+value = "New Plymouth Borough Council, which built it, to 1993; Taranaki Energy, 1993–95; Powerco, 1995–98; Trustpower (Manawa Energy from 2022), 1998–2025"
+source = ["wp-mangorei", "manawa-consents-mangorei", "wp-powerco", "nzx-announcements-391276", "contact-manawa-2025"]
+grade = "B"
+checked = "2026-12-05"
+note = "the borough built the first station (1904–06) and the 1931 station; Trustpower bought the scheme from Powerco in 1998 (Manawa); Contact bought Manawa on 11 July 2025"
+
 [[ratings]]
 value = 4
 basis = "Contact: maximum capacity"

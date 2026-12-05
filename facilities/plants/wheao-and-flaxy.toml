@@ -6,10 +6,9 @@ name = "Wheao and Flaxy"
 register = ["H012", "H013"]
 osm = ["way/409969758"]
 reviewed = ""
-to_check = [
-  "Commissioned: Bertram's 1993 report for the Waitangi Tribunal (bertram-wheao-1993, pp. 39–41) gives construction from 7 Dec 1979 and, after the Dec 1982 canal breach, first power in May 1984 and handover in July 1984. Contact and the register give 1982. The page keeps the owner's 1982 (PLANTS.md) with 1984 as an alt; the team to decide whether the headline should say 1984 (and the about text mentions both).",
-]
+to_check = []
 notes = [
+  "Commissioned (team decision, 5 Dec 2026): keep the owner's 1982, as the Wheao station was nearly complete when the canal breach destroyed it; Bertram's 1984 first power stays as an alternative and in the about text.",
   "H012: See H013.",
   "H013: Elenz shows Wheao and Flaxy as one plant (24 MW, ROT1101).",
   "Hydro batch 5 (19 Nov 2026): facts checked against Contact's station page, the EA register and network supply points table. The locations, district and previous owners are left open.",
