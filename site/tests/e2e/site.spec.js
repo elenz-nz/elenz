@@ -779,6 +779,18 @@ test('the feed\'s Home Assistant example copies whole, ready to paste', async ({
   expect(text).toBe(await page.locator('#feed ~ .ha pre').innerText());
 });
 
+// the feed section's two fold-out boxes start closed and open to their steps (/guide#feed-steps, #feed-troubleshooting)
+test('the feed\'s step-by-step guide and troubleshooting list open from their summaries', async ({ page }) => {
+  await page.goto('/guide#feed');
+  for (const [id, text] of [['feed-steps', 'Restart Home Assistant'], ['feed-troubleshooting', "'rest' is an invalid option"]]) {
+    const box = page.locator(`#${id}`);
+    await expect(box).not.toHaveAttribute('open', '');
+    await expect(box.getByText(text)).toBeHidden();
+    await box.locator('summary').click();
+    await expect(box.getByText(text)).toBeVisible();
+  }
+});
+
 test.describe('on a phone', () => {
   test.beforeEach(({}, testInfo) => test.skip(!isPhone(testInfo), 'phones only'));
 
