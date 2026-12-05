@@ -40,7 +40,7 @@
  "scheme": null,
  "metered": null,
  "checking": true,
- "checked": "2026-11-19",
+ "checked": "2026-12-06",
  "about": {
   "text": "New Plymouth was a 600 MW station at Port Taranaki, New Zealand's first large thermal station planned to run continuously as baseload. It was designed for coal at first, then changed to burn natural gas or fuel oil after the Maui gas field was found. Its five units came into service between 1974 and 1976, and in later years it ran mostly in dry years. It was mothballed at the end of 2007, ran one unit through 2008's dry winter, and was demolished in 2014–15.",
   "refs": [
@@ -139,6 +139,99 @@
    9
   ]
  },
+ "history": [
+  {
+   "date": "February 1974",
+   "text": "The first of the station's 120 MW units, able to burn natural gas or fuel oil, is commissioned.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "1976",
+   "text": "The fifth and last unit comes into service, taking the station to 600 MW.",
+   "refs": [
+    1
+   ],
+   "note": "the four later units together; Wikipedia gives no dates for the second, third and fourth"
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, New Plymouth included.",
+   "refs": [
+    6
+   ]
+  },
+  {
+   "date": "1 February 1996",
+   "text": "ECNZ sells New Plymouth to Contact Energy, then a new state-owned enterprise.",
+   "refs": [
+    5
+   ]
+  },
+  {
+   "date": "September 2007",
+   "text": "Contact shuts the station at once after asbestos is found in areas missing from its asbestos register.",
+   "refs": [
+    10,
+    1
+   ]
+  },
+  {
+   "date": "December 2007",
+   "text": "Contact confirms the station will not reopen, and plans new fast-start peaking plant, probably at Stratford, to replace its part in meeting peak demand.",
+   "refs": [
+    10
+   ],
+   "note": "Contact's release counts the station's peak contribution as 300 MW"
+  },
+  {
+   "date": "4 June 2008",
+   "text": "With hydro lakes low, Contact brings one 100 MW unit, unit 3, back into service for the winter.",
+   "refs": [
+    11,
+    12,
+    1
+   ],
+   "note": "announced on 28 May 2008 and running at full load on 4 June; Elenz counts it from May 2008, as Wikipedia dates the return"
+  },
+  {
+   "date": "2008",
+   "text": "Unit 3 is shut down for decommissioning in December, closing the station for good.",
+   "refs": [
+    1
+   ],
+   "note": "the EA register's decommission date is 29 February 2012"
+  },
+  {
+   "date": "5 December 2012",
+   "text": "Contact agrees to sell the site to Port Taranaki and Methanex, which takes the part with its two storage tanks.",
+   "refs": [
+    13,
+    1
+   ],
+   "note": "$24 million in all; Wikipedia dates the sale to 2013"
+  },
+  {
+   "date": "2014",
+   "text": "Port Taranaki begins demolishing the station; the work runs into 2015.",
+   "refs": [
+    1
+   ]
+  }
+ ],
+ "early": [
+  {
+   "from": "1974-02-01",
+   "date": "1974-02",
+   "mw": 120.0
+  },
+  {
+   "from": "1976-01-01",
+   "date": "1976",
+   "mw": 600.0
+  }
+ ],
  "images": [],
  "aerial": [
   {
@@ -211,6 +304,34 @@
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",
    "opened": "2026-11-18"
+  },
+  {
+   "n": 10,
+   "title": "Closure of New Plymouth power station (December 2007)",
+   "publisher": "Contact Energy (on Scoop)",
+   "url": "https://www.scoop.co.nz/stories/BU0712/S00359.htm",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 11,
+   "title": "Contact to recommission New Plymouth unit (28 May 2008)",
+   "publisher": "Contact Energy (on Scoop)",
+   "url": "https://www.scoop.co.nz/stories/BU0805/S00568.htm",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 12,
+   "title": "Temporary Otahuhu outage (5 June 2008)",
+   "publisher": "Contact Energy (on Scoop)",
+   "url": "https://m.scoop.co.nz/stories/BU0806/S00082/temporary-otahuhu-outage.htm",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 13,
+   "title": "Contact gets 'non-earning asset' off books (5 December 2012)",
+   "publisher": "RNZ",
+   "url": "https://www.rnz.co.nz/news/business/122680/contact-gets-'non-earning-asset'-off-books",
+   "opened": "2026-12-06"
   }
  ],
  "elenz": true,

@@ -24,7 +24,7 @@
  "scheme": null,
  "metered": "Its metered output ends in March 2008: after that the EA's metered data no longer records it. The plant kept running on site, supplying Fonterra's Edgecumbe factory, until 2026.",
  "checking": true,
- "checked": "2026-11-21",
+ "checked": "2026-12-06",
  "about": {
   "text": "Edgecumbe is a gas-fired cogeneration plant at Fonterra's dairy factory at Edgecumbe in the Bay of Plenty, making steam and electricity for the site. It dates from 1996. Its output stops in the EA's metered data after March 2008, but the plant keeps running on site, supplying the factory. In January 2025 Fonterra announced a new electrode boiler for the site, to replace the steam and electricity it gets from the plant.",
   "refs": [
@@ -86,6 +86,15 @@
    8
   ]
  },
+ "history": [
+  {
+   "date": "29 January 2025",
+   "text": "Fonterra announces a new electrode boiler for the Edgecumbe site, to replace the steam and electricity it gets from the plant.",
+   "refs": [
+    1
+   ]
+  }
+ ],
  "images": [],
  "aerial": [
   {

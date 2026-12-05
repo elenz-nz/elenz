@@ -24,7 +24,7 @@
  "scheme": null,
  "metered": null,
  "checking": true,
- "checked": "2026-11-23",
+ "checked": "2026-12-06",
  "about": {
   "text": "Kapuni is a gas-fired cogeneration plant at the Kapuni gas treatment plant in South Taranaki, which processes the gas from the Kapuni field. Run by the Kapuni Energy Joint Venture, it makes both electricity and steam for the site. It has generated since 1998.",
   "refs": [
@@ -108,6 +108,24 @@
    10
   ]
  },
+ "history": [
+  {
+   "date": "18 March 1998",
+   "text": "The Kapuni Energy Joint Venture's cogeneration plant at the Kapuni gas treatment plant first generates.",
+   "refs": [
+    5
+   ],
+   "note": "25 MW from the EA register; Global Energy Monitor gives one 25.3 MW gas turbine"
+  },
+  {
+   "date": "3 December 2019",
+   "text": "Vector, which held NGC's half of the joint venture, announces it will transfer that half and the gas treatment plant to Todd Petroleum Mining.",
+   "refs": [
+    3
+   ],
+   "note": "Todd Energy's history lists its acquisition of the gas treatment plant in 2019–20"
+  }
+ ],
  "images": [],
  "aerial": [
   {

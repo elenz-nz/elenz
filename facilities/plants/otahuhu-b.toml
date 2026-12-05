@@ -129,3 +129,47 @@ basis = "Wikipedia (basis not stated)"
 source = "wp-list"
 grade = "B"
 checked = ""
+
+[[history]]
+date = "1998-11-26"
+kind = "commissioned"
+value = "Contact's combined cycle station beside Ōtāhuhu A first makes power, starting its commissioning runs."
+source = "ea-generation-md"
+grade = "A"
+checked = "2026-12-06"
+note = "Wikipedia dates the commissioning to January 2000; rated 385 MW at first"
+
+[[history]]
+date = "2005"
+kind = "uprated"
+value = "Upgrades raise the station to about 404 MW."
+step = "2005-01-01"
+source = "wp-otahuhu"
+grade = "B"
+checked = "2026-12-06"
+note = "Elenz counts 404 MW from January 2005; the EA register gives 400 MW"
+
+[[history]]
+date = "2015-08-17"
+kind = "other"
+value = "Contact announces it will close the station on 30 September, as new geothermal generation such as Te Mihi has taken its place."
+source = ["contact-otahuhu-2015", "wp-otahuhu"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2015-09-30"
+kind = "closed"
+value = "Ōtāhuhu B stops generating and closes."
+mw = -400
+source = ["contact-otahuhu-2015", "ea-register", "wp-otahuhu"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2016-02-15"
+kind = "other"
+value = "Contact sells the Ōtāhuhu power station land to a property developer for $30 million."
+source = ["scoop-otahuhu-land-2016", "wp-otahuhu"]
+grade = "B"
+checked = "2026-12-06"

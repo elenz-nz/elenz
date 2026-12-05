@@ -99,3 +99,21 @@ basis = "NBR: Fonterra's 10 MW plant at Edgecumbe; also Transpower's model input
 source = ["nbr-fonterra-nova-2025", "transpower-assumptions-2026"]
 grade = "B"
 checked = "2026-11-21"
+
+[[history]]
+date = "1996"
+kind = "commissioned"
+value = "The 10 MW gas cogeneration plant at the Edgecumbe dairy factory starts generating."
+mw = 10
+source = "wp-list"
+grade = "B"
+checked = ""
+note = "Wikipedia's list only: find the owner's or an official source"
+
+[[history]]
+date = "2025-01-29"
+kind = "other"
+value = "Fonterra announces a new electrode boiler for the Edgecumbe site, to replace the steam and electricity it gets from the plant."
+source = "fonterra-electrification-2025"
+grade = "A"
+checked = "2026-12-06"

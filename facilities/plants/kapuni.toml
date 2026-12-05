@@ -113,3 +113,22 @@ basis = "Global Energy Monitor: one gas turbine unit (a secondary source)"
 source = "gem-kapuni"
 grade = "B"
 checked = "2026-11-23"
+
+[[history]]
+date = "1998-03-18"
+kind = "commissioned"
+value = "The Kapuni Energy Joint Venture's cogeneration plant at the Kapuni gas treatment plant first generates."
+mw = 25
+source = "ea-generation-md"
+grade = "A"
+checked = "2026-12-06"
+note = "25 MW from the EA register; Global Energy Monitor gives one 25.3 MW gas turbine"
+
+[[history]]
+date = "2019-12-03"
+kind = "other"
+value = "Vector, which held NGC's half of the joint venture, announces it will transfer that half and the gas treatment plant to Todd Petroleum Mining."
+source = "vector-kapuni-2019"
+grade = "A"
+checked = "2026-12-06"
+note = "Todd Energy's history lists its acquisition of the gas treatment plant in 2019–20"
