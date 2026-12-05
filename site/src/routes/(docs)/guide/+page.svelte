@@ -212,7 +212,7 @@
 			<pre class="formula" aria-label="Home Assistant example" bind:this={haPre}><code>{HA}</code></pre>
 		</div>
 
-		<p id="feed-example">Our full example has 15 sensors and a ready-made dashboard in Elenz’s fuel colours, with gauges, a tile for each fuel and 24-hour graphs: <a href="/guide/home-assistant/elenz.yaml" download>download the sensors (<code>elenz.yaml</code>)</a> and <a href="/guide/home-assistant/elenz-dashboard.yaml" download>the dashboard (<code>elenz-dashboard.yaml</code>)</a>. Each file says at the top how to use it, and the steps are under Using the full example, below.</p>
+		<p id="feed-example">Our full example has 16 sensors and a ready-made dashboard in Elenz’s fuel colours, with gauges, a tile for each fuel and 24-hour graphs: <a href="/guide/home-assistant/elenz.yaml" download>download the sensors (<code>elenz.yaml</code>)</a> and <a href="/guide/home-assistant/elenz-dashboard.yaml" download>the dashboard (<code>elenz-dashboard.yaml</code>)</a>. Each file says at the top how to use it, and the steps are under Using the full example, below.</p>
 
 		<details class="fold" id="feed-steps">
 			<summary>Step by step: adding it to Home Assistant</summary>

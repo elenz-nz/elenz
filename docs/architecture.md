@@ -702,7 +702,7 @@ Other embedded generation on the site (design decisions, 6 Nov 2026): `src/lib/t
   `site/src/lib/site/feed.js`): the newest 5-minute interval of tracker.json in about 1.5 KB, for Home Assistant's
   RESTful sensor and anything else that polls (Using Elenz, `/guide#feed`, with a Home Assistant example, a fold-out step-by-step guide
   (`#feed-steps`) and troubleshooting list (`#feed-troubleshooting`), a full example to download (`#feed-example`,
-  `#feed-full`: `site/static/guide/home-assistant/elenz.yaml`, 15 REST sensors, and `elenz-dashboard.yaml`, a
+  `#feed-full`: `site/static/guide/home-assistant/elenz.yaml`, 16 REST sensors, and `elenz-dashboard.yaml`, a
   dashboard in Elenz's fuel colours whose graphs need ApexCharts card), and a table of fields). Its figures are the Now page's, from `summarise()` in `#lib/home/now.js`, rounded (MW whole, shares to one
   decimal, prices to the cent): for NZ and each island, generation, grid demand, renewable, inverter-based and
   synchronous shares, emissions intensity and MW by fuel; the islands' reference prices; the six price nodes of the

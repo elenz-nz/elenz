@@ -1,4 +1,4 @@
-# Live New Zealand electricity from Elenz (https://elenz.co.nz/guide#feed): 15 sensors for Home Assistant.
+# Live New Zealand electricity from Elenz (https://elenz.co.nz/guide#feed): 16 sensors for Home Assistant.
 # Save this file as packages/elenz.yaml if your configuration.yaml loads a packages folder; otherwise paste
 # everything from "rest:" down at the end of configuration.yaml, with "rest:" at the left edge.
 # It includes the four sensors in the guide's short example, so use one or the other, not both.
@@ -103,6 +103,13 @@ rest:
       - name: NZ battery
         unique_id: elenz_nz_battery
         value_template: "{{ value_json.nz.fuels_mw.battery }}"
+        unit_of_measurement: "MW"
+        device_class: power
+        state_class: measurement
+      # everything else: other embedded generation, bioenergy, waste heat and diesel
+      - name: NZ other
+        unique_id: elenz_nz_other
+        value_template: "{{ value_json.nz.fuels_mw.other_embedded + value_json.nz.fuels_mw.bioenergy + value_json.nz.fuels_mw.waste_heat + value_json.nz.fuels_mw.diesel }}"
         unit_of_measurement: "MW"
         device_class: power
         state_class: measurement

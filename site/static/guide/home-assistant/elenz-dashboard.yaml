@@ -1,5 +1,5 @@
 # The "NZ electricity" dashboard for Home Assistant, from Elenz (https://elenz.co.nz/guide#feed).
-# It shows the 15 sensors in elenz.yaml (https://elenz.co.nz/guide/home-assistant/elenz.yaml): add those first.
+# It shows the 16 sensors in elenz.yaml (https://elenz.co.nz/guide/home-assistant/elenz.yaml): add those first.
 # Its three graphs need ApexCharts card (https://github.com/RomRider/apexcharts-card), installed through HACS
 # (search for "ApexCharts Card"). Everything else is Home Assistant's own cards.
 # To use it: Settings -> Dashboards -> Add dashboard -> New dashboard from scratch, open the new dashboard,
@@ -160,9 +160,18 @@ views:
       color: '#8a72d8'
       vertical: false
       grid_options:
-        columns: 12
+        columns: 6
+    - type: tile
+      entity: sensor.nz_other
+      name: Other
+      icon: mdi:dots-horizontal-circle
+      color: '#6fa8c2'
+      vertical: false
+      grid_options:
+        columns: 6
     - type: markdown
-      content: Battery counts only while discharging. Solar is grid-connected farms plus embedded solar, a calculated estimate.
+      content: Generation by fuel adds up to the Generation figure. Other is other embedded generation, bioenergy, waste heat and diesel. Solar is grid-connected farms plus embedded solar, a calculated
+        estimate. Battery counts only while discharging.
       grid_options:
         columns: 12
         rows: auto
@@ -219,87 +228,93 @@ views:
           labels:
             colors: var(--secondary-text-color)
         stroke:
-          width: 2
+          width: 0
         chart:
           height: 240
         grid:
           borderColor: rgba(127,127,127,0.2)
         tooltip:
           theme: dark
+        plotOptions:
+          bar:
+            columnWidth: 90%
       series:
       - entity: sensor.nz_geothermal
         name: Geothermal
         color: '#c4508f'
-        type: area
-        opacity: 0.85
-        stroke_width: 1
+        type: column
+        stack_group: fuels
         group_by:
           func: avg
-          duration: 5min
+          duration: 30min
       - entity: sensor.nz_hydro
         name: Hydro
         color: '#4f8bd6'
-        type: area
-        opacity: 0.85
-        stroke_width: 1
+        type: column
+        stack_group: fuels
         group_by:
           func: avg
-          duration: 5min
+          duration: 30min
       - entity: sensor.nz_wind
         name: Wind
         color: '#2fa883'
-        type: area
-        opacity: 0.85
-        stroke_width: 1
+        type: column
+        stack_group: fuels
         group_by:
           func: avg
-          duration: 5min
+          duration: 30min
       - entity: sensor.nz_solar
         name: Solar
         color: '#bb8c18'
-        type: area
-        opacity: 0.85
-        stroke_width: 1
+        type: column
+        stack_group: fuels
         group_by:
           func: avg
-          duration: 5min
+          duration: 30min
       - entity: sensor.nz_gas
         name: Gas
         color: '#cc7a2e'
-        type: area
-        opacity: 0.85
-        stroke_width: 1
+        type: column
+        stack_group: fuels
         group_by:
           func: avg
-          duration: 5min
+          duration: 30min
       - entity: sensor.nz_coal
         name: Coal
         color: '#5f5a57'
-        type: area
-        opacity: 0.85
-        stroke_width: 1
+        type: column
+        stack_group: fuels
         group_by:
           func: avg
-          duration: 5min
+          duration: 30min
       - entity: sensor.nz_battery
         name: Battery
         color: '#8a72d8'
-        type: area
-        opacity: 0.85
-        stroke_width: 1
+        type: column
+        stack_group: fuels
         group_by:
           func: avg
-          duration: 5min
+          duration: 30min
+      - entity: sensor.nz_other
+        name: Other
+        color: '#6fa8c2'
+        type: column
+        stack_group: fuels
+        group_by:
+          func: avg
+          duration: 30min
       grid_options:
         columns: 12
         rows: auto
-      stacked: true
       yaxis:
       - min: 0
         max: 8000
         decimals: 0
         apex_config:
           tickAmount: 4
+      span:
+        end: hour
+      stacked: true
     - type: custom:apexcharts-card
       graph_span: 24h
       header:
