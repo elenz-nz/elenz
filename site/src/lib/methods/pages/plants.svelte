@@ -69,6 +69,7 @@
 <h3 id="timeline">Timeline</h3>
 <p>A page’s Timeline lists the main events in the plant’s life, oldest first: when building began, first power, units added, uprated or retired, units stored and brought back, changes of owner, closure, and announcements that set a date for one of these. Each event is a fact like the others, shown only once we have checked it against a public source, with its source numbered beside it. {summary.timelines} {summary.timelines === 1 ? 'page has' : 'pages have'} a timeline so far; we are adding them plant by plant, starting with the largest changes.</p>
 <p>A date is a year unless the source gives the month or day. Where sources disagree on a date or a size, the event’s ⓘ note says so. A capacity given in an event is the change its source reports, so it can differ from Elenz’s installed capacity, and the date Elenz’s capacity changes can differ from the event’s. Clyde’s output first passed its original 432 MW in November 2015, so Elenz counts 464 MW from then. Our checks make sure every change in a plant’s installed capacity is matched by an event in its timeline, and a closing date by a closure.</p>
+<p>Where a plant’s timeline gives its capacity when it was commissioned, or the changes before our records begin in 1997, its Installed capacity over time chart starts at its commissioning. The years before our records are drawn dashed and lighter. They follow the timeline’s sources, so where those differ from the figure we count once our records start, the line steps up or down at that point. Wairākei’s timeline adds up to 161 MW by 1996, for example, and we count 167 MW from August 1997. Where the commissioning has no capacity in its source, the earlier steps are worked back from the first figure we count. Charts for plants without a timeline start with our records.</p>
 
 <h3 id="capacity">Installed capacity and other ratings</h3>
 <p>The installed MW on every page is Elenz’s figure from its capacity table, the same figure the tracker uses for capacity factors. <a href="/methods/capacity#table">Installed capacity</a> explains how each row is chosen and sourced. The installed capacity chart shows each change since 1997, with each step’s source in its ⓘ note.</p>
@@ -187,7 +188,7 @@
 <p>Output for recent weeks is dispatch data. Some river chains are dispatched as one block: the generator must meet the chain’s total but can divide it between stations, so one station’s dispatch figure may differ from what it generated. The metered months replace it once the EA publishes them.</p>
 
 <h2 id="coverage">Historical coverage</h2>
-<p>The facts describe each plant’s whole life where a source covers it. The figures start with the history.</p>
+<p>The facts describe each plant’s whole life where a source covers it. The figures start with the history, apart from the capacity before 1997 that a plant’s timeline gives.</p>
 <div class="tbl">
 	<table>
 		<thead><tr><th>From</th><th>Change</th></tr></thead>
@@ -197,6 +198,7 @@
 			<tr><td>23 November 2026</td><td>The plant pages were published, one for each of the plants the tracker shows.</td></tr>
 			<tr><td>30 November 2026</td><td>Pages of facts only were added for {summary.facts_only} stations with no Elenz data.</td></tr>
 			<tr><td>5 December 2026</td><td>Timelines began, first for Clyde, Wairākei and the Huntly Rankine units.</td></tr>
+			<tr><td>6 December 2026</td><td>Capacity charts go back to commissioning for plants whose timeline gives the capacity before our records.</td></tr>
 		</tbody>
 	</table>
 </div>

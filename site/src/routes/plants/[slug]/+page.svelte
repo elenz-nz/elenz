@@ -54,6 +54,8 @@
 		return i >= 0 ? file.months[i] : null;
 	});
 	const histEnd = $derived(file?.end ? new Intl.DateTimeFormat('en-NZ', { timeZone: 'Pacific/Auckland', day: 'numeric', month: 'long', year: 'numeric' }).format(file.end - 1) : '');
+	// a timeline date ('1958', '1963-10', '1958-11-15') as the capacity chart names it: the year, or month and year
+	const earlyFrom = (d: string) => (d.length === 4 ? d : monthName(d.slice(0, 7)));
 	const span = $derived(months?.length ? { first: months[0].m, last: months[months.length - 1].m } : null);
 	const partYears = $derived(ys.filter((y) => y.part).map((y) => y.y));
 	const yearItems = $derived(ys.map((y) => ({
@@ -285,6 +287,7 @@
 							<h2 id="cap-h">Installed capacity over time</h2>
 							<span class="p-tip"><InfoTip>
 								<p>This shows the installed capacity Elenz counts for {p.name}, and when it changed.</p>
+								{#if p.early}<p>The dashed part, before our records begin, comes from the plant’s Timeline: its capacity when commissioned and each change its sources give. Those sources can differ from the figure we count once our records start.</p>{/if}
 								<ul>
 									{#each p.steps as s}
 										<li>{fmtMw(s.mw)} MW{s.from ? ` from ${longDate(s.from)}` : ''}{s.to ? ` to ${longDate(s.to)}` : ''}: {#each s.sources as src, i}{i ? '; ' : ''}{#if src.url}<a href={src.url} target="_blank" rel="noopener">{src.label}</a>{:else}{src.label}{/if}{/each}.</li>
@@ -293,9 +296,9 @@
 								<p><a href="/methods/capacity#table">How installed capacity is counted</a></p>
 							</InfoTip></span>
 						</div>
-						<p class="ctx"><span class="chip">{span ? monthName(span.first) : 'August 1997'} to {p.status === 'closed' && span ? monthName(span.last) : 'now'}</span> MW</p>
-						<CapSteps steps={p.steps} first={span?.first ?? '1997-08'} last={p.status === 'closed' && span ? span.last : new Date(clock).toISOString().slice(0, 7)} {tok}
-							label="{p.name}’s installed capacity: {p.steps.map((s: any) => `${fmtMw(s.mw)} MW${s.from ? ` from ${monthName(s.from.slice(0, 7))}` : ''}`).join(', ')}" />
+						<p class="ctx"><span class="chip">{p.early ? earlyFrom(p.early[0].date) : span ? monthName(span.first) : 'August 1997'} to {p.status === 'closed' && span ? monthName(span.last) : 'now'}</span> MW</p>
+						<CapSteps steps={p.steps} early={p.early ?? []} first={span?.first ?? '1997-08'} last={p.status === 'closed' && span ? span.last : new Date(clock).toISOString().slice(0, 7)} {tok}
+							label="{p.name}’s installed capacity: {p.early ? `before our records, ${p.early.map((s: any) => `${fmtMw(s.mw)} MW from ${earlyFrom(s.date)}`).join(', ')}; then ` : ''}{p.steps.map((s: any) => `${fmtMw(s.mw)} MW${s.from ? ` from ${monthName(s.from.slice(0, 7))}` : ''}`).join(', ')}" />
 					</section>
 				{/if}
 				{/if}

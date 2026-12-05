@@ -197,6 +197,13 @@
    ]
   }
  ],
+ "early": [
+  {
+   "from": "1982-01-01",
+   "date": "1982",
+   "mw": 1000.0
+  }
+ ],
  "images": [
   {
    "file": "huntly-rankines.webp",

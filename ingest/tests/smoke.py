@@ -152,6 +152,21 @@ cr = plant_pages.credits({'b': {'reviewed': '2026-11-24'}, 'a': {}},
 check([p['title'] for p in cr['photos']] == ['one', 'two'] and cr['photos'][0]['name'] == 'Ōtāhuhu', 'plant credits: photos by plant name, in file order')
 check(cr['imagery'] == [{'collection': 'I', 'pages': 1}, {'collection': 'J', 'pages': 1}], 'plant credits: a collection counts once a page')
 check(cr['summary'] == {'pages': 2, 'reviewed': 1, 'facts_only': 0, 'with_photo': 1, 'photos': 2, 'timelines': 0}, 'plant credits: the summary counts')
+# the capacity chart before Elenz's records (plant_pages.early_steps): forward from a commissioned event with MW, worked
+# back from the first counted figure without one, nothing for a plant commissioned once the records run
+ce = lambda d, k='other', **x: {'date': d, 'kind': k, 'value': 'An event.', 'source': 'wd', 'grade': 'A', 'checked': '2026-12-06', **x}  # noqa: E731
+rw = lambda s, mw: {'start': s, 'mw': mw, 'basis': 'override'}  # noqa: E731
+es = plant_pages.early_steps({'history': [ce('1958-11-15', 'commissioned', mw=6.5), ce('1960', 'unit added', mw=95.5),
+                                          ce('2005-06', 'unit added', mw=14)]}, [rw('', '167'), rw('2005-06-01', '181')])
+check(es == [{'from': '1958-11-15', 'date': '1958-11-15', 'mw': 6.5}, {'from': '1960-01-01', 'date': '1960', 'mw': 102.0}],
+      'plant capacity before the records: forward from the commissioned MW, later events left to the counted rows')
+check(plant_pages.early_steps({'history': [ce('1982', 'commissioned'), ce('1990', 'derated', mw=-50)]}, [rw('', '1000')])
+      == [{'from': '1982-01-01', 'date': '1982', 'mw': 1050.0}, {'from': '1990-01-01', 'date': '1990', 'mw': 1000.0}],
+      'plant capacity before the records: worked back from the first counted MW')
+check(plant_pages.early_steps({'history': [ce('1999', 'commissioned', mw=55)]}, [rw('1999-10-01', '55')]) is None,
+      'plant capacity before the records: none in the year the records start')
+check(plant_pages.early_steps({'history': [ce('1989', 'commissioned', mw=2.4, checked='')]}, [rw('1999-01-01', '6')]) is None,
+      'plant capacity before the records: only from a checked commissioned event')
 # a plant's [[history]] (plant_files.history_problems): oldest first, known kinds, mw signed by kind, every capacity step
 # named by an event, a Closed fact matched by a closed event
 import plant_files  # noqa: E402

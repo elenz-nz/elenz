@@ -200,6 +200,52 @@ def output_line(p, status, closed_year):
             'href': '/methods/other-embedded', 'link': 'How other embedded generation is estimated'}
 
 
+RECORDS_FROM = '1997-08-01'   # the history's first month: a capacity row with no start counts from here
+
+
+def iso(d):
+    """A history date ('1989', '1989-10', '1989-10-31') as the first day it can mean, 'YYYY-MM-DD'."""
+    return (str(d) + '-01-01')[:10] if len(str(d)) == 4 else (str(d) + '-01')[:10]
+
+
+def early_steps(p, rs):
+    """The plant's installed MW before Elenz's records, from its timeline (design decision, 6 Dec 2026): only for a
+    plant with a published commissioned event dated before its first capacity row starts. From the commissioned event,
+    each earlier event with an MW change makes a step. Where the commissioned event gives its MW, the steps run forward
+    from it, as the timeline's sources give them, so they can differ from the figure Elenz counts once its records start;
+    without it, they are worked back from that figure. [{from, date, mw}] oldest first, or None."""
+    rows = [r for r in rs if r['mw'] and r['basis'] != 'pending']
+    hist = [e for e in p.get('history', []) if pf.published(e)]
+    start = next((e for e in hist if e.get('kind') == 'commissioned'), None)
+    if not rows or not start:
+        return None
+    cutoff = rows[0]['start'] or RECORDS_FROM
+    a = iso(start['date'])
+    if a >= cutoff or (len(str(start['date'])) == 4 and a[:4] == cutoff[:4]):
+        return None     # commissioned once the records run (or in the year they start): nothing before to show
+    evs = [e for e in hist if e.get('mw') and a <= iso(e['date']) < cutoff]
+    if start.get('mw'):
+        mw, out = 0.0, []
+        for e in [start] + [e for e in evs if e is not start]:
+            mw += e['mw']
+            d = a if e is start else iso(e['date'])
+            if out and out[-1]['from'] == d:
+                out[-1]['mw'] = round(mw, 3)
+            else:
+                out.append({'from': d, 'date': str(start['date'] if e is start else e['date']), 'mw': round(mw, 3)})
+    else:
+        mw = float(rows[0]['mw']) - sum(e['mw'] for e in evs)
+        out = [{'from': a, 'date': str(start['date']), 'mw': round(mw, 3)}]
+        for e in evs:
+            mw += e['mw']
+            d = iso(e['date'])
+            if out[-1]['from'] == d:
+                out[-1]['mw'] = round(mw, 3)
+            else:
+                out.append({'from': d, 'date': str(e['date']), 'mw': round(mw, 3)})
+    return out if all(x['mw'] > 0 for x in out) else None
+
+
 def other_names(e):
     """A published other_names fact as a list: its value is a list, or one string with names split by '; '."""
     if not e or not pf.published(e):
@@ -294,6 +340,7 @@ def page(s, p, cap, meta, srcs, images, aerials, chosen):
         'facts': facts,
         'location': location,
         **({'history': history} if history else {}),
+        **({'early': early} if (early := early_steps(p, rs)) else {}),
         'images': [{**{k: r[k] for k in ('file', 'title', 'author', 'source_url', 'licence', 'licence_url')},
                     **({'focus': r['focus']} if r['focus'] else {})} for r in imgs],
         'aerial': aerial,
