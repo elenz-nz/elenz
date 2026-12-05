@@ -696,7 +696,10 @@ Other embedded generation on the site (design decisions, 6 Nov 2026): `src/lib/t
   `_sample_interval`, since Analytics Engine samples busy datasets), and an estimate of the setups using it: a whole
   day's requests from Home Assistant and other apps ÷ 288 (a poll every 5 minutes, the `scan_interval` in the guide's
   examples), rounded down; browsers are left out, and today gets no estimate until it's whole. The big figure is
-  yesterday's. A setup polling more often counts as more than one, one on for part of the day as less. Requests answered
+  yesterday's. Under it, two charts of its own, stacked by kind of client in the page's three colours (the shared
+  `stacked()`, which takes its series and whole-number counts as options): requests per day (today marked *, each
+  bar's note with its setups) and requests by hour over the same days (labels at NZ midnight; a steady setup is 12 an
+  hour, and each bar's note estimates the setups polling that hour, ÷ 12). A setup polling more often counts as more than one, one on for part of the day as less. Requests answered
   503 are counted (the setup still polled) and their number noted. No table yet (nothing counted since the dataset
   began) shows zeros; any other failure, a sentence, with the rest of the page as usual. It needs three Worker settings, added in the
   Cloudflare dashboard (Workers & Pages → elenz → Settings → Variables and Secrets; `keep_vars` keeps them through

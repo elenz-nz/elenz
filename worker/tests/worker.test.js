@@ -550,7 +550,7 @@ test('/data/screens with its key asks the SQL API and draws the screens open', a
   // that hour: the dashboard open 1, on screen 1, from a wall-screen link 1; Now open 1, on screen 0, wall 0
   assert.match(page, /<td class="gstart">1<\/td><td>1<\/td><td>1<\/td>/);
   assert.match(page, /<td class="gstart">1<\/td><td><span class="zero">0<\/span><\/td><td><span class="zero">0<\/span><\/td>/);
-  assert.equal((page.match(/<svg /g) ?? []).length, 2, 'two charts: by time of day and over time');
+  assert.equal((page.match(/<svg /g) ?? []).length, 4, 'four charts: by time of day, over time, and the feed per day and by hour');
   assert.match(page, /<title>20:00–21:00 NZ time\n\/now: /);   // each bar carries its own hover note
   assert.match(sql[1].body, /INTERVAL '11' MINUTE/);
   assert.match(sql[2].body, /FROM elenz_feed/);
@@ -582,6 +582,13 @@ test('/data/screens shows the live data feed: requests per day and the setups th
   sql = []; sqlAnswer = (body) => Response.json({ data: /elenz_feed/.test(body) ? FEED : [] });
   const page = await (await screensGet(`?key=${KEY}`)).text();
   const feed = page.slice(page.indexOf('<h2>Live data feed'), page.indexOf('</section>', page.indexOf('<h2>Live data feed')));
+  // its two charts: per day (seven bars, yesterday's note with its setups) and by hour (each with its own note)
+  const charts = page.slice(page.indexOf('Feed requests per day'));
+  assert.equal((charts.match(/<svg /g) ?? []).length, 2);
+  assert.match(charts, /Home Assistant: 600\nOther apps: 300\nBrowsers: 50\nTotal: 950 requests\nSetups, estimated: 3<\/title>/);
+  assert.match(charts, /Home Assistant: 100\nOther apps: 0\nBrowsers: 0\nTotal: 100 requests\n(Setups: once the day is over|Setups polling, estimated: 8)<\/title>/);
+  const perDay = charts.slice(0, charts.indexOf('Feed requests by hour'));
+  assert.equal((perDay.match(/class="hit"/g) ?? []).length, 7, 'a bar a day');
   // yesterday: (600 + 300) / 288 = 3.1, so 3 setups; browsers left out
   assert.match(feed, /<p class="big">3 <small>setups, estimated, on /);
   assert.equal((feed.match(/<tr><td>/g) ?? []).length, 7, 'seven days');

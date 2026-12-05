@@ -193,30 +193,34 @@ function topRounded(x, y, w, h, r) {
 }
 
 /**
- * A stacked bar chart, drawn on the server as SVG. bars: [{ tip, values: { now, dashboard, landscape } }];
- * xLabel(i) gives the axis label under bar i, or nothing. Each bar has a full-height hover target with its note.
+ * A stacked bar chart, drawn on the server as SVG. bars: [{ tip, values: { <key>: number }, extra? }]; xLabel(i) gives
+ * the axis label under bar i, or nothing. Each bar has a full-height hover target with its note (`extra`, if given, is
+ * its last line). By default the series are the three pages; the feed's charts pass their own (`series`: key, name and
+ * fill class, bottom first) and whole-number counts (`count`).
  */
-function stacked(bars, xLabel, { unit, height = 220 } = {}) {
+const PAGE_SERIES = PAGES.map((p) => ({ key: p, name: NAMES[p], fill: FILL[p] }));
+function stacked(bars, xLabel, { unit, height = 220, series = PAGE_SERIES, count = false } = {}) {
   const W = 640, H = height, L = 34, R = 6, T = 8, B = 30, pw = W - L - R, ph = H - T - B;
-  const totals = bars.map((b) => PAGES.reduce((a, p) => a + (b.values[p] || 0), 0));
+  const totals = bars.map((b) => series.reduce((a, s) => a + (b.values[s.key] || 0), 0));
   const tk = ticks(Math.max(0, ...totals)), top = tk[tk.length - 1] || 1;
   const step = pw / Math.max(1, bars.length), bw = Math.max(1, bars.length > 60 ? step - 1 : step * 0.72);
   const gap = bw >= 6 ? 2 : 0, y = (v) => T + ph - (v / top) * ph;
-  const fmt = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
+  const fmt = (v) => (v >= 1000 && count ? `${+(v / 1000).toFixed(1)}k` : Number.isInteger(v) ? String(v) : v.toFixed(1));
+  const val = count ? (v) => Math.round(v || 0).toLocaleString('en-NZ') : avg;
   let g = tk.map((v) => `<line class="${v ? 'gl' : 'base'}" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`).join('');
   bars.forEach((b, i) => {
-    const x = L + i * step + (step - bw) / 2, shown = PAGES.filter((p) => b.values[p] > 0);
+    const x = L + i * step + (step - bw) / 2, shown = series.filter((s) => b.values[s.key] > 0);
     let base = 0;
-    shown.forEach((p, k) => {
-      const v = b.values[p], y0 = y(base), y1 = y(base + v), last = k === shown.length - 1;
+    shown.forEach((s, k) => {
+      const v = b.values[s.key], y0 = y(base), y1 = y(base + v), last = k === shown.length - 1;
       const h = Math.max(0.5, y0 - y1 - (k ? gap : 0));
-      g += last ? `<path class="${FILL[p]}" d="${topRounded(x, y1, bw, h, 4)}"/>` : `<rect class="${FILL[p]}" x="${x}" y="${y1}" width="${bw}" height="${h}"/>`;
+      g += last ? `<path class="${s.fill}" d="${topRounded(x, y1, bw, h, 4)}"/>` : `<rect class="${s.fill}" x="${x}" y="${y1}" width="${bw}" height="${h}"/>`;
       base += v;
     });
     const label = xLabel(i);
     if (label) g += `<text x="${x + bw / 2}" y="${H - 4}" text-anchor="middle">${esc(label)}</text>`;
     g += `<rect class="hit" x="${L + i * step}" y="${T}" width="${step}" height="${ph}"><title>${esc(b.tip)}\n${
-      PAGES.map((p) => `${NAMES[p]}: ${avg(b.values[p])}`).join('\n')}\nTotal: ${avg(totals[i])} ${unit}</title></rect>`;
+      series.map((s) => `${s.name}: ${val(b.values[s.key])}`).join('\n')}\nTotal: ${val(totals[i])} ${unit}${b.extra ? `\n${esc(b.extra)}` : ''}</title></rect>`;
   });
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(unit)}">${g}</svg>`;
 }
@@ -284,23 +288,52 @@ export function feedSummary(rows, now = Date.now()) {
       homeassistant: 0, app: 0, browser: 0, unavailable: 0 });
   }
   const byDay = new Map(days.map((x) => [x.day, x]));
+  // every hour of those days up to the current one, oldest first, for the hourly chart
+  const HOUR = 3600e3, end = Math.floor(now / HOUR) * HOUR, hours = [];
+  for (let t = end; byDay.has(NZ_DAY.format(new Date(t))); t -= HOUR) hours.unshift({ t, homeassistant: 0, app: 0, browser: 0 });
+  const byHour = new Map(hours.map((h) => [h.t, h]));
   for (const r of rows) {
     const t = utc(r.hour), d = Number.isFinite(t) && byDay.get(NZ_DAY.format(new Date(t)));
     if (!d) continue;
     const n = Number(r.requests) || 0, c = CLIENTS.includes(r.client) ? r.client : 'app';
     d[c] += n;
     if (r.result === 'unavailable') d.unavailable += n;
+    const h = byHour.get(t);
+    if (h) h[c] += n;
   }
   for (const d of days) {
     d.total = d.homeassistant + d.app + d.browser;
     d.setups = d.today ? null : Math.floor((d.homeassistant + d.app) / POLLS_A_DAY);
   }
-  return { days, latest: days.find((d) => !d.today) };
+  return { days, hours, latest: days.find((d) => !d.today) };
 }
 
 const num = (n) => Math.round(n).toLocaleString('en-NZ');
 
-/** The "Live data feed" card: `feed` from feedSummary, or null when it couldn't be read. */
+const FEED_SERIES = CLIENTS.map((c, i) => ({ key: c, name: CLIENT_NAMES[c], fill: `f${i + 1}` }));
+const feedLegend = `<div class="legend">${FEED_SERIES.map((s, i) => `<span><i class="sw" style="background:var(--s${i + 1})"></i>${s.name}</span>`).join('')}</div>`;
+
+/** The two feed charts: requests per day, and by hour over the same days (labels at NZ midnight). */
+function feedCharts(feed) {
+  const values = (x) => Object.fromEntries(CLIENTS.map((c) => [c, x[c]]));
+  const daily = [...feed.days].reverse();   // oldest first, left to right
+  const perDay = stacked(daily.map((d) => ({
+    tip: `${d.label}${d.today ? ' (so far)' : ''}`, values: values(d),
+    extra: d.today ? 'Setups: once the day is over' : `Setups, estimated: ${d.setups}`,
+  })), (i) => daily[i].label.replace(/,.*$/, '') + (daily[i].today ? '*' : ''), { unit: 'requests', series: FEED_SERIES, count: true, height: 200 });
+  const hours = feed.hours;
+  const perHour = stacked(hours.map((h) => {
+    const p = nzParts(h.t);
+    return { tip: `${p.label} NZ time`, values: values(h),
+      extra: `Setups polling, estimated: ${Math.floor((h.homeassistant + h.app) / (POLLS_A_DAY / 24))}` };
+  }), (i) => (nzParts(hours[i].t).hour === 0 ? NZ_WEEKDAY.format(new Date(hours[i].t)) : ''), { unit: 'requests', series: FEED_SERIES, count: true, height: 200 });
+  return `<section class="grid charts">
+<div class="card"><h2>Feed requests per day</h2><p class="note">By kind of client; * today so far. Hover for the day's setups.</p>${feedLegend}${perDay}</div>
+<div class="card"><h2>Feed requests by hour</h2><p class="note">A steady setup is 12 requests an hour; labels at midnight.</p>${feedLegend}${perHour}</div>
+</section>`;
+}
+
+/** The "Live data feed" section: `feed` from feedSummary, or null when it couldn't be read. */
 export function feedSection(feed) {
   const head = '<h2>Live data feed</h2>';
   if (!feed) return `<section class="card feed" aria-label="Live data feed">${head}<p class="note" style="margin:0">Couldn't be read just now; reload to try again.</p></section>`;
@@ -317,7 +350,8 @@ ${any ? '' : '<p class="note">No feed requests counted yet.</p>'}
 <div class="wrap"><table><thead><tr><th>Day</th><th>Setups</th>${CLIENTS.map((c, i) => `<th${i ? '' : ' class="gstart"'}>${CLIENT_NAMES[c]}</th>`).join('')}<th>All requests</th></tr></thead>
 <tbody>${rows}</tbody></table></div>
 <p class="note" style="margin:6px 0 0">Setups: a whole day's requests from Home Assistant and other apps ÷ ${POLLS_A_DAY} (a poll every 5 minutes, as in our example), rounded down; browsers left out.${
-  failed ? ` ${num(failed)} request${failed === 1 ? ' was' : 's were'} answered 503 (no live data).` : ''}</p></section>`;
+  failed ? ` ${num(failed)} request${failed === 1 ? ' was' : 's were'} answered 503 (no live data).` : ''}</p></section>
+${feedCharts(feed)}`;
 }
 
 /** The page for a summary. `key` goes back into its own links so the range buttons work. */
