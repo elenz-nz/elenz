@@ -13,7 +13,7 @@
  "scheme": null,
  "metered": null,
  "checking": true,
- "checked": "2026-11-26",
+ "checked": "2026-12-05",
  "about": null,
  "facts": [
   {
@@ -79,11 +79,21 @@
    "note": "Contact Energy holds 75% of King Country Energy (since 2025) and runs the station"
   },
   {
+   "k": "previous_owners",
+   "label": "Previous owners",
+   "value": "King Country Electric Power Board, which built it, 1962–93",
+   "refs": [
+    9,
+    10
+   ],
+   "note": "the board's undertaking vested in King Country Energy on 30 June 1993 (Energy Companies (King Country Energy Limited) Vesting Order 1993)"
+  },
+  {
    "k": "grid_connection",
    "label": "Connection point",
    "value": "Ongarue (ONG0331)",
    "refs": [
-    9,
+    11,
     3
    ]
   }
@@ -93,7 +103,7 @@
   "lon": 175.73570409243166,
   "basis": "station",
   "refs": [
-   10
+   12
   ]
  },
  "images": [],
@@ -164,13 +174,27 @@
   },
   {
    "n": 9,
+   "title": "History",
+   "publisher": "King Country Electric Power Trust",
+   "url": "https://kcpowertrust.co.nz/about-us/history/",
+   "opened": "2026-12-05"
+  },
+  {
+   "n": 10,
+   "title": "Energy Companies (King Country Energy Limited) Vesting Order 1993 (SR 1993/185)",
+   "publisher": "New Zealand Legislation",
+   "url": "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/1993/185/en/latest/",
+   "opened": "2026-12-05"
+  },
+  {
+   "n": 11,
    "title": "Network supply points table",
    "publisher": "Electricity Authority",
    "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/MappingsAndGeospatial/NetworkSupplyPointsTable",
    "opened": "2026-11-19"
   },
   {
-   "n": 10,
+   "n": 12,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

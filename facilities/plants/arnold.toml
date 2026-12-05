@@ -8,7 +8,7 @@ osm = ["relation/12579113"]
 reviewed = ""
 to_check = [
   "Wikidata item: the lead had Q4795208 (unchecked; Wikidata didn't answer, 26 Nov 2026).",
-  "For the history round: the Grey Electric Power Board built it (opened September 1932) and agreed in 1937 to sell it to the Government; later owners up to Trustpower (Manawa from 2022, Contact since July 2025).",
+  "Previous owners (history round, 5 Dec 2026): the Grey Electric Power Board built it (opened September 1932) and agreed in 1937 to sell it to the Government; ECNZ still held it on 3 Dec 1999, when an Order in Council vested easements for its tunnel and water works in ECNZ (gazette.govt.nz notice 1999-go8955), probably ahead of a sale. Still to find: when Trustpower bought it (one of the eight small hydro stations ECNZ agreed to sell under its 1995 memorandum, Gazette 1999 issue 170?).",
 ]
 notes = [
   "Station leads round, batch B (26 Nov 2026): lead E020 (Arnold, 3 MW, Manawa). Not in the EA register or metered_plants.csv under any code; other embedded at DOB0331 (embedded_points.csv). Not Elenz's \"Branch River (Arnold)\" in Marlborough.",

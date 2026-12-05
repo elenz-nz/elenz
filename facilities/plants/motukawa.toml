@@ -66,6 +66,13 @@ grade = "A"
 checked = "2026-11-28"
 note = "Manawa Energy (formerly Trustpower) until Contact bought it in July 2025"
 
+[facts.previous_owners]
+value = "Taranaki Electric Power Board, which built it, 1927–93; Taranaki Energy, 1993–95; Powerco, 1995–98; Trustpower (Manawa Energy from 2022), 1998–2025"
+source = ["wp-motukawa", "wp-powerco", "nzx-announcements-391276", "contact-manawa-2025"]
+grade = "B"
+checked = "2026-12-05"
+note = "Powerco sold its hydro stations to TrustPower after the 1998 reforms; Contact bought Manawa on 11 July 2025"
+
 [[ratings]]
 value = 5
 basis = "Contact: maximum capacity"

@@ -7,7 +7,7 @@ register = ["G008"]
 wikidata = "Q7370574"
 osm = ["way/99428426"]
 reviewed = ""
-to_check = ["Previous owners: whether anyone owned the station before Mighty River Power is not yet sourced."]
+to_check = []
 notes = [
   "29 → 35 MW (Jan 2003).",
   "Geothermal batch 1 (19 Nov 2026): facts checked against Mercury's station page, the EA register and network supply points table, the NZ Geothermal Association's Rotokawa page and 2023 generation report, Wikipedia and Stats NZ boundaries. The location is left for the LINZ aerial check.",
@@ -103,6 +103,13 @@ source = ["ea-register", "mercury-rotokawa"]
 grade = "A"
 checked = "2026-11-19"
 note = "Mercury NZ Limited; Tauhara North No. 2 Trust has a stake in the steamfield"
+
+[facts.previous_owners]
+value = "Power New Zealand, in a joint venture with the Tauhara North No. 2 Trust, 1997–2000"
+source = ["egc-rotokawa-2019", "wp-mercury-energy"]
+grade = "B"
+checked = "2026-12-05"
+note = "generation began in 1997 under the trust and Power New Zealand; Mighty River Power (now Mercury) took over in 2000 and formed the Rotokawa Joint Venture with the trust, which owns the steamfield"
 
 [facts.about]
 value = "Rotokawa stands on the Rotokawa geothermal field, 14 km northeast of Taupō, beside the larger Ngā Awa Pūrua. It is a combined-cycle plant: a steam turbine runs first, and binary units then make more electricity from the heat that is left. It opened in 1997 at about 25 MW, gained a 6 MW turbine in 2003 and has been upgraded since, to 34 MW. Its steamfield is shared with the Tauhara North No. 2 Trust."

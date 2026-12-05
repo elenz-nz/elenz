@@ -7,7 +7,7 @@ register = ["H028", "H029", "H030"]
 osm = ["relation/12568803"]
 reviewed = ""
 to_check = [
-  "Previous owners: not yet found in a source we could open (the Westland Electric Power Board and Westland Power Ltd appear in 1920s reports; Trustpower by 1999). Papers Past and NZLII refuse automated reads, so this may need a look by hand.",
+  "Previous owners (history round, 5 Dec 2026): Westland Power Ltd (registered 8 Jun 1927) took over the Westland Electric Power Board's rights to the government's Kumara water races and sent its first supply on 17 Apr 1928 (Hokitika Guardian, 23 Jun 1927 and 18 Apr 1928, Papers Past); in 1946 the Grey Electric Power Board was negotiating to buy Westland Power's plant (Grey Star, 4 Apr 1946). Trustpower had bought Kumara by March 1999 (wp-manawa-energy). Still to find: whether the Grey board (later the West Coast board, then Westpower) bought it, and who sold it to Trustpower (Westpower's 2000 accounts show a sale of its energy and generation business, Gazette 2000 issue 114, without naming stations). Papers Past refuses automated reads: snippets read through search results.",
 ]
 notes = [
   "Station points (22 Nov 2026): read from the LINZ aerial by the Elenz team.",

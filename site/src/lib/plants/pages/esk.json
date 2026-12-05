@@ -12,7 +12,7 @@
  "scheme": null,
  "metered": null,
  "checking": true,
- "checked": "2026-11-28",
+ "checked": "2026-12-05",
  "about": null,
  "facts": [
   {
@@ -78,11 +78,22 @@
    "note": "Manawa Energy (formerly Trustpower) until Contact bought it in July 2025"
   },
   {
+   "k": "previous_owners",
+   "label": "Previous owners",
+   "value": "Trustpower (Manawa Energy from 2022), which built it, 2013–25",
+   "refs": [
+    3,
+    7,
+    6
+   ],
+   "note": "Contact bought Manawa on 11 July 2025"
+  },
+  {
    "k": "stations",
    "label": "Stations",
    "refs": [
     2,
-    7
+    8
    ],
    "value": "Rimu (2.4 MW), Toronui (1.4 MW)"
   },
@@ -91,7 +102,7 @@
    "label": "Other ratings",
    "refs": [
     3,
-    7
+    8
    ],
    "value": "3.8 MW (Rimu 2.4 and Toronui 1.4 MW (Manawa, 2023))"
   },
@@ -100,8 +111,8 @@
    "label": "Connection point",
    "value": "Redclyffe (RDF0331)",
    "refs": [
-    8,
     9,
+    10,
     3
    ]
   }
@@ -111,7 +122,7 @@
   "lon": 176.76458128832226,
   "basis": "station",
   "refs": [
-   10
+   11
   ]
  },
  "images": [],
@@ -180,27 +191,34 @@
   },
   {
    "n": 7,
+   "title": "Update on retail sale and Manawa Energy launch (NZX, 2 May 2022)",
+   "publisher": "Trustpower (Manawa Energy)",
+   "url": "https://www.nzx.com/announcements/391276",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 8,
    "title": "Cyclone Gabrielle: Esk River hydro stations still out of action",
    "publisher": "Hawke's Bay Today (NZ Herald)",
    "url": "https://www.nzherald.co.nz/hawkes-bay-today/news/cyclone-gabrielle-esk-river-hydro-stations-still-out-of-action/YUNU5GMBGNEP3NU6AVBWVI4FMY",
    "opened": "2026-11-28"
   },
   {
-   "n": 8,
+   "n": 9,
    "title": "Network supply points table",
    "publisher": "Electricity Authority",
    "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/MappingsAndGeospatial/NetworkSupplyPointsTable",
    "opened": "2026-11-19"
   },
   {
-   "n": 9,
+   "n": 10,
    "title": "Regulatory Asset Management Plan 2026–36, section 6: Network Development Plans",
    "publisher": "Unison Networks",
    "url": "https://www.unison.co.nz/tell-me-about/unison-group/publications-disclosures/regulatory-asset-management-plan/",
    "opened": "2026-11-26"
   },
   {
-   "n": 10,
+   "n": 11,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

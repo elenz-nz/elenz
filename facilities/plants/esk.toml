@@ -72,6 +72,13 @@ grade = "A"
 checked = "2026-11-28"
 note = "Manawa Energy (formerly Trustpower) until Contact bought it in July 2025"
 
+[facts.previous_owners]
+value = "Trustpower (Manawa Energy from 2022), which built it, 2013–25"
+source = ["hbtoday-esk-2012", "nzx-announcements-391276", "contact-manawa-2025"]
+grade = "B"
+checked = "2026-12-05"
+note = "Contact bought Manawa on 11 July 2025"
+
 [[ratings]]
 value = 4
 basis = "Contact: maximum capacity of the two stations together"

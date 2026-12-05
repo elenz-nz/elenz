@@ -6,6 +6,7 @@ name = "Kapuni"
 register = ["T010"]
 reviewed = ""
 to_check = [
+  "Previous owners (history round, 5 Dec 2026): Energy News (energynews-todd-powergen, undated, about 2003–05) calls Kapuni the 25 MW \"BOPE-NGC\" plant: Todd's half was held through Bay of Plenty Energy. Publish previous owners (NGC to 2008, then Vector to 2019–20; Bay of Plenty Energy) once the members today are settled (Owner, below).",
   "Owner: the joint venture's members today. The Commerce Commission (2003) has NGC and Todd Energy owning it 50:50; Vector (which had NGC's half) announced in December 2019 it would transfer its 50% to Todd Petroleum Mining. Todd Energy's Kapuni page now calls the gas treatment plant Todd's, so the sale went ahead; confirm the joint venture's share went with it before naming Todd as sole owner. The EA register's operator is Nova Energy.",
   "Capacity: Elenz uses the register's 25 MW; Global Energy Monitor gives one 25.3 MW gas turbine (it cites government thermal-plant lists), but no owner or council source for the plant's size was found; the EA register lists four generation units.",
 ]

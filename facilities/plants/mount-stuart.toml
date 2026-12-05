@@ -8,7 +8,6 @@ osm = ["relation/12545873"]
 reviewed = ""
 to_check = [
   "First output: Wikipedia gives December 2011; an embedded meter's first output, if one is metered.",
-  "Previous owners: built by Pioneer Generation (2011); check whether it ever sat in the Southern Generation partnership.",
   "Wikidata item, if any.",
 ]
 notes = [
@@ -70,6 +69,13 @@ value = "Pioneer Energy Renewables"
 source = ["pioneer-mount-stuart", "otagonet-amp-2026"]
 grade = "A"
 checked = "2026-11-28"
+
+[facts.previous_owners]
+value = "Pioneer Generation, which built it, 2011–15; Southern Generation Limited Partnership, 2015–24"
+source = ["pioneer-mount-stuart", "pioneer-history", "odt-sglp-aniwhenua-2016", "scoop-pioneer-sglp-2024"]
+grade = "B"
+checked = "2026-12-05"
+note = "Pioneer formed the Southern Generation partnership in 2015; in 2016 the ODT names Mount Stuart as one of its two southern wind farms; Pioneer took full ownership of the partnership in May 2024"
 
 [facts.about]
 value = "Mount Stuart wind farm stands on private farmland midway through the Manuka Gorge, near Lawrence in South Otago. Its nine 850 kW turbines, 7.65 MW in all, began generating in 2011, the first Gamesa machines in New Zealand. It feeds OtagoNet's 33 kV network rather than the national grid, and makes about 21 GWh a year."

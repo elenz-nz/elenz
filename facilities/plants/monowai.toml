@@ -8,7 +8,6 @@ reviewed = ""
 to_check = [
   "Capacity: Wikipedia's 7.6 MW (three 2.6 MW units, citing Engineering New Zealand) against PowerNet's 7.5 MVA connection and exports of up to 6.3 MW; find the owner's or Engineering New Zealand's own figure.",
   "Wikidata item (Wikidata didn't answer from the workspace, 25 Nov 2026).",
-  "For the history round: previous owners (Wikipedia: Southland Electric Power Board 1920–36, Southland Electrical Power Supply 1936–93, The Power Company 1993–99, Trustpower 1999–2002).",
 ]
 notes = [
   "Station leads round, batch C (25 Nov 2026): lead E013 (Monowai, 6.2 MW). Not in the EA register or metered_plants.csv under any code; embedded in The Power Company's network.",
@@ -73,6 +72,13 @@ source = ["pioneer-monowai", "tpcl-amp-2025"]
 grade = "A"
 checked = "2026-11-25"
 note = "bought in 2002; PowerNet's AMP still names Pioneer Generation"
+
+[facts.previous_owners]
+value = "Southland Electric Power Board, which built it, 1920–36; Southland Electrical Power Supply, 1936–93; The Power Company, 1993–99; Trustpower, 1999–2002"
+source = ["wp-monowai", "pioneer-monowai"]
+grade = "B"
+checked = "2026-12-05"
+note = "Pioneer bought the scheme in 2002"
 
 [[ratings]]
 value = 7.6

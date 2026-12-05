@@ -5,9 +5,7 @@ plant = "Deep Stream (Waipori A)"
 name = "Deep Stream (Waipori A)"
 register = ["H037"]
 reviewed = ""
-to_check = [
-  "Previous owners: Trustpower built Deep Stream (2008); publish once the row's boundary is settled (Waipori 1A has the Waipori scheme's history). Papers Past and NZLII refuse automated reads, so this may need a look by hand.",
-]
+to_check = []
 notes = [
   "The register's \"Deep Stream (Waipori A)\" is 26 MW at HWB0331; Wikipedia lists Deep Stream at 5 MW and Waipori 1A at 10 MW, so the register entry is probably more than Deep Stream alone.",
   "Hydro batch 5 (19 Nov 2026): facts checked against Contact's station page, the EA register and network supply points table. The location, district and boundary are left open.",
@@ -90,6 +88,13 @@ value = "Manawa Energy Limited"
 source = "ea-register"
 grade = "A"
 checked = ""
+
+[facts.previous_owners]
+value = "Deep Stream: Trustpower (Manawa Energy from 2022), which built it, 2008–25. Waipori 1A: Dunedin City Council and its companies, which built it, to 1998; Trustpower (Manawa Energy from 2022), 1998–2025"
+source = ["scoop-deep-stream-2005", "trustpower-waipori-2007", "nzx-announcements-391276", "contact-manawa-2025"]
+grade = "A"
+checked = "2026-12-05"
+note = "TrustPower announced Deep Stream as an enhancement of its Waipori scheme in 2005; Waipori 1A came with the Waipori scheme, which the council sold to TrustPower in 1998; Contact bought Manawa on 11 July 2025"
 
 [facts.about]
 value = "Deep Stream is a small scheme above the Waipori scheme west of Dunedin, commissioned in 2008: two stations on a canal from an existing diversion of Deep Stream, which release the water into Lake Mahinerangi, where the Waipori stations use it again. Elenz's data for this plant, the EA register's Deep Stream (Waipori A), also covers Waipori 1A, the top station of the Waipori scheme, built in the 1960s and 1970s just upstream of the scheme's original 1907 station."

@@ -6,10 +6,9 @@ name = "Wheao and Flaxy"
 register = ["H012", "H013"]
 osm = ["way/409969758"]
 reviewed = ""
-to_check = [
-  "Previous owners: the Rotorua Area Electricity Authority built and owned the scheme (Press, 1981 and 1983); still to find who owned it between the authority and Trustpower (with Trustpower by 1999), and when.",
-]
+to_check = []
 notes = [
+  "Commissioned (team decision, 5 Dec 2026): keep the owner's 1982, as the Wheao station was nearly complete when the canal breach destroyed it; Bertram's 1984 first power stays as an alternative and in the about text.",
   "H012: See H013.",
   "H013: Elenz shows Wheao and Flaxy as one plant (24 MW, ROT1101).",
   "Hydro batch 5 (19 Nov 2026): facts checked against Contact's station page, the EA register and network supply points table. The locations, district and previous owners are left open.",
@@ -55,6 +54,13 @@ grade = "A"
 checked = ""
 note = "the register's start date, 1982-01-01: often a year, not the day"
 
+[[facts.commissioned.alt]]
+value = "1984"
+source = "bertram-wheao-1993"
+grade = "B"
+checked = ""
+note = "first power in May 1984 and handover in July 1984, after the canal breach of December 1982 destroyed the nearly finished Wheao powerhouse (pp. 39–41)"
+
 [facts.river]
 value = "Rangitāiki and Wheao rivers and Flaxy Stream"
 source = "contact-wheao-flaxy"
@@ -93,11 +99,18 @@ source = "ea-register"
 grade = "A"
 checked = ""
 
+[facts.previous_owners]
+value = "Rotorua Area Electricity Authority, which built it, and its successor Rotorua Electricity, to 1996; Trustpower (Manawa Energy from 2022), 1995–2025"
+source = ["press-1981-wheao-tender", "bertram-wheao-1993", "gazette-1996-111", "wp-manawa-energy", "contact-manawa-2025"]
+grade = "A"
+checked = "2026-12-05"
+note = "Trustpower held 67.7% of Rotorua Electricity by 31 March 1995 and all of it by 12 March 1996, and merged it into Trustpower on 31 March 1996 (NZ Gazette 1996, issue 111, note 1); Contact bought Manawa on 11 July 2025"
+
 [facts.about]
-value = "Wheao and Flaxy are two linked power stations in the Kaingaroa Forest, on the upper Rangitāiki River, the furthest upstream of the river's three hydro schemes. Three dams and two canals gather water from the Rangitāiki and Wheao rivers and Flaxy Stream for the two stations. The scheme was commissioned in 1982, and its Rangitāiki canal is now a good trout fishery."
-source = ["contact-wheao-flaxy", "contact-matahina"]
+value = "Wheao and Flaxy are two linked power stations in the Kaingaroa Forest, on the upper Rangitāiki River, the furthest upstream of the river's three hydro schemes. Three dams and two canals gather water from the Rangitāiki and Wheao rivers and Flaxy Stream for the two stations. The Rotorua Area Electricity Authority built the scheme, which its owner dates to 1982; a canal breach at the end of that year destroyed the nearly finished Wheao powerhouse, and the rebuilt station first generated in May 1984. Trustpower took over the authority's successor, Rotorua Electricity, in 1995–96. The Rangitāiki canal is now a good trout fishery."
+source = ["contact-wheao-flaxy", "contact-matahina", "press-1983-wheao-disaster", "bertram-wheao-1993", "gazette-1996-111"]
 grade = "B"
-checked = "2026-11-19"
+checked = "2026-12-05"
 
 [[ratings]]
 value = "Wheao 24; Flaxy 2.1"
