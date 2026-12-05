@@ -1,0 +1,115 @@
+# Live New Zealand electricity from Elenz (https://elenz.co.nz/guide#feed): 16 sensors for Home Assistant.
+# Save this file as packages/elenz.yaml if your configuration.yaml loads a packages folder; otherwise paste
+# everything from "rest:" down at the end of configuration.yaml, with "rest:" at the left edge.
+# It includes the four sensors in the guide's short example, so use one or the other, not both.
+# Then check the configuration and restart Home Assistant.
+# Figures from Elenz, from Electricity Authority data, CC BY 4.0. New figures every 5 minutes.
+rest:
+  - resource: https://elenz.co.nz/data/now.json
+    scan_interval: 300
+    sensor:
+      # status: live, or delayed once the figures are more than 15 minutes old
+      - name: Elenz feed status
+        unique_id: elenz_status
+        value_template: "{{ value_json.status }}"
+        json_attributes:
+          - time
+          - age_minutes
+      # shares and emissions are null while there's no embedded solar estimate
+      - name: NZ renewable share
+        unique_id: elenz_nz_renewable_pct
+        value_template: "{{ value_json.nz.renewable_pct }}"
+        availability: "{{ value_json.nz.renewable_pct is not none }}"
+        unit_of_measurement: "%"
+        state_class: measurement
+      - name: NZ grid emissions
+        unique_id: elenz_nz_emissions
+        value_template: "{{ value_json.nz.emissions_g_per_kwh }}"
+        availability: "{{ value_json.nz.emissions_g_per_kwh is not none }}"
+        unit_of_measurement: "g/kWh"
+        state_class: measurement
+      - name: NZ generation
+        unique_id: elenz_nz_generation
+        value_template: "{{ value_json.nz.generation_mw }}"
+        unit_of_measurement: "MW"
+        device_class: power
+        state_class: measurement
+      - name: NZ demand
+        unique_id: elenz_nz_demand
+        value_template: "{{ value_json.nz.demand_mw }}"
+        unit_of_measurement: "MW"
+        device_class: power
+        state_class: measurement
+      - name: HVDC northward
+        unique_id: elenz_hvdc_northward
+        value_template: "{{ value_json.hvdc.northward_mw }}"
+        unit_of_measurement: "MW"
+        device_class: power
+        state_class: measurement
+      # wholesale prices: Haywards (North Island) and Benmore (South Island)
+      - name: North Island wholesale price
+        unique_id: elenz_ni_price
+        value_template: "{{ value_json.ni.price_nzd_per_mwh }}"
+        availability: "{{ value_json.ni.price_nzd_per_mwh is not none }}"
+        unit_of_measurement: "NZD/MWh"
+        state_class: measurement
+      - name: South Island wholesale price
+        unique_id: elenz_si_price
+        value_template: "{{ value_json.si.price_nzd_per_mwh }}"
+        availability: "{{ value_json.si.price_nzd_per_mwh is not none }}"
+        unit_of_measurement: "NZD/MWh"
+        state_class: measurement
+      # New Zealand's generation by fuel
+      - name: NZ hydro
+        unique_id: elenz_nz_hydro
+        value_template: "{{ value_json.nz.fuels_mw.hydro }}"
+        unit_of_measurement: "MW"
+        device_class: power
+        state_class: measurement
+      - name: NZ geothermal
+        unique_id: elenz_nz_geothermal
+        value_template: "{{ value_json.nz.fuels_mw.geothermal }}"
+        unit_of_measurement: "MW"
+        device_class: power
+        state_class: measurement
+      - name: NZ wind
+        unique_id: elenz_nz_wind
+        value_template: "{{ value_json.nz.fuels_mw.wind }}"
+        unit_of_measurement: "MW"
+        device_class: power
+        state_class: measurement
+      # solar: grid-connected farms plus embedded solar (an estimate)
+      - name: NZ solar
+        unique_id: elenz_nz_solar
+        value_template: "{{ value_json.nz.fuels_mw.solar_grid + value_json.nz.fuels_mw.solar_embedded }}"
+        availability: "{{ value_json.nz.fuels_mw.solar_embedded is not none }}"
+        unit_of_measurement: "MW"
+        device_class: power
+        state_class: measurement
+      - name: NZ gas
+        unique_id: elenz_nz_gas
+        value_template: "{{ value_json.nz.fuels_mw.gas }}"
+        unit_of_measurement: "MW"
+        device_class: power
+        state_class: measurement
+      # Huntly's Rankine units, which burn coal or gas
+      - name: NZ coal
+        unique_id: elenz_nz_coal
+        value_template: "{{ value_json.nz.fuels_mw.coal_gas_rankine }}"
+        unit_of_measurement: "MW"
+        device_class: power
+        state_class: measurement
+      # batteries while discharging
+      - name: NZ battery
+        unique_id: elenz_nz_battery
+        value_template: "{{ value_json.nz.fuels_mw.battery }}"
+        unit_of_measurement: "MW"
+        device_class: power
+        state_class: measurement
+      # everything else: other embedded generation, bioenergy, waste heat and diesel
+      - name: NZ other
+        unique_id: elenz_nz_other
+        value_template: "{{ value_json.nz.fuels_mw.other_embedded + value_json.nz.fuels_mw.bioenergy + value_json.nz.fuels_mw.waste_heat + value_json.nz.fuels_mw.diesel }}"
+        unit_of_measurement: "MW"
+        device_class: power
+        state_class: measurement

@@ -779,16 +779,23 @@ test('the feed\'s Home Assistant example copies whole, ready to paste', async ({
   expect(text).toBe(await page.locator('#feed ~ .ha pre').innerText());
 });
 
-// the feed section's two fold-out boxes start closed and open to their steps (/guide#feed-steps, #feed-troubleshooting)
+// the feed section's fold-out boxes start closed and open to their steps (/guide#feed-steps, #feed-troubleshooting)
 test('the feed\'s step-by-step guide and troubleshooting list open from their summaries', async ({ page }) => {
   await page.goto('/guide#feed');
-  for (const [id, text] of [['feed-steps', 'Restart Home Assistant'], ['feed-troubleshooting', "'rest' is an invalid option"]]) {
+  for (const [id, text] of [['feed-steps', 'Restart Home Assistant'], ['feed-full', 'Install ApexCharts card'], ['feed-troubleshooting', "'rest' is an invalid option"]]) {
     const box = page.locator(`#${id}`);
     await expect(box).not.toHaveAttribute('open', '');
     await expect(box.getByText(text)).toBeHidden();
     await box.locator('summary').click();
     await expect(box.getByText(text)).toBeVisible();
   }
+  // the full example's two files download (served as static files)
+  for (const link of await page.locator('#feed-example a[download]').all()) {
+    const r = await page.request.get(await link.getAttribute('href'));
+    expect(r.status()).toBe(200);
+    expect(await r.text()).toMatch(/^# .*Elenz/);
+  }
+  await expect(page.locator('#feed-example a[download]')).toHaveCount(2);
 });
 
 test.describe('on a phone', () => {

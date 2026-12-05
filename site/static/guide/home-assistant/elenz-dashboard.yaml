@@ -1,0 +1,366 @@
+# The "NZ electricity" dashboard for Home Assistant, from Elenz (https://elenz.co.nz/guide#feed).
+# It shows the 16 sensors in elenz.yaml (https://elenz.co.nz/guide/home-assistant/elenz.yaml): add those first.
+# Its three graphs need ApexCharts card (https://github.com/RomRider/apexcharts-card), installed through HACS
+# (search for "ApexCharts Card"). Everything else is Home Assistant's own cards.
+# To use it: Settings -> Dashboards -> Add dashboard -> New dashboard from scratch, open the new dashboard,
+# click the pencil, then the three dots -> Raw configuration editor, replace everything there with this file, and save.
+# The colours are Elenz's fuel colours, chosen for Home Assistant's dark theme.
+# Figures from Elenz, from Electricity Authority data, CC BY 4.0.
+title: NZ electricity
+views:
+- title: Now
+  path: now
+  icon: mdi:transmission-tower
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Right now
+      heading_style: title
+      icon: mdi:flash
+      badges:
+      - type: entity
+        entity: sensor.elenz_feed_status
+        show_state: true
+        show_icon: true
+        icon: mdi:access-point
+        color: green
+    - type: gauge
+      entity: sensor.nz_renewable_share
+      name: Renewable
+      min: 70
+      max: 100
+      needle: true
+      segments:
+      - from: 70
+        color: '#c0834f'
+      - from: 80
+        color: '#e6c35c'
+      - from: 90
+        color: '#2ea88a'
+      grid_options:
+        columns: 6
+        rows: auto
+    - type: gauge
+      entity: sensor.nz_grid_emissions
+      name: Emissions
+      min: 0
+      max: 200
+      needle: true
+      segments:
+      - from: 0
+        color: '#2ea88a'
+      - from: 60
+        color: '#e6c35c'
+      - from: 120
+        color: '#c0834f'
+      grid_options:
+        columns: 6
+        rows: auto
+    - type: tile
+      entity: sensor.nz_generation
+      name: Generation
+      icon: mdi:lightning-bolt
+      color: amber
+      vertical: false
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: sensor.nz_demand
+      name: Demand
+      icon: mdi:home-lightning-bolt
+      color: light-blue
+      vertical: false
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: sensor.hvdc_northward
+      name: HVDC northward
+      icon: mdi:swap-vertical-bold
+      color: '#7f909b'
+      vertical: false
+      grid_options:
+        columns: 12
+    - type: tile
+      entity: sensor.north_island_wholesale_price
+      name: North Island price
+      icon: mdi:cash
+      color: '#e1e9e9'
+      vertical: false
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: sensor.south_island_wholesale_price
+      name: South Island price
+      icon: mdi:cash
+      color: '#5cb5c8'
+      vertical: false
+      grid_options:
+        columns: 6
+  - type: grid
+    cards:
+    - type: heading
+      heading: Generation mix
+      heading_style: title
+      icon: mdi:chart-donut
+    - type: tile
+      entity: sensor.nz_hydro
+      name: Hydro
+      icon: mdi:hydro-power
+      color: '#4f8bd6'
+      vertical: false
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: sensor.nz_geothermal
+      name: Geothermal
+      icon: mdi:volcano
+      color: '#c4508f'
+      vertical: false
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: sensor.nz_wind
+      name: Wind
+      icon: mdi:wind-turbine
+      color: '#2fa883'
+      vertical: false
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: sensor.nz_solar
+      name: Solar
+      icon: mdi:solar-power-variant
+      color: '#bb8c18'
+      vertical: false
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: sensor.nz_gas
+      name: Gas
+      icon: mdi:fire
+      color: '#cc7a2e'
+      vertical: false
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: sensor.nz_coal
+      name: Coal (Huntly)
+      icon: mdi:factory
+      color: '#8a837f'
+      vertical: false
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: sensor.nz_battery
+      name: Battery
+      icon: mdi:battery-charging-high
+      color: '#8a72d8'
+      vertical: false
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: sensor.nz_other
+      name: Other
+      icon: mdi:dots-horizontal-circle
+      color: '#6fa8c2'
+      vertical: false
+      grid_options:
+        columns: 6
+    - type: markdown
+      content: Generation by fuel adds up to the Generation figure. Other is other embedded generation, bioenergy, waste heat and diesel. Solar is grid-connected farms plus embedded solar, a calculated
+        estimate. Battery counts only while discharging.
+      grid_options:
+        columns: 12
+        rows: auto
+  - type: grid
+    cards:
+    - type: heading
+      heading: Last 24 hours
+      heading_style: title
+      icon: mdi:history
+    - type: custom:apexcharts-card
+      graph_span: 24h
+      header:
+        show: true
+        title: Renewable share
+        show_states: false
+      apex_config:
+        legend:
+          show: true
+          labels:
+            colors: var(--secondary-text-color)
+        stroke:
+          width: 2
+        chart:
+          height: 240
+        grid:
+          borderColor: rgba(127,127,127,0.2)
+        tooltip:
+          theme: dark
+      series:
+      - entity: sensor.nz_renewable_share
+        name: Renewable
+        color: '#2ea88a'
+        type: line
+        stroke_width: 3
+        group_by:
+          func: avg
+          duration: 5min
+      grid_options:
+        columns: 12
+        rows: auto
+      yaxis:
+      - min: 70
+        max: 100
+        decimals: 0
+    - type: custom:apexcharts-card
+      graph_span: 24h
+      header:
+        show: true
+        title: Generation by fuel
+        show_states: false
+      apex_config:
+        legend:
+          show: true
+          labels:
+            colors: var(--secondary-text-color)
+        stroke:
+          width: 0
+        chart:
+          height: 240
+        grid:
+          borderColor: rgba(127,127,127,0.2)
+        tooltip:
+          theme: dark
+        plotOptions:
+          bar:
+            columnWidth: 90%
+      series:
+      - entity: sensor.nz_geothermal
+        name: Geothermal
+        color: '#c4508f'
+        type: column
+        stack_group: fuels
+        group_by:
+          func: avg
+          duration: 30min
+      - entity: sensor.nz_hydro
+        name: Hydro
+        color: '#4f8bd6'
+        type: column
+        stack_group: fuels
+        group_by:
+          func: avg
+          duration: 30min
+      - entity: sensor.nz_wind
+        name: Wind
+        color: '#2fa883'
+        type: column
+        stack_group: fuels
+        group_by:
+          func: avg
+          duration: 30min
+      - entity: sensor.nz_solar
+        name: Solar
+        color: '#bb8c18'
+        type: column
+        stack_group: fuels
+        group_by:
+          func: avg
+          duration: 30min
+      - entity: sensor.nz_gas
+        name: Gas
+        color: '#cc7a2e'
+        type: column
+        stack_group: fuels
+        group_by:
+          func: avg
+          duration: 30min
+      - entity: sensor.nz_coal
+        name: Coal
+        color: '#5f5a57'
+        type: column
+        stack_group: fuels
+        group_by:
+          func: avg
+          duration: 30min
+      - entity: sensor.nz_battery
+        name: Battery
+        color: '#8a72d8'
+        type: column
+        stack_group: fuels
+        group_by:
+          func: avg
+          duration: 30min
+      - entity: sensor.nz_other
+        name: Other
+        color: '#6fa8c2'
+        type: column
+        stack_group: fuels
+        group_by:
+          func: avg
+          duration: 30min
+      grid_options:
+        columns: 12
+        rows: auto
+      yaxis:
+      - min: 0
+        max: 8000
+        decimals: 0
+        apex_config:
+          tickAmount: 4
+      span:
+        end: hour
+      stacked: true
+    - type: custom:apexcharts-card
+      graph_span: 24h
+      header:
+        show: true
+        title: Wholesale prices
+        show_states: false
+      apex_config:
+        legend:
+          show: true
+          labels:
+            colors: var(--secondary-text-color)
+        stroke:
+          width: 2
+        chart:
+          height: 240
+        grid:
+          borderColor: rgba(127,127,127,0.2)
+        tooltip:
+          theme: dark
+      series:
+      - entity: sensor.north_island_wholesale_price
+        name: North Island
+        color: '#e1e9e9'
+        type: line
+        curve: stepline
+        group_by:
+          func: avg
+          duration: 5min
+      - entity: sensor.south_island_wholesale_price
+        name: South Island
+        color: '#5cb5c8'
+        type: line
+        curve: stepline
+        group_by:
+          func: avg
+          duration: 5min
+      grid_options:
+        columns: 12
+        rows: auto
+      yaxis:
+      - decimals: 0
+        apex_config:
+          title:
+            text: $/MWh
+    - type: markdown
+      content: Live figures from [Elenz](https://elenz.co.nz), from Electricity Authority data, CC BY 4.0. New figures every 5 minutes.
+      grid_options:
+        columns: 12
+        rows: auto
