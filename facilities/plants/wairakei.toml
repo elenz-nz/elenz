@@ -171,3 +171,113 @@ grade = "A"
 checked = "2026-11-19"
 commissioned = "2005"
 note = "2 x 7 MW Ormat units (Contact, Nov 2024); commissioned June 2005 at 14.3 MW (NZGA)"
+
+[[history]]
+date = "1949"
+kind = "construction"
+value = "The government begins exploratory drilling at Wairākei."
+source = ["teara-geothermal-2", "nzga-wairakei"]
+grade = "B"
+checked = "2026-12-05"
+note = "the DSIR and the Ministry of Works drilled the field; NZGA says the late 1940s"
+
+[[history]]
+date = "1956"
+kind = "construction"
+value = "Building of the station's first stages begins, the year its British partner in a joint power and heavy water project withdraws."
+source = ["teara-geothermal-2", "nzga-wairakei"]
+grade = "B"
+checked = "2026-12-05"
+
+[[history]]
+date = "1958-11-15"
+kind = "commissioned"
+value = "The first turbine generates, making Wairākei the world's second geothermal power station."
+source = ["nzga-wairakei", "enz-wairakei"]
+grade = "A"
+checked = "2026-12-05"
+
+[[history]]
+date = "1960"
+kind = "unit added"
+value = "Stages 1 and 1A are finished, 102 MW in all."
+source = "nzga-wairakei"
+grade = "A"
+checked = "2026-12-05"
+
+[[history]]
+date = "1963-10"
+kind = "unit added"
+value = "Stage 2's three 30 MW units finish commissioning, taking the station to 191 MW."
+mw = 90
+source = "nzga-wairakei"
+grade = "A"
+checked = "2026-12-05"
+note = "NZGA's 2023 report gives 193 MW for 1958–63"
+
+[[history]]
+date = "1982"
+kind = "derated"
+value = "As the field's pressure falls, the NZ Electricity Department takes two high-pressure units, G5 and G6, out of service and runs the station at 153 MW."
+mw = -36
+source = ["nzga-wairakei", "nzga-generation-2023"]
+grade = "A"
+checked = "2026-12-05"
+note = "153 MW net (NZGA's field page); the 2023 report's table gives the change as 36 MW"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Wairākei included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-05"
+
+[[history]]
+date = "1996-02-01"
+kind = "owner"
+value = "ECNZ sells Wairākei to Contact Energy, then a new state-owned enterprise."
+source = "gazette-1996-174"
+grade = "A"
+checked = "2026-12-05"
+note = "agreed on 13 November 1995 (NZGA gives 1995); Contact was privatised in 1999"
+
+[[history]]
+date = "1996"
+kind = "unit added"
+value = "A refurbished 4.5 MW back-pressure turbine replaces a pressure-reducing valve on the low-pressure steam main."
+mw = 4.5
+source = ["nzga-wairakei", "nzga-generation-2023"]
+grade = "A"
+checked = "2026-12-05"
+note = "3.5 MW net (NZGA's field page); the 2023 report's table counts it as 5 MW"
+
+[[history]]
+date = "2005-06"
+kind = "unit added"
+value = "A 14.3 MW binary plant starts making power from heat left in the separated geothermal water."
+mw = 14.3
+step = "2005-06-01"
+source = ["nzga-wairakei", "contact-wairakei-2024"]
+grade = "A"
+checked = "2026-12-05"
+note = "two 7 MW Ormat units (Contact, 2024)"
+
+[[history]]
+date = "2014"
+kind = "derated"
+value = "As the new Te Mihi station takes over part of the steam, two of the original turbines are retired and the A and B stations' capacity falls to 130 MW."
+mw = -34
+step = "2014-05-01"
+source = ["nzga-wairakei", "nzga-generation-2023"]
+grade = "A"
+checked = "2026-12-05"
+note = "Elenz's installed capacity steps down from May 2014, when the station's metered output fell"
+
+[[history]]
+date = "2024-11-13"
+kind = "other"
+value = "Contact announces it will retire most of the station once Te Mihi Stage 2 runs, expected in mid-2027, and the rest, 67 MW, by June 2031, when its resource consent ends."
+source = "contact-wairakei-2024"
+grade = "A"
+checked = "2026-12-05"

@@ -141,8 +141,8 @@ export function progress(/** @type {any[]} */ plants) {
  * 23 Nov 2026: the stations without a page next, then history). [label, what it covers, 'done' | 'now' | 'next']. */
 export const ROUNDS = /** @type {[string, string, string][]} */ ([
   ['First pass', 'The 110 tracker plants: facts, locations, aerial views, capacity and dates, then the pages went public (23 Nov 2026).', 'done'],
-  ['Stations without a page', 'The station leads below, starting with "To research": embedded and other stations Elenz has no page for yet.', 'now'],
-  ['History', 'Previous owners, upgrades and closures for every page, then retired stations (the leads marked "Historic").', 'next'],
+  ['Stations without a page', 'The station leads: embedded and other stations Elenz had no page for, each given a plant file and a page of facts, or set aside (25–30 Nov 2026).', 'done'],
+  ['History', 'Previous owners, then each page’s dated timeline of upgrades, new units, owner changes and closures (History in each plant), then retired stations (the leads marked "Historic").', 'now'],
 ]);
 
 /** The station leads' groups (ingest/plant_research.py, lead_group): [key, label, what it means]. */

@@ -151,7 +151,23 @@ cr = plant_pages.credits({'b': {'reviewed': '2026-11-24'}, 'a': {}},
                           'a': {'name': 'Ōtāhuhu', 'images': [im('one'), im('two')], 'aerial': [{'imagery': 'J'}]}})
 check([p['title'] for p in cr['photos']] == ['one', 'two'] and cr['photos'][0]['name'] == 'Ōtāhuhu', 'plant credits: photos by plant name, in file order')
 check(cr['imagery'] == [{'collection': 'I', 'pages': 1}, {'collection': 'J', 'pages': 1}], 'plant credits: a collection counts once a page')
-check(cr['summary'] == {'pages': 2, 'reviewed': 1, 'facts_only': 0, 'with_photo': 1, 'photos': 2}, 'plant credits: the summary counts')
+check(cr['summary'] == {'pages': 2, 'reviewed': 1, 'facts_only': 0, 'with_photo': 1, 'photos': 2, 'timelines': 0}, 'plant credits: the summary counts')
+# a plant's [[history]] (plant_files.history_problems): oldest first, known kinds, mw signed by kind, every capacity step
+# named by an event, a Closed fact matched by a closed event
+import plant_files  # noqa: E402
+ev = lambda d, k='other', **x: {'date': d, 'kind': k, 'value': 'An event.', 'source': 'wd', 'grade': 'B', 'checked': '', **x}  # noqa: E731
+caps = [{'start': '', 'mw': '100'}, {'start': '2010-05-01', 'mw': '120'}]
+hp = lambda h, **x: plant_files.history_problems('x', {'history': h, **x}, caps)  # noqa: E731
+check(hp([ev('1990', 'commissioned', mw=100), ev('2010-05', 'uprated', mw=20, step='2010-05-01'), ev('2010')]) == [],
+      'plant history list: a good list passes (a year and a day in it compare as neither before nor after)')
+check(any('oldest first' in x for x in hp([ev('2000'), ev('1999-12'), ev('2010', step='2010-05-01')])), 'plant history list: oldest first')
+check(any('name that row' in x for x in hp([ev('1990')])), 'plant history list: a capacity step needs an event')
+check(any('mw is +' in x for x in hp([ev('2010', 'derated', mw=20, step='2010-05-01')])), 'plant history list: a derating is negative')
+check(any('has no mw' in x for x in hp([ev('2010', 'owner', mw=5, step='2010-05-01')])), 'plant history list: an owner change has no MW')
+check(any('date must be' in x for x in hp([ev('2010-13', step='2010-05-01')])), 'plant history list: a real date')
+check(any('Closed fact' in x for x in hp([ev('2010', step='2010-05-01')], facts={'closed': {'value': '2012', 'checked': '2026-12-05'}})),
+      'plant history list: a Closed fact needs a closed event')
+check(hp([], facts={'closed': {'value': '2012', 'checked': '2026-12-05'}}) == [], 'plant history list: a plant without one is left alone')
 json.dumps(pf, allow_nan=False)
 for k in ('p10', 'p90', 'pmin', 'pmax', 'n500', 'n1000', 'rv_hydro', 'rv_geo', 'batt_d', 'batt_c', 'rv_battc'):
     check(k in dd['NI'] and len(dd['NI'][k]) == len(dd['t']), f'daily: {k}')

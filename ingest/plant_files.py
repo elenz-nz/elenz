@@ -34,10 +34,23 @@ CAPACITY = os.path.join(FACILITIES, 'plant_capacity.csv')
 FACT_KEYS = {'other_names', 'commissioned', 'closed', 'units', 'scheme', 'field', 'river', 'region',
              'territorial_authority', 'owner', 'previous_owners', 'about'}
 # The other fact-shaped entries: [location] and [grid_connection] (value = [lat, lon]), [[ratings]] (value = MW),
-# [[stations]] (value = the station's name; location = [lat, lon], the station's own point read from the LINZ aerial).
+# [[stations]] (value = the station's name; location = [lat, lon], the station's own point read from the LINZ aerial),
+# [[history]] (value = the event, below).
 TOP_KEYS = {'slug', 'plant', 'name', 'title_name', 'register', 'reviewed', 'to_check', 'notes', 'osm', 'wikidata', 'photo_leads',
-            'facts', 'location', 'grid_connection', 'ratings', 'stations', 'main_station', 'fuel', 'page', 'supply',
-            'fuels_also'}
+            'facts', 'location', 'grid_connection', 'ratings', 'stations', 'history', 'main_station', 'fuel', 'page',
+            'supply', 'fuels_also'}
+# [[history]] (design decision, 5 Dec 2026): the plant's dated events, oldest first, shown on its page as a short
+# timeline. Each is a fact like the others (value: the event, one sentence in our own words; source, grade, checked,
+# note) with `date` (YYYY, YYYY-MM or YYYY-MM-DD, not in the future), `kind` (one of HISTORY_KINDS), and optionally
+# `mw`, the change in the plant's MW the event made as its source gives it (+ for a unit added or an uprating, - for a
+# derating, a unit retired or the closure), and `step`, the start date of the plant_capacity.csv row the event is behind
+# where Elenz's installed MW changed for it (the dates can differ: Elenz dates a step from the data). For a plant with a
+# history list, every change in its plant_capacity.csv rows must be some event's `step`, and a published Closed fact
+# must match a `closed` event's date, so the timeline and the rest of the page agree.
+HISTORY_KINDS = {'construction', 'commissioned', 'unit added', 'uprated', 'derated', 'unit retired', 'stored',
+                 'returned', 'closed', 'owner', 'other'}
+HISTORY_KEYS = {'date', 'kind', 'value', 'mw', 'step', 'source', 'grade', 'checked', 'note'}
+MW_UP, MW_DOWN = {'commissioned', 'unit added', 'uprated'}, {'derated', 'unit retired', 'closed'}
 # A file with no Elenz data (no `plant`) gives its page's header itself (design decision, 30 Nov 2026): `fuel`, one of
 # these; `page = false` for a file that is never published (network backup plant); `supply = "off-grid"` for a station
 # that isn't connected to the national grid (an island's or isolated area's own supply, or a stand-alone station).
@@ -96,7 +109,7 @@ def entries(p):
     for k in ('location', 'grid_connection'):
         if k in p:
             yield k, p[k], False
-    for k in ('ratings', 'stations'):
+    for k in ('ratings', 'stations', 'history'):
         for i, v in enumerate(p.get(k, [])):
             yield f'{k}[{i}]', v, False
 
@@ -118,6 +131,75 @@ def is_date(s):
         return False
 
 
+def is_when(s):
+    """A history date: YYYY, YYYY-MM or YYYY-MM-DD, real and not in the future."""
+    if not isinstance(s, str):
+        return False
+    if re.fullmatch(r'\d{4}', s):
+        return 1800 <= int(s) <= datetime.now(NZ).year
+    if re.fullmatch(r'\d{4}-\d{2}', s):
+        return is_date(s + '-01')
+    return bool(re.fullmatch(r'\d{4}-\d{2}-\d{2}', s)) and is_date(s)
+
+
+def before(a, b):
+    """True when history date a is plainly earlier than b: compared to the coarser of the two ('1996' is neither
+    before nor after '1996-02-01')."""
+    n = min(len(a), len(b))
+    return a[:n] < b[:n]
+
+
+def history_problems(where, p, cap_rows):
+    """The [[history]] list's own rules (the fact rules are checked with the other entries)."""
+    out = []
+    hist = p.get('history', [])
+    if not isinstance(hist, list):
+        return [f'{where}: history must be a list of [[history]] tables']
+    for i, e in enumerate(hist):
+        at = f'{where} history[{i}]'
+        if not isinstance(e, dict):
+            continue
+        for k in sorted(set(e) - HISTORY_KEYS):
+            out.append(f'{at}: unknown key {k!r}')
+        if not is_when(e.get('date')):
+            out.append(f'{at}: date must be YYYY, YYYY-MM or YYYY-MM-DD, not in the future')
+        elif i and is_when(hist[i - 1].get('date')) and before(e['date'], hist[i - 1]['date']):
+            out.append(f'{at}: events go oldest first ({e["date"]} comes before {hist[i - 1]["date"]})')
+        if e.get('kind') not in HISTORY_KINDS:
+            out.append(f'{at}: kind must be one of {", ".join(sorted(HISTORY_KINDS))}')
+        if not isinstance(e.get('value'), str) or not e['value'].strip():
+            out.append(f'{at}: value is the event, as a sentence')
+        if 'mw' in e:
+            mw = e['mw']
+            if not isinstance(mw, (int, float)) or isinstance(mw, bool) or mw == 0:
+                out.append(f'{at}: mw is the change in MW, a number other than 0')
+            elif e.get('kind') in MW_UP and mw < 0 or e.get('kind') in MW_DOWN and mw > 0:
+                out.append(f'{at}: mw is + for {", ".join(sorted(MW_UP))} and - for {", ".join(sorted(MW_DOWN))}')
+            elif e.get('kind') not in MW_UP | MW_DOWN:
+                out.append(f'{at}: a {e.get("kind")!r} event has no mw')
+    if not hist:
+        return out
+    starts = [r['start'] for r in cap_rows]
+    steps = [e.get('step') for e in hist if isinstance(e, dict) and e.get('step')]
+    for x in steps:
+        if x not in starts[1:]:
+            out.append(f'{where}: history step {x!r} is not the start of one of its later plant_capacity.csv rows')
+        if steps.count(x) > 1:
+            out.append(f'{where}: history step {x!r} is named by more than one event')
+    for i in range(1, len(cap_rows)):
+        if cap_rows[i]['mw'] != cap_rows[i - 1]['mw'] and starts[i] not in steps:
+            out.append(f'{where}: its installed MW changes on {starts[i]} (plant_capacity.csv); name that row in the '
+                       'history event behind it (step)')
+    cl = p.get('facts', {}).get('closed')
+    shut = [e.get('date') for e in hist if isinstance(e, dict) and e.get('kind') == 'closed']
+    if cl and published(cl) and str(cl['value']) not in shut:
+        out.append(f'{where}: its Closed fact ({cl["value"]}) needs a closed event with the same date in its history')
+    for e in hist:
+        if isinstance(e, dict) and e.get('kind') == 'closed' and published(e) and not (cl and published(cl)):
+            out.append(f'{where}: a published closed event needs a published Closed fact with its date')
+    return out
+
+
 def check():
     problems = []
     srcs = {}
@@ -133,7 +215,12 @@ def check():
             problems.append(f'{where}: opened must be a date (YYYY-MM-DD), not in the future')
         srcs[r['id']] = r
     plants = load()
-    tracker = {r['plant'] for r in read_csv(CAPACITY)}
+    cap = {}
+    for r in read_csv(CAPACITY):
+        cap.setdefault(r['plant'], []).append(r)
+    for rs in cap.values():
+        rs.sort(key=lambda r: r['start'] or '0000')
+    tracker = set(cap)
     have = {p.get('plant') for p in plants.values()}
     for name in sorted(tracker - have):
         problems.append(f'no plant file for {name!r} (expected facilities/plants/{slug(name)}.toml)')
@@ -168,6 +255,7 @@ def check():
             problems.append(f'{where}: supply must be one of {", ".join(sorted(SUPPLY))}')
         if p.get('reviewed') and not is_date(p['reviewed']):
             problems.append(f'{where}: reviewed must be a date (YYYY-MM-DD), not in the future')
+        problems += history_problems(where, p, cap.get(p.get('plant'), []))
         for label, e, alt in entries(p):
             at = f'{where} {label}'
             if not isinstance(e, dict) or 'value' not in e:

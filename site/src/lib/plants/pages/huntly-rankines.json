@@ -45,7 +45,7 @@
  "scheme": null,
  "metered": "Shown as Coal/gas: units 1, 2 and 4 can burn coal or gas, and the market data doesn't say which.\nThe metered history has one meter for units 1–4 together, so it shows them as one. The dispatch data (the live week and the weeks since the newest metered month) shows each unit.\nSeptember 2020: Generation_MD has no Huntly that month, so the history uses the grid meter for the whole station, split between units by their offers.",
  "checking": false,
- "checked": "2026-11-21",
+ "checked": "2026-12-05",
  "about": {
   "text": "Huntly, on the Waikato River, is New Zealand's largest power station by capacity, and its Rankine units are its original part. Built as four 250 MW steam units able to burn either gas or coal, they were commissioned between 1982 and 1985. One unit was decommissioned in 2014 and three remain, run for baseload, to back up the hydro lakes in dry years, and for peaks. Genesis had planned to retire one of them in early 2026; in November 2025 the Commerce Commission authorised an arrangement under which Mercury, Meridian and Contact share its costs, keeping it available to the end of 2035.",
   "refs": [
@@ -138,6 +138,65 @@
    11
   ]
  },
+ "history": [
+  {
+   "date": "1982",
+   "text": "The four 250 MW Rankine units, able to burn coal or gas, are commissioned between 1982 and 1985.",
+   "refs": [
+    1
+   ],
+   "note": "the EA register starts every unit in 1983"
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Huntly included.",
+   "refs": [
+    6
+   ]
+  },
+  {
+   "date": "1 April 1999",
+   "text": "ECNZ is split up, and Huntly passes to the new Genesis Power, now Genesis Energy.",
+   "refs": [
+    7,
+    8
+   ]
+  },
+  {
+   "date": "December 2012",
+   "text": "Genesis places one of the four units in long-term storage.",
+   "refs": [
+    12,
+    13
+   ]
+  },
+  {
+   "date": "30 June 2015",
+   "text": "Genesis permanently retires unit 3, which had been in storage, keeping two Rankine units available.",
+   "refs": [
+    14,
+    13,
+    2,
+    15
+   ],
+   "note": "the EA register dates unit 3's decommissioning to 23 January 2014, and Elenz counts 750 MW from then; the news reports don't number the unit, but units 1, 2 and 4 are the ones Genesis names in 2021"
+  },
+  {
+   "date": "22 February 2021",
+   "text": "To cover a dry summer and gas shortages, Genesis brings unit 2 back from storage to run beside units 1 and 4.",
+   "refs": [
+    15
+   ],
+   "note": "made available from 22 February to 30 September 2021 at first; Genesis has listed three Rankine units since"
+  },
+  {
+   "date": "5 November 2025",
+   "text": "The Commerce Commission authorises an arrangement under which Mercury, Meridian and Contact share unit 2's costs, keeping it available to the end of 2035; Genesis had planned to retire it in January 2026.",
+   "refs": [
+    3
+   ]
+  }
+ ],
  "images": [
   {
    "file": "huntly-rankines.webp",
@@ -233,6 +292,34 @@
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",
    "opened": "2026-11-18"
+  },
+  {
+   "n": 12,
+   "title": "Huntly Power Station",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Huntly_Power_Station",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 13,
+   "title": "Genesis to retire stored coal unit (BusinessDesk, 29 June 2015)",
+   "publisher": "Scoop",
+   "url": "https://www.scoop.co.nz/stories/BU1506/S01015/genesis-to-retire-stored-coal-unit.htm",
+   "opened": "2026-12-05"
+  },
+  {
+   "n": 14,
+   "title": "Genesis to retire second Huntly unit (29 June 2015)",
+   "publisher": "RNZ",
+   "url": "https://www.rnz.co.nz/news/business/277468/genesis-to-retire-second-huntly-unit",
+   "opened": "2026-12-05"
+  },
+  {
+   "n": 15,
+   "title": "Genesis To Make Third Rankine Available To Cover Drought And Gas Shortages (press release, 15 February 2021)",
+   "publisher": "Genesis Energy (on Scoop)",
+   "url": "https://www.scoop.co.nz/stories/BU2102/S00174.htm",
+   "opened": "2026-12-05"
   }
  ],
  "elenz": true,

@@ -34,14 +34,14 @@
 
 <h3 id="page">What a page shows</h3>
 <p>The header gives the plant’s name, its fuel, island, owner, status and installed MW. These come from Elenz’s data, so they match the tracker. The owner is the plant’s group in the tracker’s By owner view (<a href="/methods/groupings#groupings">Renewable share and groupings</a>). Where a source names the owner, the Facts list shows that owner.</p>
-<p>Below the header sit the Now panel, a picture panel with photos and the plant’s location, and the charts. The side column holds the Facts list. The Sources list at the foot of the page numbers every source the facts cite, with the date we last read it. Related links lead to the other stations on the same hydro scheme, the owner’s other plants and the largest other plants of the same fuel on the same island.</p>
+<p>Below the header sit the Now panel, a picture panel with photos and the plant’s location, and the charts, then the plant’s Timeline where it has one. The side column holds the Facts list. The Sources list at the foot of the page numbers every source the facts cite, with the date we last read it. Related links lead to the other stations on the same hydro scheme, the owner’s other plants and the largest other plants of the same fuel on the same island.</p>
 
 <h3 id="no-data">Stations with no Elenz data</h3>
 <p>Some stations have a page although Elenz has no figures of its own for them. Most are on local networks, where the market’s dispatch data doesn’t see them; a few are off the national grid, such as the Chatham Islands’ and Stewart Island’s own supplies, and Ōkere Falls closed long before 1997. On the index they show as not tracked by Elenz, and its Output filter shows or hides them. They have no Now panel, history or capacity chart. In their place, a short note says where the station’s output shows up in Elenz: as part of the embedded solar estimate for a solar farm, as part of other embedded generation at its grid exit point for the rest, or not at all for a station off the grid or closed before our records begin.</p>
 <p>Their header comes from their own file rather than Elenz’s data. The fuel is our reading of the sources (cogeneration where a factory’s fuel isn’t known), the island follows the station’s region, and the status is closed only where a source gives a closing date. The MW in the header is the station’s rating from its best-graded source, shown as its Capacity fact with the rating’s basis in its ⓘ note; any other ratings follow under Other ratings. A station gets a page once its location is checked. A lines company’s own back-up generation (network back-up plant) is kept on file but never given a page.</p>
 
 <h3 id="facts">Facts and their sources</h3>
-<p>Each plant has one file in <a href={REPO + 'facilities/plants'}><code>facilities/plants/</code></a>. A file can hold these facts: other names, commissioned, closed, units, hydro scheme, geothermal field, river or lake, region, district, owner, previous owners, grid connection, other capacity ratings, the stations that make up the plant, and a short About text. Each fact holds a value, the source it comes from, a grade for that source and the date a person checked it. What other sources say is kept beside it for comparison, and never shown.</p>
+<p>Each plant has one file in <a href={REPO + 'facilities/plants'}><code>facilities/plants/</code></a>. A file can hold these facts: other names, commissioned, closed, units, hydro scheme, geothermal field, river or lake, region, district, owner, previous owners, grid connection, other capacity ratings, the stations that make up the plant, a short About text, and the dated events of its Timeline. Each fact holds a value, the source it comes from, a grade for that source and the date a person checked it. What other sources say is kept beside it for comparison, and never shown.</p>
 <p id="grades">The grade says what kind of source a fact rests on:</p>
 <div class="tbl">
 	<table>
@@ -65,6 +65,10 @@
 	<li>A plant whose meter started after the plant did uses its owner’s date. So does a plant that shares a meter with another, or has no meter reading of its own.</li>
 </ul>
 <p>Other dates, such as an owner’s opening ceremony or a “fully commissioned” announcement, go in the fact’s ⓘ note. These dates are for the Facts list only. The installed capacity chart keeps the dates in the capacity table.</p>
+
+<h3 id="timeline">Timeline</h3>
+<p>A page’s Timeline lists the main events in the plant’s life, oldest first: when building began, first power, units added, uprated or retired, units stored and brought back, changes of owner, closure, and announcements that set a date for one of these. Each event is a fact like the others, shown only once we have checked it against a public source, with its source numbered beside it. {summary.timelines} {summary.timelines === 1 ? 'page has' : 'pages have'} a timeline so far; we are adding them plant by plant, starting with the largest changes.</p>
+<p>A date is a year unless the source gives the month or day. Where sources disagree on a date or a size, the event’s ⓘ note says so. A capacity given in an event is the change its source reports, so it can differ from Elenz’s installed capacity, and the date Elenz’s capacity changes can differ from the event’s. Clyde’s output first passed its original 432 MW in November 2015, so Elenz counts 464 MW from then. Our checks make sure every change in a plant’s installed capacity is matched by an event in its timeline, and a closing date by a closure.</p>
 
 <h3 id="capacity">Installed capacity and other ratings</h3>
 <p>The installed MW on every page is Elenz’s figure from its capacity table, the same figure the tracker uses for capacity factors. <a href="/methods/capacity#table">Installed capacity</a> explains how each row is chosen and sourced. The installed capacity chart shows each change since 1997, with each step’s source in its ⓘ note.</p>
@@ -159,6 +163,7 @@
 	{ use: 'When a plant was commissioned', level: 'ok', verdict: 'Checked against a source, using the rule for that kind of plant.', why: 'Another source can give a different date, such as an opening ceremony.' },
 	{ use: 'Who owns a plant today', level: 'ok', verdict: 'Checked against the owner’s or the EA’s documents.', why: 'A recent sale can take time to reach the page.' },
 	{ use: 'A plant’s output in recent weeks', level: 'ok', verdict: 'Dispatch data, close to metered for most plants.', why: 'It can differ for Glenbrook, Kawerau (Onepu) and stations on block-dispatched chains.' },
+	{ use: 'How a plant changed over its life', level: 'care', verdict: 'Each event in a timeline is checked against a public source.', why: 'Only some pages have a timeline so far.' },
 	{ use: 'Who owned a plant in the past', level: 'care', verdict: 'Listed only where a source we could open names them.', why: 'Many older stations’ pages don’t list them yet.' },
 ]} />
 
@@ -176,7 +181,7 @@
 		</tbody>
 	</table>
 </div>
-<p>The largest limit is how much has been checked. {summary.reviewed} of the {summary.pages} pages have been checked in full. The others show every fact checked so far, and say at the top that checking isn’t finished. Previous owners, unit histories and closing dates are the facts most often missing, because older records are often in archives we couldn’t open.</p>
+<p>The largest limit is how much has been checked. {summary.reviewed} of the {summary.pages} pages have been checked in full. The others show every fact checked so far, and say at the top that checking isn’t finished. Previous owners, unit histories and closing dates are the facts most often missing, because older records are often in archives we couldn’t open. Only {summary.timelines} {summary.timelines === 1 ? 'page has' : 'pages have'} a timeline so far.</p>
 <p>{summary.pages - summary.with_photo} pages have no photo yet, and show the aerial view alone. Aerial imagery can be several years old, so a plant built since the imagery was flown may not show on it. Each view names its collection and the years it was flown.</p>
 <p>Stations with no Elenz data have pages only where we have researched them: mostly those of about 1 MW and over, plus a few smaller ones that are a place’s main supply or a landmark. Many small stations on local networks have no page yet, and stations that closed before 1997 mostly have none until we research their history. A page’s rating comes from a public source and may be on a different basis from Elenz’s installed capacity; the ⓘ note says which.</p>
 <p>Output for recent weeks is dispatch data. Some river chains are dispatched as one block: the generator must meet the chain’s total but can divide it between stations, so one station’s dispatch figure may differ from what it generated. The metered months replace it once the EA publishes them.</p>
@@ -191,6 +196,7 @@
 			<tr><td>April 1999</td><td>Output starts for most stations on local networks.</td></tr>
 			<tr><td>23 November 2026</td><td>The plant pages were published, one for each of the plants the tracker shows.</td></tr>
 			<tr><td>30 November 2026</td><td>Pages of facts only were added for {summary.facts_only} stations with no Elenz data.</td></tr>
+			<tr><td>5 December 2026</td><td>Timelines began, first for Clyde, Wairākei and the Huntly Rankine units.</td></tr>
 		</tbody>
 	</table>
 </div>
