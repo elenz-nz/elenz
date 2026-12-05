@@ -1,17 +1,24 @@
 <script lang="ts">
 	// Installed MW over time as a staircase, from the start of the plant's history to now (or to when it closed), with
-	// each step labelled. Drawn to the card's width, like Bars.svelte.
+	// each step labelled. Drawn to the card's width, like Bars.svelte. A plant whose timeline gives its MW before Elenz's
+	// records (`early`, from plant_pages.py; design decision, 6 Dec 2026) starts at its commissioning, the years before
+	// the records dashed and lighter, with a mark where the records begin.
 	import { monthName, monthStart } from './history.js';
 	import { fmtMw } from './history.js';
 	type Step = { from: string | null; to: string | null; mw: number };
-	let { steps, first, last, tok = '--f-hydro', label }: { steps: Step[]; first: string; last: string; tok?: string; label: string } = $props();
+	type Early = { from: string; date: string; mw: number };
+	let { steps, early = [], first, last, tok = '--f-hydro', label }: { steps: Step[]; early?: Early[]; first: string; last: string; tok?: string; label: string } = $props();
 
 	let w = $state(720);
 	const H = 150, PAD = { l: 46, r: 10, t: 26, b: 22 };
-	const t0 = $derived(monthStart(first)), t1 = $derived(Math.max(monthStart(last), t0 + 864e5 * 60));
+	const day = (d: string) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10));
+	// r0: where Elenz's records start for the plant (its first counted step); t0: the chart's start, earlier when the
+	// timeline gives the MW before the records
+	const r0 = $derived(monthStart(first));
+	const t0 = $derived(early.length ? Math.min(day(early[0].from), r0) : r0), t1 = $derived(Math.max(monthStart(last), t0 + 864e5 * 60));
 	// round ticks (1, 2, 2.5 or 5 × 10^k apart), up to the first leaving room over the highest step for its label
 	const yTicks = $derived.by(() => {
-		const m = Math.max(...steps.map((s) => s.mw), 1) * 1.15, raw = m / 3, p = 10 ** Math.floor(Math.log10(raw)), f = raw / p;
+		const m = Math.max(...steps.map((s) => s.mw), ...early.map((s) => s.mw), 1) * 1.15, raw = m / 3, p = 10 ** Math.floor(Math.log10(raw)), f = raw / p;
 		const step = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p, out = [0];
 		while (out[out.length - 1] < m) out.push(+(out[out.length - 1] + step).toPrecision(12));
 		return out;
@@ -20,28 +27,42 @@
 	const iw = $derived(Math.max(10, w - PAD.l - PAD.r)), ih = H - PAD.t - PAD.b;
 	const X = (t: number) => PAD.l + (iw * (Math.min(Math.max(t, t0), t1) - t0)) / (t1 - t0);
 	const Y = (v: number) => PAD.t + ih * (1 - v / top);
-	const day = (d: string) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10));
-	// the steps that fall in the span shown, each from its start (or the span's) to its end (or the span's)
-	const segs = $derived(steps.map((s) => ({ ...s, a: s.from ? day(s.from) : t0, b: s.to ? day(s.to) + 864e5 : t1 }))
+	// the steps that fall in the span shown, each from its start (or the records') to its end (or the span's)
+	const segs = $derived(steps.map((s) => ({ ...s, a: s.from ? day(s.from) : r0, b: s.to ? day(s.to) + 864e5 : t1, early: false }))
 		.filter((s) => s.b > t0 && s.a < t1).sort((p, q) => p.a - q.a));
-	const path = $derived(segs.map((s, i) => `${i ? 'L' : 'M'}${X(s.a).toFixed(1)},${Y(s.mw).toFixed(1)}H${X(s.b).toFixed(1)}`).join(''));
-	const area = $derived(segs.length ? `${path}V${Y(0)}H${X(segs[0].a).toFixed(1)}Z` : '');
+	// before the records: each timeline step to the next, the last to the first counted step
+	const rec = $derived(segs.length ? segs[0].a : r0);
+	const pre = $derived(early.map((s, i) => ({ mw: s.mw, date: s.date, a: day(s.from), b: i + 1 < early.length ? day(early[i + 1].from) : rec, early: true }))
+		.filter((s) => s.b > s.a));
+	const line = (ss: any[]) => ss.map((s, i) => `${i ? 'L' : 'M'}${X(s.a).toFixed(1)},${Y(s.mw).toFixed(1)}H${X(s.b).toFixed(1)}`).join('');
+	const fill = (ss: any[]) => (ss.length ? `${line(ss)}V${Y(0)}H${X(ss[0].a).toFixed(1)}Z` : '');
+	const path = $derived(line(segs)), area = $derived(fill(segs));
+	// the dashed part joins the counted line where the records start, so a jump between the two shows as an upright
+	const prePath = $derived(pre.length ? `${line(pre)}${segs.length ? `V${Y(segs[0].mw).toFixed(1)}` : ''}` : ''), preArea = $derived(fill(pre));
+	const when = (s: any) => s.early ? (s.date.length === 4 ? s.date : monthName(s.date.slice(0, 7), true)) : monthName(s.from ? s.from.slice(0, 7) : first, true);
 	const years = $derived.by(() => {
 		const a = new Date(t0).getUTCFullYear(), b = new Date(t1).getUTCFullYear(), span = b - a;
-		const step = span > 20 ? 5 : span > 8 ? 2 : 1, out = [];
+		// about one label per 44 px of chart at most, on round years
+		const fit = Math.max(1, (span * 44) / iw), step = [1, 2, 5, 10, 20, 25, 50].find((k) => k >= fit) ?? 50, out = [];
 		for (let y = Math.ceil((a + 1) / step) * step; y <= b; y += step) out.push(y);
 		return out.filter((y) => X(Date.UTC(y, 0, 1)) < w - PAD.r - 16);
 	});
-	// a label over each step, unless it would run into the one before
+	// a label over each step, unless it would run into one already placed: the counted steps first, then the steps
+	// before the records where there is room (those under 24 px wide go unlabelled; the ⓘ lists them all)
 	const labels = $derived.by(() => {
-		let edge = -Infinity;
-		return segs.map((s, i) => {
-			const text = i === 0 ? `${fmtMw(s.mw)} MW` : `${fmtMw(s.mw)} MW from ${monthName(new Date(s.a).toISOString().slice(0, 7), true)}`;
+		const taken: [number, number, number][] = [];
+		const place = (s: any, text: string) => {
 			// a label that would run off the right edge ends at it instead
-			const len = text.length * 6.6, x = Math.min(X(s.a) + 5, w - PAD.r - len), ok = x > edge && x >= PAD.l;
-			if (ok) edge = x + len + 8;
-			return { x, y: Y(s.mw) - 6, text, ok };
-		}).filter((l) => l.ok);
+			const len = text.length * 6.6, x = Math.min(X(s.a) + 5, w - PAD.r - len), y = Y(s.mw) - 6;
+			if (x < PAD.l || taken.some(([a, b, yy]) => x < b && x + len + 8 > a && Math.abs(y - yy) < 14)) return null;
+			taken.push([x, x + len + 8, y]);
+			return { x, y, text };
+		};
+		// the first counted step needs no label where it carries on the last step before the records at the same MW
+		const counted = segs.map((s, i) => i === 0 && pre.length && pre[pre.length - 1].mw === s.mw ? null
+			: place(s, i === 0 && !pre.length ? `${fmtMw(s.mw)} MW` : `${fmtMw(s.mw)} MW from ${when(s)}`));
+		const before = pre.filter((s) => X(s.b) - X(s.a) >= 24).map((s) => place(s, `${fmtMw(s.mw)} MW from ${when(s)}`));
+		return [...before, ...counted].filter((l) => l) as { x: number; y: number; text: string }[];
 	});
 </script>
 
@@ -51,6 +72,13 @@
 			<line x1={PAD.l} x2={w - PAD.r} y1={Y(t)} y2={Y(t)} class="grid" />
 			<text x={PAD.l - 6} y={Y(t) + 4} text-anchor="end" class="ax">{fmtMw(t)}</text>
 		{/each}
+		{#if pre.length}
+			<path d={preArea} fill="var({tok})" opacity="0.06" class="pre" />
+			<path d={prePath} fill="none" stroke="var({tok})" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.8" class="pre" />
+			<line x1={X(rec)} x2={X(rec)} y1={PAD.t - 22} y2={Y(0)} class="rec" />
+			{#if X(rec) - PAD.l >= 120}<text x={X(rec) - 4} y={PAD.t - 12} text-anchor="end" class="ax note">Before our records</text>
+			{:else}<text x={X(rec) + 4} y={PAD.t - 12} class="ax note">Our records start</text>{/if}
+		{/if}
 		<path d={area} fill="var({tok})" opacity="0.14" />
 		<path d={path} fill="none" stroke="var({tok})" stroke-width="2.2" />
 		{#each labels as l}<text x={l.x} y={l.y} class="lb">{l.text}</text>{/each}
@@ -66,4 +94,6 @@
 	.base { stroke: var(--line); }
 	.ax, .lb { font-family: var(--font-data); font-size: 11px; fill: var(--muted); }
 	.lb { fill: var(--ink-2); font-weight: 500; }
+	.rec { stroke: var(--line); stroke-dasharray: 2 3; }
+	.note { font-size: 10px; }
 </style>

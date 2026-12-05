@@ -193,7 +193,8 @@ checked = "2026-12-05"
 date = "1958-11-15"
 kind = "commissioned"
 value = "The first turbine generates, making Wairākei the world's second geothermal power station."
-source = ["nzga-wairakei", "enz-wairakei"]
+mw = 6.5
+source = ["nzga-wairakei", "enz-wairakei", "carey-wairakei-1999"]
 grade = "A"
 checked = "2026-12-05"
 
@@ -201,9 +202,11 @@ checked = "2026-12-05"
 date = "1960"
 kind = "unit added"
 value = "Stages 1 and 1A are finished, 102 MW in all."
+mw = 95.5
 source = "nzga-wairakei"
 grade = "A"
 checked = "2026-12-05"
+note = "the change is the 102 MW less the first turbine's 6.5 MW (Carey, 1999)"
 
 [[history]]
 date = "1963-10"

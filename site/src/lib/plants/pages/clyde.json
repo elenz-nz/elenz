@@ -247,6 +247,13 @@
    "note": "the month the EA's metered output first passes 432 MW, from which Elenz counts 464 MW; Wikipedia says a change to the resource consent in 2005 allowed the full 464 MW, a date we haven't found in a public document"
   }
  ],
+ "early": [
+  {
+   "from": "1992-05-01",
+   "date": "1992-05",
+   "mw": 432.0
+  }
+ ],
  "images": [
   {
    "file": "clyde.webp",

@@ -661,6 +661,18 @@ test.describe('plant pages', () => {
     await page.goto('/plants/benmore');
     await expect(page.locator('#timeline')).toHaveCount(0);
   });
+
+  // the capacity chart before the records (design decision, 6 Dec 2026): a plant whose timeline gives its MW starts at
+  // its commissioning, dashed up to where the records begin; one without starts with the records
+  test('the capacity chart goes back to commissioning where the timeline gives the MW', async ({ page }) => {
+    await page.goto('/plants/clyde');
+    const cap = page.locator('#capacity');
+    await expect(cap.locator('.ctx .chip')).toHaveText(/^May 1992 to /);
+    await expect(cap.locator('svg[role="img"] path.pre')).toHaveCount(2);
+    await expect(cap.locator('svg[role="img"]')).toHaveAttribute('aria-label', /before our records, 432 MW from May 1992/);
+    await page.goto('/plants/manapouri');
+    await expect(page.locator('#capacity svg[role="img"] path.pre')).toHaveCount(0);
+  });
 });
 
 // the plant index (/plants): without a LINZ key (as in checks.yml) the map is the drawn outline

@@ -240,6 +240,18 @@
    "note": "NZGA's 2023 report lists them as 11 and 6 MW; NZGA's field page says new wells have since restored output to about 50 MW"
   }
  ],
+ "early": [
+  {
+   "from": "1989-01-01",
+   "date": "1989",
+   "mw": 108.0
+  },
+  {
+   "from": "1996-01-01",
+   "date": "1996",
+   "mw": 98.0
+  }
+ ],
  "images": [
   {
    "file": "ohaaki.webp",

@@ -162,6 +162,18 @@
    "note": "Wikipedia says TG2 had been removed by 2020"
   }
  ],
+ "early": [
+  {
+   "from": "1989-01-01",
+   "date": "1989",
+   "mw": 2.4
+  },
+  {
+   "from": "1993-01-01",
+   "date": "1993",
+   "mw": 5.9
+  }
+ ],
  "images": [],
  "aerial": [
   {

@@ -134,7 +134,7 @@ capacity table, and what Elenz counts is in `plant_capacity.csv`. Where Elenz's 
 `step` names that capacity row's start date (Elenz dates a step from the data, so it can be months or years from the
 event: Clyde's 464 MW counts from November 2015, when its output first passed 432 MW). For a plant with a timeline,
 every change of MW in its capacity rows must be some event's `step`, and a published Closed fact must have a `closed`
-event with the same date. A plant without `[[history]]` is left alone by these checks, so timelines can come in batches.
+event with the same date. A plant without `[[history]]` is left alone by these checks, so timelines can come in batches. The page's capacity chart reads the timeline too: from a checked `commissioned` event dated before the plant's first capacity row, it draws the years before the records from that event's `mw` and each later `mw` (or, where the commissioned event has no `mw`, works them back from the first counted MW), so give the commissioned event its MW where a source does (design decision, 6 Dec 2026).
 
 ## Grades and what gets published
 
