@@ -8,23 +8,23 @@
  "fuel": "solar",
  "island": "NI",
  "status": "operating",
- "mw": 4.7,
+ "mw": 3.75,
  "steps": [],
  "owner": null,
  "scheme": null,
  "metered": null,
  "checking": true,
- "checked": "2026-11-29",
+ "checked": "2026-12-05",
  "about": null,
  "facts": [
   {
    "k": "capacity",
    "label": "Capacity",
-   "value": "4.7 MW",
+   "value": "3.75 MW",
    "refs": [
-    3
+    6
    ],
-   "note": "pv magazine: 4.7 MWp"
+   "note": "Powerco's 2026 AMP, Table 12.82 (basis not stated; likely AC)"
   },
   {
    "k": "other_names",
@@ -78,12 +78,20 @@
    ]
   },
   {
+   "k": "ratings",
+   "label": "Other ratings",
+   "refs": [
+    3
+   ],
+   "value": "4.7 MW (pv magazine: 4.7 MWp)"
+  },
+  {
    "k": "grid_connection",
    "label": "Connection point",
    "value": "Masterton (MST0331)",
    "refs": [
-    6,
-    7
+    7,
+    6
    ]
   }
  ],
@@ -142,17 +150,17 @@
   },
   {
    "n": 6,
-   "title": "Network supply points table",
-   "publisher": "Electricity Authority",
-   "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/MappingsAndGeospatial/NetworkSupplyPointsTable",
-   "opened": "2026-11-19"
-  },
-  {
-   "n": 7,
    "title": "Electricity Asset Management Plan 2026 (27 March 2026)",
    "publisher": "Powerco",
    "url": "https://www.powerco.co.nz/-/media/project/powerco/powerco-documents/who-we-are---pricing-and-disclosures/disclosures/electricity-disclosures/2-electricity-asset-management-plans/2026-electricity-asset-management-plan-27-march-2026.pdf",
    "opened": "2026-11-28"
+  },
+  {
+   "n": 7,
+   "title": "Network supply points table",
+   "publisher": "Electricity Authority",
+   "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/MappingsAndGeospatial/NetworkSupplyPointsTable",
+   "opened": "2026-11-19"
   },
   {
    "n": 8,

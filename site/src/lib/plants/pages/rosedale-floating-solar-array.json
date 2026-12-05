@@ -12,7 +12,7 @@
  "scheme": null,
  "metered": null,
  "checking": true,
- "checked": "2026-11-29",
+ "checked": "2026-12-05",
  "about": null,
  "facts": [
   {
@@ -56,6 +56,15 @@
    "refs": [
     1
    ]
+  },
+  {
+   "k": "grid_connection",
+   "label": "Connection point",
+   "value": "Albany (ALB0331)",
+   "refs": [
+    4,
+    5
+   ]
   }
  ],
  "location": {
@@ -63,7 +72,7 @@
   "lon": 174.7163,
   "basis": "station",
   "refs": [
-   4
+   6
   ]
  },
  "images": [],
@@ -99,6 +108,20 @@
   },
   {
    "n": 4,
+   "title": "Network supply points table",
+   "publisher": "Electricity Authority",
+   "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/MappingsAndGeospatial/NetworkSupplyPointsTable",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 5,
+   "title": "Electricity Asset Management Plan 2026–2036 (§10.6.12, PDF p. 130)",
+   "publisher": "Vector",
+   "url": "https://www.vector.co.nz/about-us/regulatory/disclosures-electricity/asset-management-plan",
+   "opened": "2026-11-28"
+  },
+  {
+   "n": 6,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

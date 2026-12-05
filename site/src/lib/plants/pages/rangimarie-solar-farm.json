@@ -6,23 +6,23 @@
  "fuel": "solar",
  "island": "NI",
  "status": "operating",
- "mw": 12.3,
+ "mw": 10.0,
  "steps": [],
  "owner": null,
  "scheme": null,
  "metered": null,
  "checking": true,
- "checked": "2026-12-02",
+ "checked": "2026-12-05",
  "about": null,
  "facts": [
   {
    "k": "capacity",
    "label": "Capacity",
-   "value": "12.3 MW",
+   "value": "10 MW",
    "refs": [
-    1
+    5
    ],
-   "note": "Kiwi Solar: 12.3 MWp (DC)"
+   "note": "WEL Networks' 2026 AMP: 10 MW (basis not stated)"
   },
   {
    "k": "commissioned",
@@ -67,11 +67,19 @@
    ]
   },
   {
+   "k": "ratings",
+   "label": "Other ratings",
+   "refs": [
+    1
+   ],
+   "value": "12.3 MW (Kiwi Solar: 12.3 MWp (DC))"
+  },
+  {
    "k": "grid_connection",
    "label": "Connection point",
    "value": "Huntly (HLY0331)",
    "refs": [
-    5,
+    6,
     2
    ]
   }
@@ -81,7 +89,7 @@
   "lon": 175.173909,
   "basis": "whole site",
   "refs": [
-   6
+   7
   ]
  },
  "images": [],
@@ -124,13 +132,20 @@
   },
   {
    "n": 5,
+   "title": "Asset Management Plan 2026 (Table 9.2, PDF p. 154)",
+   "publisher": "WEL Networks",
+   "url": "https://wel.co.nz/about-us/regulatory-disclosures/asset-management-plans/",
+   "opened": "2026-11-28"
+  },
+  {
+   "n": 6,
    "title": "Network supply points table",
    "publisher": "Electricity Authority",
    "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/MappingsAndGeospatial/NetworkSupplyPointsTable",
    "opened": "2026-11-19"
   },
   {
-   "n": 6,
+   "n": 7,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

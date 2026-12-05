@@ -7,7 +7,7 @@ register = ["W015"]
 osm = ["relation/11111251"]
 reviewed = ""
 to_check = [
-  "Owner: Energy Marlborough (Marlborough Lines' AMP); who is behind it, and an owner's source.",
+  "Owner: an owner's own source (Energy Marlborough's page lists its solar farms, not its wind farms).",
   "Commissioned: 2011 from NZWEA only; an owner's or another public date.",
   "Elenz data: at 1 MW, on Marlborough Lines' Ward zone substation (11 kV), it would fall in other embedded generation at Blenheim (BLN0331), if anywhere.",
   "Wikidata item, if any.",
@@ -64,6 +64,7 @@ value = "Energy Marlborough"
 source = "mll-amp-2026"
 grade = "A"
 checked = "2026-11-28"
+note = "a company set up in 2021 and wholly owned by Marlborough Lines (its 2026 AMP, p. 13, and p. 21 for the wind farms)"
 
 [[ratings]]
 value = 1
