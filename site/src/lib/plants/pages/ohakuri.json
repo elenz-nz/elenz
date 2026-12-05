@@ -25,7 +25,7 @@
  "scheme": "Waikato",
  "metered": null,
  "checking": false,
- "checked": "2026-11-18",
+ "checked": "2026-12-06",
  "about": {
   "text": "Ōhakuri opened in 1961 behind an earth dam with concrete intake and spillway structures. Its lake, about 12 km², is the largest on the Waikato River; filling it drowned about two thirds of the Ōrākei Kōrako geothermal area. The four Francis turbines were replaced between 2011 and 2014.",
   "refs": [
@@ -129,6 +129,44 @@
    11
   ]
  },
+ "history": [
+  {
+   "date": "1961",
+   "text": "The station is commissioned, creating Lake Ōhakuri, the largest lake on the Waikato River.",
+   "refs": [
+    1,
+    2
+   ]
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Ōhakuri included.",
+   "refs": [
+    8
+   ]
+  },
+  {
+   "date": "1 April 1999",
+   "text": "ECNZ is split up, and Ōhakuri passes to the new Mighty River Power, now Mercury.",
+   "refs": [
+    9
+   ]
+  },
+  {
+   "date": "2014",
+   "text": "The replacement of all four turbines, begun in 2011, is finished.",
+   "refs": [
+    1
+   ]
+  }
+ ],
+ "early": [
+  {
+   "from": "1961-01-01",
+   "date": "1961",
+   "mw": 109.0
+  }
+ ],
  "images": [
   {
    "file": "ohakuri.webp",

@@ -42,7 +42,7 @@
  "scheme": "Tekapo",
  "metered": null,
  "checking": false,
- "checked": "2026-11-18",
+ "checked": "2026-12-06",
  "about": {
   "text": "Tekapo A stands at the southern end of Lake Tekapo, the first of the eight stations in the Waitaki hydro scheme. Work on it began in 1938 but stopped during the Second World War, and it opened in 1951. Its outflow now runs down the 25.5 km Tekapo Canal to Tekapo B, so the same water generates twice. Meridian Energy sold both Tekapo stations to Genesis Energy on 1 June 2011.",
   "refs": [
@@ -160,9 +160,86 @@
   "lon": 170.460563,
   "basis": "station",
   "refs": [
-   13
+   15
   ]
  },
+ "history": [
+  {
+   "date": "1938",
+   "text": "Work on the station begins; it stops during the Second World War.",
+   "refs": [
+    1,
+    2
+   ]
+  },
+  {
+   "date": "1951",
+   "text": "The station opens, the first in the Waitaki scheme.",
+   "refs": [
+    1,
+    2
+   ]
+  },
+  {
+   "date": "1970",
+   "text": "A 25.5 km canal is built to carry the station's outflow to Tekapo B on Lake Pūkaki.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "1986",
+   "text": "Three of the turbine's seven blades break off, destroying it; a new turbine replaces it.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Tekapo A included.",
+   "refs": [
+    9
+   ]
+  },
+  {
+   "date": "1 April 1999",
+   "text": "ECNZ is split up, and Tekapo A passes to the new South Island state-owned enterprise, now Meridian Energy.",
+   "refs": [
+    10
+   ],
+   "note": "named Hydro Energy Limited in the split directions"
+  },
+  {
+   "date": "1 June 2011",
+   "text": "Meridian sells both Tekapo stations to Genesis Power, now Genesis Energy.",
+   "refs": [
+    3
+   ]
+  },
+  {
+   "date": "January 2016",
+   "text": "The station first runs above 25 MW, toward the 30 MW Genesis gives as its capacity now.",
+   "refs": [
+    13,
+    14
+   ],
+   "note": "the month the EA's metered output first passes 25 MW, from which Elenz counts 30 MW; the EA register still gives 25 MW, and we haven't found a public account of the change"
+  },
+  {
+   "date": "February 2021",
+   "text": "A two-year, $26.5 million project fitting a new intake gate, to protect the station from an Alpine Fault earthquake, is finished.",
+   "refs": [
+    1
+   ]
+  }
+ ],
+ "early": [
+  {
+   "from": "1951-01-01",
+   "date": "1951",
+   "mw": 25.0
+  }
+ ],
  "images": [
   {
    "file": "tekapo-a.webp",
@@ -268,6 +345,20 @@
   },
   {
    "n": 13,
+   "title": "Generation output by plant (Generation_MD)",
+   "publisher": "Electricity Authority",
+   "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/Generation/Generation_MD",
+   "opened": "2026-11-21"
+  },
+  {
+   "n": 14,
+   "title": "Tekapo Power Scheme",
+   "publisher": "Genesis Energy",
+   "url": "https://www.genesisenergy.co.nz/about/generation/tekapo-power-scheme",
+   "opened": "2026-11-23"
+  },
+  {
+   "n": 15,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

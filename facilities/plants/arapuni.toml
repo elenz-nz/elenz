@@ -128,3 +128,95 @@ basis = "Mercury's total capacity"
 source = "mercury-arapuni"
 grade = "A"
 checked = "2026-11-18"
+
+[[history]]
+date = "1924"
+kind = "construction"
+value = "Construction of the first government-built station on the Waikato River begins."
+source = ["mercury-arapuni", "wp-arapuni"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1929"
+kind = "commissioned"
+value = "The station is commissioned with three units."
+source = ["mercury-arapuni", "wp-arapuni"]
+grade = "A"
+checked = "2026-12-06"
+note = "Wikipedia: commissioned in mid-1929, with room for a fourth unit"
+
+[[history]]
+date = "1930"
+kind = "stored"
+value = "The station shuts for about two years while leaks from the headrace are investigated and the race is lined."
+source = "wp-arapuni"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1932-05"
+kind = "returned"
+value = "The station returns to service, with a fourth unit added."
+source = "wp-arapuni"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1938"
+kind = "unit added"
+value = "Units 5 and 6 are commissioned, of 21 and 20 MW, in an extended powerhouse."
+source = ["mercury-arapuni", "paperspast-waita-1938-09-12"]
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1946"
+kind = "unit added"
+value = "Units 7 and 8 are commissioned."
+source = ["mercury-arapuni", "wp-arapuni"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Arapuni included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1999-04-01"
+kind = "owner"
+value = "ECNZ is split up, and Arapuni passes to the new Mighty River Power, now Mercury."
+source = "gazette-1999-170"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2001"
+kind = "uprated"
+value = "Four units are uprated from 24.7 to 26.7 MW each, taking the station to 196.7 MW."
+mw = 8
+step = "2002-01-01"
+source = "wp-arapuni"
+grade = "B"
+checked = "2026-12-06"
+note = "Elenz counts the change from January 2002"
+
+[[history]]
+date = "2005"
+kind = "other"
+value = "A concrete cut-off wall is built under the dam to control seepage, without stopping generation."
+source = "mercury-arapuni"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2013"
+kind = "other"
+value = "Units 5 to 8, replaced from 2012, are recommissioned."
+source = "mercury-arapuni"
+grade = "A"
+checked = "2026-12-06"

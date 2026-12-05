@@ -40,7 +40,7 @@
  "scheme": "Waikato",
  "metered": null,
  "checking": false,
- "checked": "2026-11-18",
+ "checked": "2026-12-06",
  "about": {
   "text": "Karāpiro is the last station in the Waikato Hydro System, 188 km downstream of Lake Taupō near Cambridge, and its lake is home to New Zealand rowing. Building began in 1940 but was slowed by the Second World War, and its three Kaplan turbines came into service in 1947 and 1948. A $90 million upgrade, finished in September 2025, replaced all three units and raised the station from 96 MW to 112.5 MW.",
   "refs": [
@@ -133,9 +133,82 @@
   "lon": 175.539397,
   "basis": "station",
   "refs": [
-   10
+   12
   ]
  },
+ "history": [
+  {
+   "date": "1940",
+   "text": "Construction begins, slowed by the Second World War.",
+   "refs": [
+    1,
+    10
+   ]
+  },
+  {
+   "date": "10 April 1947",
+   "text": "The first generator is commissioned, six days after the old Horahora station is flooded by the new lake.",
+   "refs": [
+    10,
+    1
+   ],
+   "note": "Mercury gives 1947"
+  },
+  {
+   "date": "21 September 1947",
+   "text": "The second generator is commissioned.",
+   "refs": [
+    10
+   ]
+  },
+  {
+   "date": "May 1948",
+   "text": "The third and last generator is commissioned.",
+   "refs": [
+    10,
+    1
+   ]
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Karāpiro included.",
+   "refs": [
+    7
+   ]
+  },
+  {
+   "date": "1 April 1999",
+   "text": "ECNZ is split up, and Karāpiro passes to the new Mighty River Power, now Mercury.",
+   "refs": [
+    8
+   ]
+  },
+  {
+   "date": "2019",
+   "text": "Mercury begins a $90 million upgrade replacing all three turbines, generators and intake gates.",
+   "refs": [
+    1,
+    11
+   ],
+   "note": "Mercury dates the project from 2018 in one release; work on site began about 2022"
+  },
+  {
+   "date": "September 2025",
+   "text": "The third new unit is commissioned, finishing the upgrade and taking the station from 96 to 112.5 MW.",
+   "refs": [
+    11,
+    1
+   ],
+   "note": "announced on 25 September 2025"
+  }
+ ],
+ "early": [
+  {
+   "from": "1947-04-10",
+   "date": "1947-04-10",
+   "mw": 96.0
+  }
+ ],
  "images": [],
  "aerial": [
   {
@@ -211,6 +284,20 @@
   },
   {
    "n": 10,
+   "title": "Karāpiro Power Station",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kar%C4%81piro_Power_Station",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 11,
+   "title": "Final milestone in Karāpiro Upgrade Project reached (25 September 2025)",
+   "publisher": "Mercury",
+   "url": "https://www.mercury.co.nz/investors/news/2025-september---karapiro-final-milestone",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 12,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

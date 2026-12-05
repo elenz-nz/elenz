@@ -25,7 +25,7 @@
  "scheme": "Waitaki",
  "metered": null,
  "checking": false,
- "checked": "2026-11-18",
+ "checked": "2026-12-06",
  "about": {
   "text": "Ōhau A, near Twizel in the Mackenzie Basin, stands where the canals from Lakes Ōhau and Pūkaki meet. It was the third station built for the Upper Waitaki scheme: work began in 1971 and its four 66 MW units were fully running by 1979. Building it meant digging about two million cubic metres of rock and gravel from the bank of the Ōhau River. Lake Ruataniwha, which feeds Ōhau B, has a national rowing course that began as the idea of the scheme's project engineer.",
   "refs": [
@@ -124,6 +124,44 @@
    11
   ]
  },
+ "history": [
+  {
+   "date": "1971",
+   "text": "Construction begins, as the third station of the Upper Waitaki scheme.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "1979",
+   "text": "The station is commissioned, with four 66 MW units.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Ōhau A included.",
+   "refs": [
+    7
+   ]
+  },
+  {
+   "date": "1 April 1999",
+   "text": "ECNZ is split up, and Ōhau A passes to the new South Island state-owned enterprise, now Meridian Energy.",
+   "refs": [
+    8
+   ],
+   "note": "named Hydro Energy Limited in the split directions"
+  }
+ ],
+ "early": [
+  {
+   "from": "1979-01-01",
+   "date": "1979",
+   "mw": 264.0
+  }
+ ],
  "images": [
   {
    "file": "ohau-a.webp",

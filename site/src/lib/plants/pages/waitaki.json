@@ -24,7 +24,7 @@
  "scheme": "Waitaki",
  "metered": null,
  "checking": false,
- "checked": "2026-11-19",
+ "checked": "2026-12-06",
  "about": {
   "text": "Waitaki was the first station of the Waitaki scheme, begun in 1928 as a Depression \"make work\" project. Dug almost entirely by pick and shovel, it was the last New Zealand station built without modern machinery, and its first two 15 MW units, running from 1935, could meet nearly half the South Island's needs. Five more units followed by 1954. In 2026 Meridian began a $440–510 million upgrade, due by 2036, that will replace all seven and take the station from 105 MW to 120 MW.",
   "refs": [
@@ -135,6 +135,85 @@
    14
   ]
  },
+ "history": [
+  {
+   "date": "1928",
+   "text": "Work on the dam begins, largely by hand, as a Depression make-work scheme.",
+   "refs": [
+    1,
+    2,
+    6
+   ],
+   "note": "Wikipedia: the government announced the site in April 1928"
+  },
+  {
+   "date": "1 January 1935",
+   "text": "The station delivers full power from its first two 15 MW generators.",
+   "refs": [
+    6,
+    1
+   ],
+   "note": "Meridian gives 1935"
+  },
+  {
+   "date": "1949",
+   "text": "Three more generators, added from 1940, take the station to 75 MW.",
+   "refs": [
+    1,
+    6
+   ],
+   "note": "installed between 1940 and 1949"
+  },
+  {
+   "date": "1954",
+   "text": "The last two units, added from 1952 with an extended powerhouse, take the station to seven units and 105 MW.",
+   "refs": [
+    1,
+    6
+   ],
+   "note": "installed between 1952 and 1954"
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Waitaki included.",
+   "refs": [
+    10
+   ]
+  },
+  {
+   "date": "1 April 1999",
+   "text": "ECNZ is split up, and Waitaki passes to the new South Island state-owned enterprise, now Meridian Energy.",
+   "refs": [
+    11
+   ],
+   "note": "named Hydro Energy Limited in the split directions"
+  },
+  {
+   "date": "29 September 2026",
+   "text": "Meridian announces a $440–510 million upgrade replacing all seven turbines and generators, to take the station to 120 MW by 2036.",
+   "refs": [
+    3,
+    1
+   ]
+  }
+ ],
+ "early": [
+  {
+   "from": "1935-01-01",
+   "date": "1935-01-01",
+   "mw": 30.0
+  },
+  {
+   "from": "1949-01-01",
+   "date": "1949",
+   "mw": 75.0
+  },
+  {
+   "from": "1954-01-01",
+   "date": "1954",
+   "mw": 105.0
+  }
+ ],
  "images": [],
  "aerial": [
   {

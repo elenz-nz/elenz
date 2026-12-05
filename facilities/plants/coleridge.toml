@@ -131,3 +131,85 @@ basis = "Contact's maximum capacity (Elenz uses 42 MW, what it has dispatched at
 source = "contact-coleridge"
 grade = "A"
 checked = "2026-11-19"
+
+[[history]]
+date = "1911"
+kind = "construction"
+value = "Construction of the New Zealand Government's first major hydro scheme begins."
+source = ["contact-coleridge", "wp-coleridge"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1914"
+kind = "commissioned"
+value = "The station opens with three units, to supply Christchurch."
+mw = 4.5
+source = ["wp-coleridge", "contact-coleridge"]
+grade = "B"
+checked = "2026-12-06"
+note = "Wikipedia gives 4.5 MW for 1914; Contact gives 1914"
+
+[[history]]
+date = "1927"
+kind = "unit added"
+value = "Extensions since 1917, with more units and a second, deeper intake, take the station to 27 MW."
+mw = 22.5
+source = ["paperspast-press-1931-08-29", "wp-coleridge"]
+grade = "B"
+checked = "2026-12-06"
+note = "the change from 1914; Wikipedia: a fourth unit in April 1917, two more in November 1921 and March 1922, and the turbine hall extended in 1924"
+
+[[history]]
+date = "1930"
+kind = "unit added"
+value = "The station reaches 31.5 MW, with nine units."
+mw = 4.5
+source = ["paperspast-press-1931-08-29", "wp-coleridge"]
+grade = "B"
+checked = "2026-12-06"
+note = "Wikipedia gives 34.5 MW by 1930"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Coleridge included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1998"
+kind = "owner"
+value = "ECNZ sells Coleridge to Trustpower, now Manawa Energy, for $90.6 million."
+source = ["wp-coleridge", "gazette-1999-170"]
+grade = "B"
+checked = "2026-12-06"
+note = "Alpine Energy was a buyer too but withdrew the same year; ECNZ's accounts record the sale in the year to 31 March 1999"
+
+[[history]]
+date = "2008"
+kind = "other"
+value = "A refurbishment that leaves five units running, producing more than the nine did, is finished."
+source = "wp-coleridge"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2025-07-11"
+kind = "owner"
+value = "Contact Energy buys Manawa Energy, and Coleridge with it."
+source = "contact-manawa-2025"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2026-05-27"
+kind = "uprated"
+value = "The station is first dispatched above its registered 40 MW, at 42 MW."
+mw = 2
+step = "2026-05-27"
+source = "ea-dispatch-volumes"
+grade = "A"
+checked = "2026-12-06"
+note = "the day Elenz counts 42 MW from; it has run at 42 MW all day since 20 October 2026. Manawa listed 39.5 MW and the EA register gives 40 MW; we haven't found a public account of the change"

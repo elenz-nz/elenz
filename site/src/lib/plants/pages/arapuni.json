@@ -40,7 +40,7 @@
  "scheme": "Waikato",
  "metered": "Before April 2011 the metered history has one figure for the whole station, under ARI1101. ARI1102 has its own figure from then, so the split by grid connection starts there.",
  "checking": false,
- "checked": "2026-11-18",
+ "checked": "2026-12-06",
  "about": {
   "text": "Arapuni is the oldest station in the Waikato Hydro System. It opened in 1929 behind the first high dam the government built on the Waikato River, a listed heritage item today. Its eight Francis turbines came in stages, the last two in 1946, and Mercury replaced units 5 to 8 in 2012 and 2013.",
   "refs": [
@@ -142,9 +142,101 @@
   "lon": 175.643923,
   "basis": "station",
   "refs": [
-   11
+   12
   ]
  },
+ "history": [
+  {
+   "date": "1924",
+   "text": "Construction of the first government-built station on the Waikato River begins.",
+   "refs": [
+    1,
+    3
+   ]
+  },
+  {
+   "date": "1929",
+   "text": "The station is commissioned with three units.",
+   "refs": [
+    1,
+    3
+   ],
+   "note": "Wikipedia: commissioned in mid-1929, with room for a fourth unit"
+  },
+  {
+   "date": "1930",
+   "text": "The station shuts for about two years while leaks from the headrace are investigated and the race is lined.",
+   "refs": [
+    3
+   ]
+  },
+  {
+   "date": "May 1932",
+   "text": "The station returns to service, with a fourth unit added.",
+   "refs": [
+    3
+   ]
+  },
+  {
+   "date": "1938",
+   "text": "Units 5 and 6 are commissioned, of 21 and 20 MW, in an extended powerhouse.",
+   "refs": [
+    1,
+    11
+   ]
+  },
+  {
+   "date": "1946",
+   "text": "Units 7 and 8 are commissioned.",
+   "refs": [
+    1,
+    3
+   ]
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Arapuni included.",
+   "refs": [
+    8
+   ]
+  },
+  {
+   "date": "1 April 1999",
+   "text": "ECNZ is split up, and Arapuni passes to the new Mighty River Power, now Mercury.",
+   "refs": [
+    9
+   ]
+  },
+  {
+   "date": "2001",
+   "text": "Four units are uprated from 24.7 to 26.7 MW each, taking the station to 196.7 MW.",
+   "refs": [
+    3
+   ],
+   "note": "Elenz counts the change from January 2002"
+  },
+  {
+   "date": "2005",
+   "text": "A concrete cut-off wall is built under the dam to control seepage, without stopping generation.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "2013",
+   "text": "Units 5 to 8, replaced from 2012, are recommissioned.",
+   "refs": [
+    1
+   ]
+  }
+ ],
+ "early": [
+  {
+   "from": "1929-01-01",
+   "date": "1929",
+   "mw": 188.7
+  }
+ ],
  "images": [
   {
    "file": "arapuni.webp",
@@ -252,6 +344,13 @@
   },
   {
    "n": 11,
+   "title": "Arapuni turbines (Waikato Times, 12 September 1938)",
+   "publisher": "Papers Past (National Library)",
+   "url": "https://paperspast.natlib.govt.nz/newspapers/WAITA19380912.2.33",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 12,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

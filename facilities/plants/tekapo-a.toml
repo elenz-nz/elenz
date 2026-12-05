@@ -133,3 +133,79 @@ basis = "the EA register's nameplate"
 source = "ea-register"
 grade = "A"
 checked = "2026-11-18"
+
+[[history]]
+date = "1938"
+kind = "construction"
+value = "Work on the station begins; it stops during the Second World War."
+source = ["genesis-tekapo-intake", "wp-tekapo-a"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1951"
+kind = "commissioned"
+value = "The station opens, the first in the Waitaki scheme."
+source = ["genesis-tekapo-intake", "wp-tekapo-a"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1970"
+kind = "other"
+value = "A 25.5 km canal is built to carry the station's outflow to Tekapo B on Lake Pūkaki."
+source = "wp-tekapo-a"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1986"
+kind = "other"
+value = "Three of the turbine's seven blades break off, destroying it; a new turbine replaces it."
+source = "wp-tekapo-a"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Tekapo A included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1999-04-01"
+kind = "owner"
+value = "ECNZ is split up, and Tekapo A passes to the new South Island state-owned enterprise, now Meridian Energy."
+source = "gazette-1999-37"
+grade = "A"
+checked = "2026-12-06"
+note = "named Hydro Energy Limited in the split directions"
+
+[[history]]
+date = "2011-06-01"
+kind = "owner"
+value = "Meridian sells both Tekapo stations to Genesis Power, now Genesis Energy."
+source = "genesis-tekapo-sale"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2016-01"
+kind = "uprated"
+value = "The station first runs above 25 MW, toward the 30 MW Genesis gives as its capacity now."
+mw = 5
+step = "2016-01-01"
+source = ["ea-generation-md", "genesis-tekapo-scheme"]
+grade = "A"
+checked = "2026-12-06"
+note = "the month the EA's metered output first passes 25 MW, from which Elenz counts 30 MW; the EA register still gives 25 MW, and we haven't found a public account of the change"
+
+[[history]]
+date = "2021-02"
+kind = "other"
+value = "A two-year, $26.5 million project fitting a new intake gate, to protect the station from an Alpine Fault earthquake, is finished."
+source = "genesis-tekapo-intake"
+grade = "A"
+checked = "2026-12-06"

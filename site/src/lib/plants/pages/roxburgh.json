@@ -25,7 +25,7 @@
  "scheme": "Clutha",
  "metered": "It generates onto two buses (ROX2201 and ROX1101), so it can be split by grid connection.",
  "checking": false,
- "checked": "2026-11-19",
+ "checked": "2026-12-06",
  "about": {
   "text": "Roxburgh holds back Lake Roxburgh on the Clutha River, about 9 km north of the town of Roxburgh. The government approved it in December 1947, and its first generator ran in 1956: four Canadian-built turbines went in during 1956–57 and four more in 1960–61, giving eight units and 320 MW. Contact is replacing four of the original turbines with more efficient ones made by Voith between 2024 and 2026, which it expects to add about 44 GWh a year from the same water.",
   "refs": [
@@ -136,6 +136,104 @@
    12
   ]
  },
+ "history": [
+  {
+   "date": "December 1947",
+   "text": "The Labour Government approves a hydro station on the Clutha River, later named Roxburgh.",
+   "refs": [
+    4
+   ]
+  },
+  {
+   "date": "July 1949",
+   "text": "The Ministry of Works starts digging the channel to divert the river around the dam site.",
+   "refs": [
+    4
+   ]
+  },
+  {
+   "date": "1956",
+   "text": "The first of the station's eight 40 MW generators is commissioned.",
+   "refs": [
+    1,
+    2,
+    5
+   ],
+   "note": "Contact: the first four units were installed in 1956–57; Voith: eight original 40 MW units"
+  },
+  {
+   "date": "1957",
+   "text": "The other three of the first four units are installed, taking the station to 160 MW.",
+   "refs": [
+    2,
+    5
+   ]
+  },
+  {
+   "date": "1961",
+   "text": "The second four units, installed from 1960, take the station to its eight units and 320 MW.",
+   "refs": [
+    2,
+    5
+   ],
+   "note": "Contact gives the station as commissioned between 1956 and 1962"
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Roxburgh included.",
+   "refs": [
+    9
+   ]
+  },
+  {
+   "date": "1 February 1996",
+   "text": "ECNZ sells Roxburgh to Contact Energy, then a new state-owned enterprise.",
+   "refs": [
+    10
+   ],
+   "note": "agreed on 13 November 1995; Contact was privatised in 1999"
+  },
+  {
+   "date": "June 2024",
+   "text": "The first of four new turbines arrives, in Contact's first ever turbine upgrade at Roxburgh, to replace half of the original eight over two years.",
+   "refs": [
+    2,
+    3
+   ]
+  },
+  {
+   "date": "January 2025",
+   "text": "The first new turbine goes into service.",
+   "refs": [
+    3
+   ],
+   "note": "Voith says the first upgrade was finished in December 2024"
+  },
+  {
+   "date": "August 2025",
+   "text": "The second new turbine is handed over.",
+   "refs": [
+    5
+   ]
+  }
+ ],
+ "early": [
+  {
+   "from": "1956-01-01",
+   "date": "1956",
+   "mw": 40.0
+  },
+  {
+   "from": "1957-01-01",
+   "date": "1957",
+   "mw": 160.0
+  },
+  {
+   "from": "1961-01-01",
+   "date": "1961",
+   "mw": 320.0
+  }
+ ],
  "images": [
   {
    "file": "roxburgh.webp",

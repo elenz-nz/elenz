@@ -36,7 +36,7 @@
  "scheme": "Waitaki",
  "metered": null,
  "checking": false,
- "checked": "2026-11-18",
+ "checked": "2026-12-06",
  "about": {
   "text": "Ōhau B draws water from Lake Ruataniwha and sends it on by canal to Ōhau C, its twin downstream. The two stations share a design, with four 53 MW units each and similar equipment. Work began in 1977 and Ōhau B was fully running by 1984. After reassessing the station, Meridian raised its maximum operating capacity from 216 MW to 220 MW in July 2026.",
   "refs": [
@@ -143,6 +143,52 @@
    11
   ]
  },
+ "history": [
+  {
+   "date": "1977",
+   "text": "Construction begins.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "1984",
+   "text": "The station is commissioned, with four 53 MW units.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Ōhau B included.",
+   "refs": [
+    7
+   ]
+  },
+  {
+   "date": "1 April 1999",
+   "text": "ECNZ is split up, and Ōhau B passes to the new South Island state-owned enterprise, now Meridian Energy.",
+   "refs": [
+    8
+   ],
+   "note": "named Hydro Energy Limited in the split directions"
+  },
+  {
+   "date": "30 July 2026",
+   "text": "Meridian reassesses the station at 220 MW, up from 216 MW.",
+   "refs": [
+    2
+   ],
+   "note": "Elenz had 212 MW, the EA register's figure, before the change"
+  }
+ ],
+ "early": [
+  {
+   "from": "1984-01-01",
+   "date": "1984",
+   "mw": 212.0
+  }
+ ],
  "images": [
   {
    "file": "ohau-b.webp",

@@ -142,3 +142,90 @@ basis = "The EA register's nameplate, on two buses (205 + 123 MW); reached only 
 source = "ea-register"
 grade = "A"
 checked = "2026-11-19"
+
+[[history]]
+date = "1947-12"
+kind = "construction"
+value = "The Labour Government approves a hydro station on the Clutha River, later named Roxburgh."
+source = "wp-roxburgh-dam"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1949-07"
+kind = "construction"
+value = "The Ministry of Works starts digging the channel to divert the river around the dam site."
+source = "wp-roxburgh-dam"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1956"
+kind = "commissioned"
+value = "The first of the station's eight 40 MW generators is commissioned."
+mw = 40
+source = ["contact-roxburgh", "contact-roxburgh-turbines-2024", "voith-roxburgh-2025"]
+grade = "A"
+checked = "2026-12-06"
+note = "Contact: the first four units were installed in 1956–57; Voith: eight original 40 MW units"
+
+[[history]]
+date = "1957"
+kind = "unit added"
+value = "The other three of the first four units are installed, taking the station to 160 MW."
+mw = 120
+source = ["contact-roxburgh-turbines-2024", "voith-roxburgh-2025"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1961"
+kind = "unit added"
+value = "The second four units, installed from 1960, take the station to its eight units and 320 MW."
+mw = 160
+source = ["contact-roxburgh-turbines-2024", "voith-roxburgh-2025"]
+grade = "A"
+checked = "2026-12-06"
+note = "Contact gives the station as commissioned between 1956 and 1962"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Roxburgh included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1996-02-01"
+kind = "owner"
+value = "ECNZ sells Roxburgh to Contact Energy, then a new state-owned enterprise."
+source = "gazette-1996-174"
+grade = "A"
+checked = "2026-12-06"
+note = "agreed on 13 November 1995; Contact was privatised in 1999"
+
+[[history]]
+date = "2024-06"
+kind = "other"
+value = "The first of four new turbines arrives, in Contact's first ever turbine upgrade at Roxburgh, to replace half of the original eight over two years."
+source = ["contact-roxburgh-turbines-2024", "contact-clutha-scheme"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2025-01"
+kind = "other"
+value = "The first new turbine goes into service."
+source = "contact-clutha-scheme"
+grade = "A"
+checked = "2026-12-06"
+note = "Voith says the first upgrade was finished in December 2024"
+
+[[history]]
+date = "2025-08"
+kind = "other"
+value = "The second new turbine is handed over."
+source = "voith-roxburgh-2025"
+grade = "A"
+checked = "2026-12-06"

@@ -10,6 +10,7 @@ import { PTS, NI, SI, VIEW } from '#lib/home/nzmap.js';
 import { plantHref, PLANTS_PUBLIC, titleName, pageTitle, structured, ldJson } from '#lib/plants/registry.js';
 import CLYDE from '#lib/plants/pages/clyde.json' with { type: 'json' };
 import MANAPOURI from '#lib/plants/pages/manapouri.json' with { type: 'json' };
+import KOWHAI from '#lib/plants/pages/kowhai-park-solar-farm.json' with { type: 'json' };
 
 const STEPS = [{ from: null, to: '2002-04-30', mw: 585 }, { from: '2002-05-01', to: '2007-12-31', mw: 700 }, { from: '2008-01-01', to: null, mw: 800 }];
 
@@ -236,7 +237,7 @@ test('a plant page\'s timeline: checked events oldest first, each citing one of 
   }
   const year = (d) => +d.match(/\d{4}/)[0];
   assert.ok(CLYDE.history.every((e, i, a) => !i || year(a[i - 1].date) <= year(e.date)), 'oldest first');
-  assert.equal(MANAPOURI.history, undefined, 'a page with no checked events has no timeline');
+  assert.equal(KOWHAI.history, undefined, 'a page with no checked events has no timeline');
 });
 
 test('a page\'s title names the plant the way people search for it', () => {

@@ -25,7 +25,7 @@
  "scheme": "Waikato",
  "metered": null,
  "checking": false,
- "checked": "2026-11-18",
+ "checked": "2026-12-06",
  "about": {
   "text": "Waipāpa is the smallest power station on the Waikato River. Its lake can rise and fall to hold the water the stations above and below it need. It opened in 1961, with an earth dam feeding three Kaplan turbines through concrete penstocks.",
   "refs": [
@@ -125,9 +125,55 @@
   "lon": 175.683611,
   "basis": "station",
   "refs": [
-   10
+   11
   ]
  },
+ "history": [
+  {
+   "date": "1955",
+   "text": "Construction begins.",
+   "refs": [
+    10
+   ]
+  },
+  {
+   "date": "April 1961",
+   "text": "The station first generates.",
+   "refs": [
+    10,
+    1
+   ],
+   "note": "Mercury gives 1961"
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Waipāpa included.",
+   "refs": [
+    7
+   ]
+  },
+  {
+   "date": "1 April 1999",
+   "text": "ECNZ is split up, and Waipāpa passes to the new Mighty River Power, now Mercury.",
+   "refs": [
+    8
+   ]
+  },
+  {
+   "date": "2001",
+   "text": "The turbines are refurbished to run more efficiently.",
+   "refs": [
+    1
+   ]
+  }
+ ],
+ "early": [
+  {
+   "from": "1961-04-01",
+   "date": "1961-04",
+   "mw": 54.0
+  }
+ ],
  "images": [
   {
    "file": "waipapa.webp",
@@ -228,6 +274,13 @@
   },
   {
    "n": 10,
+   "title": "Waipapa Power Station",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Waipapa_Power_Station",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 11,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

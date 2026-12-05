@@ -85,7 +85,7 @@
  "scheme": "Waikato",
  "metered": null,
  "checking": false,
- "checked": "2026-11-18",
+ "checked": "2026-12-06",
  "about": {
   "text": "Whakamaru, about 40 km north of Taupō, was built from 1949 and began generating in 1956; State Highway 30 runs across the top of its dam. Its four turbines, generators and governors were replaced between 2017 and 2020, raising the station to 124 MW. It is also the main switching point for the upper Waikato's generation on its way north.",
   "refs": [
@@ -179,9 +179,83 @@
   "lon": 175.808217,
   "basis": "station",
   "refs": [
-   11
+   13
   ]
  },
+ "history": [
+  {
+   "date": "1949",
+   "text": "Construction of the dam and station begins.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "1956",
+   "text": "The station goes into service, with four 26 MW units.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Whakamaru included.",
+   "refs": [
+    8
+   ]
+  },
+  {
+   "date": "1 April 1999",
+   "text": "ECNZ is split up, and Whakamaru passes to the new Mighty River Power, now Mercury.",
+   "refs": [
+    9
+   ]
+  },
+  {
+   "date": "May 2017",
+   "text": "The first unit returns with a new turbine and generator, in a $67 million project adding about 5 MW to each unit.",
+   "refs": [
+    1,
+    11,
+    12
+   ],
+   "note": "dated from the month the EA's metered output steps up, from which Elenz counts the higher figure; Mercury dates the first unit to 2017"
+  },
+  {
+   "date": "March 2018",
+   "text": "The second upgraded unit returns.",
+   "refs": [
+    11,
+    12
+   ],
+   "note": "dated from the month the EA's metered output steps up"
+  },
+  {
+   "date": "June 2019",
+   "text": "The third upgraded unit returns.",
+   "refs": [
+    11,
+    12
+   ],
+   "note": "dated from the month the EA's metered output steps up"
+  },
+  {
+   "date": "March 2020",
+   "text": "With the fourth unit back, Mercury finishes the upgrade, taking the station from 100 to about 124 MW.",
+   "refs": [
+    11,
+    1
+   ],
+   "note": "announced on 23 March 2020"
+  }
+ ],
+ "early": [
+  {
+   "from": "1956-01-01",
+   "date": "1956",
+   "mw": 100.0
+  }
+ ],
  "images": [
   {
    "file": "whakamaru.webp",
@@ -273,6 +347,20 @@
   },
   {
    "n": 11,
+   "title": "\"More power from the same water\": Mercury mega project celebrates major milestone (23 March 2020)",
+   "publisher": "Mercury",
+   "url": "https://www.mercury.co.nz/investors/news/20200323-more-power-from-the-same-water",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 12,
+   "title": "Generation output by plant (Generation_MD)",
+   "publisher": "Electricity Authority",
+   "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/Generation/Generation_MD",
+   "opened": "2026-11-21"
+  },
+  {
+   "n": 13,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

@@ -27,7 +27,7 @@
  "scheme": "Tekapo",
  "metered": null,
  "checking": false,
- "checked": "2026-11-23",
+ "checked": "2026-12-06",
  "about": {
   "text": "Tekapo B sits at the end of the 25.5 km Tekapo Canal on the edge of Lake Pūkaki, using water that has already passed through Tekapo A. It was built from 1970 and opened in 1977, before the Upper Waitaki works raised the lake around it; Genesis says it is the only New Zealand power station finished with water all around it. Its two 80 MW units make it the larger of the two Tekapo stations, which Genesis Energy bought from Meridian Energy in 2011.",
   "refs": [
@@ -140,6 +140,68 @@
    15
   ]
  },
+ "history": [
+  {
+   "date": "1970",
+   "text": "Construction begins, before Lake Pūkaki is raised around the site.",
+   "refs": [
+    1,
+    2
+   ]
+  },
+  {
+   "date": "1977",
+   "text": "The station is commissioned, with two 80 MW units.",
+   "refs": [
+    1,
+    5,
+    2
+   ]
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Tekapo B included.",
+   "refs": [
+    11
+   ]
+  },
+  {
+   "date": "1 April 1999",
+   "text": "ECNZ is split up, and Tekapo B passes to the new South Island state-owned enterprise, now Meridian Energy.",
+   "refs": [
+    12
+   ],
+   "note": "named Hydro Energy Limited in the split directions"
+  },
+  {
+   "date": "1 June 2011",
+   "text": "Meridian sells both Tekapo stations to Genesis Power, now Genesis Energy.",
+   "refs": [
+    3
+   ]
+  },
+  {
+   "date": "February 2021",
+   "text": "A new turbine runner is fitted during the Tekapo canal outage, for an efficiency gain of about 2.5%.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "February 2022",
+   "text": "The last of the station's new turbines is commissioned, finishing its turbine upgrade.",
+   "refs": [
+    6
+   ]
+  }
+ ],
+ "early": [
+  {
+   "from": "1977-01-01",
+   "date": "1977",
+   "mw": 160.0
+  }
+ ],
  "images": [
   {
    "file": "tekapo-b.webp",

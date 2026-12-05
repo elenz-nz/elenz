@@ -103,3 +103,35 @@ value = "Aratiatia is 13 km downstream of Taupō on the Waikato River and has th
 source = "mercury-aratiatia"
 grade = "A"
 checked = "2026-11-18"
+
+[[history]]
+date = "1964"
+kind = "commissioned"
+value = "The station opens, with three units."
+source = "mercury-aratiatia"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Aratiatia included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1999-04-01"
+kind = "owner"
+value = "ECNZ is split up, and Aratiatia passes to the new Mighty River Power, now Mercury."
+source = "gazette-1999-170"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2018-06-27"
+kind = "other"
+value = "The first of three new 35 MVA generators goes into service, in a refurbishment that also renews a turbine."
+source = "andritz-aratiatia-2018"
+grade = "A"
+checked = "2026-12-06"

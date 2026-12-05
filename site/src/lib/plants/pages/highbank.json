@@ -25,7 +25,7 @@
  "scheme": null,
  "metered": "It has no metered rows before October 2001, and its rows read next to nothing until April 2002.",
  "checking": true,
- "checked": "2026-11-25",
+ "checked": "2026-12-06",
  "about": {
   "text": "Highbank, on the south bank of the Rakaia River in mid Canterbury, runs on water from the Rangitata Diversion Race, a canal built for irrigation: in summer farms have first call on the water, so the station generates mostly in winter. The Public Works Department built it alongside the race, and it opened in June 1945 with a single generator, then the largest in New Zealand. Since 2010 pumps at the site can lift water from the Rakaia back up the penstock into the race for irrigators. The 1945 unit is now being replaced, and the pumps have been run as small turbines in the meantime.",
   "refs": [
@@ -126,9 +126,101 @@
   "lon": 171.735537,
   "basis": "Highbank station",
   "refs": [
-   12
+   13
   ]
  },
+ "history": [
+  {
+   "date": "1936",
+   "text": "The government decides to build the Rangitata Diversion Race, for irrigation and power.",
+   "refs": [
+    12
+   ]
+  },
+  {
+   "date": "2 April 1937",
+   "text": "Construction of the race begins.",
+   "refs": [
+    12
+   ]
+  },
+  {
+   "date": "28 September 1939",
+   "text": "Highbank Power Station is approved.",
+   "refs": [
+    12,
+    2
+   ],
+   "note": "Wikipedia dates the start of construction to 1939"
+  },
+  {
+   "date": "8 June 1945",
+   "text": "The station first generates, with a single 27 MW unit, then the largest in New Zealand.",
+   "refs": [
+    12,
+    1,
+    2
+   ],
+   "note": "officially opened on 16 June 1945 (Wikipedia); the race was finished in 1944"
+  },
+  {
+   "date": "June 1982",
+   "text": "Montalto, a small station on the race built by the Ashburton Electric Power Board, first generates.",
+   "refs": [
+    12,
+    1
+   ],
+   "note": "its output isn't in Elenz's Highbank figures; construction began in January 1981"
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Highbank included.",
+   "refs": [
+    7
+   ]
+  },
+  {
+   "date": "1998",
+   "text": "ECNZ sells Highbank to Trustpower, now Manawa Energy.",
+   "refs": [
+    2,
+    8,
+    12
+   ],
+   "note": "ECNZ's accounts record the sale in the year to 31 March 1999; Rangitata Diversion Race Management dates Trustpower's purchase of Highbank and Montalto to 1999"
+  },
+  {
+   "date": "2010",
+   "text": "Pumps are installed so the station can lift water from the Rakaia River back up into the race for irrigators.",
+   "refs": [
+    12,
+    2
+   ]
+  },
+  {
+   "date": "November 2024",
+   "text": "Work begins on replacing the 1945 unit with a new General Electric unit; the pumps run as small turbines meanwhile.",
+   "refs": [
+    2,
+    1
+   ],
+   "note": "Contact gives the new unit as 19 MW, Wikipedia as 29 MW"
+  },
+  {
+   "date": "11 July 2025",
+   "text": "Contact Energy buys Manawa Energy, and Highbank with it.",
+   "refs": [
+    5
+   ]
+  }
+ ],
+ "early": [
+  {
+   "from": "1945-06-08",
+   "date": "1945-06-08",
+   "mw": 27.0
+  }
+ ],
  "images": [
   {
    "file": "highbank.webp",
@@ -239,6 +331,13 @@
   },
   {
    "n": 12,
+   "title": "Our history",
+   "publisher": "Rangitata Diversion Race Management",
+   "url": "https://www.rdrml.co.nz/our-history/",
+   "opened": "2026-11-25"
+  },
+  {
+   "n": 13,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",
