@@ -24,12 +24,15 @@
  "scheme": "Rangitaiki",
  "metered": null,
  "checking": true,
- "checked": "2026-11-19",
+ "checked": "2026-12-05",
  "about": {
-  "text": "Wheao and Flaxy are two linked power stations in the Kaingaroa Forest, on the upper Rangitāiki River, the furthest upstream of the river's three hydro schemes. Three dams and two canals gather water from the Rangitāiki and Wheao rivers and Flaxy Stream for the two stations. The scheme was commissioned in 1982, and its Rangitāiki canal is now a good trout fishery.",
+  "text": "Wheao and Flaxy are two linked power stations in the Kaingaroa Forest, on the upper Rangitāiki River, the furthest upstream of the river's three hydro schemes. Three dams and two canals gather water from the Rangitāiki and Wheao rivers and Flaxy Stream for the two stations. The Rotorua Area Electricity Authority built the scheme, which its owner dates to 1982; a canal breach at the end of that year destroyed the nearly finished Wheao powerhouse, and the rebuilt station first generated in May 1984. Trustpower took over the authority's successor, Rotorua Electricity, in 1995–96. The Rangitāiki canal is now a good trout fishery.",
   "refs": [
    1,
-   2
+   2,
+   3,
+   4,
+   5
   ]
  },
  "facts": [
@@ -63,7 +66,7 @@
    "label": "District",
    "value": "Taupō",
    "refs": [
-    3
+    6
    ]
   },
   {
@@ -72,9 +75,22 @@
    "value": "Contact Energy",
    "refs": [
     1,
-    4
+    7
    ],
    "note": "The EA register's operator is still Manawa Energy Limited (Trustpower until 2022), which Contact bought on 11 July 2025."
+  },
+  {
+   "k": "previous_owners",
+   "label": "Previous owners",
+   "value": "Rotorua Area Electricity Authority, which built it, and its successor Rotorua Electricity, to 1996; Trustpower (Manawa Energy from 2022), 1995–2025",
+   "refs": [
+    8,
+    4,
+    5,
+    9,
+    7
+   ],
+   "note": "Trustpower held 67.7% of Rotorua Electricity by 31 March 1995 and all of it by 12 March 1996, and merged it into Trustpower on 31 March 1996 (NZ Gazette 1996, issue 111, note 1); Contact bought Manawa on 11 July 2025"
   },
   {
    "k": "stations",
@@ -97,7 +113,7 @@
    "label": "Connection point",
    "value": "Rotorua (ROT1101)",
    "refs": [
-    5
+    10
    ]
   }
  ],
@@ -106,7 +122,7 @@
   "lon": 176.578097,
   "basis": "Wheao station",
   "refs": [
-   6
+   11
   ]
  },
  "images": [],
@@ -147,27 +163,62 @@
   },
   {
    "n": 3,
+   "title": "Press, 3 Jan 1983: Wheao disaster report ready on Wednesday",
+   "publisher": "Papers Past (Press)",
+   "url": "https://paperspast.natlib.govt.nz/newspapers/CHP19830103.2.5",
+   "opened": "2026-11-23"
+  },
+  {
+   "n": 4,
+   "title": "The Aniwhenua and Wheao hydro schemes and the Energy Companies Act 1992 (report for the Waitangi Tribunal, March 1993)",
+   "publisher": "Geoff Bertram",
+   "url": "https://geoffbertram.com/wp-content/uploads/2022/07/wheao-aniwhenua-report-with-appendices.pdf",
+   "opened": "2026-12-05"
+  },
+  {
+   "n": 5,
+   "title": "New Zealand Gazette, 9 September 1996, issue 111: TrustPower Limited information for disclosure",
+   "publisher": "New Zealand Gazette (Victoria University of Wellington Library archive)",
+   "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1996/1996%20ISSUE%20111.pdf",
+   "opened": "2026-12-05"
+  },
+  {
+   "n": 6,
    "title": "Territorial Authority 2026 (boundaries)",
    "publisher": "Stats NZ",
    "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Territorial_Authority_2026/FeatureServer",
    "opened": "2026-11-19"
   },
   {
-   "n": 4,
+   "n": 7,
    "title": "Contact buys Manawa Energy",
    "publisher": "Contact Energy",
    "url": "https://contact.co.nz/support/notice/manawa",
    "opened": "2026-11-19"
   },
   {
-   "n": 5,
+   "n": 8,
+   "title": "Press, 14 Sep 1981: Rotorua Area Electricity Authority, Wheao Power Scheme tender notice",
+   "publisher": "Papers Past (Press)",
+   "url": "https://paperspast.natlib.govt.nz/newspapers/CHP19810914.2.153.6",
+   "opened": "2026-11-23"
+  },
+  {
+   "n": 9,
+   "title": "Manawa Energy",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Manawa_Energy",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 10,
    "title": "Network supply points table",
    "publisher": "Electricity Authority",
    "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/MappingsAndGeospatial/NetworkSupplyPointsTable",
    "opened": "2026-11-19"
   },
   {
-   "n": 6,
+   "n": 11,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

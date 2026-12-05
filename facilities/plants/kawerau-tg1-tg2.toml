@@ -7,7 +7,7 @@ register = ["G021"]
 reviewed = ""
 to_check = [
   "District: Wikipedia's TG1 point is in Kawerau District and its TG2 point in Whakatāne District (Stats NZ, 19 Nov 2026), so no district is published until the points are checked.",
-  "Previous owners: who built and owned them before Nova Energy is not yet sourced.",
+  "Previous owners: when Nova Energy and NTGA took over from Bay of Plenty Electricity (Todd's), and a grade A source for Bay of Plenty Electricity building TG1 (energynews-todd-powergen, about 2003–05, calls the Kawerau plant one of Todd's group's).",
 ]
 notes = [
   "Added from Elenz's plant list (8 Nov 2026).",
@@ -87,6 +87,13 @@ source = "nzga-generation-2023"
 grade = "B"
 checked = "2026-11-19"
 note = "the owners when they were retired"
+
+[facts.previous_owners]
+value = "Bay of Plenty Electricity, which built them, to 1999; Bay of Plenty Electricity (Todd Corporation), from 1999"
+source = ["wp-kawerau", "gazette-1999-144", "energynews-todd-powergen"]
+grade = "B"
+checked = "2026-12-05"
+note = "the Bay of Plenty board's company built TG1 (1989); on 1 April 1999 it kept its lines as Horizon Energy Distribution and the buyer of its retail and generation business took the name Bay of Plenty Electricity; Todd's Nova Energy later"
 
 [facts.about]
 value = "TG1 and TG2 were two small binary plants on the Kawerau geothermal field, which made electricity from hot geothermal water using the Ormat binary cycle. TG1, New Zealand's first binary plant, started in 1989 and TG2 followed in 1993. Both were air-cooled, so their output dipped in warm weather. TG1 was retired in 2014 and TG2 in 2017."

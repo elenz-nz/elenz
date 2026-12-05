@@ -6,7 +6,7 @@ name = "Paerau Gorge"
 register = ["H035", "H036"]
 reviewed = ""
 to_check = [
-  "Previous owners: not yet found in a source we could open (designed for the Otago Electric Power Board around 1980; Trustpower by 1999). Papers Past and NZLII refuse automated reads, so this may need a look by hand.",
+  "Previous owners: the years Otago Power took over from the board (the Gazette values its hydro assets at 1 April 1992) and sold the stations to Trustpower (1998 or early 1999).",
 ]
 notes = [
   "H035: Elenz shows Paerau with Patearoa (its metered codes count both), 12.5 MW.",
@@ -90,6 +90,13 @@ value = "Manawa Energy Limited"
 source = "ea-register"
 grade = "A"
 checked = ""
+
+[facts.previous_owners]
+value = "Otago Electric Power Board, which built them, and its successor Otago Power; Trustpower (Manawa Energy from 2022), to 2025"
+source = ["paperspast-press-1980-upper-taieri", "gazette-1998-128", "wp-manawa-energy", "contact-manawa-2025"]
+grade = "B"
+checked = "2026-12-05"
+note = "the board was designing the Upper Taieri scheme (12.25 MW, Paerau Gorge) in 1980; its assets passed to Otago Power under the Energy Companies Act 1992; Trustpower bought Paerau and Patearoa in the 1998 reforms, by March 1999; Contact bought Manawa on 11 July 2025"
 
 [facts.about]
 value = "Paerau and Patearoa are two small power stations on the upper Taieri River in Otago, both opened in 1984. In winter they run on the river's natural flow. In summer Paerau uses water stored for irrigation in the Loganburn Reservoir and released down the Taieri, while Patearoa runs only when there is water to spare."

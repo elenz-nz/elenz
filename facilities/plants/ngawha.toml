@@ -10,6 +10,7 @@ to_check = [
   "Stations: match the other sites on the aerial (notes) to OEC1 and OEC2, OEC3 and OEC4, then give each station its point.",
 ]
 notes = [
+  "Previous owners (history round, 5 Dec 2026): none. Top Energy built every stage (OEC1 and OEC2 in 1998, OEC3 in 2008, OEC4 in 2020) and owns it through Ngāwhā Generation (nzga-generation-2023).",
   "Station points (22 Nov 2026): read from the LINZ aerial by the Elenz team; the three are not matched to units, so each view is named Ngāwhā.",
   "10 → 25 (Aug 2008) → 57 MW (Dec 2020). Only Ngāwhā B is dispatched.",
   "Geothermal batch 1 (19 Nov 2026): facts checked against Ngāwhā Generation's (Top Energy's) pages, the EA register and network supply points table, the NZ Geothermal Association's 2023 generation report, Wikipedia and Stats NZ boundaries. NZGA's Ngāwhā field page wasn't reachable (the address returned its home page).",

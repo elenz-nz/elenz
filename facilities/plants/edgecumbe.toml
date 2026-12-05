@@ -6,6 +6,7 @@ name = "Edgecumbe"
 register = ["T021"]
 reviewed = ""
 to_check = [
+  "Previous owners (history round, 5 Dec 2026): Energy News (energynews-todd-powergen, undated, about 2003–05) calls the 10 MW Edgecumbe plant a joint facility of Bay of Plenty Energy (Todd) and Anchor Products (the dairy company, later Fonterra). Who built it in 1996 and when Fonterra took it wholly are still to find.",
   "Size and output lead: Transpower's Assumptions Book v3.0, Appendix F (model inputs of 4 Jun 2026; source transpower-assumptions-2026) models Edgecumbe as a 10 MW gas cogeneration plant averaging 1.7 MW a week (0.6–3.1), retiring in 2026 in every scenario.",
   "Closure: shown as still running (design decision 21 Nov 2026) until a closing date is confirmed. Leads: Fonterra's electrode boiler (due Q2 2026, Fosters Construction), the Nova co-generation deal ending in 2026 (NBR), Transpower's 2026 retirement year. Look again when Fonterra or the EA publishes something.",
 ]
