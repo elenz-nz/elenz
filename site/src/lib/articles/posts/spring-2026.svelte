@@ -50,7 +50,7 @@
 	// records tables: New Zealand-wide rows (the renewable share trading period record has its own callout)
 	const PER: { [k: string]: string } = { tp: 'Trading period', day: 'Day', week: 'Week', month: 'Month' };
 	const strip = (l: string) => l.replace(/, New Zealand$/, '');
-	type RecRow = { per: string; k: string; label: string; value: string; when: string; prev: string };
+	type RecRow = { per: string; k: string; label: string; value: string; when: string; prev: string; by?: number };
 	// grouped by period, each row linking to its page on Records (?period= for days, weeks and months)
 	const byPeriod = (rows: RecRow[]) => ['tp', 'day', 'week', 'month']
 		.map((p) => ({ p, rows: rows.filter((r) => r.per === p).map((r) => ({ ...r, label: strip(r.label), href: `/records/${r.k}${p === 'tp' ? '' : `?period=${p}`}` })) }))
@@ -214,16 +214,16 @@
 	</table>
 </Figure>
 
-<p>November's dispatch data points to more solar records: grid solar's best day, week and month, and its best trading period in the South Island, 221 MW at 1:00 pm on Friday 27 November. We list only those at least 2% beyond the record, as closer ones may not survive the metered data.</p>
+<p>November's dispatch data points to more solar records: grid solar's best day, week and month, and its best trading period in the South Island, 221 MW at 1:00 pm on Friday 27 November. We list only those at least 2% beyond the record, as closer ones may not survive the metered data. Records compare average power, so a 30-day month isn't measured against a 31-day one; the table shows each as energy, and its last column gives the margin on average power.</p>
 
-<Figure caption="Provisional New Zealand records in November" note="From dispatch data, to be confirmed in mid-January." source="Elenz records, from EA dispatch data; records as energy (the Records page shows them as average MW)">
+<Figure caption="Provisional New Zealand records in November" note="From dispatch data, to be confirmed in mid-January. Values are energy; Beyond the record compares average power." source="Elenz records, from EA dispatch data; records as energy (the Records page shows them as average MW)">
 	<table class="rec-table">
-		<thead><tr><th>Record</th><th>Value</th><th>When</th><th>Previous record</th></tr></thead>
+		<thead><tr><th>Record</th><th>Value</th><th>When</th><th>Previous record</th><th>Beyond the record</th></tr></thead>
 		{#each recProv as g}
 			<tbody>
-				<tr class="rec-sub"><th colspan="4" scope="rowgroup">{PER[g.p]}</th></tr>
+				<tr class="rec-sub"><th colspan="5" scope="rowgroup">{PER[g.p]}</th></tr>
 				{#each g.rows as r}
-					<tr><td><a href={r.href}>{r.label}</a></td><td>{r.value}</td><td>{r.when}</td><td>{r.prev}</td></tr>
+					<tr><td><a href={r.href}>{r.label}</a></td><td>{r.value}</td><td>{r.when}</td><td>{r.prev}</td><td>+{r.by?.toFixed(1)}%</td></tr>
 				{/each}
 			</tbody>
 		{/each}
@@ -250,6 +250,6 @@
 	.rec-table .rec-sub th { padding-top: 0.9rem; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--grid); }
 	.rec-table tbody:first-of-type .rec-sub th { padding-top: 0.4rem; }
 	.rec-table td { font-family: inherit; }
-	.rec-table td:nth-child(2), .rec-table td:nth-child(4) { white-space: nowrap; }
+	.rec-table td:nth-child(2), .rec-table td:nth-child(4), .rec-table td:nth-child(5) { white-space: nowrap; }
 	.stacks { display: grid; gap: 22px; }
 </style>
