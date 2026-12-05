@@ -26,8 +26,10 @@
 //             (worker/notes.js); every request needs SCREENS_KEY, on every host.
 //  feed:      GET /data/now.json, the live data feed for Home Assistant and the like (site/src/lib/site/feed.js): the
 //             newest interval of tracker.json in about 1.5 KB, worked out once per tracker.json version and kept in the
-//             Cache API, so polling never parses the whole file.
-//  tests:     worker/tests/worker.test.js runs this file in Cloudflare's own runtime (cd worker && npm ci && npm test).
+//             Cache API, so polling never parses the whole file. Each request on elenz.co.nz is counted in Workers
+//             Analytics Engine (binding FEED_HITS, dataset elenz_feed): only whether it came from Home Assistant,
+//             another app or a browser, and whether it was answered; read on the screens page.
+//  tests:    worker/tests/worker.test.js runs this file in Cloudflare's own runtime (cd worker && npm ci && npm test).
 import { readQuery, writeQuery, describe, SITE_URL } from '../site/src/lib/site/viewurl.js';
 import { RECORD_PAGE, RECORD_IMAGE, recordPage, recordImage } from './og.js';
 import { BEAT_URL, readBeat } from '../site/src/lib/site/beat.js';
@@ -205,6 +207,31 @@ async function liveFeed(request, env, ctx) {
   return new Response(request.method === 'HEAD' ? null : text, { headers: FEED_HEADERS });
 }
 
+// ---------- counting the feed's use ----------
+// Each Home Assistant that uses the feed polls it every 5 minutes, so requests per day ÷ 288 estimate how many use it
+// (design decision, 5 Dec 2026; shown on the screens page, worker/screens.js). One row per GET or HEAD on elenz.co.nz in
+// Workers Analytics Engine (binding FEED_HITS, dataset elenz_feed): index1 and blob1 the kind of client, blob2 'ok' or
+// 'unavailable' (the 503). Nothing else about the request is kept: no IP address, country or user agent. The kind
+// is read from the user agent and only the word is stored: Home Assistant's REST sensor sends "HomeAssistant/<version>
+// aiohttp/…"; a browser's starts "Mozilla/"; anything else (curl, Node-RED, scripts, crawlers) is 'app'. A failed write
+// is logged and changes nothing in the answer. Previews count nothing.
+export const FEED_CLIENTS = ['homeassistant', 'app', 'browser'];
+export function feedClient(ua) {
+  const s = String(ua || '');
+  if (/home\s?assistant/i.test(s)) return 'homeassistant';
+  if (/^Mozilla\//.test(s) && !/bot|crawl|spider|slurp/i.test(s)) return 'browser';
+  return 'app';
+}
+function countFeed(request, env, url, res) {
+  if (url.hostname !== SITE_HOST || !env.FEED_HITS || res.status === 405) return;
+  try {
+    const client = feedClient(request.headers.get('user-agent'));
+    env.FEED_HITS.writeDataPoint({ indexes: [client], blobs: [client, res.status === 200 ? 'ok' : 'unavailable'] });
+  } catch (e) {
+    console.log(`feed request not counted: ${e && e.message}`);
+  }
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -276,7 +303,11 @@ async function serve(request, env, url, ctx) {
       headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
     });
   }
-  if (url.pathname === FEED_URL && env.DATA) return liveFeed(request, env, ctx);
+  if (url.pathname === FEED_URL && env.DATA) {
+    const res = await liveFeed(request, env, ctx);
+    countFeed(request, env, url, res);
+    return res;
+  }
   if (url.pathname === '/data/tracker.json' && env.DATA) {
     // the live job stores a version tag with the file (KV metadata, same write): sent as the ETag, so a browser
     // that already has this version gets 304 Not Modified (no body) instead of ~110 KB. Weak, because Cloudflare
