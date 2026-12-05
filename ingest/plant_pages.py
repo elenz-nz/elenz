@@ -15,6 +15,9 @@ Each plant page (/plants/<slug>) is prerendered from its file here; its live pan
   about                  {text, refs} once its about text is checked
   facts                  [{k, label, value, refs, note?}]: the checked facts, in page order
   location               {lat, lon, basis, refs} once the station's point is checked
+  history                [{date, text, refs, note?}]: the plant's checked [[history]] events, oldest first, for the
+                         page's Timeline (design decision, 5 Dec 2026); date as the style guide writes it ('1958',
+                         'June 2005', '15 November 1958'); left out when none is checked
   images                 [{file, title, author, source_url, licence, licence_url, focus?}]: the plant's rows of
                          plant_images.csv, in file order (the first leads; the page lets readers step through the rest)
   aerial                 [{k, file, across, imagery, name?, lat?, lon?}]: the plant's LINZ aerial view, shown as "Site" (k is
@@ -45,7 +48,7 @@ the picture the index's side panel shows (its first photo, else its aerial site 
 and overview, one sentence built from its checked facts (overview() below).
 
 The Plant pages method page (/methods/plants) lists every image credit from site/src/lib/plants/credits.json (credits()
-below): summary {pages, reviewed, facts_only, with_photo, photos}, photos [{slug, name, title, author, source_url, licence,
+below): summary {pages, reviewed, facts_only, with_photo, photos, timelines}, photos [{slug, name, title, author, source_url, licence,
 licence_url}] (every row of plant_images.csv whose plant has a page, by plant name then file order) and imagery
 [{collection, pages}] (each LINZ aerial imagery collection the pages' aerial views come from, with how many pages use it).
 `checked` is true for the station's checked location; otherwise pt is a draft, the plant file's unchecked location
@@ -255,6 +258,8 @@ def page(s, p, cap, meta, srcs, images, aerials, chosen):
         code, _, nsp = g['code'].partition(' ')
         name = p['name'] if pf.slug(nsp) == s else nsp.title()
         facts.append({'k': 'grid_connection', 'label': 'Connection point', 'value': f'{name} ({code})', 'refs': refs(g)})
+    history = [{'date': when(e['date']), 'text': e['value'], 'refs': refs(e), **({'note': e['note']} if e.get('note') else {})}
+               for e in p.get('history', []) if pf.published(e)]
     loc = p.get('location')
     location = ({'lat': loc['value'][0], 'lon': loc['value'][1], 'basis': loc.get('basis', 'station'), 'refs': refs(loc)}
                 if loc and pf.published(loc) else None)
@@ -288,6 +293,7 @@ def page(s, p, cap, meta, srcs, images, aerials, chosen):
         'about': about,
         'facts': facts,
         'location': location,
+        **({'history': history} if history else {}),
         'images': [{**{k: r[k] for k in ('file', 'title', 'author', 'source_url', 'licence', 'licence_url')},
                     **({'focus': r['focus']} if r['focus'] else {})} for r in imgs],
         'aerial': aerial,
@@ -489,7 +495,8 @@ def credits(plants, pages):
             uses[c] = uses.get(c, 0) + 1
     return {'summary': {'pages': len(pages), 'reviewed': sum(1 for s in pages if plants[s].get('reviewed')),
                         'facts_only': sum(1 for p in pages.values() if p.get('elenz') is False),
-                        'with_photo': sum(1 for p in pages.values() if p['images']), 'photos': len(photos)},
+                        'with_photo': sum(1 for p in pages.values() if p['images']), 'photos': len(photos),
+                        'timelines': sum(1 for p in pages.values() if p.get('history'))},
             'photos': photos,
             'imagery': [{'collection': c, 'pages': n} for c, n in sorted(uses.items(), key=lambda x: pf.slug(x[0]))]}
 

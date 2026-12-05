@@ -377,6 +377,13 @@ Leave method out and link to it.
 **The Now, Tracker and Records pages** use the terms and number styles above in labels, tooltips and readouts. Labels
 can be shorter than prose: "est.", "avg", "Sep 2026". Tooltips say what a figure is, and don't apologise for it.
 
+**Plant pages' timelines** (a plant file's `[[history]]` list) give one event per row, in the present tense and
+our own words: "ECNZ sells Clyde to Contact Energy, then a new state-owned enterprise." One sentence each, saying what
+changed and, where the source gives it, by how much ("taking the station to 191 MW"). The date is a year unless the
+source gives the month or day, written as the dates above ("June 2005", "15 November 1958"). Put what the sources
+disagree on, or a second date, in the event's note, not in the sentence. Name an owner as the source does at the time,
+with today's name after it where they differ ("the new Genesis Power, now Genesis Energy").
+
 **About** is short: why Elenz exists, what each page shows, where the data comes from in brief, support and contact. It
 speaks as "we".
 

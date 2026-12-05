@@ -85,6 +85,18 @@ mw = 55
 source = "elenz-register"
 grade = "C"
 checked = ""
+
+[[history]]               # the plant's dated events, oldest first: the page's Timeline
+date = "2005-06"          # YYYY, YYYY-MM or YYYY-MM-DD
+kind = "unit added"       # construction, commissioned, unit added, uprated, derated, unit retired, stored, returned,
+                          # closed, owner or other
+value = "A 14.3 MW binary plant starts making power from heat left in the separated geothermal water."
+mw = 14.3                 # optional: the change in MW, as the source gives it (+ added or uprated, - derated, retired, closed)
+step = "2005-06-01"       # optional: the start of the plant_capacity.csv row this event is behind
+source = "nzga-wairakei"
+grade = "A"
+checked = ""
+note = ""                 # optional: what other sources say, or a second date
 ```
 
 Facts a file may hold, under `[facts]`: `other_names`, `commissioned`, `closed`, `units`, `scheme`, `field`, `river`,
@@ -111,6 +123,18 @@ MW), the live panel and the history come from Elenz's own data, not from these f
 Other dates (the register's start, Transpower's adjustment event dates in its Assumptions Book Appendix D, an owner's
 opening or "fully commissioned" date) go in the fact's `note` or as `alt` values. This sets the page's fact only:
 `plant_capacity.csv` rows keep their own dates.
+
+**The timeline** (`[[history]]`, design decision, 5 Dec 2026; first on Clyde, Wairākei and the Huntly Rankines): the
+plant's dated events, oldest first, each a fact like the others (checked, grade A or B, public sources), shown on the
+page as a short Timeline under the charts. What goes in: the start of building and the legislation or decisions behind
+it, first power, units added, upratings and deratings, units stored, returned or retired, owner changes, the closure, and
+announcements that set a date for one of these. One sentence per event in our own words (`docs/style-guide.md`, Other
+pages). `mw` is the change the event made as its source gives it, not Elenz's figure: it can differ from the
+capacity table, and what Elenz counts is in `plant_capacity.csv`. Where Elenz's installed MW changed for the event,
+`step` names that capacity row's start date (Elenz dates a step from the data, so it can be months or years from the
+event: Clyde's 464 MW counts from November 2015, when its output first passed 432 MW). For a plant with a timeline,
+every change of MW in its capacity rows must be some event's `step`, and a published Closed fact must have a `closed`
+event with the same date. A plant without `[[history]]` is left alone by these checks, so timelines can come in batches.
 
 ## Grades and what gets published
 
@@ -263,4 +287,7 @@ fuels_also = ["wind", "batt"]   # the Chatham Islands: diesel, with Point Durham
 Every plant in `plant_capacity.csv` has a file, named by the tracker's slug; no unknown keys or facts; every fact has a
 value, a grade and a known source; dates are real and not in the future; a published fact is grade A or B and cites
 only public sources with a title, address and date opened; an alternative is never marked checked; locations are in
-New Zealand; every image row has a plant, a usable licence and its credit fields.
+New Zealand; every image row has a plant, a usable licence and its credit fields. A `[[history]]` list: real dates,
+oldest first (a year and a day in it compare as neither before nor after), a known `kind`, `mw` signed by kind and only
+where a kind changes MW, every capacity step of the plant named by one event's `step`, and a Closed fact matched by a
+`closed` event.

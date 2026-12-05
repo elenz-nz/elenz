@@ -639,6 +639,28 @@ test.describe('plant pages', () => {
     await expect(page.locator('h1')).toHaveText('Share what you know about Benmore');
     await expect(page.getByRole('link', { name: 'Email us about Benmore' })).toHaveAttribute('href', /^mailto:hello@elenz\.co\.nz\?subject=About%20Benmore/);
   });
+
+  // the Timeline (design decision, 5 Dec 2026): the plant file's checked [[history]] events, oldest first, each citing
+  // a numbered source, its note in an info button; a page without checked events has none
+  test('the timeline lists the plant\'s events oldest first, with their sources and notes', async ({ page }) => {
+    await page.goto('/plants/clyde');
+    const tl = page.locator('#timeline');
+    await expect(tl.getByRole('heading', { name: 'Timeline' })).toBeVisible();
+    const rows = tl.locator('.events li');
+    expect(await rows.count()).toBeGreaterThanOrEqual(5);
+    await expect(rows.first().locator('.when')).toHaveText('1976');
+    await expect(tl).toContainText('ECNZ sells Clyde to Contact Energy');
+    const ref = rows.first().locator('.ref a').first();
+    const target = (await ref.getAttribute('href')) ?? '';
+    await expect(page.locator(target)).toBeAttached();
+    const tip = tl.getByRole('button', { name: 'More about this event' }).first();
+    await tip.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    await tip.click();
+    await expect(page.locator('.info-pop-tip:visible')).toContainText('Te Ara');
+    await page.goto('/plants/benmore');
+    await expect(page.locator('#timeline')).toHaveCount(0);
+  });
 });
 
 // the plant index (/plants): without a LINZ key (as in checks.yml) the map is the drawn outline
@@ -811,7 +833,7 @@ test.describe('on a phone', () => {
   }
 
   // /guide: the live data feed's example scrolls inside its box (#feed)
-  for (const path of ['/', '/now', '/tracker', '/tracker/prices', '/records', '/articles', '/about', '/guide', '/plants/manapouri', '/plants/chatham-islands']) {
+  for (const path of ['/', '/now', '/tracker', '/tracker/prices', '/records', '/articles', '/about', '/guide', '/plants/manapouri', '/plants/chatham-islands', '/plants/clyde']) {
     test(`${path} fits the screen`, async ({ page }) => {
       await page.goto(path);
       await expect.poll(() => page.evaluate(sticksOut), { message: 'what sticks out past the side of the screen' }).toBe('');

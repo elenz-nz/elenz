@@ -146,3 +146,91 @@ basis = "The EA register's nameplate: the station's original output, from four u
 source = ["ea-register", "paperspast-press-1988-12-08"]
 grade = "A"
 checked = "2026-11-18"
+
+[[history]]
+date = "1976"
+kind = "construction"
+value = "The government chooses a single high dam at Clyde."
+source = ["teara-hydro-4", "paperspast-press-1988-07-01"]
+grade = "B"
+checked = "2026-12-05"
+
+[[history]]
+date = "1977"
+kind = "construction"
+value = "The Ministry of Works and Development begins excavating the dam site."
+source = ["paperspast-press-1988-07-01", "nzgeo-lake-dunstan"]
+grade = "B"
+checked = "2026-12-05"
+note = "Te Ara dates the start of construction to 1979"
+
+[[history]]
+date = "1982"
+kind = "construction"
+value = "Parliament passes special legislation so the dam can be built."
+source = "teara-hydro-4"
+grade = "B"
+checked = "2026-12-05"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, the unfinished Clyde project included."
+source = ["gazette-1995-140", "paperspast-press-1988-12-08"]
+grade = "A"
+checked = "2026-12-05"
+
+[[history]]
+date = "1990"
+kind = "construction"
+value = "The dam is finished, but work to stabilise the slopes of the Cromwell Gorge holds back the filling of the lake."
+source = "teara-hydro-4"
+grade = "B"
+checked = "2026-12-05"
+
+[[history]]
+date = "1992-05"
+kind = "commissioned"
+value = "The station first feeds power into the national grid, from generator 4 at 50 MW while Lake Dunstan is still low; the other three were to follow within a month."
+mw = 432
+source = ["odt-clyde-1992", "paperspast-press-1988-12-08"]
+grade = "B"
+checked = "2026-12-05"
+note = "built to produce 432 MW from its four units (The Press, 1988); the ODT's report of 28 May 1992 expected 160 MW at first and about 430 MW once the lake reached its full level"
+
+[[history]]
+date = "1993-09"
+kind = "other"
+value = "Lake Dunstan reaches its full level, after filling in four stages from April 1992."
+source = "nzgeo-lake-dunstan"
+grade = "B"
+checked = "2026-12-05"
+
+[[history]]
+date = "1994-04-23"
+kind = "other"
+value = "Prime Minister Jim Bolger officially opens the dam."
+source = "odt-clyde-1994"
+grade = "B"
+checked = "2026-12-05"
+note = "the ODT's report, dated Monday 25 April 1994, says the opening was on the Saturday"
+
+[[history]]
+date = "1996-02-01"
+kind = "owner"
+value = "ECNZ sells Clyde to Contact Energy, then a new state-owned enterprise."
+source = "gazette-1996-174"
+grade = "A"
+checked = "2026-12-05"
+note = "agreed on 13 November 1995; Contact was privatised in 1999"
+
+[[history]]
+date = "2015-11"
+kind = "uprated"
+value = "The station first runs above its original 432 MW, toward the 464 MW Contact gives as its capacity now."
+mw = 32
+step = "2015-11-01"
+source = ["ea-generation-md", "contact-clyde"]
+grade = "A"
+checked = "2026-12-05"
+note = "the month the EA's metered output first passes 432 MW, from which Elenz counts 464 MW; Wikipedia says a change to the resource consent in 2005 allowed the full 464 MW, a date we haven't found in a public document"

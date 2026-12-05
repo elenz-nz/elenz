@@ -300,6 +300,25 @@
 				{/if}
 				{/if}
 
+				{#if p.history?.length}
+					<!-- the plant's checked [[history]] events, oldest first (design decision, 5 Dec 2026) -->
+					<section class="panel timeline" id="timeline" aria-labelledby="time-h">
+						<div class="p-head">
+							<h2 id="time-h">Timeline</h2>
+							<span class="p-tip"><InfoTip>
+								<p>This lists the main events in {p.name}’s life that we have checked against a source: when it was built and commissioned, units added, uprated or retired, changes of owner and closure.</p>
+								<p>A date is a year unless a source gives the month or day.</p>
+								<p><a href="/methods/plants#timeline">How the timeline is put together</a></p>
+							</InfoTip></span>
+						</div>
+						<ol class="events">
+							{#each p.history as e, i (i)}
+								<li><span class="when">{e.date}</span><span class="what"><span>{e.text}{@render refs(e.refs)}</span>{#if e.note}<span class="f-tip"><InfoTip label="More about this event"><p>{sentence(e.note)}</p></InfoTip></span>{/if}</span></li>
+							{/each}
+						</ol>
+					</section>
+				{/if}
+
 			</div>
 
 			<aside class="side">
@@ -437,6 +456,14 @@
 	.metered h3 { font-size: 0.84rem; color: var(--ink-2); }
 	.metered p { color: var(--ink-2); font-size: 0.82rem; line-height: 1.5; }
 
+	.events { list-style: none; margin: 0; padding: 0; }
+	.events li { display: grid; grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); gap: 2px 12px; padding: 8px 0 8px 14px; border-top: 1px solid var(--grid); position: relative; }
+	.events li:first-child { border-top: 0; }
+	.events li::before { content: ''; position: absolute; left: 0; top: 14px; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+	.events .when { color: var(--ink-2); font-size: 0.84rem; font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+	.events .what { display: flex; align-items: flex-start; gap: 4px; font-size: 0.9rem; line-height: 1.45; }
+	.events .what > span:first-child { flex: 1 1 auto; min-width: 0; }
+	@media (max-width: 520px) { .events li { grid-template-columns: minmax(0, 1fr); } }
 	.facts { margin: 0; }
 	.facts > div { display: grid; grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); gap: 4px 10px; padding: 8px 0; border-top: 1px solid var(--grid); }
 	.facts dt { color: var(--muted); font-size: 0.84rem; }

@@ -140,3 +140,64 @@ value = "Huntly 3"
 source = "wp-list"
 grade = "B"
 checked = ""
+
+[[history]]
+date = "1982"
+kind = "commissioned"
+value = "The four 250 MW Rankine units, able to burn coal or gas, are commissioned between 1982 and 1985."
+source = "genesis-huntly"
+grade = "A"
+checked = "2026-12-05"
+note = "the EA register starts every unit in 1983"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Huntly included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-05"
+
+[[history]]
+date = "1999-04-01"
+kind = "owner"
+value = "ECNZ is split up, and Huntly passes to the new Genesis Power, now Genesis Energy."
+source = ["gazette-1999-37", "gazette-1999-170"]
+grade = "A"
+checked = "2026-12-05"
+
+[[history]]
+date = "2012-12"
+kind = "stored"
+value = "Genesis places one of the four units in long-term storage."
+source = ["wp-huntly", "businessdesk-huntly-2015"]
+grade = "B"
+checked = "2026-12-05"
+
+[[history]]
+date = "2015-06-30"
+kind = "unit retired"
+value = "Genesis permanently retires unit 3, which had been in storage, keeping two Rankine units available."
+mw = -250
+step = "2014-01-24"
+source = ["rnz-huntly-2015", "businessdesk-huntly-2015", "ea-register", "genesis-rankine-2021"]
+grade = "B"
+checked = "2026-12-05"
+note = "the EA register dates unit 3's decommissioning to 23 January 2014, and Elenz counts 750 MW from then; the news reports don't number the unit, but units 1, 2 and 4 are the ones Genesis names in 2021"
+
+[[history]]
+date = "2021-02-22"
+kind = "returned"
+value = "To cover a dry summer and gas shortages, Genesis brings unit 2 back from storage to run beside units 1 and 4."
+source = "genesis-rankine-2021"
+grade = "A"
+checked = "2026-12-05"
+note = "made available from 22 February to 30 September 2021 at first; Genesis has listed three Rankine units since"
+
+[[history]]
+date = "2025-11-05"
+kind = "other"
+value = "The Commerce Commission authorises an arrangement under which Mercury, Meridian and Contact share unit 2's costs, keeping it available to the end of 2035; Genesis had planned to retire it in January 2026."
+source = "comcom-2025-nzcc-22"
+grade = "A"
+checked = "2026-12-05"

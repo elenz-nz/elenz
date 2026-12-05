@@ -227,6 +227,18 @@ test('each plant page\'s views and facts have their own keys (a repeated key sto
   }
 });
 
+test('a plant page\'s timeline: checked events oldest first, each citing one of the page\'s sources', () => {
+  assert.ok(CLYDE.history.length >= 5, 'Clyde has a timeline');
+  const nums = new Set(CLYDE.sources.map((s) => s.n));
+  for (const e of CLYDE.history) {
+    assert.ok(e.date && e.text, 'each event has a date and text');
+    assert.ok(e.refs.length && e.refs.every((n) => nums.has(n)), `${e.date}: cites the page's sources`);
+  }
+  const year = (d) => +d.match(/\d{4}/)[0];
+  assert.ok(CLYDE.history.every((e, i, a) => !i || year(a[i - 1].date) <= year(e.date)), 'oldest first');
+  assert.equal(MANAPOURI.history, undefined, 'a page with no checked events has no timeline');
+});
+
 test('a page\'s title names the plant the way people search for it', () => {
   const t = (name, fuel, extra = {}) => titleName({ name, fuel, ...extra });
   assert.equal(t('Manapōuri', 'hydro'), 'Manapōuri Power Station');

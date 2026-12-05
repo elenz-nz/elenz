@@ -275,7 +275,11 @@ its plant file's checked location, and `plant_pages.py --check` fails when a loc
 file is missing. The Now panel takes the full width with neither; three figures (the latest 12 whole months and their capacity factor, the most in a calendar year
 in our records; for a closed plant its total, best year and last month); generation by year (Energy or Capacity factor,
 dashed lines where installed MW changed, the plant's metering note from `plants.json` under it); the last 24 whole months;
-installed capacity over time with each step's source in its ⓘ; related pages (the scheme's other stations upstream
+installed capacity over time with each step's source in its ⓘ; the Timeline (design decision, 5 Dec 2026: the plant
+file's checked `[[history]]` events, oldest first, as `history` in its JSON, each with its date as the style guide
+writes it, its sources numbered with the facts' and its note in an ⓘ; `#timeline`; left out where none is checked, and
+on a facts-only page under "In Elenz's data"; `plant_files.py --check` ties each event's `step` to the capacity rows,
+`facilities/PLANTS.md`); related pages (the scheme's other stations upstream
 first, the owner's other plants, at most 12, the largest of its fuel on its island), under the charts on a wide screen
 and straight under the facts on a phone (a grid with areas from 900 px; below it the side column's cards join the
 page's grid with `display: contents` and `order`); in the side column the facts (installed MW and owner from Elenz's data, then the checked facts, each fact's note in its own ⓘ so the

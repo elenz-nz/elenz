@@ -55,7 +55,7 @@
  "scheme": null,
  "metered": null,
  "checking": false,
- "checked": "2026-11-19",
+ "checked": "2026-12-05",
  "about": {
   "text": "Wairākei was the world's second geothermal power station and the first to make electricity from wet steam, a mix of steam and hot water drawn from wells north of Taupō; the station stands beside the Waikato River. It began as a joint project with Britain's atomic energy authority to make heavy water as well as power, but the British withdrew in 1956 and the station was built for electricity alone: its first turbine ran in November 1958 and the B station was finished in 1963. A binary plant added in 2005 makes more power from heat left in the separated water. Contact plans to retire most of the station once Te Mihi Stage 2 is running, expected in 2027, and to close the rest by June 2031, when its resource consent ends.",
   "refs": [
@@ -164,9 +164,109 @@
   "lon": 176.105,
   "basis": "station",
   "refs": [
-   12
+   13
   ]
  },
+ "history": [
+  {
+   "date": "1949",
+   "text": "The government begins exploratory drilling at Wairākei.",
+   "refs": [
+    1,
+    2
+   ],
+   "note": "the DSIR and the Ministry of Works drilled the field; NZGA says the late 1940s"
+  },
+  {
+   "date": "1956",
+   "text": "Building of the station's first stages begins, the year its British partner in a joint power and heavy water project withdraws.",
+   "refs": [
+    1,
+    2
+   ]
+  },
+  {
+   "date": "15 November 1958",
+   "text": "The first turbine generates, making Wairākei the world's second geothermal power station.",
+   "refs": [
+    2,
+    3
+   ]
+  },
+  {
+   "date": "1960",
+   "text": "Stages 1 and 1A are finished, 102 MW in all.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "October 1963",
+   "text": "Stage 2's three 30 MW units finish commissioning, taking the station to 191 MW.",
+   "refs": [
+    2
+   ],
+   "note": "NZGA's 2023 report gives 193 MW for 1958–63"
+  },
+  {
+   "date": "1982",
+   "text": "As the field's pressure falls, the NZ Electricity Department takes two high-pressure units, G5 and G6, out of service and runs the station at 153 MW.",
+   "refs": [
+    2,
+    12
+   ],
+   "note": "153 MW net (NZGA's field page); the 2023 report's table gives the change as 36 MW"
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Wairākei included.",
+   "refs": [
+    9
+   ]
+  },
+  {
+   "date": "1 February 1996",
+   "text": "ECNZ sells Wairākei to Contact Energy, then a new state-owned enterprise.",
+   "refs": [
+    10
+   ],
+   "note": "agreed on 13 November 1995 (NZGA gives 1995); Contact was privatised in 1999"
+  },
+  {
+   "date": "1996",
+   "text": "A refurbished 4.5 MW back-pressure turbine replaces a pressure-reducing valve on the low-pressure steam main.",
+   "refs": [
+    2,
+    12
+   ],
+   "note": "3.5 MW net (NZGA's field page); the 2023 report's table counts it as 5 MW"
+  },
+  {
+   "date": "June 2005",
+   "text": "A 14.3 MW binary plant starts making power from heat left in the separated geothermal water.",
+   "refs": [
+    2,
+    4
+   ],
+   "note": "two 7 MW Ormat units (Contact, 2024)"
+  },
+  {
+   "date": "2014",
+   "text": "As the new Te Mihi station takes over part of the steam, two of the original turbines are retired and the A and B stations' capacity falls to 130 MW.",
+   "refs": [
+    2,
+    12
+   ],
+   "note": "Elenz's installed capacity steps down from May 2014, when the station's metered output fell"
+  },
+  {
+   "date": "13 November 2024",
+   "text": "Contact announces it will retire most of the station once Te Mihi Stage 2 runs, expected in mid-2027, and the rest, 67 MW, by June 2031, when its resource consent ends.",
+   "refs": [
+    4
+   ]
+  }
+ ],
  "images": [
   {
    "file": "wairakei.webp",
@@ -265,6 +365,13 @@
   },
   {
    "n": 12,
+   "title": "Geothermal electricity generation activities report 2023",
+   "publisher": "New Zealand Geothermal Association",
+   "url": "https://www.nzgeothermal.org.nz/downloads/NZGA-Geothermal-Electricity-Generation-activities-report-2023.pdf",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 13,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

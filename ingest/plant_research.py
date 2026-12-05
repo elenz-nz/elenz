@@ -37,7 +37,7 @@ STATION_LEADS = os.path.join(FACILITIES, 'station_leads.csv')
 
 # the entries that aren't [facts] tables, labelled as the page shows them
 OTHER_LABELS = {'location': 'Location', 'grid_connection': 'Grid connection', 'ratings': 'Other rating',
-                'stations': 'Station'}
+                'stations': 'Station', 'history': 'History'}
 
 
 def show(k, e):
@@ -56,6 +56,9 @@ def show(k, e):
         return f"{text(v)} MW" + (f" ({e['basis']})" if e.get('basis') else '')
     if k == 'stations':
         return text(v) + (f" ({text(e['mw'])} MW)" if e.get('mw') not in (None, '') else '')
+    if k == 'history':
+        mw = e.get('mw')
+        return f"{when(e.get('date', ''))}: {text(v)}" + (f" ({'+' if mw > 0 else '−'}{text(abs(mw))} MW)" if isinstance(mw, (int, float)) else '')
     return text(v)
 
 
@@ -75,7 +78,8 @@ def entry(k, label, e):
 
 
 def entries(p):
-    """Every entry in page order: the facts (about first), then the location, grid connection, ratings, stations."""
+    """Every entry in page order: the facts (about first), then the location, grid connection, ratings, stations and
+    history events."""
     facts = p.get('facts', {})
     out = []
     if 'about' in facts:
@@ -86,7 +90,7 @@ def entries(p):
     for k in ('location', 'grid_connection'):
         if k in p:
             out.append(entry(k, OTHER_LABELS[k], p[k]))
-    for k in ('ratings', 'stations'):
+    for k in ('ratings', 'stations', 'history'):
         for e in p.get(k, []):
             out.append(entry(k, OTHER_LABELS[k], e))
     return out
