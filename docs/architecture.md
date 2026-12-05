@@ -700,8 +700,8 @@ Other embedded generation on the site (design decisions, 6 Nov 2026): `src/lib/t
   Worker tests: the `/data/screens` block, with a stand-in for the SQL API.
 - The live data feed, `/data/now.json` (design decision, 4 Dec 2026; `liveFeed` in `worker/index.js`, the body from
   `site/src/lib/site/feed.js`): the newest 5-minute interval of tracker.json in about 1.5 KB, for Home Assistant's
-  RESTful sensor and anything else that polls (Using Elenz, `/guide#feed`, with a Home Assistant example and a table of
-  fields). Its figures are the Now page's, from `summarise()` in `#lib/home/now.js`, rounded (MW whole, shares to one
+  RESTful sensor and anything else that polls (Using Elenz, `/guide#feed`, with a Home Assistant example, a fold-out step-by-step guide
+  (`#feed-steps`) and troubleshooting list (`#feed-troubleshooting`), and a table of fields). Its figures are the Now page's, from `summarise()` in `#lib/home/now.js`, rounded (MW whole, shares to one
   decimal, prices to the cent): for NZ and each island, generation, grid demand, renewable, inverter-based and
   synchronous shares, emissions intensity and MW by fuel; the islands' reference prices; the six price nodes of the
   Prices tab; the HVDC transfer and its direction; the interval's start in NZ time with its offset; `status` (`live`,
@@ -715,8 +715,8 @@ Other embedded generation on the site (design decisions, 6 Nov 2026): `src/lib/t
   otherwise); no KV data, KV refusing the read or an unreadable file answer 503, never the bundled snapshot. It
   needs no CSP change (Home Assistant's server reads it, and other sites' pages are allowed by the CORS header) and no
   `wrangler.jsonc` change (`/data/*` already runs the Worker first). Tests: `site/tests/feed.test.js` (fields, figures
-  against `summarise()`, no estimate, HVDC, time), the `/data/now.json` block in the Worker tests, and the guide's
-  Copy button in the browser tests.
+  against `summarise()`, no estimate, HVDC, time), the `/data/now.json` block in the Worker tests, the guide's
+  Copy button and fold-outs in the browser tests.
 - The plant research page, `/plants/research`: only with `?key=<SCREENS_KEY>`, except on a branch preview's own address
   (`<branch>-elenz.elenz.workers.dev`, `isPreview`), where it opens without one (`research` in `worker/index.js`; Plant
   pages, the research page). Any other host the Worker is reached by, the site's name written another way included,

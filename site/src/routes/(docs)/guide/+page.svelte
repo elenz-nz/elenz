@@ -199,7 +199,7 @@
 		<p>The newest 5-minute figures, as a small file for Home Assistant and other apps that check a web address on a timer: <a href="https://elenz.co.nz/data/now.json" rel="external"><code>https://elenz.co.nz/data/now.json</code></a>. Its figures are the Now page’s. It’s free and needs no key.</p>
 		<dl>
 			<dt>Add it to Home Assistant</dt>
-			<dd>Paste the example below into your <code>configuration.yaml</code> and restart Home Assistant, then add the new sensors to a dashboard. Change the names, or add sensors for any figure in the table further down, using its path (such as <code>value_json.si.fuels_mw.hydro</code>).</dd>
+			<dd>Paste the example below into your <code>configuration.yaml</code> and restart Home Assistant, then add the new sensors to a dashboard. Change the names, or add sensors for any figure in the table further down, using its path (such as <code>value_json.si.fuels_mw.hydro</code>). New to this? The step-by-step guide under the example walks through it.</dd>
 			<dt>How often to check</dt>
 			<dd>New figures arrive every 5 minutes, about 2 minutes after each 5-minute mark, so check every 5 minutes (<code>scan_interval: 300</code>). Checking more often won’t bring them sooner.</dd>
 			<dt>When a figure is missing</dt>
@@ -211,6 +211,40 @@
 			<button type="button" class="ha-copy js-only" onclick={copyHa}>{copied ? 'Copied' : 'Copy'}</button>
 			<pre class="formula" aria-label="Home Assistant example" bind:this={haPre}><code>{HA}</code></pre>
 		</div>
+
+		<details class="fold" id="feed-steps">
+			<summary>Step by step: adding it to Home Assistant</summary>
+			<ol>
+				<li><strong>Get a file editor.</strong> In Home Assistant, open Settings → Apps (called Add-ons in older versions), find File editor in the store and install it. Turn on Show in sidebar, then Start.</li>
+				<li><strong>Open <code>configuration.yaml</code>.</strong> In File editor, click the folder icon and pick it. Leave the lines already there as they are.</li>
+				<li><strong>Look for a line starting <code>rest:</code></strong> at the far left. If there is one, paste the example’s lines from <code>- resource:</code> down under it instead of adding a second <code>rest:</code>.</li>
+				<li><strong>Paste the example at the end.</strong> Click after the last line and press Enter. The editor may indent the new line, so press Backspace until the cursor sits at the left edge, then paste. <code>rest:</code> should line up with <code>default_config:</code>. Save.</li>
+				<li><strong>Check the configuration.</strong> Open Developer tools (in the sidebar or under Settings), then the YAML tab, and click Check configuration. It should say the configuration won’t prevent Home Assistant from starting. If it shows an error, see the troubleshooting list below before going on.</li>
+				<li><strong>Restart Home Assistant.</strong> On the same tab, click Restart. New sensors need a full restart; reloading isn’t enough.</li>
+				<li><strong>Find the sensors.</strong> Open Settings → Devices &amp; services → Entities and search for a word in their names, such as “renewable” or “price”. Their figures appear within a minute or two.</li>
+				<li><strong>Put them on a dashboard.</strong> Open a dashboard, click the pencil, then Add card → Entities and pick them. On the newer automatic Overview page, which has no Add card, use the pencil → Favorite entities → Add favorite instead.</li>
+				<li><strong>Tidy the decimals (optional).</strong> MW figures may show as “3,275.00”. Click a sensor, then the cog, and set Display precision to whole numbers.</li>
+			</ol>
+			<p>If your <code>configuration.yaml</code> has <code>packages: !include_dir_named packages</code> under <code>homeassistant:</code>, you can save the example as a file of its own instead, such as <code>packages/elenz.yaml</code>, and leave <code>configuration.yaml</code> alone. Then check the configuration and restart as above.</p>
+		</details>
+
+		<details class="fold" id="feed-troubleshooting">
+			<summary>If it doesn’t work</summary>
+			<dl>
+				<dt>“'rest' is an invalid option for 'homeassistant'”</dt>
+				<dd>The example was pasted indented, under <code>homeassistant:</code>. Move it so <code>rest:</code> starts at the left edge, with the lines under it indented as in the example.</dd>
+				<dt>Another error when checking the configuration</dt>
+				<dd>The error names a line number. Look there for a tab instead of spaces, a line out of step with the ones around it, or a second <code>rest:</code> (keep one and put both sets of sensors under it). Don’t restart until the check passes; Home Assistant keeps running on the old configuration meanwhile.</dd>
+				<dt>Every sensor reads Unknown</dt>
+				<dd>Home Assistant isn’t getting the feed. Open Settings → System → Logs and search for “rest”: the message says why. “Status 404” means the address in <code>resource:</code> is wrong; a timeout or “cannot connect” means Home Assistant can’t reach elenz.co.nz, often because of an ad blocker or DNS filter on your network.</dd>
+				<dt>Only renewable share and emissions are unavailable</dt>
+				<dd>The embedded solar estimate isn’t available for the newest figures, so those figures are <code>null</code> (see When a figure is missing, above). They come back on their own.</dd>
+				<dt>Every sensor is unavailable, or <code>status</code> reads delayed</dt>
+				<dd>Our data is late. The <a href="/now">Now</a> page shows whether the newest figures are delayed; the sensors catch up when it does.</dd>
+				<dt>A sensor doesn’t show up in a search</dt>
+				<dd>Search for a word in its name, not “Elenz”: “north” finds North Island wholesale price.</dd>
+			</dl>
+		</details>
 
 		<h3 id="feed-fields">What’s in it</h3>
 		<p>Every region (<code>nz</code>, <code>ni</code>, <code>si</code>) has the same figures; only the islands have a price. MW are whole numbers, percentages have one decimal place.</p>
@@ -245,6 +279,12 @@
 </main>
 
 <style>
+	.fold { margin: 12px 0; border: 1px solid var(--line); border-radius: 6px; padding: 0 14px; background: var(--surface); }
+	.fold summary { cursor: pointer; font-weight: 600; padding: 10px 0; color: var(--accent); }
+	.fold[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+	.fold ol { padding-left: 1.3em; margin: 8px 0; }
+	.fold li { margin: 6px 0; }
+	.fold dl { margin: 8px 0; }
 	.ha { position: relative; min-width: 0; max-width: 100%; }
 	.ha pre { max-width: 100%; }
 	.ha-copy { position: absolute; top: 8px; right: 8px; font: inherit; font-size: 0.8rem; font-weight: 600; min-height: 32px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); cursor: pointer; }
