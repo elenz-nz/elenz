@@ -1,6 +1,7 @@
 // /data/screens: a private page for the Elenz team showing the screens left open on /now, /dashboard and /landscape,
 // from the heartbeats in Workers Analytics Engine (dataset elenz_beats; the beats: site/src/lib/site/beat.js). Cloudflare's
 // dashboard has no view of an Analytics Engine dataset, so the Worker asks its SQL API and draws the tables itself.
+// Below them, the live data feed's requests per day and an estimate of the setups using it (dataset elenz_feed).
 //
 // Settings on the Worker (Cloudflare dashboard → Workers & Pages → elenz → Settings → Variables and Secrets; never in
 // the repo): SCREENS_KEY, a secret the page's address must carry (?key=...); CF_ANALYTICS_TOKEN, a secret API token
@@ -162,7 +163,7 @@ summary{cursor:pointer;font-weight:600}details[open] summary{margin-bottom:10px}
 table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.9rem;margin:0 0 6px}.wrap{overflow-x:auto}
 th,td{padding:5px 10px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
 thead th{font-size:.8rem;color:var(--muted);font-weight:600}thead tr:first-child th{color:var(--ink2)}.gstart{border-left:1px solid var(--line)}
-.zero{color:var(--muted);opacity:.6}.bad{color:var(--bad)}
+.zero{color:var(--muted);opacity:.6}.bad{color:var(--bad)}.feed{margin-bottom:14px}.feed .big{margin:0 0 10px}
 @media (max-width:600px){svg text{font-size:19px}nav a{padding:5px 10px}}`;
 
 function page(title, body) {
@@ -253,8 +254,74 @@ function overTime(sum, now) {
     note: 'Average screens open per hour, day by day.' };
 }
 
+// ---------- the live data feed ----------
+// Requests to /data/now.json, counted by the Worker in the dataset elenz_feed (countFeed in index.js): per NZ day for
+// the last 7 days (today so far included), by kind of client. Each setup polls every 5 minutes (the guide's examples
+// set scan_interval: 300), 288 times a day, so a whole day's requests from Home Assistant and other apps ÷ 288,
+// rounded down, estimate the setups using it; browsers are left out (people opening the link). Rows are sampled when
+// busy, so counts add up _sample_interval, not rows.
+export const FEED_DAYS = 7, POLLS_A_DAY = 288;
+const CLIENTS = ['homeassistant', 'app', 'browser'];
+const CLIENT_NAMES = { homeassistant: 'Home Assistant', app: 'Other apps', browser: 'Browsers' };
+export function feedSql() {
+  return `SELECT toStartOfInterval(timestamp, INTERVAL '1' HOUR) AS hour, blob1 AS client, blob2 AS result,
+  SUM(_sample_interval) AS requests
+FROM elenz_feed
+WHERE timestamp > NOW() - INTERVAL '${FEED_DAYS + 1}' DAY
+GROUP BY hour, client, result
+ORDER BY hour
+FORMAT JSON`;
+}
+
+const NZ_DATE = new Intl.DateTimeFormat('en-NZ', { timeZone: 'Pacific/Auckland', weekday: 'short', day: 'numeric', month: 'short' });
+
+/** From feedSql's rows: the last FEED_DAYS NZ days, newest first, each with requests by client and the setups estimate. */
+export function feedSummary(rows, now = Date.now()) {
+  const days = [];
+  for (let t = now; days.length < FEED_DAYS; t -= 3600e3) {
+    const d = NZ_DAY.format(new Date(t));
+    if (!days.some((x) => x.day === d)) days.push({ day: d, label: NZ_DATE.format(new Date(t)), today: !days.length,
+      homeassistant: 0, app: 0, browser: 0, unavailable: 0 });
+  }
+  const byDay = new Map(days.map((x) => [x.day, x]));
+  for (const r of rows) {
+    const t = utc(r.hour), d = Number.isFinite(t) && byDay.get(NZ_DAY.format(new Date(t)));
+    if (!d) continue;
+    const n = Number(r.requests) || 0, c = CLIENTS.includes(r.client) ? r.client : 'app';
+    d[c] += n;
+    if (r.result === 'unavailable') d.unavailable += n;
+  }
+  for (const d of days) {
+    d.total = d.homeassistant + d.app + d.browser;
+    d.setups = d.today ? null : Math.floor((d.homeassistant + d.app) / POLLS_A_DAY);
+  }
+  return { days, latest: days.find((d) => !d.today) };
+}
+
+const num = (n) => Math.round(n).toLocaleString('en-NZ');
+
+/** The "Live data feed" card: `feed` from feedSummary, or null when it couldn't be read. */
+export function feedSection(feed) {
+  const head = '<h2>Live data feed</h2>';
+  if (!feed) return `<section class="card feed" aria-label="Live data feed">${head}<p class="note" style="margin:0">Couldn't be read just now; reload to try again.</p></section>`;
+  const { days, latest } = feed;
+  const any = days.some((d) => d.total);
+  const cell = (n) => (n ? num(n) : '<span class="zero">0</span>');
+  const rows = days.map((d) => `<tr><td>${esc(d.label)}${d.today ? ' <span class="zero">(so far)</span>' : ''}</td><td>${
+    d.setups === null ? '–' : d.setups}</td>${CLIENTS.map((c, i) => `<td${i ? '' : ' class="gstart"'}>${cell(d[c])}</td>`).join('')}<td>${cell(d.total)}</td></tr>`).join('');
+  const failed = days.reduce((a, d) => a + d.unavailable, 0);
+  return `<section class="card feed" aria-label="Live data feed">${head}
+<p class="note">Requests to <code>/data/now.json</code> per day, NZ time, over the last ${FEED_DAYS} days.</p>
+<p class="big">${latest.setups} <small>setup${latest.setups === 1 ? '' : 's'}, estimated, on ${esc(latest.label)}</small></p>
+${any ? '' : '<p class="note">No feed requests counted yet.</p>'}
+<div class="wrap"><table><thead><tr><th>Day</th><th>Setups</th>${CLIENTS.map((c, i) => `<th${i ? '' : ' class="gstart"'}>${CLIENT_NAMES[c]}</th>`).join('')}<th>All requests</th></tr></thead>
+<tbody>${rows}</tbody></table></div>
+<p class="note" style="margin:6px 0 0">Setups: a whole day's requests from Home Assistant and other apps ÷ ${POLLS_A_DAY} (a poll every 5 minutes, as in our example), rounded down; browsers left out.${
+  failed ? ` ${num(failed)} request${failed === 1 ? ' was' : 's were'} answered 503 (no live data).` : ''}</p></section>`;
+}
+
 /** The page for a summary. `key` goes back into its own links so the range buttons work. */
-export function screensPage(sum, key, now = Date.now(), live = null) {
+export function screensPage(sum, key, now = Date.now(), live = null, feed = null) {
   const q = (d) => `?key=${encodeURIComponent(key)}&days=${d}`;
   const rangeName = (d) => (d === 1 ? 'Last 24 hours' : `Last ${d} days`);
   const nav = RANGES.map((d) => `<a href="${q(d)}"${d === sum.days ? ' aria-current="page"' : ''} title="${rangeName(d)}">${d === 1 ? '24 hours' : `${d} days`}</a>`).join('');
@@ -299,6 +366,7 @@ ${liveCard}
 <div class="card"><h2>By time of day</h2><p class="note">Average screens open in each hour of the day, over ${esc(span)}.</p>${legend}${clockSvg}</div>
 <div class="card"><h2>Over time</h2><p class="note">${esc(ot.note)}</p>${legend}${ot.svg}</div>
 </section>
+${feedSection(feed)}
 <details><summary>What the numbers mean</summary><ul class="help">
 <li><b>Screen:</b> one opening of a page. Reloading or opening it again in another tab counts as a new screen.</li>
 <li><b>Open:</b> the page sent a heartbeat that hour. It sends one when it opens and every 5 minutes after, even in a hidden tab.</li>
@@ -342,6 +410,12 @@ export async function screens(request, env, url) {
   });
   // Open now, asked at the same time; if it fails, the rest of the page still shows (its card says so)
   const livePromise = ask(liveSql()).then(async (r) => (r.ok ? openNow(JSON.parse(await r.text()).data ?? []) : null)).catch(() => null);
+  // the live data feed's requests, likewise on its own; no table yet (nothing counted since the dataset began) is no rows
+  const feedPromise = ask(feedSql()).then(async (r) => {
+    const t = await r.text();
+    if (r.ok) return feedSummary(JSON.parse(t).data ?? []);
+    return /unknown table|does not exist|unable to find|not found/i.test(t) && r.status !== 401 && r.status !== 403 ? feedSummary([]) : null;
+  }).catch(() => null);
   let res;
   try {
     res = await ask(screensSql(days));
@@ -359,5 +433,5 @@ export async function screens(request, env, url) {
   }
   let data;
   try { data = JSON.parse(text).data ?? []; } catch { return html(problemPage('Cloudflare sent something that is not a table.'), 502); }
-  return html(screensPage(summarise(data, days), url.searchParams.get('key'), Date.now(), await livePromise));
+  return html(screensPage(summarise(data, days), url.searchParams.get('key'), Date.now(), await livePromise, await feedPromise));
 }

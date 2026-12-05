@@ -39,12 +39,18 @@ const refuse = new Proxy({}, { get: () => async () => { throw new Error('KV refu
 // a stand-in for Workers Analytics Engine: the rows written, read back (and cleared) at /test/beats
 const beats = [];
 const BEATS = { writeDataPoint(row) { beats.push(row); } };
+// the same for the live data feed's count (FEED_HITS), at /test/feed-hits; x-test-count-fails makes every write throw
+const hits = [];
+const FEED_HITS = { writeDataPoint(row) { hits.push(row); } };
+const FEED_FAILS = { writeDataPoint() { throw new Error('Analytics Engine refused'); } };
 export default {
   fetch(request, env, ctx) {
     const path = new URL(request.url).pathname;
     if (path === '/test/security-headers') return Response.json(SECURITY_HEADERS);
     if (path === '/test/beats') return Response.json(beats.splice(0));
-    return worker.fetch(request, request.headers.has('x-test-kv-down') ? { ...env, DATA: refuse, BEATS } : { ...env, BEATS }, ctx);
+    if (path === '/test/feed-hits') return Response.json(hits.splice(0));
+    const counts = request.headers.has('x-test-count-fails') ? FEED_FAILS : FEED_HITS;
+    return worker.fetch(request, request.headers.has('x-test-kv-down') ? { ...env, DATA: refuse, BEATS, FEED_HITS: counts } : { ...env, BEATS, FEED_HITS: counts }, ctx);
   },
   scheduled(event, env, ctx) { return worker.scheduled(event, env.TEST_KV_DOWN ? { ...env, DATA: refuse } : env, ctx); },
 };`;
@@ -200,6 +206,46 @@ test('/data/now.json is 503 with no live data or KV refusing reads, never the bu
   const post = await mf.dispatchFetch('https://elenz.co.nz/data/now.json', { method: 'POST', body: '{}' });
   assert.equal(post.status, 405);
   assert.equal(post.headers.get('allow'), 'GET, HEAD');
+});
+
+// each feed request on elenz.co.nz is counted: the kind of client and whether it was answered, nothing else
+const counted = async () => (await get('/test/feed-hits')).json();
+const HA_UA = 'HomeAssistant/2026.12.0 aiohttp/3.13.2 Python/3.13';
+const FIREFOX = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:146.0) Gecko/20100101 Firefox/146.0';
+
+test('/data/now.json counts each request: Home Assistant, another app or a browser, answered or not', async () => {
+  await counted();
+  await saveTracker(tracker(fiveMin(Date.now()) - 300e3), 'feedE');
+  for (const ua of [HA_UA, FIREFOX, 'curl/8.11.1', 'Mozilla/5.0 (compatible; Googlebot/2.1)', '']) {
+    assert.equal((await get('/data/now.json', { 'user-agent': ua })).status, 200, ua);
+  }
+  await mf.dispatchFetch('https://elenz.co.nz/data/now.json', { method: 'HEAD', headers: { 'user-agent': HA_UA } });
+  const rows = await counted();
+  assert.deepEqual(rows.map((r) => r.blobs[0]), ['homeassistant', 'browser', 'app', 'app', 'app', 'homeassistant']);
+  for (const r of rows) {
+    assert.deepEqual(Object.keys(r).sort(), ['blobs', 'indexes'], 'no doubles, nothing else');
+    assert.deepEqual(r.indexes, [r.blobs[0]]);
+    assert.deepEqual(r.blobs.slice(1), ['ok']);
+    assert.ok(!JSON.stringify(r).includes('aiohttp') && !JSON.stringify(r).includes('Firefox'), 'no user agent kept');
+  }
+  // no data: still counted, as unavailable; a POST (405) isn't counted
+  assert.equal((await get('/data/now.json', { ...down, 'user-agent': HA_UA })).status, 503);
+  await mf.dispatchFetch('https://elenz.co.nz/data/now.json', { method: 'POST', body: '{}' });
+  assert.deepEqual((await counted()).map((r) => r.blobs), [['homeassistant', 'unavailable']]);
+});
+
+test('/data/now.json answers the same when the count fails, and previews count nothing', async () => {
+  await counted();
+  await saveTracker(tracker(fiveMin(Date.now()) - 300e3), 'feedF');
+  const fine = await (await get('/data/now.json')).json();
+  const r = await get('/data/now.json', { 'x-test-count-fails': '1', 'user-agent': HA_UA });
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get('cache-control'), 'public, max-age=60');
+  assert.deepEqual({ ...(await r.json()), age_minutes: 0 }, { ...fine, age_minutes: 0 });
+  assert.equal((await get('/data/now.json', { 'x-test-count-fails': '1' , ...down })).status, 503);
+  await counted();
+  assert.equal((await get('/data/now.json', { 'user-agent': HA_UA }, 'https://feed-count-elenz.elenz.workers.dev')).status, 200);
+  assert.deepEqual(await counted(), []);
 });
 
 test('history files come from KV under an allowed name only', async () => {
@@ -486,14 +532,15 @@ test('/data/screens is a 404 without its key, or when no key is set at all', asy
 });
 
 test('/data/screens with its key asks the SQL API and draws the screens open', async () => {
-  sql = []; sqlAnswer = (body) => Response.json({ data: /MINUTE/.test(body) ? LIVE : ROWS });
+  sql = []; sqlAnswer = (body) => Response.json({ data: /elenz_feed/.test(body) ? [] : /MINUTE/.test(body) ? LIVE : ROWS });
   const r = await screensGet(`?key=${KEY}&days=30`);
   assert.equal(r.status, 200);
   assert.equal(r.headers.get('cache-control'), 'no-store');
   assert.match(r.headers.get('x-robots-tag'), /noindex/);
   const page = await r.text();
-  assert.equal(sql.length, 2, 'the range and open now');
-  sql.sort((a, b) => (/MINUTE/.test(a.body) ? 1 : 0) - (/MINUTE/.test(b.body) ? 1 : 0));
+  assert.equal(sql.length, 3, 'the range, open now and the feed');
+  const order = (q) => (/elenz_feed/.test(q.body) ? 2 : /MINUTE/.test(q.body) ? 1 : 0);
+  sql.sort((a, b) => order(a) - order(b));
   assert.equal(sql[0].url, 'https://api.cloudflare.com/client/v4/accounts/acct123/analytics_engine/sql');
   assert.equal(sql[0].auth, 'Bearer tok-abc');
   assert.match(sql[0].body, /FROM elenz_beats/);
@@ -506,12 +553,54 @@ test('/data/screens with its key asks the SQL API and draws the screens open', a
   assert.equal((page.match(/<svg /g) ?? []).length, 2, 'two charts: by time of day and over time');
   assert.match(page, /<title>20:00–21:00 NZ time\n\/now: /);   // each bar carries its own hover note
   assert.match(sql[1].body, /INTERVAL '11' MINUTE/);
+  assert.match(sql[2].body, /FROM elenz_feed/);
+  assert.match(sql[2].body, /SUM\(_sample_interval\)/);
+  assert.match(page, /<h2>Live data feed<\/h2>/);
+  assert.match(page, /No feed requests counted yet/);
   // open now: 2 screens, 1 on screen (the dashboard's latest beat was hidden), 1 from a wall link
   assert.match(page, /<p class="big">2 <small>screens · 1 on screen · 1 from a wall link<\/small>/);
   assert.match(page, /\/dashboard <b>1<\/b>/);
   assert.match(page, /58 min/);              // the dashboard screen's time open
   assert.match(page, /NZ 1/);
   assert.match(page, /aria-current="page" title="Last 30 days">30 days</);
+});
+
+// feed requests (each row a sum of _sample_interval): yesterday 600 from Home Assistant (2 of them unanswered), 300 from
+// another app and 50 from browsers; today so far 100 from Home Assistant
+// the hour `daysAgo` whole days back, as the API writes it (UTC, start of the hour): the same NZ day as `daysAgo` days ago
+const nzHour = (daysAgo) => new Date(Math.floor((Date.now() - daysAgo * 864e5) / 3600e3) * 3600e3).toISOString().slice(0, 19).replace('T', ' ');
+test('/data/screens shows the live data feed: requests per day and the setups they suggest', async () => {
+  mfKey ??= start({ SCREENS_KEY: KEY, CF_ACCOUNT_ID: 'acct123', CF_ANALYTICS_TOKEN: 'tok-abc' });
+  const FEED = [
+    { hour: nzHour(1), client: 'homeassistant', result: 'ok', requests: '598' },
+    { hour: nzHour(1), client: 'homeassistant', result: 'unavailable', requests: '2' },
+    { hour: nzHour(1), client: 'app', result: 'ok', requests: '300' },
+    { hour: nzHour(1), client: 'browser', result: 'ok', requests: '50' },
+    { hour: nzHour(0), client: 'homeassistant', result: 'ok', requests: '100' },
+    { hour: nzHour(9), client: 'homeassistant', result: 'ok', requests: '9999' },   // before the 7 days: left out
+  ];
+  sql = []; sqlAnswer = (body) => Response.json({ data: /elenz_feed/.test(body) ? FEED : [] });
+  const page = await (await screensGet(`?key=${KEY}`)).text();
+  const feed = page.slice(page.indexOf('<h2>Live data feed'), page.indexOf('</section>', page.indexOf('<h2>Live data feed')));
+  // yesterday: (600 + 300) / 288 = 3.1, so 3 setups; browsers left out
+  assert.match(feed, /<p class="big">3 <small>setups, estimated, on /);
+  assert.equal((feed.match(/<tr><td>/g) ?? []).length, 7, 'seven days');
+  assert.match(feed, /\(so far\)<\/span><\/td><td>–<\/td><td class="gstart">100<\/td>/, 'today: no estimate yet');
+  assert.match(feed, /<td>3<\/td><td class="gstart">600<\/td><td>300<\/td><td>50<\/td><td>950<\/td>/);
+  assert.ok(!feed.includes('9,999') && !feed.includes('9999'), 'older days left out');
+  assert.match(feed, /÷ 288/);
+  assert.match(feed, /2 requests were answered 503/);
+  assert.doesNotMatch(feed, /No feed requests counted yet/);
+  // the feed's query failing leaves the rest of the page, and says so
+  sqlAnswer = (body) => (/elenz_feed/.test(body) ? new Response('boom', { status: 500 }) : Response.json({ data: ROWS }));
+  const p2 = await screensGet(`?key=${KEY}`);
+  assert.equal(p2.status, 200);
+  const t2 = await p2.text();
+  assert.match(t2, /Live data feed<\/h2><p class="note" style="margin:0">Couldn't be read just now/);
+  assert.match(t2, /Mon 16 Nov, 20:00/);
+  // no table yet (nothing counted since the dataset began): zeros, not an error
+  sqlAnswer = (body) => (/elenz_feed/.test(body) ? new Response('unknown table: elenz_feed', { status: 422 }) : Response.json({ data: [] }));
+  assert.match(await (await screensGet(`?key=${KEY}`)).text(), /No feed requests counted yet/);
 });
 
 test('/data/screens says what is missing or wrong, in words', async () => {

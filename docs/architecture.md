@@ -689,7 +689,16 @@ Other embedded generation on the site (design decisions, 6 Nov 2026): `src/lib/t
   "Now" read as "at the moment". At the top, Open now: a second query (`liveSql`, asked alongside the range's) counts
   the screens with a beat in the last 11 minutes (one late beat allowed), with how many are on screen by their latest
   beat and how many came from a wall link. An estimate: a screen just closed counts for a few minutes more, and one on
-  a sleeping device stops counting. If that query fails, the card says so and the rest of the page still shows. It needs three Worker settings, added in the
+  a sleeping device stops counting. If that query fails, the card says so and the rest of the page still shows. Below the
+  charts, a Live data feed card (design decision, 5 Dec 2026; `feedSql`, `feedSummary`, `feedSection`): requests to
+  `/data/now.json` per NZ day over the last 7 days (today so far included, whatever range is chosen), by kind of client
+  (Home Assistant, other apps, browsers), from the dataset `elenz_feed` (a third query, asked alongside; counts sum
+  `_sample_interval`, since Analytics Engine samples busy datasets), and an estimate of the setups using it: a whole
+  day's requests from Home Assistant and other apps ÷ 288 (a poll every 5 minutes, the `scan_interval` in the guide's
+  examples), rounded down; browsers are left out, and today gets no estimate until it's whole. The big figure is
+  yesterday's. A setup polling more often counts as more than one, one on for part of the day as less. Requests answered
+  503 are counted (the setup still polled) and their number noted. No table yet (nothing counted since the dataset
+  began) shows zeros; any other failure, a sentence, with the rest of the page as usual. It needs three Worker settings, added in the
   Cloudflare dashboard (Workers & Pages → elenz → Settings → Variables and Secrets; `keep_vars` keeps them through
   deploys): `SCREENS_KEY` (secret, a long random string of letters and digits; without it, or with the wrong one, the
   address answers 404), `CF_ANALYTICS_TOKEN` (secret: a Cloudflare API token with Account → Account Analytics → Read
@@ -715,10 +724,19 @@ Other embedded generation on the site (design decisions, 6 Nov 2026): `src/lib/t
   are set per request (`restamp`). Where the Cache API keeps nothing (a preview's workers.dev address) it is worked
   out each time. `cache-control: public, max-age=60`, `access-control-allow-origin: *`; GET and HEAD only (405
   otherwise); no KV data, KV refusing the read or an unreadable file answer 503, never the bundled snapshot. It
-  needs no CSP change (Home Assistant's server reads it, and other sites' pages are allowed by the CORS header) and no
-  `wrangler.jsonc` change (`/data/*` already runs the Worker first). Tests: `site/tests/feed.test.js` (fields, figures
+  needs no CSP change (Home Assistant's server reads it, and other sites' pages are allowed by the CORS header).
+  **Counting its use** (design decision, 5 Dec 2026; `countFeed` in `worker/index.js`): Cloudflare's free zone plan
+  can't filter its request counts by path and Workers Logs are off, so each GET or HEAD on elenz.co.nz writes one row
+  to Workers Analytics Engine (binding `FEED_HITS`, dataset `elenz_feed` in wrangler.jsonc, made by the first write;
+  a setup is ~8,600 rows a month of the 10 million included): index1 and blob1 the kind of client, blob2 `ok` or
+  `unavailable` (the 503). The kind comes from the user agent, and only the word is kept: `homeassistant` (Home
+  Assistant's REST sensor sends `HomeAssistant/<version> aiohttp/…`), `browser` (starts `Mozilla/`, not a crawler) or
+  `app` (anything else: curl, Node-RED, scripts, crawlers). No IP address, country or user agent is kept, nothing on a
+  405, and nothing on other hosts (previews). The write is after the answer is made and inside `try`, so a failed
+  write is logged and changes nothing in the answer. Read on the screens page (above); described on
+  `/privacy#feed`. Tests: `site/tests/feed.test.js` (fields, figures
   against `summarise()`, no estimate, HVDC, time), `site/tests/feed-example.test.js` (every `value_json` path in the
-  download files is in the feed, every sensor the dashboard shows is made, the guide's short example matches), the `/data/now.json` block in the Worker tests, the guide's
+  download files is in the feed, every sensor the dashboard shows is made, the guide's short example matches), the `/data/now.json` block in the Worker tests (including the count, a failing count and previews), the guide's
   Copy button and fold-outs in the browser tests.
 - The plant research page, `/plants/research`: only with `?key=<SCREENS_KEY>`, except on a branch preview's own address
   (`<branch>-elenz.elenz.workers.dev`, `isPreview`), where it opens without one (`research` in `worker/index.js`; Plant
