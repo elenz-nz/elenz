@@ -58,7 +58,7 @@
  "scheme": null,
  "metered": "The metered history counts the whole station (Ngāwhā A and B). The dispatch data has only Ngāwhā B (OEC4), so in the live week and the weeks since the newest metered month, the rest of the station is filled in as a calculated estimate.",
  "checking": false,
- "checked": "2026-11-19",
+ "checked": "2026-12-06",
  "about": {
   "text": "Ngāwhā, near Kaikohe, is owned by Top Energy, the Far North's lines company. Its first binary units ran from 1998 and a second station followed in 2008, about 25 MW together. A third, OEC4, built with the Parahirahi Ngāwhā Waiariki Trust and Ngāti Rangi, exported its first power on New Year's Eve 2020 and more than doubled the capacity to 57 MW. The Far North can now meet its own electricity needs for most of the year, sending the surplus to the rest of Northland.",
   "refs": [
@@ -149,6 +149,42 @@
    9
   ]
  },
+ "history": [
+  {
+   "date": "1998",
+   "text": "Top Energy's first two binary units, OEC1 and OEC2, start generating.",
+   "refs": [
+    3,
+    4
+   ]
+  },
+  {
+   "date": "2008",
+   "text": "A third unit, OEC3, takes the station to 25 MW.",
+   "refs": [
+    3,
+    4,
+    2
+   ],
+   "note": "Elenz counts the step from August 2008, when metered output rises"
+  },
+  {
+   "date": "31 December 2020",
+   "text": "OEC4, a 32 MW binary unit, first exports power after three months of commissioning, taking the station to 57 MW.",
+   "refs": [
+    1,
+    3
+   ],
+   "note": "\"New Year's Eve\" (Ngāwhā Generation); NZGA's 2023 report lists it under 2021 as 31 MW"
+  },
+  {
+   "date": "9 July 2021",
+   "text": "OEC4 is officially opened with the Parahirahi Ngāwhā Waiariki Trust and Ngāti Rangi.",
+   "refs": [
+    1
+   ]
+  }
+ ],
  "images": [],
  "aerial": [
   {

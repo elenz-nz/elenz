@@ -162,3 +162,43 @@ grade = "B"
 checked = "2026-11-19"
 commissioned = "2007"
 note = "one binary unit; Mercury dates this addition to 2008 at 20 MW"
+
+[[history]]
+date = "1999"
+kind = "commissioned"
+value = "Mōkai 1, six units of steam and binary turbines built for the Tūaropaki Trust's Tuaropaki Power Company, starts generating."
+mw = 55
+source = ["nzga-mokai", "nzga-generation-2023"]
+grade = "A"
+checked = "2026-12-06"
+note = "first metered output on 6 October 1999; Mercury gives 2000"
+
+[[history]]
+date = "2003"
+kind = "owner"
+value = "Mighty River Power (now Mercury), which runs the station, buys 25% of Tuaropaki Power Company."
+source = "scoop-nzga-mokai-2006"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2005"
+kind = "unit added"
+value = "Mōkai 2 adds five more units."
+mw = 39
+step = "2005-05-01"
+source = ["nzga-mokai", "nzga-generation-2023", "mercury-mokai"]
+grade = "A"
+checked = "2026-12-06"
+note = "39 MW (NZGA); Mercury gives 38 MW and Wikipedia 40 MW; Elenz counts the step from May 2005, when metered output rises"
+
+[[history]]
+date = "2007"
+kind = "unit added"
+value = "Mōkai 1A, a single binary unit, takes the station past 110 MW."
+mw = 17
+step = "2007-06-01"
+source = ["nzga-mokai", "nzga-generation-2023", "mercury-mokai"]
+grade = "A"
+checked = "2026-12-06"
+note = "17 MW in NZGA's field page, 18 MW in its 2023 report; Mercury gives +20 MW in 2008"

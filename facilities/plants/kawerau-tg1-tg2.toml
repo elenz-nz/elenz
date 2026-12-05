@@ -127,3 +127,50 @@ grade = "B"
 checked = "2026-11-19"
 commissioned = "1993"
 note = "retired 2017"
+
+[[history]]
+date = "1989"
+kind = "commissioned"
+value = "TG1, a 2.4 MW binary plant, starts generating from the Kawerau field's geothermal fluid."
+mw = 2.4
+source = ["nzga-generation-2023", "wp-kawerau"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1993"
+kind = "unit added"
+value = "A second binary plant, TG2 (3.5 MW), is added."
+mw = 3.5
+source = ["nzga-generation-2023", "wp-kawerau"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1999-04-01"
+kind = "owner"
+value = "Bay of Plenty Electricity's lines business becomes Horizon Energy Distribution, and the buyer of its retail and generation business takes the Bay of Plenty Electricity name."
+source = ["gazette-1999-144", "energynews-todd-powergen"]
+grade = "B"
+checked = "2026-12-06"
+note = "the Gazette doesn't name the plants; Energy News (about 2003–05) counts the small Kawerau geothermal plant among the Todd group's"
+
+[[history]]
+date = "2014"
+kind = "unit retired"
+value = "TG1 is retired."
+mw = -2.4
+source = ["nzga-generation-2023", "wp-kawerau"]
+grade = "A"
+checked = "2026-12-06"
+note = "its owners then were Nova Energy and Ngāti Tūwharetoa Geothermal Assets (NZGA)"
+
+[[history]]
+date = "2017"
+kind = "closed"
+value = "TG2 is retired, closing the binary plants."
+mw = -3.5
+source = "nzga-generation-2023"
+grade = "A"
+checked = "2026-12-06"
+note = "Wikipedia says TG2 had been removed by 2020"

@@ -141,3 +141,40 @@ basis = "Wikipedia (basis not stated)"
 source = "wp-list"
 grade = "B"
 checked = ""
+
+[[history]]
+date = "2007-01"
+kind = "construction"
+value = "Mighty River Power (now Mercury) begins building the station."
+source = "powermag-kawerau-2009"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2008-08"
+kind = "commissioned"
+value = "The station's single Fuji steam turbine goes into operation at 100 MW."
+mw = 100
+source = ["nzga-generation-2023", "powermag-kawerau-2009"]
+grade = "A"
+checked = "2026-12-06"
+note = "its first metered output was on 26 June 2008; Wikipedia says it was completed in July 2008"
+
+[[history]]
+date = "2008-11"
+kind = "other"
+value = "The station is officially opened."
+source = "powermag-kawerau-2009"
+grade = "B"
+checked = "2026-12-06"
+note = "\"late November 2008\""
+
+[[history]]
+date = "2017"
+kind = "uprated"
+value = "The station is rerated 7 MW up, to the 107 MW Mercury gives now."
+mw = 7
+source = ["nzga-generation-2023", "mercury-kawerau"]
+grade = "A"
+checked = "2026-12-06"
+note = "Elenz counts the register's 109 MW throughout"

@@ -59,7 +59,7 @@
  "scheme": null,
  "metered": null,
  "checking": false,
- "checked": "2026-12-05",
+ "checked": "2026-12-06",
  "about": {
   "text": "Mōkai, about 30 km northwest of Taupō, is majority-owned by the Tūaropaki Trust, with Mercury holding a quarter. It opened in 2000 as a 55 MW station and was enlarged in 2005 and again in 2007–08 to about 113 MW. It combines steam turbines with binary units, which make more electricity from the heat left in the fluid, and all the geothermal fluid goes back into the field. The field's heat also warms a large glasshouse and the Miraka milk-powder factory.",
   "refs": [
@@ -166,6 +166,44 @@
    10
   ]
  },
+ "history": [
+  {
+   "date": "1999",
+   "text": "Mōkai 1, six units of steam and binary turbines built for the Tūaropaki Trust's Tuaropaki Power Company, starts generating.",
+   "refs": [
+    2,
+    11
+   ],
+   "note": "first metered output on 6 October 1999; Mercury gives 2000"
+  },
+  {
+   "date": "2003",
+   "text": "Mighty River Power (now Mercury), which runs the station, buys 25% of Tuaropaki Power Company.",
+   "refs": [
+    8
+   ]
+  },
+  {
+   "date": "2005",
+   "text": "Mōkai 2 adds five more units.",
+   "refs": [
+    2,
+    11,
+    1
+   ],
+   "note": "39 MW (NZGA); Mercury gives 38 MW and Wikipedia 40 MW; Elenz counts the step from May 2005, when metered output rises"
+  },
+  {
+   "date": "2007",
+   "text": "Mōkai 1A, a single binary unit, takes the station past 110 MW.",
+   "refs": [
+    2,
+    11,
+    1
+   ],
+   "note": "17 MW in NZGA's field page, 18 MW in its 2023 report; Mercury gives +20 MW in 2008"
+  }
+ ],
  "images": [],
  "aerial": [
   {
@@ -245,6 +283,13 @@
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",
    "opened": "2026-11-18"
+  },
+  {
+   "n": 11,
+   "title": "Geothermal electricity generation activities report 2023",
+   "publisher": "New Zealand Geothermal Association",
+   "url": "https://www.nzgeothermal.org.nz/downloads/NZGA-Geothermal-Electricity-Generation-activities-report-2023.pdf",
+   "opened": "2026-11-19"
   }
  ],
  "elenz": true,

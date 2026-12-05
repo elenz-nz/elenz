@@ -136,3 +136,39 @@ basis = "Wikipedia (basis not stated)"
 source = "wp-list"
 grade = "B"
 checked = ""
+
+[[history]]
+date = "2008-05"
+kind = "construction"
+value = "Building of a second station on the Rotokawa field begins."
+source = "wp-nga-awa-purua"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2010-01-18"
+kind = "commissioned"
+value = "Its single 140 MW triple-flash steam turbine first generates."
+mw = 140
+source = ["wp-nga-awa-purua", "nzga-generation-2023"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2010-05-15"
+kind = "other"
+value = "The station is officially opened."
+source = "wp-nga-awa-purua"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2021"
+kind = "uprated"
+value = "An upgrade adds 3 MW."
+mw = 3
+step = "2023-04-01"
+source = "nzga-generation-2023"
+grade = "A"
+checked = "2026-12-06"
+note = "Elenz counts 148 MW from April 2023, when metered output steps up from about 140 to 147–148 MW and stays there; NZGA's report doesn't give the month, so the step may follow the upgrade or another change"

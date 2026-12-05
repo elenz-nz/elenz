@@ -138,3 +138,104 @@ basis = "Wikipedia (basis not stated)"
 source = "wp-list"
 grade = "B"
 checked = ""
+
+[[history]]
+date = "1982"
+kind = "construction"
+value = "The government gives final approval to build the station on the Broadlands field, on Ngāti Tahu land leased beside the Waikato River."
+source = "tutangata-1986-04"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, the half-built station included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1989"
+kind = "commissioned"
+value = "The station starts generating with two intermediate-pressure and two high-pressure units, the high-pressure sets refurbished from Wairākei."
+mw = 108
+source = ["nzga-generation-2023", "enz-ohaaki", "tutangata-1986-04"]
+grade = "A"
+checked = "2026-12-06"
+note = "108 MW in NZGA's 2023 report and Engineering New Zealand; NZGA's field page gives 114 MW and Wikipedia 104 MW"
+
+[[history]]
+date = "1989-10-31"
+kind = "other"
+value = "The station is officially opened, New Zealand's second geothermal power station and the first to inject its waste fluid back underground."
+source = "teara-ohaki-photo"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1996-02-01"
+kind = "owner"
+value = "ECNZ sells Ōhaaki to Contact Energy, then a new state-owned enterprise."
+source = "gazette-1996-174"
+grade = "A"
+checked = "2026-12-06"
+note = "agreed on 13 November 1995; Contact was privatised in 1999"
+
+[[history]]
+date = "1996"
+kind = "derated"
+value = "With less steam from the field than planned, the station is rerated 10 MW down."
+mw = -10
+source = "nzga-generation-2023"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2001"
+kind = "derated"
+value = "A further derating takes 28 MW off as the field's steam supply keeps falling."
+mw = -28
+source = ["nzga-generation-2023", "nzga-ohaaki"]
+grade = "A"
+checked = "2026-12-06"
+note = "NZGA's field page says the high-pressure turbines were expected to last about ten years before the field's pressure fell; it gives no year for the decommissioning"
+
+[[history]]
+date = "2005"
+kind = "derated"
+value = "Cool water reaching the production wells cuts another 11 MW."
+mw = -11
+source = ["nzga-generation-2023", "nzga-ohaaki"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2007"
+kind = "uprated"
+value = "New wells restore 11 MW."
+mw = 11
+source = ["nzga-generation-2023", "nzga-ohaaki"]
+grade = "A"
+checked = "2026-12-06"
+note = "Contact began drilling new wells to lift output in 2002"
+
+[[history]]
+date = "2013"
+kind = "derated"
+value = "Taking less steam from the field, Contact gives the station's capacity as 40 MW by June 2013."
+step = "2013-01-01"
+source = "contact-ar-2013"
+grade = "A"
+checked = "2026-12-06"
+note = "Contact's 2013 annual report (station table at 30 June 2013, and lower emissions from reduced steam extraction at Ōhaaki); Elenz counts 43.7 MW, Contact's maximum now, from January 2013, when the station's metered output steps down"
+
+[[history]]
+date = "2017"
+kind = "derated"
+value = "Two deratings in the year take off 17 MW in all."
+mw = -17
+source = "nzga-generation-2023"
+grade = "A"
+checked = "2026-12-06"
+note = "NZGA's 2023 report lists them as 11 and 6 MW; NZGA's field page says new wells have since restored output to about 50 MW"

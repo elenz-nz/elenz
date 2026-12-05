@@ -137,3 +137,41 @@ basis = "Wikipedia (basis not stated)"
 source = "wp-list"
 grade = "B"
 checked = ""
+
+[[history]]
+date = "1997"
+kind = "commissioned"
+value = "Rotokawa starts generating, a combined-cycle plant built by the Tauhara North No. 2 Trust and Power New Zealand."
+mw = 25
+source = ["mercury-rotokawa", "nzga-rotokawa", "egc-rotokawa-2019"]
+grade = "A"
+checked = "2026-12-06"
+note = "25 MW (Mercury); NZGA's field page gives 24 MW and its 2023 report 29 MW"
+
+[[history]]
+date = "2000"
+kind = "owner"
+value = "Mighty River Power (now Mercury) takes over from Power New Zealand and forms the Rotokawa Joint Venture with the trust, which owns the steamfield."
+source = ["egc-rotokawa-2019", "wp-mercury-energy"]
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2003"
+kind = "unit added"
+value = "A 6 MW binary turbine extends the station."
+mw = 6
+step = "2003-01-01"
+source = ["mercury-rotokawa", "nzga-rotokawa", "nzga-generation-2023"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2021"
+kind = "uprated"
+value = "An upgrade adds 2 MW."
+mw = 2
+source = "nzga-generation-2023"
+grade = "A"
+checked = "2026-12-06"
+note = "Mercury says 3 MW have been added since 2003; Elenz counts 35 MW, the register 36 MW"

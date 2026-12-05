@@ -126,3 +126,40 @@ basis = "The EA register's nameplate (not yet updated for the fifth unit)"
 source = "ea-register"
 grade = "A"
 checked = "2026-11-19"
+
+[[history]]
+date = "2011-07"
+kind = "construction"
+value = "Mighty River Power (now Mercury) begins building the station."
+source = "wp-ngatamariki"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2013"
+kind = "commissioned"
+value = "Its four Ormat binary units, the largest of their kind then, are commissioned, 82 MW in all."
+mw = 82
+source = ["nzga-ngatamariki", "nzga-generation-2023", "mercury-nga-tamariki"]
+grade = "A"
+checked = "2026-12-06"
+note = "first metered output on 22 March 2013, operating from September 2013 (Wikipedia); Mercury gives 86 MW installed before unit 5"
+
+[[history]]
+date = "2024-05"
+kind = "construction"
+value = "Construction of a fifth unit begins."
+source = "mercury-nga-tamariki"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2026-01"
+kind = "unit added"
+value = "The fifth unit first supplies the grid, taking the station from 86 to 132 MW."
+mw = 46
+step = "2026-01-21"
+source = "mercury-nga-tamariki"
+grade = "A"
+checked = "2026-12-06"
+note = "opened in March 2026"
