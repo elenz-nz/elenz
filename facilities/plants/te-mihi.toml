@@ -126,3 +126,38 @@ basis = "The EA register's nameplate: Te Mihi 1 (90 MW) and Te Mihi 2 (91 MW)"
 source = "ea-register"
 grade = "A"
 checked = "2026-11-19"
+
+[[history]]
+date = "2011-03"
+kind = "construction"
+value = "Contact begins building Te Mihi to replace much of the old Wairākei station on the same steamfield."
+source = "wp-te-mihi"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2014-05"
+kind = "commissioned"
+value = "Its two Toshiba steam turbines are commissioned, 166 MW in all."
+mw = 166
+source = ["wp-te-mihi", "contact-te-mihi", "nzga-generation-2023"]
+grade = "A"
+checked = "2026-12-06"
+note = "first metered output on 30 October 2013 (Elenz counts from November 2013); NZGA's 2023 report gives 160 MW, with 34 MW of Wairākei A derated the same year"
+
+[[history]]
+date = "2014-08"
+kind = "other"
+value = "The station is officially opened."
+source = "wp-te-mihi"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2024-11"
+kind = "construction"
+value = "Contact begins building Te Mihi Stage 2, a 101 MW binary plant on the Wairākei steamfield, due online in 2027."
+source = "contact-te-mihi-stage-2"
+grade = "A"
+checked = "2026-12-06"
+note = "a separate plant: it will have its own page or a station row once it generates (to_check)"

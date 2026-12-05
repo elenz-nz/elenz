@@ -25,7 +25,7 @@
  "scheme": null,
  "metered": null,
  "checking": false,
- "checked": "2026-11-21",
+ "checked": "2026-12-06",
  "about": {
   "text": "Kawerau was New Zealand's biggest geothermal project in 20 years when Mighty River Power, now Mercury, opened it in 2008, on a field that has supplied steam to the town's mills since 1957. Fluid from wells about 2 km away is separated twice, giving high- and low-pressure steam for a single turbine, and the used fluid is injected back into the ground north of the field. Built for 90 MW, it soon proved able to run at about 100 MW, and Mercury now gives its installed capacity as 107 MW.",
   "refs": [
@@ -115,9 +115,44 @@
   "lon": 176.7257,
   "basis": "station",
   "refs": [
-   11
+   12
   ]
  },
+ "history": [
+  {
+   "date": "January 2007",
+   "text": "Mighty River Power (now Mercury) begins building the station.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "August 2008",
+   "text": "The station's single Fuji steam turbine goes into operation at 100 MW.",
+   "refs": [
+    11,
+    1
+   ],
+   "note": "its first metered output was on 26 June 2008; Wikipedia says it was completed in July 2008"
+  },
+  {
+   "date": "November 2008",
+   "text": "The station is officially opened.",
+   "refs": [
+    1
+   ],
+   "note": "\"late November 2008\""
+  },
+  {
+   "date": "2017",
+   "text": "The station is rerated 7 MW up, to the 107 MW Mercury gives now.",
+   "refs": [
+    11,
+    3
+   ],
+   "note": "Elenz counts the register's 109 MW throughout"
+  }
+ ],
  "images": [
   {
    "file": "kawerau.webp",
@@ -209,6 +244,13 @@
   },
   {
    "n": 11,
+   "title": "Geothermal electricity generation activities report 2023",
+   "publisher": "New Zealand Geothermal Association",
+   "url": "https://www.nzgeothermal.org.nz/downloads/NZGA-Geothermal-Electricity-Generation-activities-report-2023.pdf",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 12,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

@@ -131,3 +131,23 @@ basis = "Wikipedia (basis not stated)"
 source = "wp-list"
 grade = "B"
 checked = ""
+
+[[history]]
+date = "2010-05"
+kind = "commissioned"
+value = "Te Huka, Contact's two-unit Ormat binary plant and the first station on the Tauhara field, opens."
+mw = 24
+source = ["nzga-tauhara", "nzga-generation-2023", "wp-te-huka", "contact-te-huka"]
+grade = "A"
+checked = "2026-12-06"
+note = "opened in May 2010 (Wikipedia); its first metered output was in 2009"
+
+[[history]]
+date = "2012"
+kind = "uprated"
+value = "Its two units are upgraded to 26 MW in all."
+mw = 2
+source = ["nzga-tauhara", "nzga-generation-2023"]
+grade = "A"
+checked = "2026-12-06"
+note = "Elenz counts the register's 30 MW throughout"

@@ -151,3 +151,42 @@ grade = "A"
 checked = "2026-11-19"
 commissioned = "2020"
 note = "first power on 31 Dec 2020; officially opened 9 Jul 2021; Top Energy calls it 32 MW"
+
+[[history]]
+date = "1998"
+kind = "commissioned"
+value = "Top Energy's first two binary units, OEC1 and OEC2, start generating."
+mw = 10
+source = ["nzga-generation-2023", "wp-top-energy"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2008"
+kind = "unit added"
+value = "A third unit, OEC3, takes the station to 25 MW."
+mw = 15
+step = "2008-08-01"
+source = ["nzga-generation-2023", "wp-top-energy", "ngawhagen-who-we-are"]
+grade = "A"
+checked = "2026-12-06"
+note = "Elenz counts the step from August 2008, when metered output rises"
+
+[[history]]
+date = "2020-12-31"
+kind = "unit added"
+value = "OEC4, a 32 MW binary unit, first exports power after three months of commissioning, taking the station to 57 MW."
+mw = 32
+step = "2020-12-01"
+source = ["ngawhagen-opening-2021", "nzga-generation-2023"]
+grade = "A"
+checked = "2026-12-06"
+note = "\"New Year's Eve\" (Ngāwhā Generation); NZGA's 2023 report lists it under 2021 as 31 MW"
+
+[[history]]
+date = "2021-07-09"
+kind = "other"
+value = "OEC4 is officially opened with the Parahirahi Ngāwhā Waiariki Trust and Ngāti Rangi."
+source = "ngawhagen-opening-2021"
+grade = "A"
+checked = "2026-12-06"

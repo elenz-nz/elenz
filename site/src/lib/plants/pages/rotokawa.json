@@ -44,7 +44,7 @@
  "scheme": null,
  "metered": null,
  "checking": true,
- "checked": "2026-12-05",
+ "checked": "2026-12-06",
  "about": {
   "text": "Rotokawa stands on the Rotokawa geothermal field, 14 km northeast of Taupō, beside the larger Ngā Awa Pūrua. It is a combined-cycle plant: a steam turbine runs first, and binary units then make more electricity from the heat that is left. It opened in 1997 at about 25 MW, gained a 6 MW turbine in 2003 and has been upgraded since, to 34 MW. Its steamfield is shared with the Tauhara North No. 2 Trust.",
   "refs": [
@@ -140,9 +140,46 @@
   "lon": 176.193611,
   "basis": "station",
   "refs": [
-   9
+   10
   ]
  },
+ "history": [
+  {
+   "date": "1997",
+   "text": "Rotokawa starts generating, a combined-cycle plant built by the Tauhara North No. 2 Trust and Power New Zealand.",
+   "refs": [
+    1,
+    2,
+    6
+   ],
+   "note": "25 MW (Mercury); NZGA's field page gives 24 MW and its 2023 report 29 MW"
+  },
+  {
+   "date": "2000",
+   "text": "Mighty River Power (now Mercury) takes over from Power New Zealand and forms the Rotokawa Joint Venture with the trust, which owns the steamfield.",
+   "refs": [
+    6,
+    7
+   ]
+  },
+  {
+   "date": "2003",
+   "text": "A 6 MW binary turbine extends the station.",
+   "refs": [
+    1,
+    2,
+    9
+   ]
+  },
+  {
+   "date": "2021",
+   "text": "An upgrade adds 2 MW.",
+   "refs": [
+    9
+   ],
+   "note": "Mercury says 3 MW have been added since 2003; Elenz counts 35 MW, the register 36 MW"
+  }
+ ],
  "images": [],
  "aerial": [
   {
@@ -211,6 +248,13 @@
   },
   {
    "n": 9,
+   "title": "Geothermal electricity generation activities report 2023",
+   "publisher": "New Zealand Geothermal Association",
+   "url": "https://www.nzgeothermal.org.nz/downloads/NZGA-Geothermal-Electricity-Generation-activities-report-2023.pdf",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 10,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

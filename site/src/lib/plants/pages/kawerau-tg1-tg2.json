@@ -28,7 +28,7 @@
  "scheme": null,
  "metered": null,
  "checking": true,
- "checked": "2026-12-05",
+ "checked": "2026-12-06",
  "about": {
   "text": "TG1 and TG2 were two small binary plants on the Kawerau geothermal field, which made electricity from hot geothermal water using the Ormat binary cycle. TG1, New Zealand's first binary plant, started in 1989 and TG2 followed in 1993. Both were air-cooled, so their output dipped in warm weather. TG1 was retired in 2014 and TG2 in 2017.",
   "refs": [
@@ -118,6 +118,50 @@
    8
   ]
  },
+ "history": [
+  {
+   "date": "1989",
+   "text": "TG1, a 2.4 MW binary plant, starts generating from the Kawerau field's geothermal fluid.",
+   "refs": [
+    1,
+    2
+   ]
+  },
+  {
+   "date": "1993",
+   "text": "A second binary plant, TG2 (3.5 MW), is added.",
+   "refs": [
+    1,
+    2
+   ]
+  },
+  {
+   "date": "1 April 1999",
+   "text": "Bay of Plenty Electricity's lines business becomes Horizon Energy Distribution, and the buyer of its retail and generation business takes the Bay of Plenty Electricity name.",
+   "refs": [
+    5,
+    6
+   ],
+   "note": "the Gazette doesn't name the plants; Energy News (about 2003–05) counts the small Kawerau geothermal plant among the Todd group's"
+  },
+  {
+   "date": "2014",
+   "text": "TG1 is retired.",
+   "refs": [
+    1,
+    2
+   ],
+   "note": "its owners then were Nova Energy and Ngāti Tūwharetoa Geothermal Assets (NZGA)"
+  },
+  {
+   "date": "2017",
+   "text": "TG2 is retired, closing the binary plants.",
+   "refs": [
+    1
+   ],
+   "note": "Wikipedia says TG2 had been removed by 2020"
+  }
+ ],
  "images": [],
  "aerial": [
   {
