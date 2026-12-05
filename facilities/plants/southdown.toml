@@ -136,3 +136,65 @@ basis = "Wikipedia (basis not stated)"
 source = "wp-list"
 grade = "B"
 checked = ""
+
+[[history]]
+date = "1996-12"
+kind = "commissioned"
+value = "The Southdown Cogeneration Joint Venture of TransAlta and Mercury Energy commissions the station: two gas turbines and a steam turbine, also supplying steam to nearby industry."
+source = "wp-southdown"
+grade = "B"
+checked = "2026-12-06"
+note = "Wikipedia gives two 42 MW gas turbines and a 37.8 MW steam turbine"
+
+[[history]]
+date = "2000"
+kind = "owner"
+value = "Mighty River Power, now Mercury, buys half of the station."
+source = "wp-southdown"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2002"
+kind = "owner"
+value = "Mighty River Power buys the other half from NGC, which had taken over TransAlta in New Zealand."
+source = ["wp-southdown", "comcom-491"]
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2007"
+kind = "unit added"
+value = "A third gas turbine, able to run on gas or diesel, is added."
+mw = 47
+step = "2007-03-01"
+source = ["wp-southdown", "ea-register"]
+grade = "B"
+checked = "2026-12-06"
+note = "47 MW in Wikipedia; the EA register lists it as Southdown 5, 50 MW, and Elenz counts it from March 2007"
+
+[[history]]
+date = "2015-03-24"
+kind = "other"
+value = "Mighty River Power announces it will close the 140 MW station at the end of the year, as it now runs little beside cheaper renewable generation."
+source = ["rnz-southdown-2015", "scoop-mrp-q3-2015"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2015"
+kind = "closed"
+value = "Mighty River Power closes the station at the end of December."
+mw = -140
+source = ["wp-southdown", "scoop-mrp-q3-2015"]
+grade = "B"
+checked = "2026-12-06"
+note = "the closure was planned for 31 December 2015; the EA register's decommission date is 19 January 2016"
+
+[[history]]
+date = "2022"
+kind = "other"
+value = "Demolition of the station begins; it is finished in 2024."
+source = "wp-southdown"
+grade = "B"
+checked = "2026-12-06"

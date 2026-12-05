@@ -46,7 +46,7 @@
  "scheme": null,
  "metered": "The metered history has one meter for the original cogeneration plant and unit 5 together. Southdown closed in January 2016, before the dispatch data starts.",
  "checking": false,
- "checked": "2026-11-19",
+ "checked": "2026-12-06",
  "about": {
   "text": "Southdown was a gas-fired combined cycle cogeneration station in the Southdown industrial area of south Auckland, commissioned in December 1996. Besides electricity it piped steam to nearby industry, including a paper recycling mill. A third gas turbine was added in 2007. Mighty River Power closed it at the end of 2015, and it was demolished between 2022 and 2024.",
   "refs": [
@@ -150,6 +150,71 @@
    7
   ]
  },
+ "history": [
+  {
+   "date": "December 1996",
+   "text": "The Southdown Cogeneration Joint Venture of TransAlta and Mercury Energy commissions the station: two gas turbines and a steam turbine, also supplying steam to nearby industry.",
+   "refs": [
+    1
+   ],
+   "note": "Wikipedia gives two 42 MW gas turbines and a 37.8 MW steam turbine"
+  },
+  {
+   "date": "2000",
+   "text": "Mighty River Power, now Mercury, buys half of the station.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "2002",
+   "text": "Mighty River Power buys the other half from NGC, which had taken over TransAlta in New Zealand.",
+   "refs": [
+    1,
+    5
+   ]
+  },
+  {
+   "date": "2007",
+   "text": "A third gas turbine, able to run on gas or diesel, is added.",
+   "refs": [
+    1,
+    2
+   ],
+   "note": "47 MW in Wikipedia; the EA register lists it as Southdown 5, 50 MW, and Elenz counts it from March 2007"
+  },
+  {
+   "date": "24 March 2015",
+   "text": "Mighty River Power announces it will close the 140 MW station at the end of the year, as it now runs little beside cheaper renewable generation.",
+   "refs": [
+    8,
+    9
+   ]
+  },
+  {
+   "date": "2015",
+   "text": "Mighty River Power closes the station at the end of December.",
+   "refs": [
+    1,
+    9
+   ],
+   "note": "the closure was planned for 31 December 2015; the EA register's decommission date is 19 January 2016"
+  },
+  {
+   "date": "2022",
+   "text": "Demolition of the station begins; it is finished in 2024.",
+   "refs": [
+    1
+   ]
+  }
+ ],
+ "early": [
+  {
+   "from": "1996-12-01",
+   "date": "1996-12",
+   "mw": 130.0
+  }
+ ],
  "images": [
   {
    "file": "southdown.webp",
@@ -217,6 +282,20 @@
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",
    "opened": "2026-11-18"
+  },
+  {
+   "n": 8,
+   "title": "Mighty River to close Southdown station (24 March 2015)",
+   "publisher": "RNZ",
+   "url": "https://www.rnz.co.nz/news/national/269458/mighty-river-to-close-southdown-station",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 9,
+   "title": "Mighty River Power quarterly operational update, three months ended 31 March 2015 (23 April 2015)",
+   "publisher": "Mighty River Power (on Scoop)",
+   "url": "https://m.scoop.co.nz/stories/BU1504/S00629/mighty-river-power-quarterly-operational-update.htm",
+   "opened": "2026-12-06"
   }
  ],
  "elenz": true,

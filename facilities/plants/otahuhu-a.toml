@@ -121,3 +121,79 @@ basis = "Contact's generation portfolio as the Commerce Commission listed it in 
 source = "comcom-491"
 grade = "A"
 checked = "2026-11-19"
+
+[[history]]
+date = "1968"
+kind = "commissioned"
+value = "Four 45 MW gas turbines, the first large gas turbine station in Australia and New Zealand, are commissioned on the Ōtāhuhu site."
+mw = 180
+source = ["wp-otahuhu", "auckland-otahuhu-heritage-2014"]
+grade = "B"
+checked = "2026-12-06"
+note = "Auckland Council's heritage survey dates the commissioning to 1968–70"
+
+[[history]]
+date = "1971"
+kind = "other"
+value = "One of the turbines, which burned fuel oil at first, is converted to natural gas from the Kapuni pipeline."
+source = "auckland-otahuhu-heritage-2014"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1978"
+kind = "unit added"
+value = "Two more twin-pack units, with Rolls-Royce Olympus gas turbines, join the station."
+source = ["wp-otahuhu", "auckland-otahuhu-heritage-2014"]
+grade = "B"
+checked = "2026-12-06"
+note = "the heritage survey dates them to 1977–78; their MW isn't given"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Ōtāhuhu included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1992"
+kind = "returned"
+value = "The station is reopened and returned to full operation during the 1992 power shortage."
+source = "auckland-otahuhu-heritage-2014"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1996-02-01"
+kind = "owner"
+value = "ECNZ sells Ōtāhuhu to Contact Energy, then a new state-owned enterprise."
+source = "gazette-1996-174"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2013-11"
+kind = "other"
+value = "The machines, kept running to supply the grid with reactive power after the station stopped generating, are retired from service."
+source = "wp-otahuhu"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2014-05-02"
+kind = "closed"
+value = "The EA register records Ōtāhuhu A as decommissioned."
+mw = -180
+source = "ea-register"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2016-02-15"
+kind = "other"
+value = "Contact sells the Ōtāhuhu power station land, both stations' site, to a property developer for $30 million."
+source = ["scoop-otahuhu-land-2016", "wp-otahuhu"]
+grade = "B"
+checked = "2026-12-06"

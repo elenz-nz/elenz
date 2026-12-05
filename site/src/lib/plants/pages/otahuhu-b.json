@@ -40,7 +40,7 @@
  "scheme": null,
  "metered": null,
  "checking": false,
- "checked": "2026-11-21",
+ "checked": "2026-12-06",
  "about": {
   "text": "Ōtāhuhu B was a natural gas combined cycle station in south Auckland, beside the older Ōtāhuhu A gas turbines and commissioned in January 2000. A single gas turbine and steam turbine shared one shaft, cooled by a hybrid wet and dry cooling tower using sea water. Rated at 385 MW at first, it reached about 404 MW after upgrades in 2005. It stopped generating at the end of September 2015, and Contact sold the site in 2016.",
   "refs": [
@@ -123,9 +123,59 @@
   "lon": 174.862683,
   "basis": "whole site",
   "refs": [
-   7
+   9
   ]
  },
+ "history": [
+  {
+   "date": "26 November 1998",
+   "text": "Contact's combined cycle station beside Ōtāhuhu A first makes power, starting its commissioning runs.",
+   "refs": [
+    2
+   ],
+   "note": "Wikipedia dates the commissioning to January 2000; rated 385 MW at first"
+  },
+  {
+   "date": "2005",
+   "text": "Upgrades raise the station to about 404 MW.",
+   "refs": [
+    1
+   ],
+   "note": "Elenz counts 404 MW from January 2005; the EA register gives 400 MW"
+  },
+  {
+   "date": "17 August 2015",
+   "text": "Contact announces it will close the station on 30 September, as new geothermal generation such as Te Mihi has taken its place.",
+   "refs": [
+    7,
+    1
+   ]
+  },
+  {
+   "date": "30 September 2015",
+   "text": "Ōtāhuhu B stops generating and closes.",
+   "refs": [
+    7,
+    3,
+    1
+   ]
+  },
+  {
+   "date": "15 February 2016",
+   "text": "Contact sells the Ōtāhuhu power station land to a property developer for $30 million.",
+   "refs": [
+    8,
+    1
+   ]
+  }
+ ],
+ "early": [
+  {
+   "from": "1998-11-26",
+   "date": "1998-11-26",
+   "mw": 385.0
+  }
+ ],
  "images": [
   {
    "file": "otahuhu-b.webp",
@@ -189,6 +239,20 @@
   },
   {
    "n": 7,
+   "title": "Contact to close Otahuhu power station as NZ moves to greater share of renewable electricity generation (media release, 17 August 2015)",
+   "publisher": "Contact Energy",
+   "url": "https://contact.co.nz/-/media/contact/mediacentre/media-releases-and-announcements/contact-to-close-otahuhu-power-station.ashx",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 8,
+   "title": "Contact sells Otahuhu power station land (15 February 2016)",
+   "publisher": "Contact Energy (on Scoop)",
+   "url": "https://m.scoop.co.nz/stories/BU1602/S00417/contact-sells-otahuhu-power-station-land.htm",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 9,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

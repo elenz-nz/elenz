@@ -121,3 +121,69 @@ basis = "Wikipedia (basis not stated)"
 source = "wp-list"
 grade = "B"
 checked = ""
+
+[[history]]
+date = "1978"
+kind = "other"
+value = "An earlier station, four twin-pack gas turbine units of 220 MW in all burning diesel, is built on the site and seldom runs."
+source = "wp-whirinaki"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1993"
+kind = "other"
+value = "One of the earlier station's units is moved to the Te Awamutu dairy factory's cogeneration plant."
+source = "wp-whirinaki"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1996-02-01"
+kind = "owner"
+value = "ECNZ sells the earlier Whirinaki station and its site to Contact Energy, then a new state-owned enterprise."
+source = "gazette-1996-174"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2001"
+kind = "other"
+value = "The earlier station's last three units are sold and moved to a peaking station in Australia."
+source = "wp-whirinaki"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2004-04-05"
+kind = "commissioned"
+value = "The new reserve station, three diesel twin-pack units built for the Government on Contact's site, first generates."
+mw = 155
+source = ["ea-generation-md", "scoop-whirinaki-2004"]
+grade = "A"
+checked = "2026-12-06"
+note = "155 MW in the Government's release; the EA register gives 156 MW"
+
+[[history]]
+date = "2004-06-01"
+kind = "other"
+value = "The Minister of Energy opens the station as reserve generation of last resort, built and run by Contact on the Government's behalf."
+source = "scoop-whirinaki-2004"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2010-12"
+kind = "other"
+value = "The Government decides to sell the station by tender, instead of transferring it to Meridian."
+source = "scoop-whirinaki-2010"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2011-12-22"
+kind = "owner"
+value = "Contact Energy buys the station from the Crown for $33 million."
+source = ["wp-whirinaki", "rnz-whirinaki-sold"]
+grade = "B"
+checked = "2026-12-06"

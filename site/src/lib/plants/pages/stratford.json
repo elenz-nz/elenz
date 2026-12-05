@@ -110,7 +110,7 @@
  "scheme": null,
  "metered": "The metered history has one meter (SFD2201) for Taranaki Combined Cycle (1998–2025) and the two peakers (from 2011), and until 2001 the old Stratford gas turbines too, so it shows the station whole. The dispatch data (the live week and the weeks since the newest metered month) shows each unit.",
  "checking": false,
- "checked": "2026-11-22",
+ "checked": "2026-12-06",
  "about": {
   "text": "The Stratford site east of Stratford has held three gas-fired stations. Four gas turbines ran here from 1976 until 2001; the Taranaki Combined Cycle unit, cooled with water from the Pātea River, ran from 1998 until it reached the end of its life in 2026; and two fast-start peakers, opened in 2011, remain. The peakers can go from a cold start to full output in about ten minutes, to cover peaks in demand and complement hydro and wind generation.",
   "refs": [
@@ -221,9 +221,138 @@
   "lon": 174.319,
   "basis": "Stratford peakers station",
   "refs": [
-   12
+   18
   ]
  },
+ "history": [
+  {
+   "date": "June 1976",
+   "text": "The Stratford Gas Turbine Plant is completed: four 50 MW units, each a twin-pack of two gas turbines.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Stratford included.",
+   "refs": [
+    8
+   ]
+  },
+  {
+   "date": "1 February 1996",
+   "text": "ECNZ sells Stratford to Contact Energy, then a new state-owned enterprise.",
+   "refs": [
+    9
+   ]
+  },
+  {
+   "date": "1996",
+   "text": "Building starts on the Taranaki Combined Cycle (TCC) unit beside the gas turbines.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "1998",
+   "text": "The 377 MW TCC unit, cooled with water from the Pātea River, comes into service.",
+   "refs": [
+    1,
+    10,
+    5
+   ],
+   "note": "Contact's later releases date TCC to 1996; the Commerce Commission gives 354 MW plus 10 MW of supplementary firing, NGC's Stratford Power Limited owning it by 2002; Elenz counts it from March 1998"
+  },
+  {
+   "date": "2001",
+   "text": "The four original gas turbine units are decommissioned and their equipment sold overseas.",
+   "refs": [
+    1
+   ],
+   "note": "Elenz counts them to the end of 2001"
+  },
+  {
+   "date": "2003",
+   "text": "Contact buys Stratford Power Limited, the owner of TCC, from NGC.",
+   "refs": [
+    10,
+    12
+   ],
+   "note": "the Commerce Commission cleared the purchase on 4 February 2003; the $500 million deal was announced on 23 December 2002"
+  },
+  {
+   "date": "2009",
+   "text": "Building starts on two fast-start peaking gas turbines on the site.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "31 May 2011",
+   "text": "The Prime Minister opens the two peakers, which can go from a cold start to full load in ten minutes and generate up to 200 MW.",
+   "refs": [
+    1,
+    3,
+    4
+   ],
+   "note": "the EA register has two units of 106 MW, which Elenz counts"
+  },
+  {
+   "date": "16 August 2017",
+   "text": "Contact decides to give TCC a fifth major refurbishment, keeping it generating to 2022.",
+   "refs": [
+    13
+   ]
+  },
+  {
+   "date": "2 June 2022",
+   "text": "After an outage, TCC returns to service limited to 2,000 hours of combined cycle running at up to 360 MW.",
+   "refs": [
+    14,
+    4,
+    5
+   ],
+   "note": "the EA register lowers TCC to 360 MW from 31 May 2022"
+  },
+  {
+   "date": "14 August 2023",
+   "text": "Contact says it won't extend TCC's operating hours, and expects to decommission it at the end of 2024.",
+   "refs": [
+    15
+   ]
+  },
+  {
+   "date": "31 October 2023",
+   "text": "The EA register lowers TCC's rating to 330 MW.",
+   "refs": [
+    5,
+    16
+   ]
+  },
+  {
+   "date": "8 November 2024",
+   "text": "Contact decides to keep TCC available through 2025 as a backstop, on five days' notice, with about 3,000 operating hours left.",
+   "refs": [
+    16
+   ]
+  },
+  {
+   "date": "2026",
+   "text": "Contact retires TCC, which has reached the end of its life; the 200 MW of peakers stay.",
+   "refs": [
+    2,
+    17
+   ],
+   "note": "its last metered output is in December 2025 and Transpower's charging records disconnect it from 28 January 2026; Elenz counts it to March 2026, from Contact's FY26 slides"
+  }
+ ],
+ "early": [
+  {
+   "from": "1976-06-01",
+   "date": "1976-06",
+   "mw": 200.0
+  }
+ ],
  "images": [],
  "aerial": [
   {
@@ -325,6 +454,48 @@
   },
   {
    "n": 12,
+   "title": "Contact gains Commerce Commission clearance to acquire Taranaki Combined Cycle power station (February 2003)",
+   "publisher": "Contact Energy (on Scoop)",
+   "url": "https://m.scoop.co.nz/stories/BU0302/S00023.htm",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 13,
+   "title": "Contact Energy keeps power station switched on (16 August 2017)",
+   "publisher": "RNZ",
+   "url": "https://www.rnz.co.nz/news/business/337304/contact-energy-keeps-power-station-switched-on",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 14,
+   "title": "TCC power station receives extra operational hours (2 June 2022)",
+   "publisher": "Contact Energy",
+   "url": "https://contact.co.nz/investor-centre/news/2022/tcc-power-station-receives-extra-operational-hours",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 15,
+   "title": "Contact Energy FY23 result (NZX, 14 August 2023)",
+   "publisher": "Contact Energy",
+   "url": "https://www.nzx.com/announcements/416270",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 16,
+   "title": "Contact to keep TCC available in 2025 (8 November 2024)",
+   "publisher": "Contact Energy",
+   "url": "https://contact.co.nz/-/media/contact/mediacentre/2024/contact-to-keep-tcc-available-in-2025.ashx",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 17,
+   "title": "BBI Customer Allocation workbook, PY2026, adjustments up to 10 Nov 2026 (Assumptions Book Appendix D, updated 19 Nov 2026)",
+   "publisher": "Transpower",
+   "url": "https://www.transpower.co.nz/our-work/industry/grid-pricing/assumptions-book",
+   "opened": "2026-11-21"
+  },
+  {
+   "n": 18,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

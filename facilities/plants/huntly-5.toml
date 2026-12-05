@@ -111,3 +111,37 @@ basis = "Wikipedia (basis not stated)"
 source = "wp-list"
 grade = "B"
 checked = ""
+
+[[history]]
+date = "2005-05"
+kind = "construction"
+value = "Building starts on the Energy Efficiency Enhancement Project, e3p, a combined cycle gas unit at Huntly, with Mitsubishi Heavy Industries as contractor."
+source = "iir-huntly-5-2007"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2007-02-02"
+kind = "other"
+value = "The unit's gas turbine is synchronised to the grid for the first time, the start of its commissioning runs."
+source = ["scoop-e3p-2007", "ea-generation-md"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2007-06"
+kind = "commissioned"
+value = "Genesis commissions Unit 5, able to generate up to 403 MW."
+mw = 403
+source = "genesis-huntly"
+grade = "A"
+checked = "2026-12-06"
+note = "the Major Electricity Users' Group congratulated Genesis on completing commissioning on 4 July 2007"
+
+[[history]]
+date = "2007-08-31"
+kind = "other"
+value = "The Minister of Energy officially opens the unit."
+source = "wp-huntly"
+grade = "B"
+checked = "2026-12-06"

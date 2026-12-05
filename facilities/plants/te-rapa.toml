@@ -6,11 +6,9 @@ name = "Te Rapa"
 register = ["T008"]
 wikidata = "Q7690951"
 reviewed = ""
-to_check = [
-  "Closed: find Contact's 21 June 2022 release (or a later one) for the last day; Elenz's data ends 30 Jun 2023.",
-]
+to_check = []
 notes = [
-  "Elenz data ends 30 Jun 2023 (48 MW): mark as closed, check the date.",
+  "Elenz data ends 30 Jun 2023 (48 MW); closed 30 Jun 2023 (Contact's FY23 result, 6 Dec 2026).",
   "Thermal batch 1 (19 Nov 2026): facts checked against the EA register, Wikipedia's Te Rapa cogeneration article, the Commerce Commission's 2003 decision and Stats NZ boundaries.",
   "District and region: the station point (Wikipedia's list, not yet checked) is in Hamilton City, with Waikato District within 1 km; its grid connection, TWH0331 Te Kōwhai, is in Waikato District (an embedded plant, joined to the grid through the local network). Both in Waikato Region. Hamilton used, from the station point: recheck if the point moves.",
   "Capacity: the EA register 48 MW (Elenz); Wikipedia and the Commerce Commission (2003) 44 MW.",
@@ -55,11 +53,17 @@ grade = "A"
 checked = ""
 
 [facts.closed]
+value = "2023-06-30"
+source = ["contact-fy23", "contact-te-rapa-2022"]
+grade = "A"
+checked = "2026-12-06"
+note = "Contact announced on 21 June 2022 that it would close the plant in June 2023, when its agreement to supply Fonterra ended, and reported it closed on 30 June 2023 as planned; our data (from the EA's meters) ends the same day"
+
+[[facts.closed.alt]]
 value = "2023"
 source = "wp-te-rapa"
 grade = "B"
-checked = "2026-11-19"
-note = "Contact announced on 21 June 2022 that it would close the plant by June 2023, when its contract to supply Fonterra ended; our data (from the EA's meters) ends on 30 June 2023"
+checked = ""
 
 [facts.units]
 value = "1 gas turbine with a heat recovery steam generator"
@@ -123,3 +127,38 @@ basis = "Wikipedia (basis not stated)"
 source = "wp-list"
 grade = "B"
 checked = ""
+
+[[history]]
+date = "1997"
+kind = "other"
+value = "Plans for a 150 MW plant at the Te Rapa dairy factory are cut to about 45 MW, after opposition over its emissions and the Waikato River."
+source = "wp-te-rapa"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1999-05-26"
+kind = "commissioned"
+value = "Contact's gas turbine cogeneration plant at the dairy factory first generates."
+mw = 44
+source = "ea-embedded-generation"
+grade = "A"
+checked = "2026-12-06"
+note = "44 MW from Wikipedia and Contact; the EA register gives 48 MW"
+
+[[history]]
+date = "2022-06-21"
+kind = "other"
+value = "Contact announces it will close the plant in June 2023, when its agreement to supply Fonterra with electricity ends; Fonterra is to buy the plant's auxiliary boiler."
+source = ["contact-te-rapa-2022", "wp-te-rapa"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2023-06-30"
+kind = "closed"
+value = "Contact closes the plant as planned and retires its gas turbine."
+mw = -44
+source = ["contact-fy23", "contact-te-rapa-2022"]
+grade = "A"
+checked = "2026-12-06"

@@ -29,7 +29,7 @@
  "scheme": null,
  "metered": "September 2020: Generation_MD has no Huntly that month, so the history uses the grid meter for the whole station, split between units by their offers.",
  "checking": false,
- "checked": "2026-11-21",
+ "checked": "2026-12-06",
  "about": {
   "text": "Unit 6 is a single open cycle gas turbine added to the Huntly station in 2004. It can run on gas or diesel and is used as a peaking unit, started when wholesale prices are high or for short spells when it pays to run it.",
   "refs": [
@@ -115,6 +115,18 @@
    8
   ]
  },
+ "history": [
+  {
+   "date": "20 May 2004",
+   "text": "Unit 6, a single open cycle gas turbine known as P40, first generates; it can run on gas or diesel.",
+   "refs": [
+    3,
+    1,
+    2
+   ],
+   "note": "Genesis gives 50.8 MW and 2004; the EA register 50 MW"
+  }
+ ],
  "images": [
   {
    "file": "huntly-rankines.webp",

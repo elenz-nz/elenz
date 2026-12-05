@@ -118,3 +118,92 @@ basis = "Contact's generation portfolio as the Commerce Commission listed it in 
 source = "comcom-491"
 grade = "A"
 checked = "2026-11-19"
+
+[[history]]
+date = "1974-02"
+kind = "commissioned"
+value = "The first of the station's 120 MW units, able to burn natural gas or fuel oil, is commissioned."
+mw = 120
+source = "wp-new-plymouth"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1976"
+kind = "unit added"
+value = "The fifth and last unit comes into service, taking the station to 600 MW."
+mw = 480
+source = "wp-new-plymouth"
+grade = "B"
+checked = "2026-12-06"
+note = "the four later units together; Wikipedia gives no dates for the second, third and fourth"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, New Plymouth included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1996-02-01"
+kind = "owner"
+value = "ECNZ sells New Plymouth to Contact Energy, then a new state-owned enterprise."
+source = "gazette-1996-174"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2007-09"
+kind = "stored"
+value = "Contact shuts the station at once after asbestos is found in areas missing from its asbestos register."
+source = ["scoop-npl-closure-2007", "wp-new-plymouth"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2007-12"
+kind = "other"
+value = "Contact confirms the station will not reopen, and plans new fast-start peaking plant, probably at Stratford, to replace its part in meeting peak demand."
+source = "scoop-npl-closure-2007"
+grade = "A"
+checked = "2026-12-06"
+note = "Contact's release counts the station's peak contribution as 300 MW"
+
+[[history]]
+date = "2008-06-04"
+kind = "returned"
+value = "With hydro lakes low, Contact brings one 100 MW unit, unit 3, back into service for the winter."
+step = "2008-05-01"
+source = ["scoop-npl-recommission-2008", "scoop-otahuhu-outage-2008", "wp-new-plymouth"]
+grade = "A"
+checked = "2026-12-06"
+note = "announced on 28 May 2008 and running at full load on 4 June; Elenz counts it from May 2008, as Wikipedia dates the return"
+
+[[history]]
+date = "2008"
+kind = "closed"
+value = "Unit 3 is shut down for decommissioning in December, closing the station for good."
+mw = -100
+source = "wp-new-plymouth"
+grade = "B"
+checked = "2026-12-06"
+note = "the EA register's decommission date is 29 February 2012"
+
+[[history]]
+date = "2012-12-05"
+kind = "other"
+value = "Contact agrees to sell the site to Port Taranaki and Methanex, which takes the part with its two storage tanks."
+source = ["rnz-npl-sale-2012", "wp-new-plymouth"]
+grade = "A"
+checked = "2026-12-06"
+note = "$24 million in all; Wikipedia dates the sale to 2013"
+
+[[history]]
+date = "2014"
+kind = "other"
+value = "Port Taranaki begins demolishing the station; the work runs into 2015."
+source = "wp-new-plymouth"
+grade = "B"
+checked = "2026-12-06"

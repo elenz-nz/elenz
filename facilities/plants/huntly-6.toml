@@ -116,3 +116,13 @@ basis = "Wikipedia (basis not stated)"
 source = "wp-list"
 grade = "B"
 checked = ""
+
+[[history]]
+date = "2004-05-20"
+kind = "commissioned"
+value = "Unit 6, a single open cycle gas turbine known as P40, first generates; it can run on gas or diesel."
+mw = 50.8
+source = ["ea-generation-md", "genesis-huntly", "concept-2023-thermal"]
+grade = "A"
+checked = "2026-12-06"
+note = "Genesis gives 50.8 MW and 2004; the EA register 50 MW"

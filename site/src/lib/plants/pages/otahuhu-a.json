@@ -29,7 +29,7 @@
  "scheme": null,
  "metered": null,
  "checking": true,
- "checked": "2026-11-21",
+ "checked": "2026-12-06",
  "about": {
   "text": "Ōtāhuhu A was the first power station on the Ōtāhuhu site in south Auckland, and the first large gas turbine station in Australia and New Zealand: four 45 MW open cycle gas turbines commissioned in 1968, joined by two more twin-pack units in 1978. The turbines burned fuel oil at first; the first was converted to natural gas from the Kapuni pipeline in 1971. It was returned to full operation during the 1992 power shortage. After it stopped generating in the late 1990s, its machines were kept running to supply reactive power to the national grid, until they were retired and decommissioned in 2013. Ōtāhuhu B, a combined cycle station, was built beside it.",
   "refs": [
@@ -124,9 +124,86 @@
   "lon": 174.862683,
   "basis": "whole site",
   "refs": [
-   10
+   11
   ]
  },
+ "history": [
+  {
+   "date": "1968",
+   "text": "Four 45 MW gas turbines, the first large gas turbine station in Australia and New Zealand, are commissioned on the Ōtāhuhu site.",
+   "refs": [
+    1,
+    3
+   ],
+   "note": "Auckland Council's heritage survey dates the commissioning to 1968–70"
+  },
+  {
+   "date": "1971",
+   "text": "One of the turbines, which burned fuel oil at first, is converted to natural gas from the Kapuni pipeline.",
+   "refs": [
+    3
+   ]
+  },
+  {
+   "date": "1978",
+   "text": "Two more twin-pack units, with Rolls-Royce Olympus gas turbines, join the station.",
+   "refs": [
+    1,
+    3
+   ],
+   "note": "the heritage survey dates them to 1977–78; their MW isn't given"
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Ōtāhuhu included.",
+   "refs": [
+    7
+   ]
+  },
+  {
+   "date": "1992",
+   "text": "The station is reopened and returned to full operation during the 1992 power shortage.",
+   "refs": [
+    3
+   ]
+  },
+  {
+   "date": "1 February 1996",
+   "text": "ECNZ sells Ōtāhuhu to Contact Energy, then a new state-owned enterprise.",
+   "refs": [
+    6
+   ]
+  },
+  {
+   "date": "November 2013",
+   "text": "The machines, kept running to supply the grid with reactive power after the station stopped generating, are retired from service.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "2 May 2014",
+   "text": "The EA register records Ōtāhuhu A as decommissioned.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "15 February 2016",
+   "text": "Contact sells the Ōtāhuhu power station land, both stations' site, to a property developer for $30 million.",
+   "refs": [
+    10,
+    1
+   ]
+  }
+ ],
+ "early": [
+  {
+   "from": "1968-01-01",
+   "date": "1968",
+   "mw": 180.0
+  }
+ ],
  "images": [],
  "aerial": [
   {
@@ -202,6 +279,13 @@
   },
   {
    "n": 10,
+   "title": "Contact sells Otahuhu power station land (15 February 2016)",
+   "publisher": "Contact Energy (on Scoop)",
+   "url": "https://m.scoop.co.nz/stories/BU1602/S00417/contact-sells-otahuhu-power-station-land.htm",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 11,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

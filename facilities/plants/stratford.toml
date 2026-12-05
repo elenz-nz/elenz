@@ -172,3 +172,140 @@ checked = "2026-11-22"
 mw = 377
 commissioned = "1998"
 note = "Wikipedia gives 377 MW and 1998 (built 1996–98); Contact's 2022 news calls it its gas-fired baseload plant near Stratford, able to generate 360 MW, and dates it to 1996"
+
+[[history]]
+date = "1976-06"
+kind = "commissioned"
+value = "The Stratford Gas Turbine Plant is completed: four 50 MW units, each a twin-pack of two gas turbines."
+mw = 200
+source = "wp-stratford"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Stratford included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1996-02-01"
+kind = "owner"
+value = "ECNZ sells Stratford to Contact Energy, then a new state-owned enterprise."
+source = "gazette-1996-174"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1996"
+kind = "construction"
+value = "Building starts on the Taranaki Combined Cycle (TCC) unit beside the gas turbines."
+source = "wp-stratford"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1998"
+kind = "unit added"
+value = "The 377 MW TCC unit, cooled with water from the Pātea River, comes into service."
+mw = 377
+step = "1998-03-01"
+source = ["wp-stratford", "comcom-491", "ea-register"]
+grade = "B"
+checked = "2026-12-06"
+note = "Contact's later releases date TCC to 1996; the Commerce Commission gives 354 MW plus 10 MW of supplementary firing, NGC's Stratford Power Limited owning it by 2002; Elenz counts it from March 1998"
+
+[[history]]
+date = "2001"
+kind = "unit retired"
+value = "The four original gas turbine units are decommissioned and their equipment sold overseas."
+mw = -200
+step = "2002-01-01"
+source = "wp-stratford"
+grade = "B"
+checked = "2026-12-06"
+note = "Elenz counts them to the end of 2001"
+
+[[history]]
+date = "2003"
+kind = "owner"
+value = "Contact buys Stratford Power Limited, the owner of TCC, from NGC."
+source = ["comcom-491", "scoop-contact-tcc-2003"]
+grade = "A"
+checked = "2026-12-06"
+note = "the Commerce Commission cleared the purchase on 4 February 2003; the $500 million deal was announced on 23 December 2002"
+
+[[history]]
+date = "2009"
+kind = "construction"
+value = "Building starts on two fast-start peaking gas turbines on the site."
+source = "wp-stratford"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2011-05-31"
+kind = "unit added"
+value = "The Prime Minister opens the two peakers, which can go from a cold start to full load in ten minutes and generate up to 200 MW."
+mw = 200
+step = "2011-05-31"
+source = ["wp-stratford", "contact-stratford-peakers", "contact-tcc-2022"]
+grade = "B"
+checked = "2026-12-06"
+note = "the EA register has two units of 106 MW, which Elenz counts"
+
+[[history]]
+date = "2017-08-16"
+kind = "other"
+value = "Contact decides to give TCC a fifth major refurbishment, keeping it generating to 2022."
+source = "rnz-tcc-2017"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2022-06-02"
+kind = "derated"
+value = "After an outage, TCC returns to service limited to 2,000 hours of combined cycle running at up to 360 MW."
+step = "2022-05-31"
+source = ["contact-tcc-hours-2022", "contact-tcc-2022", "ea-register"]
+grade = "A"
+checked = "2026-12-06"
+note = "the EA register lowers TCC to 360 MW from 31 May 2022"
+
+[[history]]
+date = "2023-08-14"
+kind = "other"
+value = "Contact says it won't extend TCC's operating hours, and expects to decommission it at the end of 2024."
+source = "contact-fy23"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2023-10-31"
+kind = "derated"
+value = "The EA register lowers TCC's rating to 330 MW."
+step = "2023-10-31"
+source = ["ea-register", "contact-tcc-2025"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2024-11-08"
+kind = "other"
+value = "Contact decides to keep TCC available through 2025 as a backstop, on five days' notice, with about 3,000 operating hours left."
+source = "contact-tcc-2025"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2026"
+kind = "unit retired"
+value = "Contact retires TCC, which has reached the end of its life; the 200 MW of peakers stay."
+mw = -330
+step = "2026-04-01"
+source = ["contact-cdc-2026", "transpower-appendix-d-2026"]
+grade = "A"
+checked = "2026-12-06"
+note = "its last metered output is in December 2025 and Transpower's charging records disconnect it from 28 January 2026; Elenz counts it to March 2026, from Contact's FY26 slides"

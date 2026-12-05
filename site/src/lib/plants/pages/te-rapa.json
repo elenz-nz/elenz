@@ -31,7 +31,7 @@
  "scheme": null,
  "metered": null,
  "checking": true,
- "checked": "2026-11-21",
+ "checked": "2026-12-06",
  "about": {
   "text": "Te Rapa was a gas-fired cogeneration plant at Fonterra's dairy factory at Te Rapa, near Hamilton, commissioned in 1999. Its gas turbine made electricity, and its exhaust heat raised steam for the factory. Plans for a 150 MW plant were cut to about 45 MW in 1997 after opposition over its emissions and the Waikato River. Contact closed it in 2023, when its contract to supply Fonterra ended.",
   "refs": [
@@ -59,11 +59,12 @@
   {
    "k": "closed",
    "label": "Closed",
-   "value": "2023",
+   "value": "30 June 2023",
    "refs": [
-    1
+    3,
+    4
    ],
-   "note": "Contact announced on 21 June 2022 that it would close the plant by June 2023, when its contract to supply Fonterra ended; our data (from the EA's meters) ends on 30 June 2023"
+   "note": "Contact announced on 21 June 2022 that it would close the plant in June 2023, when its agreement to supply Fonterra ended, and reported it closed on 30 June 2023 as planned; our data (from the EA's meters) ends the same day"
   },
   {
    "k": "units",
@@ -79,7 +80,7 @@
    "label": "Region",
    "value": "Waikato",
    "refs": [
-    3
+    5
    ]
   },
   {
@@ -87,7 +88,7 @@
    "label": "District",
    "value": "Hamilton",
    "refs": [
-    4
+    6
    ]
   },
   {
@@ -95,7 +96,7 @@
    "label": "Owner",
    "value": "Contact Energy (when it closed)",
    "refs": [
-    5,
+    7,
     1
    ]
   },
@@ -104,7 +105,7 @@
    "label": "Other ratings",
    "refs": [
     1,
-    6
+    8
    ],
    "value": "44 MW (Wikipedia's figure, and Contact's portfolio as the Commerce Commission listed it in 2003)"
   },
@@ -113,8 +114,8 @@
    "label": "Connection point",
    "value": "Te Kowhai (TWH0331)",
    "refs": [
-    7,
-    8
+    9,
+    10
    ]
   }
  ],
@@ -123,9 +124,42 @@
   "lon": 175.21667,
   "basis": "station",
   "refs": [
-   8
+   10
   ]
  },
+ "history": [
+  {
+   "date": "1997",
+   "text": "Plans for a 150 MW plant at the Te Rapa dairy factory are cut to about 45 MW, after opposition over its emissions and the Waikato River.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "26 May 1999",
+   "text": "Contact's gas turbine cogeneration plant at the dairy factory first generates.",
+   "refs": [
+    2
+   ],
+   "note": "44 MW from Wikipedia and Contact; the EA register gives 48 MW"
+  },
+  {
+   "date": "21 June 2022",
+   "text": "Contact announces it will close the plant in June 2023, when its agreement to supply Fonterra with electricity ends; Fonterra is to buy the plant's auxiliary boiler.",
+   "refs": [
+    4,
+    1
+   ]
+  },
+  {
+   "date": "30 June 2023",
+   "text": "Contact closes the plant as planned and retires its gas turbine.",
+   "refs": [
+    3,
+    4
+   ]
+  }
+ ],
  "images": [],
  "aerial": [
   {
@@ -152,41 +186,55 @@
   },
   {
    "n": 3,
+   "title": "Contact Energy FY23 result (NZX, 14 August 2023)",
+   "publisher": "Contact Energy",
+   "url": "https://www.nzx.com/announcements/416270",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 4,
+   "title": "Te Rapa power station closing in June 2023 (NZX, 21 June 2022)",
+   "publisher": "Contact Energy",
+   "url": "https://www.nzx.com/announcements/394053",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 5,
    "title": "Regional Council 2025 (boundaries)",
    "publisher": "Stats NZ",
    "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Regional_Council_2025/FeatureServer",
    "opened": "2026-11-19"
   },
   {
-   "n": 4,
+   "n": 6,
    "title": "Territorial Authority 2026 (boundaries)",
    "publisher": "Stats NZ",
    "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Territorial_Authority_2026/FeatureServer",
    "opened": "2026-11-19"
   },
   {
-   "n": 5,
+   "n": 7,
    "title": "Dispatched generation plant (DispatchedGenerationPlant.csv)",
    "publisher": "Electricity Authority",
    "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/Generation/GenerationFleet/Existing",
    "opened": "2026-11-19"
   },
   {
-   "n": 6,
+   "n": 8,
    "title": "Decision 491: Contact Energy Limited and Natural Gas Corporation Holdings Limited (4 February 2003)",
    "publisher": "Commerce Commission",
    "url": "https://comcom.govt.nz/__data/assets/pdf_file/0026/73466/491.pdf",
    "opened": "2026-11-19"
   },
   {
-   "n": 7,
+   "n": 9,
    "title": "Network supply points table",
    "publisher": "Electricity Authority",
    "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/MappingsAndGeospatial/NetworkSupplyPointsTable",
    "opened": "2026-11-19"
   },
   {
-   "n": 8,
+   "n": 10,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",
