@@ -25,7 +25,7 @@
  "scheme": "Waikato",
  "metered": null,
  "checking": false,
- "checked": "2026-11-18",
+ "checked": "2026-12-06",
  "about": {
   "text": "Aratiatia is 13 km downstream of Taupō on the Waikato River and has the smallest reservoir in the Waikato Hydro System. Its dam was built at the top of the Aratiatia gorge rather than the bottom, so the rapids could be kept, and water is let through to flood them several times a day for visitors. The station opened in 1964 with three Francis turbines.",
   "refs": [
@@ -116,9 +116,46 @@
   "lon": 176.1425,
   "basis": "station",
   "refs": [
-   10
+   11
   ]
  },
+ "history": [
+  {
+   "date": "1964",
+   "text": "The station opens, with three units.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Aratiatia included.",
+   "refs": [
+    7
+   ]
+  },
+  {
+   "date": "1 April 1999",
+   "text": "ECNZ is split up, and Aratiatia passes to the new Mighty River Power, now Mercury.",
+   "refs": [
+    8
+   ]
+  },
+  {
+   "date": "27 June 2018",
+   "text": "The first of three new 35 MVA generators goes into service, in a refurbishment that also renews a turbine.",
+   "refs": [
+    10
+   ]
+  }
+ ],
+ "early": [
+  {
+   "from": "1964-01-01",
+   "date": "1964",
+   "mw": 78.0
+  }
+ ],
  "images": [],
  "aerial": [
   {
@@ -194,6 +231,13 @@
   },
   {
    "n": 10,
+   "title": "Hydro News 29: Aratiatia, New Zealand",
+   "publisher": "ANDRITZ Hydro",
+   "url": "https://www.andritz.com/hydro-en/hydronews/hydro-news-29/hy-hn29-42-new-zealand-aratiatia/aratiatia-news",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 11,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

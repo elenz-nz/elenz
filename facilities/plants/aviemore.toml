@@ -121,3 +121,53 @@ value = "Aviemore was approved in October 1962 and fully running by 1968, comple
 source = ["meridian-aviemore", "meridian-waitaki-scheme"]
 grade = "A"
 checked = "2026-11-18"
+
+[[history]]
+date = "1962-10"
+kind = "construction"
+value = "The government approves the dam and station."
+source = "meridian-aviemore"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1964-08"
+kind = "construction"
+value = "The first concrete is poured for the dam."
+source = "meridian-aviemore"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1968"
+kind = "commissioned"
+value = "The station is commissioned, with four 55 MW units, completing the mid-Waitaki scheme."
+mw = 220
+source = ["meridian-aviemore", "meridian-waitaki-scheme", "wp-aviemore-dam"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Aviemore included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1999-04-01"
+kind = "owner"
+value = "ECNZ is split up, and Aviemore passes to the new South Island state-owned enterprise, now Meridian Energy."
+source = "gazette-1999-37"
+grade = "A"
+checked = "2026-12-06"
+note = "named Hydro Energy Limited in the split directions"
+
+[[history]]
+date = "2000"
+kind = "other"
+value = "New turbine runners are finished, adding about 75 GWh a year from the same water."
+source = "scoop-meridian-efficiency-2003"
+grade = "A"
+checked = "2026-12-06"

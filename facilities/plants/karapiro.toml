@@ -120,3 +120,72 @@ value = "Karāpiro is the last station in the Waikato Hydro System, 188 km downs
 source = "mercury-karapiro"
 grade = "A"
 checked = "2026-11-18"
+
+[[history]]
+date = "1940"
+kind = "construction"
+value = "Construction begins, slowed by the Second World War."
+source = ["mercury-karapiro", "wp-karapiro"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1947-04-10"
+kind = "commissioned"
+value = "The first generator is commissioned, six days after the old Horahora station is flooded by the new lake."
+source = ["wp-karapiro", "mercury-karapiro"]
+grade = "A"
+checked = "2026-12-06"
+note = "Mercury gives 1947"
+
+[[history]]
+date = "1947-09-21"
+kind = "unit added"
+value = "The second generator is commissioned."
+source = "wp-karapiro"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1948-05"
+kind = "unit added"
+value = "The third and last generator is commissioned."
+source = ["wp-karapiro", "mercury-karapiro"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Karāpiro included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1999-04-01"
+kind = "owner"
+value = "ECNZ is split up, and Karāpiro passes to the new Mighty River Power, now Mercury."
+source = "gazette-1999-170"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2019"
+kind = "other"
+value = "Mercury begins a $90 million upgrade replacing all three turbines, generators and intake gates."
+source = ["mercury-karapiro", "mercury-karapiro-2025"]
+grade = "A"
+checked = "2026-12-06"
+note = "Mercury dates the project from 2018 in one release; work on site began about 2022"
+
+[[history]]
+date = "2025-09"
+kind = "uprated"
+value = "The third new unit is commissioned, finishing the upgrade and taking the station from 96 to 112.5 MW."
+mw = 16.5
+step = "2025-09-25"
+source = ["mercury-karapiro-2025", "mercury-karapiro"]
+grade = "A"
+checked = "2026-12-06"
+note = "announced on 25 September 2025"

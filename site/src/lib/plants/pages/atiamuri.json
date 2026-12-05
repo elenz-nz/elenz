@@ -25,7 +25,7 @@
  "scheme": "Waikato",
  "metered": null,
  "checking": false,
- "checked": "2026-11-18",
+ "checked": "2026-12-06",
  "about": {
   "text": "Ātiamuri sits just downstream of Ōhakuri and takes its water directly from the larger station above it. It was designed for three generators and opened with them in 1958; a fourth was added in 1962. Mercury plans to replace its turbines and generators between 2031 and 2034.",
   "refs": [
@@ -133,6 +133,53 @@
    11
   ]
  },
+ "history": [
+  {
+   "date": "November 1953",
+   "text": "Construction of the dam and station begins.",
+   "refs": [
+    3
+   ]
+  },
+  {
+   "date": "November 1958",
+   "text": "The first three units are commissioned, six months ahead of schedule.",
+   "refs": [
+    3,
+    2
+   ]
+  },
+  {
+   "date": "April 1962",
+   "text": "A fourth unit is commissioned.",
+   "refs": [
+    3,
+    2
+   ],
+   "note": "Mercury gives 1962"
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Ātiamuri included.",
+   "refs": [
+    8
+   ]
+  },
+  {
+   "date": "1 April 1999",
+   "text": "ECNZ is split up, and Ātiamuri passes to the new Mighty River Power, now Mercury.",
+   "refs": [
+    9
+   ]
+  }
+ ],
+ "early": [
+  {
+   "from": "1958-11-01",
+   "date": "1958-11",
+   "mw": 77.0
+  }
+ ],
  "images": [
   {
    "file": "atiamuri.webp",

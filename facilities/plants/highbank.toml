@@ -150,3 +150,89 @@ grade = "A"
 checked = "2026-11-25"
 commissioned = "1982"
 note = "on the Rangitata Diversion Race, about 40 km south-west of Highbank; an induction generator built by the Ashburton Electric Power Board"
+
+[[history]]
+date = "1936"
+kind = "construction"
+value = "The government decides to build the Rangitata Diversion Race, for irrigation and power."
+source = "rdrml-history"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1937-04-02"
+kind = "construction"
+value = "Construction of the race begins."
+source = "rdrml-history"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1939-09-28"
+kind = "construction"
+value = "Highbank Power Station is approved."
+source = ["rdrml-history", "wp-highbank"]
+grade = "A"
+checked = "2026-12-06"
+note = "Wikipedia dates the start of construction to 1939"
+
+[[history]]
+date = "1945-06-08"
+kind = "commissioned"
+value = "The station first generates, with a single 27 MW unit, then the largest in New Zealand."
+mw = 27
+source = ["rdrml-history", "contact-highbank", "wp-highbank"]
+grade = "A"
+checked = "2026-12-06"
+note = "officially opened on 16 June 1945 (Wikipedia); the race was finished in 1944"
+
+[[history]]
+date = "1982-06"
+kind = "other"
+value = "Montalto, a small station on the race built by the Ashburton Electric Power Board, first generates."
+source = ["rdrml-history", "contact-highbank"]
+grade = "A"
+checked = "2026-12-06"
+note = "its output isn't in Elenz's Highbank figures; construction began in January 1981"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Highbank included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1998"
+kind = "owner"
+value = "ECNZ sells Highbank to Trustpower, now Manawa Energy."
+source = ["wp-highbank", "gazette-1999-170", "rdrml-history"]
+grade = "B"
+checked = "2026-12-06"
+note = "ECNZ's accounts record the sale in the year to 31 March 1999; Rangitata Diversion Race Management dates Trustpower's purchase of Highbank and Montalto to 1999"
+
+[[history]]
+date = "2010"
+kind = "other"
+value = "Pumps are installed so the station can lift water from the Rakaia River back up into the race for irrigators."
+source = ["rdrml-history", "wp-highbank"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2024-11"
+kind = "other"
+value = "Work begins on replacing the 1945 unit with a new General Electric unit; the pumps run as small turbines meanwhile."
+source = ["wp-highbank", "contact-highbank"]
+grade = "B"
+checked = "2026-12-06"
+note = "Contact gives the new unit as 19 MW, Wikipedia as 29 MW"
+
+[[history]]
+date = "2025-07-11"
+kind = "owner"
+value = "Contact Energy buys Manawa Energy, and Highbank with it."
+source = "contact-manawa-2025"
+grade = "A"
+checked = "2026-12-06"

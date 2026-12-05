@@ -112,3 +112,76 @@ value = "Whakamaru, about 40 km north of Taupō, was built from 1949 and began g
 source = "mercury-whakamaru"
 grade = "A"
 checked = "2026-11-18"
+
+[[history]]
+date = "1949"
+kind = "construction"
+value = "Construction of the dam and station begins."
+source = "mercury-whakamaru"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1956"
+kind = "commissioned"
+value = "The station goes into service, with four 26 MW units."
+source = "mercury-whakamaru"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Whakamaru included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1999-04-01"
+kind = "owner"
+value = "ECNZ is split up, and Whakamaru passes to the new Mighty River Power, now Mercury."
+source = "gazette-1999-170"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2017-05"
+kind = "uprated"
+value = "The first unit returns with a new turbine and generator, in a $67 million project adding about 5 MW to each unit."
+step = "2017-05-01"
+source = ["mercury-whakamaru", "mercury-whakamaru-2020", "ea-generation-md"]
+grade = "A"
+checked = "2026-12-06"
+note = "dated from the month the EA's metered output steps up, from which Elenz counts the higher figure; Mercury dates the first unit to 2017"
+
+[[history]]
+date = "2018-03"
+kind = "uprated"
+value = "The second upgraded unit returns."
+step = "2018-03-01"
+source = ["mercury-whakamaru-2020", "ea-generation-md"]
+grade = "A"
+checked = "2026-12-06"
+note = "dated from the month the EA's metered output steps up"
+
+[[history]]
+date = "2019-06"
+kind = "uprated"
+value = "The third upgraded unit returns."
+step = "2019-06-01"
+source = ["mercury-whakamaru-2020", "ea-generation-md"]
+grade = "A"
+checked = "2026-12-06"
+note = "dated from the month the EA's metered output steps up"
+
+[[history]]
+date = "2020-03"
+kind = "uprated"
+value = "With the fourth unit back, Mercury finishes the upgrade, taking the station from 100 to about 124 MW."
+mw = 24
+step = "2020-03-01"
+source = ["mercury-whakamaru-2020", "mercury-whakamaru"]
+grade = "A"
+checked = "2026-12-06"
+note = "announced on 23 March 2020"

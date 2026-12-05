@@ -125,3 +125,44 @@ basis = "Mercury's total capacity"
 source = "mercury-atiamuri"
 grade = "A"
 checked = "2026-11-18"
+
+[[history]]
+date = "1953-11"
+kind = "construction"
+value = "Construction of the dam and station begins."
+source = "wp-atiamuri"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1958-11"
+kind = "commissioned"
+value = "The first three units are commissioned, six months ahead of schedule."
+source = ["wp-atiamuri", "mercury-atiamuri"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1962-04"
+kind = "unit added"
+value = "A fourth unit is commissioned."
+source = ["wp-atiamuri", "mercury-atiamuri"]
+grade = "A"
+checked = "2026-12-06"
+note = "Mercury gives 1962"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Ātiamuri included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1999-04-01"
+kind = "owner"
+value = "ECNZ is split up, and Ātiamuri passes to the new Mighty River Power, now Mercury."
+source = "gazette-1999-170"
+grade = "A"
+checked = "2026-12-06"

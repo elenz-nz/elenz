@@ -132,3 +132,47 @@ basis = "Meridian's station page: four 53 MW units, before the 2026 reassessment
 source = "meridian-ohau-c"
 grade = "A"
 checked = "2026-11-18"
+
+[[history]]
+date = "1979"
+kind = "construction"
+value = "Construction begins."
+source = "meridian-ohau-c"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1985"
+kind = "commissioned"
+value = "The station is commissioned, with four 53 MW units, the last of the Waitaki scheme's eight stations."
+mw = 212
+source = "meridian-ohau-c"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Ōhau C included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1999-04-01"
+kind = "owner"
+value = "ECNZ is split up, and Ōhau C passes to the new South Island state-owned enterprise, now Meridian Energy."
+source = "gazette-1999-37"
+grade = "A"
+checked = "2026-12-06"
+note = "named Hydro Energy Limited in the split directions"
+
+[[history]]
+date = "2026-07-30"
+kind = "uprated"
+value = "Meridian reassesses the station at 220 MW, up from 212 MW."
+mw = 8
+step = "2026-07-30"
+source = "meridian-waitaki-uprate"
+grade = "A"
+checked = "2026-12-06"

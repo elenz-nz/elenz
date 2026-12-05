@@ -120,3 +120,84 @@ basis = "Meridian's maximum continuous rating with the second tailrace; consent 
 source = "meridian-manapouri"
 grade = "A"
 checked = "2026-11-18"
+
+[[history]]
+date = "1964"
+kind = "construction"
+value = "Construction of the underground station begins."
+source = ["meridian-manapouri", "wp-manapouri"]
+grade = "A"
+checked = "2026-12-06"
+note = "Wikipedia gives February 1964"
+
+[[history]]
+date = "1969-09"
+kind = "commissioned"
+value = "The station first generates, with two units installed."
+source = "meridian-manapouri"
+grade = "A"
+checked = "2026-12-06"
+note = "Wikipedia: first water through the station on 14 September 1969, and four generators commissioned in September and October 1969"
+
+[[history]]
+date = "1972"
+kind = "unit added"
+value = "The seventh and last unit is commissioned and the station is fully running, though tailrace friction keeps its output to about 585 MW, short of the 700 MW it was designed for."
+source = ["meridian-manapouri", "wp-manapouri", "scoop-manapouri-2002"]
+grade = "A"
+checked = "2026-12-06"
+note = "Wikipedia dates the last three units to August and September 1971"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Manapōuri included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1998"
+kind = "construction"
+value = "Work begins on a second tailrace tunnel, beside the first, to let the station run at its full rating."
+source = "meridian-manapouri"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1999-04-01"
+kind = "owner"
+value = "ECNZ is split up, and Manapōuri passes to the new South Island state-owned enterprise, now Meridian Energy."
+source = "gazette-1999-37"
+grade = "A"
+checked = "2026-12-06"
+note = "named Hydro Energy Limited in the split directions"
+
+[[history]]
+date = "2002-05"
+kind = "uprated"
+value = "The second tailrace tunnel goes into service, letting the station run at up to 700 MW, against 585 MW before."
+mw = 115
+step = "2002-05-01"
+source = ["scoop-manapouri-2002", "meridian-manapouri"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2005-05"
+kind = "other"
+value = "The first of the seven units to be refurbished in a $90 million half-life programme, with new stators and turbines, is back in service."
+source = "scoop-manapouri-2005"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2008-01"
+kind = "uprated"
+value = "With all seven units refurbished, the station runs at up to 800 MW, the limit its resource consents allow."
+mw = 100
+step = "2008-01-01"
+source = ["scoop-manapouri-2005", "meridian-manapouri", "ea-generation-md"]
+grade = "A"
+checked = "2026-12-06"
+note = "the programme was due to finish in late 2007; Elenz counts 800 MW from January 2008, from the metered output. Meridian gives a maximum continuous rating of 850 MW"

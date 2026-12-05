@@ -458,7 +458,7 @@ test.describe('plant pages', () => {
     await expect(page.locator('section[aria-labelledby="mon-h"] svg > rect')).toHaveCount(24);
     await page.getByRole('button', { name: 'Capacity factor' }).click();
     await expect(page.locator('section[aria-labelledby="hist-h"] .ctx')).toContainText('% of installed capacity');
-    await expect(page.locator('#capacity .box svg path')).toHaveCount(2);
+    await expect(page.locator('#capacity .box svg path')).toHaveCount(4);   // 2 of them dashed: from 1969, before our records
     await expect(page.locator('.stats')).toContainText('October 2025 to September 2026');   // October is still running
   });
 
@@ -658,7 +658,7 @@ test.describe('plant pages', () => {
     await page.waitForTimeout(300);
     await tip.click();
     await expect(page.locator('.info-pop-tip:visible')).toContainText('Te Ara');
-    await page.goto('/plants/benmore');
+    await page.goto('/plants/kowhai-park-solar-farm');
     await expect(page.locator('#timeline')).toHaveCount(0);
   });
 
@@ -670,7 +670,7 @@ test.describe('plant pages', () => {
     await expect(cap.locator('.ctx .chip')).toHaveText(/^May 1992 to /);
     await expect(cap.locator('svg[role="img"] path.pre')).toHaveCount(2);
     await expect(cap.locator('svg[role="img"]')).toHaveAttribute('aria-label', /before our records, 432 MW from May 1992/);
-    await page.goto('/plants/manapouri');
+    await page.goto('/plants/kowhai-park-solar-farm');
     await expect(page.locator('#capacity svg[role="img"] path.pre')).toHaveCount(0);
   });
 });

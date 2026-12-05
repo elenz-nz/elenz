@@ -130,3 +130,48 @@ basis = "Meridian's station page: four 53 MW units, before the 2026 reassessment
 source = "meridian-ohau-b"
 grade = "A"
 checked = "2026-11-18"
+
+[[history]]
+date = "1977"
+kind = "construction"
+value = "Construction begins."
+source = "meridian-ohau-b"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1984"
+kind = "commissioned"
+value = "The station is commissioned, with four 53 MW units."
+mw = 212
+source = "meridian-ohau-b"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Ōhau B included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1999-04-01"
+kind = "owner"
+value = "ECNZ is split up, and Ōhau B passes to the new South Island state-owned enterprise, now Meridian Energy."
+source = "gazette-1999-37"
+grade = "A"
+checked = "2026-12-06"
+note = "named Hydro Energy Limited in the split directions"
+
+[[history]]
+date = "2026-07-30"
+kind = "uprated"
+value = "Meridian reassesses the station at 220 MW, up from 216 MW."
+mw = 4
+step = "2026-07-30"
+source = "meridian-waitaki-uprate"
+grade = "A"
+checked = "2026-12-06"
+note = "Elenz had 212 MW, the EA register's figure, before the change"

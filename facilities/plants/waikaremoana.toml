@@ -158,3 +158,72 @@ mw = 42
 source = "genesis-waikaremoana"
 grade = "A"
 checked = "2026-11-18"
+
+[[history]]
+date = "1929"
+kind = "commissioned"
+value = "Tuai, the first of the scheme's three stations, starts generating; Genesis gives it three 20 MW units."
+mw = 60
+source = "genesis-waikaremoana"
+grade = "A"
+checked = "2026-12-06"
+note = "the MW of the three stations are their ratings today, as Genesis gives them (138 MW in all); we haven't found their original ratings"
+
+[[history]]
+date = "1943"
+kind = "unit added"
+value = "Piripaua, the lowest station, is commissioned; Genesis gives it 42 MW."
+mw = 42
+source = "genesis-waikaremoana"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1948"
+kind = "unit added"
+value = "Kaitawa, the highest station, is commissioned, completing the scheme; Genesis gives it 36 MW."
+mw = 36
+source = ["genesis-waikaremoana", "rnz-waikaremoana-2024"]
+grade = "A"
+checked = "2026-12-06"
+note = "Genesis's lake history gives 1949"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, the Waikaremoana scheme included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1999-04-01"
+kind = "owner"
+value = "ECNZ is split up, and the Waikaremoana scheme passes to the new Genesis Power, now Genesis Energy."
+source = ["gazette-1999-37", "gazette-1999-170"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2022"
+kind = "other"
+value = "Piripaua's two generators are overhauled."
+source = "rnz-waikaremoana-2024"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2024"
+kind = "other"
+value = "Upgrades to Tuai's three generators are finished."
+source = "rnz-waikaremoana-2024"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2024-12"
+kind = "other"
+value = "Genesis starts the last stage of its $95 million upgrade of the scheme: Kaitawa's two generators, to be replaced in 2026 and 2027."
+source = "rnz-waikaremoana-2024"
+grade = "A"
+checked = "2026-12-06"

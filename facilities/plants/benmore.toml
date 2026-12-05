@@ -118,3 +118,98 @@ value = "Benmore holds back Lake Benmore, New Zealand's largest artificial lake,
 source = ["meridian-benmore", "meridian-waitaki-uprate"]
 grade = "A"
 checked = "2026-11-18"
+
+[[history]]
+date = "1957-10"
+kind = "construction"
+value = "The government approves Benmore together with the Cook Strait cable."
+source = "meridian-benmore"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1958-02"
+kind = "construction"
+value = "The first group of about 150 men arrives to start work on the dam."
+source = "meridian-benmore"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1964-12"
+kind = "other"
+value = "Lake Benmore is filled."
+source = "meridian-benmore"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1965-01"
+kind = "commissioned"
+value = "The station first produces power."
+source = "meridian-benmore"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1965-05-15"
+kind = "other"
+value = "Prime Minister Keith Holyoake officially opens the station."
+source = ["odt-benmore-2008", "wp-benmore-dam"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Benmore included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1999-04-01"
+kind = "owner"
+value = "ECNZ is split up, and Benmore passes to the new South Island state-owned enterprise, now Meridian Energy."
+source = "gazette-1999-37"
+grade = "A"
+checked = "2026-12-06"
+note = "named Hydro Energy Limited in the split directions"
+
+[[history]]
+date = "2008"
+kind = "other"
+value = "Meridian begins the first full refurbishment of the six units, a $67 million job to run until 2010."
+source = ["odt-benmore-2008", "wp-benmore-dam"]
+grade = "A"
+checked = "2026-12-06"
+note = "the ODT (29 October 2008) says work began at the start of that year and all six would be back by December 2010; another report dates the start to January 2006"
+
+[[history]]
+date = "2023-06"
+kind = "other"
+value = "Meridian raises each unit's maximum from 90 to 95 MW; the station stays at 540 MW, its consented limit."
+source = "meridian-benmore-2023"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2024-05"
+kind = "uprated"
+value = "Meridian reassesses the station at 552 MW, up from 540 MW, after its consented water flows are recalculated for the newer turbines."
+mw = 12
+step = "2024-05-01"
+source = "meridian-benmore-2024"
+grade = "A"
+checked = "2026-12-06"
+note = "announced in March 2024, available from May"
+
+[[history]]
+date = "2026-07-30"
+kind = "uprated"
+value = "Meridian reassesses the station again, at 570 MW."
+mw = 18
+step = "2026-07-30"
+source = "meridian-waitaki-uprate"
+grade = "A"
+checked = "2026-12-06"

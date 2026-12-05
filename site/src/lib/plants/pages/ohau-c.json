@@ -36,7 +36,7 @@
  "scheme": "Waitaki",
  "metered": null,
  "checking": false,
- "checked": "2026-11-18",
+ "checked": "2026-12-06",
  "about": {
   "text": "Ōhau C takes water that has already passed through its twin, Ōhau B, and releases it into Lake Benmore. Work began in 1979, and when it was fully running in 1985 it was the last station of the Waitaki scheme, completing the work that began with the Waitaki dam in 1928. Like Ōhau B it has four 53 MW units; after reassessing the station, Meridian raised its maximum operating capacity from 212 MW to 220 MW in July 2026.",
   "refs": [
@@ -143,6 +143,51 @@
    11
   ]
  },
+ "history": [
+  {
+   "date": "1979",
+   "text": "Construction begins.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "1985",
+   "text": "The station is commissioned, with four 53 MW units, the last of the Waitaki scheme's eight stations.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Ōhau C included.",
+   "refs": [
+    7
+   ]
+  },
+  {
+   "date": "1 April 1999",
+   "text": "ECNZ is split up, and Ōhau C passes to the new South Island state-owned enterprise, now Meridian Energy.",
+   "refs": [
+    8
+   ],
+   "note": "named Hydro Energy Limited in the split directions"
+  },
+  {
+   "date": "30 July 2026",
+   "text": "Meridian reassesses the station at 220 MW, up from 212 MW.",
+   "refs": [
+    2
+   ]
+  }
+ ],
+ "early": [
+  {
+   "from": "1985-01-01",
+   "date": "1985",
+   "mw": 212.0
+  }
+ ],
  "images": [
   {
    "file": "ohau-c.webp",
