@@ -38,7 +38,7 @@
  "scheme": null,
  "metered": null,
  "checking": false,
- "checked": "2026-11-21",
+ "checked": "2026-12-06",
  "about": {
   "text": "Ngā Awa Pūrua was built by Mighty River Power, now Mercury, in partnership with the Tauhara North No. 2 Trust, whose members are affiliated to Ngāti Tahu; the trust owns 35% of the station. It stands beside the older Rotokawa station on the Rotokawa field, 14 km northeast of Taupō, and its wells average 2,500 metres deep. Its single triple-flash steam turbine was at one time the largest geothermal turbine in the world, and it first generated in January 2010.",
   "refs": [
@@ -138,6 +138,38 @@
    10
   ]
  },
+ "history": [
+  {
+   "date": "May 2008",
+   "text": "Building of a second station on the Rotokawa field begins.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "18 January 2010",
+   "text": "Its single 140 MW triple-flash steam turbine first generates.",
+   "refs": [
+    2,
+    4
+   ]
+  },
+  {
+   "date": "15 May 2010",
+   "text": "The station is officially opened.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "2021",
+   "text": "An upgrade adds 3 MW.",
+   "refs": [
+    4
+   ],
+   "note": "Elenz counts 148 MW from April 2023, when metered output steps up from about 140 to 147–148 MW and stays there; NZGA's report doesn't give the month, so the step may follow the upgrade or another change"
+  }
+ ],
  "images": [],
  "aerial": [
   {

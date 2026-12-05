@@ -144,3 +144,29 @@ basis = "Wikipedia (basis not stated)"
 source = "wp-list"
 grade = "B"
 checked = ""
+
+[[history]]
+date = "1997"
+kind = "commissioned"
+value = "The Geotherm Joint Venture's 50 MW Fuji single-unit station starts generating on the western edge of the Wairākei field."
+mw = 50
+source = ["contact-poihipi", "nzga-wairakei", "nzga-generation-2023"]
+grade = "A"
+checked = "2026-12-06"
+note = "Contact and the register give 1997; NZGA and Wikipedia give 1996"
+
+[[history]]
+date = "2000"
+kind = "owner"
+value = "Contact Energy buys the station after the joint venture, short of steam, becomes insolvent."
+source = ["nzga-wairakei", "contact-poihipi"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2006"
+kind = "other"
+value = "The station is linked into the Wairākei steamfield, which supplies it since."
+source = "nzga-wairakei"
+grade = "A"
+checked = "2026-12-06"

@@ -44,7 +44,7 @@
  "scheme": null,
  "metered": null,
  "checking": false,
- "checked": "2026-11-19",
+ "checked": "2026-12-06",
  "about": {
   "text": "Ōhaaki stands beside the Waikato River and the Ngāti Tahu marae of the same name, partly on land leased from its Māori owners, and was approved by the government in 1982. Opened on 31 October 1989, it was New Zealand's second geothermal power station and the first to put used geothermal fluid back into the ground. Its 105-metre concrete cooling tower, the first of its kind in the country, cools the condenser water so the river isn't used for cooling. Built for about 108 MW, it now produces much less: the steamfield has declined and one of its high-pressure turbines has been retired.",
   "refs": [
@@ -147,9 +147,111 @@
   "lon": 176.29391,
   "basis": "station",
   "refs": [
-   13
+   15
   ]
  },
+ "history": [
+  {
+   "date": "1982",
+   "text": "The government gives final approval to build the station on the Broadlands field, on Ngāti Tahu land leased beside the Waikato River.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, the half-built station included.",
+   "refs": [
+    10
+   ]
+  },
+  {
+   "date": "1989",
+   "text": "The station starts generating with two intermediate-pressure and two high-pressure units, the high-pressure sets refurbished from Wairākei.",
+   "refs": [
+    13,
+    3,
+    1
+   ],
+   "note": "108 MW in NZGA's 2023 report and Engineering New Zealand; NZGA's field page gives 114 MW and Wikipedia 104 MW"
+  },
+  {
+   "date": "31 October 1989",
+   "text": "The station is officially opened, New Zealand's second geothermal power station and the first to inject its waste fluid back underground.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "1 February 1996",
+   "text": "ECNZ sells Ōhaaki to Contact Energy, then a new state-owned enterprise.",
+   "refs": [
+    11
+   ],
+   "note": "agreed on 13 November 1995; Contact was privatised in 1999"
+  },
+  {
+   "date": "1996",
+   "text": "With less steam from the field than planned, the station is rerated 10 MW down.",
+   "refs": [
+    13
+   ]
+  },
+  {
+   "date": "2001",
+   "text": "A further derating takes 28 MW off as the field's steam supply keeps falling.",
+   "refs": [
+    13,
+    5
+   ],
+   "note": "NZGA's field page says the high-pressure turbines were expected to last about ten years before the field's pressure fell; it gives no year for the decommissioning"
+  },
+  {
+   "date": "2005",
+   "text": "Cool water reaching the production wells cuts another 11 MW.",
+   "refs": [
+    13,
+    5
+   ]
+  },
+  {
+   "date": "2007",
+   "text": "New wells restore 11 MW.",
+   "refs": [
+    13,
+    5
+   ],
+   "note": "Contact began drilling new wells to lift output in 2002"
+  },
+  {
+   "date": "2013",
+   "text": "Taking less steam from the field, Contact gives the station's capacity as 40 MW by June 2013.",
+   "refs": [
+    14
+   ],
+   "note": "Contact's 2013 annual report (station table at 30 June 2013, and lower emissions from reduced steam extraction at Ōhaaki); Elenz counts 43.7 MW, Contact's maximum now, from January 2013, when the station's metered output steps down"
+  },
+  {
+   "date": "2017",
+   "text": "Two deratings in the year take off 17 MW in all.",
+   "refs": [
+    13
+   ],
+   "note": "NZGA's 2023 report lists them as 11 and 6 MW; NZGA's field page says new wells have since restored output to about 50 MW"
+  }
+ ],
+ "early": [
+  {
+   "from": "1989-01-01",
+   "date": "1989",
+   "mw": 108.0
+  },
+  {
+   "from": "1996-01-01",
+   "date": "1996",
+   "mw": 98.0
+  }
+ ],
  "images": [
   {
    "file": "ohaaki.webp",
@@ -255,6 +357,20 @@
   },
   {
    "n": 13,
+   "title": "Geothermal electricity generation activities report 2023",
+   "publisher": "New Zealand Geothermal Association",
+   "url": "https://www.nzgeothermal.org.nz/downloads/NZGA-Geothermal-Electricity-Generation-activities-report-2023.pdf",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 14,
+   "title": "Contact Energy Annual Report 2013",
+   "publisher": "Contact Energy",
+   "url": "https://contact.co.nz/-/media/contact/mediacentre/annual-and-half-year-reports/2013-annual-report.ashx",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 15,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

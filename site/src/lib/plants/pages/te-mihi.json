@@ -29,7 +29,7 @@
  "scheme": null,
  "metered": "The metered history has Te Mihi 1 and 2 together, so it shows the station whole. The dispatch data (the live week and the weeks since the newest metered month) shows each unit.",
  "checking": false,
- "checked": "2026-11-21",
+ "checked": "2026-12-06",
  "about": {
   "text": "Te Mihi draws steam from the western side of the Wairākei geothermal field, where the field's main upflow of hot fluid lies, and was built to take over gradually from the ageing Wairākei station nearby. Its two Toshiba steam turbines began generating in 2014; some of Wairākei's steam was moved to the new plant, so the field's total output rose. Contact is now building Te Mihi Stage 2, a 101 MW binary plant on the same field, due online in 2027 as the next step in replacing Wairākei.",
   "refs": [
@@ -121,6 +121,40 @@
    10
   ]
  },
+ "history": [
+  {
+   "date": "March 2011",
+   "text": "Contact begins building Te Mihi to replace much of the old Wairākei station on the same steamfield.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "May 2014",
+   "text": "Its two Toshiba steam turbines are commissioned, 166 MW in all.",
+   "refs": [
+    2,
+    3,
+    11
+   ],
+   "note": "first metered output on 30 October 2013 (Elenz counts from November 2013); NZGA's 2023 report gives 160 MW, with 34 MW of Wairākei A derated the same year"
+  },
+  {
+   "date": "August 2014",
+   "text": "The station is officially opened.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "November 2024",
+   "text": "Contact begins building Te Mihi Stage 2, a 101 MW binary plant on the Wairākei steamfield, due online in 2027.",
+   "refs": [
+    12
+   ],
+   "note": "a separate plant: it will have its own page or a station row once it generates (to_check)"
+  }
+ ],
  "images": [],
  "aerial": [
   {
@@ -200,6 +234,20 @@
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",
    "opened": "2026-11-18"
+  },
+  {
+   "n": 11,
+   "title": "Geothermal electricity generation activities report 2023",
+   "publisher": "New Zealand Geothermal Association",
+   "url": "https://www.nzgeothermal.org.nz/downloads/NZGA-Geothermal-Electricity-Generation-activities-report-2023.pdf",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 12,
+   "title": "Te Mihi Stage 2",
+   "publisher": "Contact Energy",
+   "url": "https://contact.co.nz/about-us/sustainability/our-projects/te-mihi-stage-2",
+   "opened": "2026-12-06"
   }
  ],
  "elenz": true,
