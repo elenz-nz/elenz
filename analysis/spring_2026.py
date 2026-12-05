@@ -254,7 +254,8 @@ def main():
     # ---- records set in spring 2026 (records.json): official ones on final data (generation to 31 October), and
     # November's provisional ones from dispatch data. A provisional record is listed only when records.json marks it
     # beyond the record by more than its dispatch margin ('prov', not 'near') and it beats the record by 2% or more
-    # (closer ones may not survive the metered data).
+    # (closer ones may not survive the metered data). The 2% is on average MW, as records are kept, so months of different
+    # lengths compare fairly; the table prints energy, so it also shows this margin ('by') for readers to check.
     p = os.path.join(ROOT, 'data', 'articles', 'records.json')
     fetch(f'{SITE}/records.json', p)
     rec = json.load(open(p))
