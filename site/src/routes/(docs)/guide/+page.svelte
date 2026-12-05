@@ -212,6 +212,8 @@
 			<pre class="formula" aria-label="Home Assistant example" bind:this={haPre}><code>{HA}</code></pre>
 		</div>
 
+		<p id="feed-example">Our full example has 15 sensors and a ready-made dashboard in Elenz’s fuel colours, with gauges, a tile for each fuel and 24-hour graphs: <a href="/guide/home-assistant/elenz.yaml" download>download the sensors (<code>elenz.yaml</code>)</a> and <a href="/guide/home-assistant/elenz-dashboard.yaml" download>the dashboard (<code>elenz-dashboard.yaml</code>)</a>. Each file says at the top how to use it, and the steps are under Using the full example, below.</p>
+
 		<details class="fold" id="feed-steps">
 			<summary>Step by step: adding it to Home Assistant</summary>
 			<ol>
@@ -228,6 +230,16 @@
 			<p>If your <code>configuration.yaml</code> has <code>packages: !include_dir_named packages</code> under <code>homeassistant:</code>, you can save the example as a file of its own instead, such as <code>packages/elenz.yaml</code>, and leave <code>configuration.yaml</code> alone. Then check the configuration and restart as above.</p>
 		</details>
 
+		<details class="fold" id="feed-full">
+			<summary>Using the full example</summary>
+			<ol>
+				<li><strong>Install ApexCharts card.</strong> The dashboard’s three graphs use it; everything else is Home Assistant’s own cards. In HACS, search for ApexCharts Card, download it, then reload the page. Without HACS, see <a href="https://github.com/RomRider/apexcharts-card">its own instructions</a>.</li>
+				<li><strong>Add the sensors.</strong> If your <code>configuration.yaml</code> loads a packages folder, save <code>elenz.yaml</code> there; otherwise paste it at the end of <code>configuration.yaml</code> as in the steps above. It includes the four sensors in the short example, so use it instead of that example, not as well. Check the configuration and restart.</li>
+				<li><strong>Make the dashboard.</strong> Open Settings → Dashboards → Add dashboard → New dashboard from scratch and give it a name. Open it, click the pencil, then the three dots → Raw configuration editor. Replace everything there with <code>elenz-dashboard.yaml</code> and save.</li>
+				<li><strong>Give it a day.</strong> The gauges and tiles fill in straight away; the graphs build up as Home Assistant records the sensors, so they’re full after 24 hours.</li>
+			</ol>
+		</details>
+
 		<details class="fold" id="feed-troubleshooting">
 			<summary>If it doesn’t work</summary>
 			<dl>
@@ -241,6 +253,8 @@
 				<dd>The embedded solar estimate isn’t available for the newest figures, so those figures are <code>null</code> (see When a figure is missing, above). They come back on their own.</dd>
 				<dt>Every sensor is unavailable, or <code>status</code> reads delayed</dt>
 				<dd>Our data is late. The <a href="/now">Now</a> page shows whether the newest figures are delayed; the sensors catch up when it does.</dd>
+				<dt>The dashboard’s graphs say “Custom element doesn’t exist: apexcharts-card”</dt>
+				<dd>ApexCharts card isn’t installed yet, or the page needs reloading after installing it.</dd>
 				<dt>A sensor doesn’t show up in a search</dt>
 				<dd>Search for a word in its name, not “Elenz”: “north” finds North Island wholesale price.</dd>
 			</dl>
