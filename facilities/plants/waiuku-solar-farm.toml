@@ -8,7 +8,7 @@ osm = ["way/1350498391"]
 reviewed = ""
 to_check = [
   "Rating: 2.4 MW (Lightyears, NZ Herald); the builder's partner gives 2.3 MW. Basis?",
-  "Grid exit point: Counties Energy's network from Glenbrook (GLN0332) by location; Counties' 2026 AMP (the team's copy) may list it.",
+  "Grid exit point: Counties Energy's network from Glenbrook (GLN0332) by location. Counties' 2026 AMP (§6.4.4, p. 250, PDF p. 126) lists \"a 2MW solar farm in Glenbrook\" among its four major generators as at March 2026 (peak injection 1.1 MW, about 3.36 GWh a year), without naming it; this farm (about 9 km from Glenbrook) is the only one of that size we know of on Counties' network, so probably this one. The EA's registry has no single large solar ICP at GLN0332 (Sep 2026: 7.2 MW on 730 ICPs). A document naming it.",
   "First output: commissioning expected by the end of September 2023 (NZ Herald); a firmer date.",
 ]
 notes = [

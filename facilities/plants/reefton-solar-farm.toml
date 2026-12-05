@@ -8,7 +8,7 @@ reviewed = ""
 to_check = [
   "First output: Lightyears' project page says \"now generating\" but lists completion as 2026 Q4; an exact date (Westpower, Lightyears' news, or the EA's distributed generation registry at Reefton).",
   "Rating basis: 13.5 MW (Lightyears); MWp or MWac.",
-  "Grid exit point: Reefton is inferred (Westpower's network; the GXP is about 600 m from the farm). RFN1101 or RFN1102 (the EA's table gives both the same point), and a document placing it.",
+  "Grid exit point: Reefton is inferred (Westpower's network; the GXP is about 600 m from the farm). Westpower's 2026 AMP (PDF p. 133) keeps the RFN–GLB 33 kV spur from Reefton as \"the proposed grid connection point for the Reefton Solar project\" and (PDF p. 87) notes a 10 MW solar application in the Reefton area: that supports Reefton, but as a proposal. RFN1101 or RFN1102 (the EA's table gives both the same point; neither shows a large solar ICP in the registry by Sep 2026).",
   "Elenz data: is it in the embedded solar estimate at Reefton?",
   "Location: the point is the Elenz team's alone (LINZ's imagery predates the farm); check it on newer imagery.",
 ]

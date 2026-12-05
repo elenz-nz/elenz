@@ -2994,7 +2994,7 @@
    "fuel": "solar",
    "island": "NI",
    "status": "operating",
-   "mw": 12.3,
+   "mw": 10.0,
    "owner": "Other generators",
    "commissioned": "2026",
    "closed": null,
@@ -3011,7 +3011,7 @@
     "file": "aerial/rangimarie-solar-farm-close.webp",
     "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
    },
-   "overview": "A 12.3 MW solar farm in Waikato, generating since 2026."
+   "overview": "A 10 MW solar farm in Waikato, generating since 2026."
   },
   {
    "slug": "rangipo",
@@ -4454,7 +4454,7 @@
    "fuel": "solar",
    "island": "NI",
    "status": "operating",
-   "mw": 4.7,
+   "mw": 3.75,
    "owner": "Other generators",
    "commissioned": "2025",
    "closed": null,
@@ -4474,7 +4474,7 @@
    "aka": [
     "Norfolk Road Solar Farm"
    ],
-   "overview": "A 4.7 MW solar farm in Wellington, generating since 2025."
+   "overview": "A 3.8 MW solar farm in Wellington, generating since 2025."
   },
   {
    "slug": "waipapa",

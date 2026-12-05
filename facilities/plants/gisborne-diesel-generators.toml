@@ -7,8 +7,8 @@ page = false
 register = ["E008"]
 reviewed = ""
 to_check = [
-  "Owner now: Eastland Generation owned the sets in 2013; the lead says Firstlight Network. Did they pass to the network company, and to Powerco with Firstlight?",
-  "How many now: five 1 MW and one 0.5 MW (2013, §3.6), or six 1 MW and one 0.5 MW (§3.4); the EA's registry has 4 MW on 4 ICPs at TUI1101 (Oct 2026). Firstlight's 2023 AMP (the team's copy) may list them.",
+  "Owner: Eastland Generation owned the sets in 2013 (Strata); Firstlight Network's 2023 AMP lists them as its own. When did they pass to the network company, and do they go to Powerco with Firstlight?",
+  "How many now: Firstlight's 2023 AMP gives five 1 MW (1 MVAe) sets at Te Araroa, Ruatoria, Tolaga Bay, Puha and Mahia, and three new 750 kVAe sets planned for Raupunga, Frasertown and Ruakituri (FY2025 to FY2029); the EA's registry has 4 MW on 4 ICPs at TUI1101 (Oct 2026). Are the three new sets in, and is one of the five not registered?",
   "Page name: a better name from Firstlight's or Eastland's documents.",
   "Location: none (the sets sit at Matawhero, Puha, Ruatoria, Te Araroa, Tolaga Bay and Māhia zone substations); a [[stations]] list if the file is kept.",
 ]
@@ -36,17 +36,25 @@ checked = "2026-11-29"
 note = "installed between 2002 and 2003"
 
 [facts.units]
-value = "Transportable diesel sets: five of 1 MW and one of 0.5 MW (2013)"
-source = "stratas-eastland-2013"
-grade = "B"
-checked = "2026-11-29"
+value = "Five 1 MW (1 MVAe) diesel sets, at Te Araroa, Ruatoria, Tolaga Bay, Puha and Mahia (2023)"
+source = "firstlight-amp-2023"
+grade = "A"
+checked = "2026-12-05"
+note = "Firstlight's 2023 AMP, Table 5 (p. 36) and p. 25; in 2013 Strata gave five of 1 MW and one of 0.5 MW, transportable"
 
 [facts.owner]
-value = "Eastland Generation (2013)"
-source = "stratas-eastland-2013"
-grade = "B"
-checked = ""
-note = "the owner in 2013; see to_check"
+value = "Firstlight Network"
+source = "firstlight-amp-2023"
+grade = "A"
+checked = "2026-12-05"
+note = "Firstlight's 2023 AMP (p. 25 and Table 5); Eastland Generation owned them in 2013 (Strata)"
+
+[[ratings]]
+value = 5.0
+basis = "Firstlight's 2023 AMP, Table 5: five 1 MW sets"
+source = "firstlight-amp-2023"
+grade = "A"
+checked = "2026-12-05"
 
 [[ratings]]
 value = 4.0

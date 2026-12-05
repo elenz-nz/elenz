@@ -7,8 +7,8 @@ register = ["S049"]
 reviewed = ""
 to_check = [
   "First output: Kiwi Solar says it reached completion in 2026; the EA's distributed generation registry gained about 10 MW of solar at Huntly in March 2026. An exact date (NewPower's or WEL's news).",
-  "Grid exit point: Huntly is inferred from the registry (one large solar ICP there in March 2026; none at Meremere, the nearest GXP, or Bombay). Which network it is on (WEL Networks?) and a document placing it.",
-  "Rating basis: 12.3 MWp (Kiwi Solar); its MWac (36 Huawei string inverters; the registry's about 10 MW).",
+  "Grid exit point: Huntly is inferred from the registry (one large solar ICP there in March 2026; none at Meremere, the nearest GXP, or Bombay). WEL's 2026 AMP (PDF p. 44) says WEL invested in it, but its Table 9.2 (large generators by GXP, PDF p. 154) lists Taiohi and Oakridge at Huntly, not Rangimārie (the AMP likely predates it). A document placing it.",
+  "Rating basis: WEL's 10 MW (basis not stated; likely AC, as the registry's about 10 MW) against 12.3 MWp (Kiwi Solar; 36 Huawei string inverters).",
   "Elenz data: is it in the embedded solar estimate at HLY0331?",
   "Location: the point is the Elenz team's alone (LINZ's 2023–24 imagery predates the farm); check it on newer imagery.",
 ]
@@ -17,6 +17,7 @@ notes = [
   "Kiwi Solar's project page (read 2 Dec 2026): Rangimārie Solar Farm at Kopuku, Waikato, for NewPower Energy; Kiwi Solar the EPC partner; 12.3 MWp, nearly 19,000 bifacial LONGi panels on fixed-tilt racks, 36 Huawei string inverters, about 13 ha, about 15,900 MWh a year; completed in 2026.",
   "The EA's distributed generation registry (GUEHMT, solar, by root NSP): at HLY0331 installed solar went from 27.66 MW in February 2026 to 37.66 MW in March 2026 (six new ICPs averaging 1,664 kW, so one of about 10 MW).",
   "Point given by the Elenz team, 2 Dec 2026; LINZ's imagery (Waikato 0.3m Rural Aerial Photos (2023-2024)) shows the paddock before the farm, so the point is the team's alone.",
+  "WEL Networks' 2026 AMP (PDF pp. 44, 80): WEL has invested in local solar farms at Taiohi (22.4 MW) and Rangimarie (10 MW); NewPower Energy is a wholly owned subsidiary of WEL Networks (Table 9.2's note, PDF p. 154). Read 5 Dec 2026.",
   "District and region from the point in Stats NZ's boundaries, 2 Dec 2026: Waikato District, Waikato Region; no other district within 2 km.",
 ]
 
@@ -66,6 +67,13 @@ value = "NewPower Energy"
 source = "kiwisolar-rangimarie"
 grade = "B"
 checked = "2026-12-02"
+
+[[ratings]]
+value = 10
+basis = "WEL Networks' 2026 AMP: 10 MW (basis not stated)"
+source = "wel-amp-2026"
+grade = "A"
+checked = "2026-12-05"
 
 [[ratings]]
 value = 12.3

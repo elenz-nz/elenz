@@ -8,7 +8,7 @@ reviewed = ""
 to_check = [
   "Capacity: Counties Energy gives 7 MW (2026 AMP); MTL designed the first stage of 4 × 1 MW containerised sets; Enviro NZ added a fourth Jenbacher J320 in 2022 and another in 2025. How many engines now, and their rating.",
   "Commissioned: the Bioenergy Association gives 2009; energynews 2014 for 7 MW. A dated source for first output.",
-  "Grid exit point: Bombay is inferred (the EA's registry has 11.7 MW of natural gas on 2 ICPs at BOB1101, which fits this plant and Dent Place); no document names the station at the GXP. WEL Networks' Hampton Downs zone substation (Huntly GXP) is nearby: check it isn't on WEL's network.",
+  "Grid exit point: Bombay is inferred (the EA's registry has 11.7 MW of natural gas on 2 ICPs at BOB1101, which fits this plant and Dent Place); no document names the station at the GXP. It isn't on WEL's network: Counties names it among its own generators, and WEL's Table 9.2 (large generators, PDF p. 154) doesn't list it (checked 5 Dec 2026).",
   "Page name: Enviro NZ calls the site Hampton PARRC (Power & Resource Recovery Centre).",
 ]
 notes = [

@@ -6,7 +6,7 @@ fuel = "solar"
 register = ["S045"]
 reviewed = ""
 to_check = [
-  "Rating basis: 6 MW (Energy Marlborough; MWp or MWac?). Marlborough Lines' 2026 AMP (p. 21, the team's copy) may list it.",
+  "Rating basis: 6 MW (Energy Marlborough; MWp or MWac?). Marlborough Lines' 2026 AMP (p. 21) lists Energy Marlborough's other farms in MWac (Blenheim depot 0.77, Seaview 3.96, Ward 8.91) but not this one, which started generating after the plan was written (checked 5 Dec 2026).",
   "First output: August 2026 (Energy Marlborough). An embedded meter or release with the day.",
   "Elenz data: is it in the embedded solar estimate at BLN0331?",
 ]

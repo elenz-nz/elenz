@@ -8,7 +8,7 @@ osm = ["way/1339362692"]
 reviewed = ""
 to_check = [
   "Capacity: 14 generators of about 1 MW each (WM, 2022; an older WM page says 14 one-megawatt generators); Te Ara gave 9 MW in 2009. A current rating from WM or Vector.",
-  "Grid exit point: embedded_points.csv infers Silverdale (SVL0331, grade B), but the EA's registry (GUEHMT, Oct 2026) has no bio-mass at SVL0331 or any other Vector GXP big enough (ALB0331 2.78 MW on 3 ICPs). How is Redvale registered? Vector's 2026 AMP (the team's copy) may name its planning area.",
+  "Grid exit point: embedded_points.csv infers Silverdale (SVL0331, grade B), but the EA's registry (GUEHMT, Oct 2026) has no bio-mass at SVL0331 or any other Vector GXP big enough (ALB0331 2.78 MW on 3 ICPs). How is Redvale registered? Vector's 2026 AMP (checked 5 Dec 2026) says only that a MW-scale landfill generator operates in its Silverdale planning area (§10.6.2, PDF p. 107), the area Silverdale GXP supplies (§3.5.4, PDF p. 26), which supports SVL0331 but doesn't name the station. The EA's network supply points table has no embedded network for it under SVL0331 either.",
   "Commissioned: the landfill opened in 1993 (Te Ara); WM's oldest Redvale generator retired in 2022 after 15 years. A dated source for first generation.",
 ]
 notes = [
