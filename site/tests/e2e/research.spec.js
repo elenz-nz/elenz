@@ -107,7 +107,7 @@ test.describe('plant research page', () => {
     const saved = [];
     await page.route('**/data/plant-notes**', async (route) => {
       const req = route.request();
-      if (req.method() === 'GET') return route.fulfill({ json: { notes: { 'lead-h046': { text: 'Phoenix mine, 1886.', at: 1795000000000 } } } });
+      if (req.method() === 'GET') return route.fulfill({ json: { notes: { 'lead-h044': { text: 'Murchison, 1922.', at: 1795000000000 } } } });
       const slug = new URL(req.url()).pathname.split('/').pop(), body = req.postDataJSON();
       saved.push({ slug, ...body });
       return route.fulfill({ json: { text: body.text.trim(), at: 1795000100000 } });
@@ -121,16 +121,16 @@ test.describe('plant research page', () => {
       await leads.getByRole('button', { name: /^Historic/ }).click();
       await expect(leads.getByRole('button', { name: /^Historic/ })).toHaveAttribute('aria-pressed', 'true', { timeout: 2_000 });
     }).toPass({ timeout: 20_000 });
-    await leads.getByLabel('Search leads').fill('bullen');
+    await leads.getByLabel('Search leads').fill('six mile');
     await expect(leads.locator('tbody > tr')).toHaveCount(1);
     await expect(leads.locator('tr .has-note')).toBeVisible();
-    await leads.getByRole('button', { name: 'Bullendale' }).click();
+    await leads.getByRole('button', { name: 'Six Mile' }).click();
     const box = leads.locator('.detail').getByLabel('Team notes');
-    await expect(box).toHaveValue('Phoenix mine, 1886.');
-    await box.fill('Phoenix mine, 1886. Look in Papers Past.');
+    await expect(box).toHaveValue('Murchison, 1922.');
+    await box.fill('Murchison, 1922. Look in Papers Past.');
     await leads.locator('.detail > p.quiet').click();   // leaving the box saves it
     await expect.poll(() => saved.length).toBe(1);
-    expect(saved[0]).toEqual({ slug: 'lead-h046', text: 'Phoenix mine, 1886. Look in Papers Past.', base: 1795000000000 });
+    expect(saved[0]).toEqual({ slug: 'lead-h044', text: 'Murchison, 1922. Look in Papers Past.', base: 1795000000000 });
 
     // a lead already on a page links to it
     await leads.getByRole('button', { name: /^On a page already/ }).click();

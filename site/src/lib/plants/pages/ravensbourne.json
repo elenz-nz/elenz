@@ -1,0 +1,215 @@
+{
+ "slug": "ravensbourne",
+ "name": "Ravensbourne",
+ "plant": "",
+ "other_names": [
+  "Ravensdown Dunedin Works"
+ ],
+ "fuel": "waste",
+ "island": "SI",
+ "status": "closed",
+ "mw": 3.0,
+ "steps": [],
+ "owner": null,
+ "scheme": null,
+ "metered": null,
+ "checking": true,
+ "checked": "2026-12-06",
+ "about": {
+  "text": "Ravensdown’s fertiliser works at Ravensbourne on Otago Harbour made sulphuric acid and superphosphate from 1931. Its acid plant, which began production in 1967, raised process steam that drove a generator of about 3 MW. Manufacturing at the works ended in early 2025, and with it the generation; the site carries on as a port store.",
+  "refs": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "facts": [
+  {
+   "k": "capacity",
+   "label": "Capacity",
+   "value": "3 MW",
+   "refs": [
+    1
+   ],
+   "note": "Aurora’s 2025 AMP, Table 3-6: process steam generation at Halfway Bush"
+  },
+  {
+   "k": "other_names",
+   "label": "Other names",
+   "value": "Ravensdown Dunedin Works",
+   "refs": [
+    3,
+    2
+   ]
+  },
+  {
+   "k": "closed",
+   "label": "Closed",
+   "value": "2025",
+   "refs": [
+    3,
+    4
+   ],
+   "note": "manufacturing at the works ended in early 2025"
+  },
+  {
+   "k": "units",
+   "label": "Units",
+   "value": "Generation on the sulphuric acid plant’s process steam",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "k": "region",
+   "label": "Region",
+   "value": "Otago",
+   "refs": [
+    5
+   ]
+  },
+  {
+   "k": "territorial_authority",
+   "label": "District",
+   "value": "Dunedin City",
+   "refs": [
+    6
+   ]
+  },
+  {
+   "k": "owner",
+   "label": "Owner",
+   "value": "Ravensdown",
+   "refs": [
+    1,
+    3
+   ]
+  },
+  {
+   "k": "grid_connection",
+   "label": "Connection point",
+   "value": "Halfway Bush (HWB0331)",
+   "refs": [
+    7,
+    1
+   ]
+  }
+ ],
+ "location": {
+  "lat": -45.868859,
+  "lon": 170.542837,
+  "basis": "works",
+  "refs": [
+   8
+  ]
+ },
+ "history": [
+  {
+   "date": "February 1931",
+   "text": "Dominion Fertiliser opens the Dunedin Fertiliser Works at Ravensbourne.",
+   "refs": [
+    3
+   ]
+  },
+  {
+   "date": "September 1967",
+   "text": "A new sulphuric acid plant, built by Lurgi of Germany, begins production.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "2025",
+   "text": "Manufacturing at the works ends, and with it the acid plant’s steam generation.",
+   "refs": [
+    3,
+    4
+   ]
+  }
+ ],
+ "images": [],
+ "aerial": [
+  {
+   "k": "site",
+   "file": "aerial/ravensbourne-close.webp",
+   "across": 830,
+   "imagery": "Otago 0.1m Urban Aerial Photos (2023-2024)"
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "title": "Asset Management Plan 2025–2035 (Table 3-6, large embedded generation, p. 31)",
+   "publisher": "Aurora Energy",
+   "url": "https://www.auroraenergy.co.nz/media/0i1pdesm/aurora-energy-2025-2035-asset-management-plan.pdf",
+   "opened": "2026-11-25"
+  },
+  {
+   "n": 2,
+   "title": "Sulphuric acid plant (Dunedin Works)",
+   "publisher": "Ravensdown",
+   "url": "https://www.ravensdown.co.nz/our-company/dunedin-works-webpage/sulphuric-acid-plant-dunedin",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 3,
+   "title": "End of an era as Ravensdown plant closes",
+   "publisher": "Otago Daily Times",
+   "url": "https://www.odt.co.nz/node/3258771",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 4,
+   "title": "Ravensdown 2025 financial results reflect reshaping of the business (31 July 2025)",
+   "publisher": "Ravensdown",
+   "url": "https://www.ravensdown.co.nz/news-advice/ravensdown-2025-financial-results/",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 5,
+   "title": "Regional Council 2025 (boundaries)",
+   "publisher": "Stats NZ",
+   "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Regional_Council_2025/FeatureServer",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 6,
+   "title": "Territorial Authority 2026 (boundaries)",
+   "publisher": "Stats NZ",
+   "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Territorial_Authority_2026/FeatureServer",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 7,
+   "title": "Network supply points table",
+   "publisher": "Electricity Authority",
+   "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/MappingsAndGeospatial/NetworkSupplyPointsTable",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 8,
+   "title": "LINZ aerial imagery (LINZ Basemaps)",
+   "publisher": "Toitū Te Whenua LINZ",
+   "url": "https://basemaps.linz.govt.nz/",
+   "opened": "2026-11-18"
+  }
+ ],
+ "elenz": false,
+ "output": {
+  "text": "Ravensbourne was on a local network, and the market’s dispatch data didn’t show it. Until it closed in 2025, what it sent into the network reached the grid at Halfway Bush (HWB0331), where it was counted in Elenz’s other embedded generation, an estimate for all such plants there together, so its output isn’t shown on its own.",
+  "href": "/methods/other-embedded",
+  "link": "How other embedded generation is estimated"
+ },
+ "related": {
+  "owner": [],
+  "owner_all": true,
+  "scheme": [],
+  "fuel": [
+   {
+    "slug": "hornby",
+    "name": "Hornby"
+   }
+  ]
+ }
+}

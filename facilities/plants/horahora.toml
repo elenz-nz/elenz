@@ -1,0 +1,122 @@
+# Plant page facts for Horahora. How to check a plant: facilities/PLANTS.md.
+
+slug = "horahora"
+name = "Horahora"
+fuel = "hydro"
+register = ["H069"]
+wikidata = "Q5902511"
+reviewed = ""
+to_check = [
+  "Location: the site is under Lake Karapiro. Wikipedia’s and Wikidata’s point (-37.952217, 175.657433) is on the Horahora bridge; the Elenz team to place the station (old maps or survey plans), so the page can be published; then test district and region.",
+  "Capacity: 6.3 MW in 1913 and 10.3 MW after the 1926 upgrade (Wikipedia); the Hokitika Guardian already has it running at 10,300 kW in December 1925. The upgrade’s year, and the units.",
+  "Owners: the Waihi company’s full name (Waihi Gold Mining Company), the Government’s department in 1919 (Public Works) and 1947 (the State Hydro-electric Department).",
+]
+notes = [
+  "History round, the Historic leads (6 Dec 2026): added as a new lead straight to a plant file (H069): a closed station of 1 MW or more missing from the leads (the Elenz team, 6 Dec 2026). Not in the EA register: it closed in 1947.",
+  "Wikipedia: the country’s first large power station, built over three years from 1910 through the Waihi miners’ strike to power the Waihi gold mine about 80 km away; under the mining company it was never used to its full capacity. From 1919 it supplied Cambridge, Hamilton and the farms around, and after the upgrade the Bay of Plenty and Auckland. A fire on 1 September 1928 cut its supply and blacked out the upper North Island; full generation returned on 30 September. It was kept generating until the last day, 4 April 1947, as Lake Karapiro rose over it, six days before Karapiro’s first unit was commissioned.",
+]
+
+[location]
+value = [-37.952217, 175.657433]
+basis = "site"
+source = ["wd-q5902511", "wp-horahora"]
+grade = "B"
+checked = ""
+note = "Wikipedia’s and Wikidata’s point, on the Horahora bridge over Lake Karapiro: the station is under the lake"
+
+[facts.commissioned]
+value = "1913-10"
+source = "wp-horahora"
+grade = "B"
+checked = "2026-12-06"
+
+[facts.closed]
+value = "1947-04-04"
+source = "wp-horahora"
+grade = "B"
+checked = "2026-12-06"
+note = "submerged as Lake Karapiro filled"
+
+[facts.river]
+value = "Waikato River"
+source = "wp-horahora"
+grade = "B"
+checked = "2026-12-06"
+
+[facts.owner]
+value = "New Zealand Government"
+source = "wp-horahora"
+grade = "B"
+checked = "2026-12-06"
+note = "from 1919"
+
+[facts.previous_owners]
+value = "Waihi gold mining company, 1913–1919"
+source = "wp-horahora"
+grade = "B"
+checked = "2026-12-06"
+
+[facts.about]
+value = "Horahora on the Waikato River was New Zealand’s first large power station. The Waihi gold mining company opened it in 1913 to power its mine 80 km away, and the Government bought it in 1919 to supply the Waikato. After an upgrade to 10.3 MW it also supplied the Bay of Plenty and Auckland. It ran until April 1947, when the rising Lake Karapiro drowned it."
+source = ["wp-horahora", "paperspast-hog-1925-horahora"]
+grade = "B"
+checked = "2026-12-06"
+
+[[ratings]]
+value = 10.3
+basis = "after the 1926 upgrade (Wikipedia); the Hokitika Guardian (December 1925) has it running at its full 10,300 kW"
+source = ["wp-horahora", "paperspast-hog-1925-horahora"]
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1910"
+kind = "construction"
+value = "The Waihi gold mining company starts building the station to power its Waihi mine."
+source = "wp-horahora"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1913-10"
+kind = "commissioned"
+value = "Horahora opens at 6.3 MW, the largest generating plant in the country."
+mw = 6.3
+source = "wp-horahora"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1919"
+kind = "owner"
+value = "The Government buys the station and starts supplying Cambridge, Hamilton and the farms around."
+source = "wp-horahora"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1926"
+kind = "uprated"
+value = "An upgrade takes it to 10.3 MW, so supply reaches the Bay of Plenty and Auckland."
+mw = 4.0
+source = ["wp-horahora", "paperspast-hog-1925-horahora"]
+grade = "B"
+checked = "2026-12-06"
+note = "the Hokitika Guardian already reports it running at its full 10,300 kW in December 1925"
+
+[[history]]
+date = "1928-09-01"
+kind = "other"
+value = "A fire in the workshop and transformer house cuts its supply and blacks out the upper North Island; full generation is back on 30 September."
+source = "wp-horahora"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1947-04-04"
+kind = "closed"
+value = "Lake Karapiro rises over the station, which keeps generating to the last day."
+mw = -10.3
+source = "wp-horahora"
+grade = "B"
+checked = "2026-12-06"

@@ -23,21 +23,26 @@ const KIND = {
   hydro: ['Hydro station', 'hydro stations'], geo: ['Geothermal station', 'geothermal stations'],
   wind: ['Wind farm', 'wind farms'], solar: ['Solar farm', 'solar farms'], gas: ['Gas-fired station', 'gas-fired stations'],
   coal: ['Coal and gas station', 'coal and gas stations'], diesel: ['Diesel station', 'diesel stations'],
+  oil: ['Oil-fired station', 'oil-fired stations'],
   batt: ['Battery', 'batteries'], bio: ['Bioenergy plant', 'bioenergy plants'], waste: ['Waste heat plant', 'waste heat plants'],
   cogen: ['Cogeneration plant', 'cogeneration plants']
 };
-// a fuel the tracker doesn't have: only stations with no Elenz data use it (industrial cogeneration whose fuel isn't
-// known; ingest/plant_files.py NO_DATA_FUELS)
-const EXTRA = { cogen: { k: 'cogen', name: 'Cogeneration', tok: '--muted' } };
-export const kind = (fuel) => KIND[fuel]?.[0] ?? 'Power station';
-export const kinds = (fuel) => KIND[fuel]?.[1] ?? 'power stations';
+// fuels the tracker doesn't have: only stations with no Elenz data use them (industrial cogeneration whose fuel isn't
+// known; Marsden A's heavy fuel oil; ingest/plant_files.py NO_DATA_FUELS)
+const EXTRA = { cogen: { k: 'cogen', name: 'Cogeneration', tok: '--muted' }, oil: { k: 'oil', name: 'Oil', tok: '--f-diesel' } };
+// coal with no Elenz data is a closed city or state coal station (Meremere, Evans Bay, Kings Wharf), not a Huntly
+// Rankine that also burns gas (design decision, 6 Dec 2026)
+const COAL_ONLY = ['Coal-fired station', 'coal-fired stations'];
+const pick = (fuel, elenz) => (fuel === 'coal' && elenz === false ? COAL_ONLY : KIND[fuel]);
+export const kind = (fuel, elenz = true) => pick(fuel, elenz)?.[0] ?? 'Power station';
+export const kinds = (fuel, elenz = true) => pick(fuel, elenz)?.[1] ?? 'power stations';
 export const islandName = (isl) => (isl === 'SI' ? 'South Island' : isl === 'CI' ? 'Chatham Islands' : 'North Island');
 export const fuelOf = (k) => FUELS.find((f) => f.k === k) ?? EXTRA[k] ?? { k, name: k, tok: '--muted' };
 export const STATUS = { operating: 'Operating', closed: 'Closed', pending: 'Not generating yet' };
 
 /** The line under a page's name: "Hydro station in the South Island, part of the Waitaki hydro scheme". */
 export function subtitle(p) {
-  const closed = p.status === 'closed' ? 'Closed ' + kind(p.fuel).toLowerCase() : kind(p.fuel);
+  const closed = p.status === 'closed' ? 'Closed ' + kind(p.fuel, p.elenz).toLowerCase() : kind(p.fuel, p.elenz);
   const scheme = p.scheme && p.scheme !== p.name ? `, part of the ${p.scheme} hydro scheme` : '';
   return `${closed} in the ${islandName(p.island)}${scheme}`;
 }
@@ -46,11 +51,11 @@ export function subtitle(p) {
 export function description(p) {
   if (p.elenz === false) {
     // a station with no Elenz data (design decision, 30 Nov 2026): no output figures to offer
-    const what = p.status === 'closed' ? `a closed ${kind(p.fuel).toLowerCase()}` : `a ${kind(p.fuel).toLowerCase()}`;
+    const what = p.status === 'closed' ? `a closed ${kind(p.fuel, p.elenz).toLowerCase()}` : `a ${kind(p.fuel, p.elenz).toLowerCase()}`;
     const full = `${p.name}, ${what} in the ${islandName(p.island)}: where it is, who owns it and its capacity, with a source for every fact.`;
     return full.length <= 160 ? full : full.replace(', with a source for every fact', '');
   }
-  const what = p.status === 'closed' ? `a closed ${kind(p.fuel).toLowerCase()}` : `a ${kind(p.fuel).toLowerCase()}`;
+  const what = p.status === 'closed' ? `a closed ${kind(p.fuel, p.elenz).toLowerCase()}` : `a ${kind(p.fuel, p.elenz).toLowerCase()}`;
   const now = p.status === 'operating' ? 'its output now and in every year in our records' : 'its output in every year in our records';
   const full = `${p.name}, ${what} in the ${islandName(p.island)}: ${now}, its capacity factor and installed capacity.`;
   // a long name ("Fonterra Dairy – Whareroa") would pass 160 characters: drop the second "its"
@@ -62,7 +67,7 @@ export function description(p) {
 // farm"), so a page's <title> names the plant that way: the plant file's `title_name` where people know it by another
 // name, otherwise its name with what it is added where the name doesn't already say.
 const SUFFIX = { hydro: 'Power Station', geo: 'Power Station', gas: 'Power Station', coal: 'Power Station',
-  diesel: 'Power Station', wind: 'Wind Farm', solar: 'Solar Farm', batt: 'Battery' };
+  diesel: 'Power Station', oil: 'Power Station', wind: 'Wind Farm', solar: 'Solar Farm', batt: 'Battery' };
 // a name with one of these words already says what it is ("West Wind", "Falls Dam Hydro", "Bream Bay Peaker")
 const SAYS = /\b(farm|station|stations|battery|plant|peaker|peakers|turbine|array|power|hydro|wind|solar|cogeneration|landfill)\b/i;
 

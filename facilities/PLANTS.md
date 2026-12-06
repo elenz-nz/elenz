@@ -199,7 +199,7 @@ the leads in groups, worked out by `lead_group` in `ingest/plant_research.py`, i
 
 An Under 1 MW lead becomes a plant file only as an exception (design decision, 30 Nov 2026), when it passes at least
 one of these: it is the main supply for a place off the national grid (Stewart Island, the Chatham Islands, Haast's
-Turnbull River); a grade A or B source calls it a first or a landmark (Ōkere Falls, Dawson Falls, Brooklyn); or it
+Turnbull River); a grade A or B source calls it a first or a landmark (Ōkere Falls, Dawson Falls, Brooklyn, Bullendale, Reefton, Omanawa Falls); or it
 shows in the EA's data (a register entry, a metered code, or a clear match in the EA's distributed generation
 registry, as Kourarau's two hydro ICPs at Masterton). It still needs a grade A or B source for its rating and owner,
 and network backup plant, rooftop or on-farm systems, private systems, heat-only plant and projects never built stay
@@ -232,16 +232,20 @@ published (design decision, 29 Nov 2026). Each such file says so in its first no
 Design decision, 30 Nov 2026: a plant file without `plant` gets a public page once its `[location]` is checked, unless
 it has `page = false`. The page is facts only: no Now panel, history or capacity chart, and no figures of Elenz's own.
 In their place an "In Elenz's data" panel says where the station's output shows up: off the grid (`supply =
-"off-grid"`), closed before 1997 (a Closed fact), part of the embedded solar estimate (`fuel = "solar"`) or part of
-other embedded generation, at its grid exit point where `[grid_connection]` is published. The plants index's Output filter
+"off-grid"`), closed before 1997 (a Closed fact), closed in 1997 with no output in the records (a grid station with no
+`[grid_connection]`, Marsden A), part of the embedded solar estimate (`fuel = "solar"`) or part of other embedded
+generation, at its grid exit point where `[grid_connection]` is published; a station on a local network that has
+closed since 1997 (Ravensbourne) is told in the past tense (design decision, 6 Dec 2026). The plants index's Output filter
 ("Not tracked") shows or hides them. Embedded meter data doesn't stand in for a chart: a grid
 exit point's injection covers every plant behind it, so it isn't the station's output.
 
 The header comes from the file, as the tracker's data has nothing for it:
 
 ```toml
-fuel = "hydro"            # hydro, geo, wind, solar, gas, coal, diesel, batt, bio, waste, or cogen (industrial
-                          # cogeneration whose fuel isn't known); the tracker's fuel keys otherwise
+fuel = "hydro"            # hydro, geo, wind, solar, gas, coal, diesel, batt, bio, waste, cogen (industrial
+                          # cogeneration whose fuel isn't known) or oil (heavy fuel oil: Marsden A); the tracker's
+                          # fuel keys otherwise. Coal on a page with no Elenz data reads "Coal-fired station" (a closed
+                          # coal-only station), not the Huntly Rankines' "Coal and gas station".
 supply = "off-grid"       # optional: not connected to the national grid (an island's or isolated area's own supply,
                           # a stand-alone station)
 page = false              # optional: never published (network backup plant)
