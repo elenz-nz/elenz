@@ -8,7 +8,6 @@ wikidata = "Q5682287"
 osm = ["relation/3666844"]
 reviewed = ""
 to_check = [
-  "Owner before 1999: NZ History and the Sunday Star-Times say Genesis built it in 1996, before Genesis Energy existed (it was formed in the 1999 reforms). Who built and owned stage 1 (an ECNZ or Wairarapa power board project?) needs a source.",
   "Any date Meridian sets to decommission or repower it (could ask with the photo permission emails).",
   "Elenz data: Powerco puts both stages at Greytown GXP, where they are in Elenz's other embedded generation. Is there a distinct embedded meter or reconciliation series for them?",
 ]
@@ -70,11 +69,11 @@ checked = "2026-11-28"
 note = "through NZ Windfarms, which bought Hau Nui in October 2024 and which Meridian bought in July 2025"
 
 [facts.previous_owners]
-value = "Genesis Energy (to 2024); NZ Windfarms (2024–2025)"
-source = ["nzx-nwf-hau-nui-2024", "meridian-nzwf-2025"]
-grade = "A"
-checked = "2026-11-28"
-note = "NZ Windfarms bought it from Genesis on 25 October 2024; Meridian completed its purchase of NZ Windfarms in July 2025"
+value = "Wairarapa Electricity, which built stage 1, to 1999; Genesis Energy, 1999–2024; NZ Windfarms, 2024–2025"
+source = ["forestbird-1996-hau-nui", "post-2018-hau-nui", "nzx-nwf-hau-nui-2024", "meridian-nzwf-2025"]
+grade = "B"
+checked = "2026-12-06"
+note = "Forest and Bird (August 1996) calls the seven-turbine farm Wairarapa Electricity's; The Post (2018) says it was set up as part of Wairarapa Electricity and passed to Genesis when ECNZ was split in 1999; NZ Windfarms bought it from Genesis on 25 October 2024; Meridian completed its purchase of NZ Windfarms in July 2025"
 
 [facts.about]
 value = "Hau Nui, about 21 km south-east of Martinborough, was New Zealand's first wind farm: its first seven turbines began generating in June 1996, and eight more were added in 2004, for 15 in all and 8.65 MW. It feeds Powerco's local network rather than the national grid. Genesis sold it to NZ Windfarms in 2024, which Meridian bought in 2025."
@@ -99,12 +98,21 @@ checked = "2026-11-28"
 [[history]]
 date = "1996-06-06"
 kind = "commissioned"
-value = "New Zealand's first wind farm starts generating with seven turbines of 550 kW."
+value = "New Zealand's first wind farm, Wairarapa Electricity's, starts generating with seven turbines of 550 kW."
 mw = 3.85
-source = ["nzhistory-hau-nui", "windenergy-hau-nui"]
+source = ["nzhistory-hau-nui", "windenergy-hau-nui", "forestbird-1996-hau-nui"]
 grade = "A"
 checked = "2026-12-06"
-note = "NZ History says Genesis Energy commissioned it, but Genesis was formed only in 1999; who built stage 1 is still open"
+note = "NZ History says Genesis Energy commissioned it, but Genesis was formed only in 1999: Forest and Bird (August 1996) names Wairarapa Electricity as its owner"
+
+[[history]]
+date = "1999-04-01"
+kind = "owner"
+value = "Wairarapa Electricity's generation, Hau Nui included, passes to Genesis Power as the electricity reforms split ECNZ and the power companies."
+source = ["post-2018-hau-nui", "wp-genesis-energy"]
+grade = "B"
+checked = "2026-12-06"
+note = "Genesis Power (Genesis Energy from 2013) began business on 1 April 1999 and took Hau Nui and the Kourarau scheme from Wairarapa Electricity"
 
 [[history]]
 date = "2004-12"

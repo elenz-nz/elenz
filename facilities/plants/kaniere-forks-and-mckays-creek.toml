@@ -6,7 +6,8 @@ fuel = "hydro"
 register = ["H026", "H027", "E021"]
 reviewed = ""
 to_check = [
-  "Kaniere Forks commissioned: Contact gives 1911 (MBIE and Wikipedia's list agree); one copy of Contact's page read 1909 in a search result; Westpower's AMP gives 1931 (probably McKays Creek's year repeated). Keep 1911 unless a better source turns up.",
+  "Kaniere Forks commissioned: Contact gives 1911 (MBIE and Wikipedia's list agree); one copy of Contact's page read 1909 in a search result, and the councils' 2012 consent decision (westland-kaniere-2012, para. 4) also says the first Kaniere Forks station was commissioned in 1909 and extended with McKays Creek in 1931; Westpower's AMP gives 1931 (probably McKays Creek's year repeated). Keep 1911 unless a better source turns up.",
+  "Owners before Westpower (history round, batch 7): the board-era chain (Westland Electric Power Board?) for both stations.",
   "Capacities: Contact gives 1 MW for the two together; Westpower's AMP 0.5 (Kaniere Forks) and 1.1 (McKays Creek); MBIE and Wikipedia's list 0.43 and 1.1. Which is the scheme's rating?",
   "Grid exit point: Westpower's AMP puts the Kokatahi-Kowhitirangi area on Hokitika GXP (p. 126); both stations connect at their own 11 kV points. Hokitika is an inference to confirm.",
   "Wikidata items.",
@@ -64,6 +65,13 @@ source = ["contact-kaniere-mckays", "contact-manawa-2025", "westpower-amp-2026"]
 grade = "A"
 checked = "2026-11-26"
 note = "Manawa Energy (formerly Trustpower) until Contact bought it in July 2025"
+
+[facts.previous_owners]
+value = "Westpower, to 1999; Trustpower (Manawa Energy from 2022), 1999\u20132025"
+source = ["doc-waitaha-economics", "westland-kaniere-2012", "contact-manawa-2025"]
+grade = "A"
+checked = "2026-12-06"
+note = "Westpower owned both stations until 1999 (the Waitaha review for DOC); Trustpower bought the schemes in 1999 (the councils' 2012 consent decision, para. 4); Contact bought Manawa on 11 July 2025"
 
 [[ratings]]
 value = 1

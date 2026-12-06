@@ -12,7 +12,7 @@
  "scheme": null,
  "metered": null,
  "checking": true,
- "checked": "2026-11-27",
+ "checked": "2026-12-06",
  "about": null,
  "facts": [
   {
@@ -69,6 +69,17 @@
    "note": "Manawa Energy (formerly Trustpower) until Contact bought it in July 2025"
   },
   {
+   "k": "previous_owners",
+   "label": "Previous owners",
+   "value": "Westpower, to 1999; Trustpower (Manawa Energy from 2022), 1999–2025",
+   "refs": [
+    7,
+    8,
+    5
+   ],
+   "note": "Westpower owned both stations until 1999 (the Waitaha review for DOC); Trustpower bought the schemes in 1999 (the councils' 2012 consent decision, para. 4); Contact bought Manawa on 11 July 2025"
+  },
+  {
    "k": "stations",
    "label": "Stations",
    "refs": [
@@ -82,7 +93,7 @@
    "label": "Connection point",
    "value": "Hokitika (HKK0661)",
    "refs": [
-    7,
+    9,
     6
    ]
   }
@@ -92,7 +103,7 @@
   "lon": 171.0578739615432,
   "basis": "station",
   "refs": [
-   8
+   10
   ]
  },
  "images": [],
@@ -149,13 +160,27 @@
   },
   {
    "n": 7,
+   "title": "Proposed Waitaha Hydro Scheme: Assessment of Reasons, Financial Viability, and Alternative Locations",
+   "publisher": "Department of Conservation",
+   "url": "https://www.doc.govt.nz/contentassets/f573d030e09e4a24b36c5d403dc0cf19/waitaha-reasons-financial-viability-alternative-locations.pdf",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 8,
+   "title": "Decision on TrustPower Limited's applications for the McKays Creek and Kaniere Forks hydro-electric power schemes (26 July 2012)",
+   "publisher": "West Coast Regional Council and Westland District Council",
+   "url": "https://www.westlanddc.govt.nz/sites/default/files/decision-chapters-1-9-11.pdf",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 9,
    "title": "Network supply points table",
    "publisher": "Electricity Authority",
    "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/MappingsAndGeospatial/NetworkSupplyPointsTable",
    "opened": "2026-11-19"
   },
   {
-   "n": 8,
+   "n": 10,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

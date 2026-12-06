@@ -8,7 +8,7 @@ reviewed = ""
 to_check = [
   "Commissioned: the dam opened on 7 November 1998; find when the power station first generated (Wikipedia's list gives 1999).",
   "Wikidata item for the dam or station.",
-  "For the history round: owners over time (the Opuha Dam Partnership, half Alpine Energy's through Timaru Electricity in 1999, until the farmer irrigators bought the scheme outright about ten years after it began; Commerce Commission exemption of 8 Feb 1999 for a 5 to 7.5 MW upgrade).",
+  "Previous owners (history round, batch 7): the year the irrigators bought Alpine Energy's share and the partnership became Opuha Water Ltd (Opuha Water says about ten years after the scheme began), and whether the 5 to 7.5 MW upgrade went ahead (Opuha Water gives 7 MW today).",
 ]
 notes = [
   "Station leads round, batch C (25 Nov 2026): lead E014 (Opuha, 7 MW, Alpine). Not in the EA register or metered_plants.csv under any code; other embedded at ABY0111 (embedded_points.csv).",
@@ -71,6 +71,13 @@ source = "opuha-water-history"
 grade = "A"
 checked = "2026-11-25"
 note = "owned by the farmer irrigators, its 100% shareholders"
+
+[facts.previous_owners]
+value = "the Opuha Dam Partnership, through Opuha Dam Limited, up to half of it Alpine Energy's (through Timaru Electricity)"
+source = ["opuha-water-history", "gazette-1999-au1100", "comcom-opuha-1999"]
+grade = "A"
+checked = "2026-12-06"
+note = "the partnership formed in 1992; the Commerce Commission's first exemption under the Electricity Industry Reform Act (8 February 1999) let Alpine Energy keep up to 50% of the partnership and its management contract while the station was uprated from 5 to 7.5 MW; about ten years after the scheme began, the farmer irrigators bought it outright"
 
 [[ratings]]
 value = 7

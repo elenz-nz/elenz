@@ -55,10 +55,17 @@ checked = "2026-11-25"
 
 [facts.owner]
 value = "Pioneer Energy"
-source = "pioneer-wye-creek"
+source = ["pioneer-wye-creek", "pioneer-restructure-2024"]
 grade = "A"
-checked = "2026-11-25"
-note = "through Pioneer Energy Renewables, whose locations pages list it"
+checked = "2026-12-06"
+note = "through Pioneer Energy Renewables: Pioneer moved its generation into Pioneer Energy Renewables LP (75.8% Pioneer, 24.2% Buller Electricity) in July 2024, with the Southern Generation partnership's assets"
+
+[facts.previous_owners]
+value = "the Goldfields Dredging Company, which built it; the Otago Central Electric Power Board from September 1941; Central Electric (1993\u20131999); Pioneer Generation, Pioneer Energy from 2016 (1999\u20132024)"
+source = ["pioneer-wye-creek", "pioneer-history", "pioneer-restructure-2024"]
+grade = "A"
+checked = "2026-12-06"
+note = "the dredging company was liquidated in 1929 and the board bought the plant in September 1941 (Pioneer); Pioneer's own, never the Southern Generation partnership's, it went into Pioneer Energy Renewables in July 2024"
 
 [[ratings]]
 value = 2

@@ -8,7 +8,7 @@ osm = ["relation/12589016"]
 reviewed = ""
 to_check = [
   "Wikidata item.",
-  "For the history round: built as Okarito Forks; owners before Trustpower.",
+  "Owners before Westpower (history round, batch 7): who built Okarito Forks in 1960, and who redeveloped it in 1991 (the West Coast board?).",
 ]
 notes = [
   "History round, batch 6 (6 Dec 2026): Commissioned stays 1960 (Contact, MBIE); the timeline gives the redeveloped station's year in service, 1991 (Westpower's AMP), with Contact's '1990s'.",
@@ -71,6 +71,13 @@ grade = "A"
 checked = "2026-11-26"
 note = "Manawa Energy (formerly Trustpower) until Contact bought it in July 2025"
 
+[facts.previous_owners]
+value = "Westpower, to 1999; Trustpower (Manawa Energy from 2022), 1999\u20132025"
+source = ["doc-waitaha-economics", "wp-manawa-energy", "contact-manawa-2025"]
+grade = "B"
+checked = "2026-12-06"
+note = "Westpower owned Wahapo until 1999 (the Waitaha review for DOC); Trustpower bought it in the 1998 reforms; Contact bought Manawa on 11 July 2025"
+
 [[ratings]]
 value = 3
 basis = "Contact: maximum capacity"
@@ -101,6 +108,15 @@ source = ["westpower-amp-2026", "contact-wahapo"]
 grade = "A"
 checked = "2026-12-06"
 note = "Westpower's AMP gives 1991 as its year in service; Contact says it was redeveloped in the 1990s"
+
+[[history]]
+date = "1999"
+kind = "owner"
+value = "Westpower sells its generation, Wahapo included, as the 1998 reforms require; Trustpower buys it."
+source = ["doc-waitaha-economics", "wp-manawa-energy"]
+grade = "B"
+checked = "2026-12-06"
+note = "Westpower's accounts to 31 March 1999 show the sale of its energy and generation business (Gazette 1999 issue 180)"
 
 [[history]]
 date = "2025-07-11"

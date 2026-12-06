@@ -50,9 +50,10 @@ checked = ""
 
 [facts.owner]
 value = "Pioneer Energy"
-source = "otagonet-amp-2026"
+source = ["otagonet-amp-2026", "pioneer-restructure-2024"]
 grade = "A"
-checked = ""
+checked = "2026-12-06"
+note = "through Pioneer Energy Renewables: Pioneer moved its generation into Pioneer Energy Renewables LP (75.8% Pioneer, 24.2% Buller Electricity) in July 2024, with the Southern Generation partnership's assets"
 
 [[ratings]]
 value = 1.25

@@ -80,10 +80,17 @@ checked = ""
 
 [facts.owner]
 value = "Pioneer Energy"
-source = "pioneer-fraser"
+source = ["pioneer-fraser", "pioneer-restructure-2024"]
 grade = "A"
-checked = "2026-11-25"
-note = "through Pioneer Energy Renewables, whose locations pages list the scheme"
+checked = "2026-12-06"
+note = "through Pioneer Energy Renewables: Pioneer moved its generation into Pioneer Energy Renewables LP (75.8% Pioneer, 24.2% Buller Electricity) in July 2024, with the Southern Generation partnership's assets"
+
+[facts.previous_owners]
+value = "Otago Central Electric Power Board, which built Lower Fraser; Central Electric (1993\u20131999); Pioneer Generation, Pioneer Energy from 2016 (1999\u20132024)"
+source = ["pioneer-history", "pioneer-restructure-2024"]
+grade = "A"
+checked = "2026-12-06"
+note = "the board became Central Electric in 1993 and Pioneer Generation in 1999, when it kept its generation; renamed Pioneer Energy in 2016; the scheme was Pioneer's own, never the Southern Generation partnership's, and went into Pioneer Energy Renewables in July 2024"
 
 [[ratings]]
 value = "Upper Fraser 8; Lower Fraser 3"
