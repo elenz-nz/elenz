@@ -133,10 +133,6 @@
 			</ul>
 		</div>
 
-		{#if p.checking}
-			<p class="checking" role="note">We’re still checking this page’s facts against their sources.{tracked ? ' The live and history figures are Elenz’s own.' : ''} <a href="/methods/plants#checking">How we check plant pages</a></p>
-		{/if}
-
 		{#snippet coords(at?: { lat: number; lon: number; name?: string })}{@const pt = at?.name ? at : p.location}<span class="num">{Math.abs(pt.lat).toFixed(3)}° S, {Math.abs(pt.lon).toFixed(3)}° {pt.lon < 0 ? 'W' : 'E'}</span>{#if at?.name}{:else}{p.location.basis !== 'station' ? ` · ${p.location.basis}` : ''}{@render refs(p.location.refs)}{/if}{/snippet}
 
 		{#if p.images.length || p.location || operating}
@@ -222,6 +218,23 @@
 					<p>{p.output.text}</p>
 					<a class="link" href={p.output.href}>{p.output.link}</a>
 				</section>
+				{#if p.built}
+					{@const b = p.built.steps}
+					<section class="panel" id="capacity" aria-labelledby="cap-h">
+						<div class="p-head">
+							<h2 id="cap-h">Capacity over time</h2>
+							<span class="p-tip"><InfoTip>
+								<p>This shows {p.name}’s capacity from its Timeline below: its capacity when commissioned and each change its sources give. Elenz has no data of its own for this plant.</p>
+								<ul>{#each b as s}<li>{fmtCap(s.mw)} MW from {earlyFrom(s.date)}</li>{/each}</ul>
+								<p>Point at the chart for each step.</p>
+							</InfoTip></span>
+						</div>
+						<p class="ctx"><span class="chip">{earlyFrom(b[0].date)} to {p.built.end ? earlyFrom(p.built.end) : 'now'}</span> MW</p>
+						<CapSteps steps={[]} early={b} records={false} first={b[0].from.slice(0, 7)} last={p.built.end ? p.built.end.slice(0, 7).padEnd(7, '-12') : new Date(clock).toISOString().slice(0, 7)}
+							endLabel={p.built.end ? earlyFrom(p.built.end) : 'now'} {tok}
+							label="{p.name}’s capacity from its Timeline: {b.map((s: any) => `${fmtCap(s.mw)} MW from ${earlyFrom(s.date)}`).join(', ')}" />
+					</section>
+				{/if}
 				{:else if p.status !== 'pending'}
 				<section class="panel" aria-labelledby="hist-h">
 					<div class="p-head">
@@ -297,7 +310,7 @@
 							</InfoTip></span>
 						</div>
 						<p class="ctx"><span class="chip">{p.early ? earlyFrom(p.early[0].date) : span ? monthName(span.first) : 'August 1997'} to {p.status === 'closed' && span ? monthName(span.last) : 'now'}</span> MW</p>
-						<CapSteps steps={p.steps} early={p.early ?? []} first={span?.first ?? '1997-08'} last={p.status === 'closed' && span ? span.last : new Date(clock).toISOString().slice(0, 7)} {tok}
+						<CapSteps steps={p.steps} early={p.early ?? []} first={span?.first ?? '1997-08'} last={p.status === 'closed' && span ? span.last : new Date(clock).toISOString().slice(0, 7)} endLabel={p.status === 'closed' && span ? monthName(span.last) : 'now'} {tok}
 							label="{p.name}’s installed capacity: {p.early ? `before our records, ${p.early.map((s: any) => `${fmtMw(s.mw)} MW from ${earlyFrom(s.date)}`).join(', ')}; then ` : ''}{p.steps.map((s: any) => `${fmtMw(s.mw)} MW${s.from ? ` from ${monthName(s.from.slice(0, 7))}` : ''}`).join(', ')}" />
 					</section>
 				{/if}
@@ -393,8 +406,6 @@
 	.tags .sw { width: 10px; height: 10px; border-radius: 2px; background: var(--c); }
 	.tags .st.operating { background: var(--live-bg); color: var(--live-ink); font-weight: 600; }
 	.tags .st.closed, .tags .st.pending { background: var(--warn-bg); color: var(--warn-ink); font-weight: 600; }
-	.checking { margin: 0; background: var(--warn-bg); color: var(--warn-ink); border-radius: 4px; padding: 10px 14px; font-size: 0.9rem; line-height: 1.5; }
-	.checking a { color: inherit; }
 
 	.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; min-width: 0; display: grid; gap: 10px; align-content: start; }
 	.panel > p, .panel p { margin: 0; }

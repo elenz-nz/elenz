@@ -254,8 +254,9 @@ included, opens in a new tab (`#lib/site/newtabs.js`, design decision 19 Nov 202
 stay put. Tests: `tests/research.test.js`, `tests/e2e/research.spec.js` and the `/plants/research` and
 `/data/plant-notes` blocks in the Worker tests.
 
-The page: name, a line from Elenz's data (`subtitle()`), tags (fuel, island, owner, status, installed MW); "We're still
-checking this page's facts" until the plant file's `reviewed` is set; then, beside the Now panel, the picture panel
+The page: name, a line from Elenz's data (`subtitle()`), tags (fuel, island, owner, status, installed MW) (the "We're still
+checking this page's facts" note at the top was taken off on 6 Dec 2026, a design decision: until the plant file's
+`reviewed` is set, only the Facts list says more appear once checked); then, beside the Now panel, the picture panel
 (`Media.svelte`, design decision of the page review, 19 Nov 2026) with a Photos tab and a Location tab, shown only when
 the plant has both. Photos: every row of `plant_images.csv` for the plant, in file order (the files go in
 `static/plants/`, and `plant_pages.py --check` fails if one is missing), in a strip that swipes on a phone (CSS scroll
@@ -275,7 +276,11 @@ its plant file's checked location, and `plant_pages.py --check` fails when a loc
 file is missing. The Now panel takes the full width with neither; three figures (the latest 12 whole months and their capacity factor, the most in a calendar year
 in our records; for a closed plant its total, best year and last month); generation by year (Energy or Capacity factor,
 dashed lines where installed MW changed, the plant's metering note from `plants.json` under it); the last 24 whole months;
-installed capacity over time with each step's source in its ⓘ (for a plant whose timeline has a checked commissioned event before its first capacity row, `early` in its JSON from `plant_pages.early_steps` starts the chart there, dashed and lighter up to a mark where the records begin: forward from the commissioned event's MW as the timeline's sources give them, or worked back from the first counted MW when that event has none; design decision, 6 Dec 2026); the Timeline (design decision, 5 Dec 2026: the plant
+installed capacity over time with each step's source in its ⓘ (for a plant whose timeline has a checked commissioned event before its first capacity row, `early` in its JSON from `plant_pages.early_steps` starts the chart there, dashed and lighter up to a mark where the records begin: forward from the commissioned event's MW as the timeline's sources give them, or worked back from the first counted MW when that event has none; design decision, 6 Dec 2026; a page of facts only gets
+`built` from `plant_pages.timeline_steps`, its timeline's steps alone from a commissioned event with MW to now (or its
+closing), drawn solid with no records mark (`records={false}`), only where the last step is within `TIMELINE_FIT`, 15%,
+of the headline MW, so a timeline that doesn't add up draws nothing; pointing at or tapping either chart shows a popup
+with the step's MW and its dates, design decision, 6 Dec 2026); the Timeline (design decision, 5 Dec 2026: the plant
 file's checked `[[history]]` events, oldest first, as `history` in its JSON, each with its date as the style guide
 writes it, its sources numbered with the facts' and its note in an ⓘ; `#timeline`; left out where none is checked, and
 on a facts-only page under "In Elenz's data"; `plant_files.py --check` ties each event's `step` to the capacity rows,

@@ -182,7 +182,8 @@
    "text": "The three oldest units are taken out of service.",
    "refs": [
     7
-   ]
+   ],
+   "note": "the three units' sizes as Wikipedia gives them (480, 240 and 825 kW)"
   },
   {
    "date": "June 2014",
@@ -207,6 +208,40 @@
    ]
   }
  ],
+ "built": {
+  "steps": [
+   {
+    "from": "1925-12-01",
+    "date": "1925-12",
+    "mw": 0.48
+   },
+   {
+    "from": "1938-01-01",
+    "date": "1938",
+    "mw": 0.72
+   },
+   {
+    "from": "1952-08-01",
+    "date": "1952-08",
+    "mw": 1.545
+   },
+   {
+    "from": "1981-01-01",
+    "date": "1981",
+    "mw": 4.545
+   },
+   {
+    "from": "2013-12-01",
+    "date": "2013-12",
+    "mw": 3.0
+   },
+   {
+    "from": "2014-06-01",
+    "date": "2014-06",
+    "mw": 4.2
+   }
+  ]
+ },
  "images": [],
  "aerial": [
   {

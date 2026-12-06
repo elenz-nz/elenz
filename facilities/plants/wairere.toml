@@ -167,9 +167,11 @@ checked = "2026-12-06"
 date = "2013-12"
 kind = "unit retired"
 value = "The three oldest units are taken out of service."
+mw = -1.545
 source = "wp-wairere"
 grade = "B"
 checked = "2026-12-06"
+note = "the three units' sizes as Wikipedia gives them (480, 240 and 825 kW)"
 
 [[history]]
 date = "2014-06"

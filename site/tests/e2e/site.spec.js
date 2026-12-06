@@ -673,6 +673,26 @@ test.describe('plant pages', () => {
     await page.goto('/plants/kowhai-park-solar-farm');
     await expect(page.locator('#capacity svg[role="img"] path.pre')).toHaveCount(0);
   });
+
+  // a page of facts only draws its timeline's capacity, with no records mark, and pointing at a chart shows its step
+  // (design decision, 6 Dec 2026); Amethyst's timeline is empty, so its page has no chart (above)
+  test('a page of facts only charts its timeline, and pointing at a capacity chart shows the step', async ({ page }) => {
+    await page.goto('/plants/wairere');
+    const cap = page.locator('#capacity');
+    await expect(cap.locator('h2')).toHaveText('Capacity over time');
+    await expect(cap.locator('.ctx .chip')).toHaveText('December 1925 to now');
+    await expect(cap.locator('svg[role="img"]')).toHaveAttribute('aria-label', /480 kW from December 1925|0\.48 MW from December 1925/);
+    await expect(cap.locator('.rec')).toHaveCount(0);
+    await expect(page.locator('.checking')).toHaveCount(0);
+    const svg = cap.locator('svg[role="img"]'), box = await svg.boundingBox();
+    await svg.hover({ position: { x: box.width - 20, y: box.height / 2 } });
+    await expect(cap.locator('.pop')).toContainText('4.2 MW');
+    await expect(cap.locator('.pop')).toContainText('to now');
+    await page.goto('/plants/clyde');
+    const c = page.locator('#capacity svg[role="img"]'), b = await c.boundingBox();
+    await c.hover({ position: { x: 60, y: b.height / 2 } });
+    await expect(page.locator('#capacity .pop')).toContainText('Before our records');
+  });
 });
 
 // the plant index (/plants): without a LINZ key (as in checks.yml) the map is the drawn outline
