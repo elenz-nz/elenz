@@ -69,9 +69,17 @@ checked = "2026-11-28"
 
 [facts.owner]
 value = "Pioneer Energy Renewables"
-source = ["pioneer-horseshoe-bend-wind", "aurora-amp-2025"]
+source = ["pioneer-horseshoe-bend-wind", "aurora-amp-2025", "pioneer-restructure-2024"]
 grade = "A"
-checked = "2026-11-28"
+checked = "2026-12-06"
+note = "Pioneer moved its generation into Pioneer Energy Renewables LP (75.8% Pioneer, 24.2% Buller Electricity) in July 2024, with the Southern Generation partnership's assets"
+
+[facts.previous_owners]
+value = "Pioneer Generation, Pioneer Energy from 2016 (2009\u20132024)"
+source = ["pioneer-horseshoe-bend-wind", "pioneer-history", "pioneer-restructure-2024"]
+grade = "A"
+checked = "2026-12-06"
+note = "built by Pioneer as its first wind farm; Pioneer's own, never the Southern Generation partnership's, it went into Pioneer Energy Renewables in July 2024"
 
 [facts.about]
 value = "Horseshoe Bend wind farm was Pioneer's first wind farm, built in 2009 within its Teviot hydro scheme, about 15 km east of Roxburgh. Its three 0.75 MW turbines stand on a plateau about 600 m up, south of the Teviot River between the Horseshoe Bend power station and dam, on Pioneer's own land. It feeds Aurora's network and makes about 1.9 GWh a year."

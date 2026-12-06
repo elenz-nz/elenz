@@ -7,7 +7,7 @@ register = ["B013"]
 reviewed = ""
 to_check = [
   "Commissioned: 2008 on Wikipedia and energynews (1 MW then). A dated source for first output.",
-  "Owners: Wikipedia names Mercury (Mighty River Power) as operator; HG Leach & Co owned the landfill; WM bought it about 2017. Who owned the generators when, and since when WM.",
+  "Owners (history round, batch 7): HG Leach (to late 2016) and WM are published. Wikipedia names Mercury (Mighty River Power) as operator: did it own or run the engines under HG Leach? The 2005 project planned four modular sets.",
   "Capacity: Powerco's 2026 AMP and Wikipedia give 2.0 MW; how many engines?",
 ]
 notes = [
@@ -55,6 +55,13 @@ value = "Waste Management NZ"
 source = ["wm-landfill-total", "wm-tirohia-2020"]
 grade = "A"
 checked = "2026-11-29"
+
+[facts.previous_owners]
+value = "HG Leach & Co, the landfill's owner, which set up its gas-to-power project, to late 2016"
+source = ["scoop-hgleach-2005", "scoop-wm-2017"]
+grade = "B"
+checked = "2026-12-06"
+note = "HG Leach's project to run landfill gas through modular generating sets won emissions units in August 2005; Waste Management bought the landfill in late 2016"
 
 [facts.region]
 value = "Waikato"

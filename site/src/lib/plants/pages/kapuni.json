@@ -74,19 +74,31 @@
   {
    "k": "owner",
    "label": "Owner",
-   "value": "Kapuni Energy Joint Venture",
+   "value": "Todd Energy",
    "refs": [
     6,
     1,
-    3
+    3,
+    8
    ],
-   "note": "a joint venture: in 2003 Todd Energy and NGC each held half; in December 2019 Vector announced the sale of its half to Todd"
+   "note": "through the Kapuni Energy Joint Venture, both of whose halves are Todd's: Todd Energy and NGC each held half in 2003, and Vector, which held NGC's half, completed its sale to Todd Petroleum Mining on 31 March 2020 (design decision, 6 Dec 2026)"
+  },
+  {
+   "k": "previous_owners",
+   "label": "Previous owners",
+   "value": "the Natural Gas Corporation (NGC), and then Vector, with half, to 31 March 2020",
+   "refs": [
+    1,
+    3,
+    8
+   ],
+   "note": "Todd Energy and NGC each held half in 2003 (Commerce Commission); Vector, which held NGC's half, sold it with the gas treatment plant to Todd Petroleum Mining, completed 31 March 2020 (Vector's 2020 annual report, note 5)"
   },
   {
    "k": "ratings",
    "label": "Other ratings",
    "refs": [
-    8
+    9
    ],
    "value": "25.3 MW (Global Energy Monitor: one gas turbine unit (a secondary source))"
   },
@@ -95,8 +107,8 @@
    "label": "Connection point",
    "value": "Kaponga (KPA1101)",
    "refs": [
-    9,
-    10
+    10,
+    11
    ]
   }
  ],
@@ -105,7 +117,7 @@
   "lon": 174.172625,
   "basis": "station",
   "refs": [
-   10
+   11
   ]
  },
  "history": [
@@ -124,6 +136,14 @@
     3
    ],
    "note": "Todd Energy's history lists its acquisition of the gas treatment plant in 2019–20"
+  },
+  {
+   "date": "31 March 2020",
+   "text": "Vector completes the sale of its half of the joint venture to Todd Petroleum Mining, with the gas treatment plant.",
+   "refs": [
+    8,
+    3
+   ]
   }
  ],
  "images": [],
@@ -187,20 +207,27 @@
   },
   {
    "n": 8,
+   "title": "Annual Report 2020 (note 5, Sale of Kapuni gas interests)",
+   "publisher": "Vector",
+   "url": "https://online.flippingbook.com/view/103307/51/",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 9,
    "title": "Kapuni power station",
    "publisher": "Global Energy Monitor",
    "url": "https://gem.wiki/Kapuni_power_station",
    "opened": "2026-11-23"
   },
   {
-   "n": 9,
+   "n": 10,
    "title": "Network supply points table",
    "publisher": "Electricity Authority",
    "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/MappingsAndGeospatial/NetworkSupplyPointsTable",
    "opened": "2026-11-19"
   },
   {
-   "n": 10,
+   "n": 11,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

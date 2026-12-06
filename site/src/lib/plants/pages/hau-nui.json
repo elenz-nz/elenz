@@ -82,12 +82,14 @@
   {
    "k": "previous_owners",
    "label": "Previous owners",
-   "value": "Genesis Energy (to 2024); NZ Windfarms (2024–2025)",
+   "value": "Wairarapa Electricity, which built stage 1, to 1999; Genesis Energy, 1999–2024; NZ Windfarms, 2024–2025",
    "refs": [
+    8,
+    9,
     1,
     4
    ],
-   "note": "NZ Windfarms bought it from Genesis on 25 October 2024; Meridian completed its purchase of NZ Windfarms in July 2025"
+   "note": "Forest and Bird (August 1996) calls the seven-turbine farm Wairarapa Electricity's; The Post (2018) says it was set up as part of Wairarapa Electricity and passed to Genesis when ECNZ was split in 1999; NZ Windfarms bought it from Genesis on 25 October 2024; Meridian completed its purchase of NZ Windfarms in July 2025"
   },
   {
    "k": "ratings",
@@ -102,7 +104,7 @@
    "label": "Connection point",
    "value": "Greytown (GYT0331)",
    "refs": [
-    8,
+    10,
     3
    ]
   }
@@ -112,18 +114,28 @@
   "lon": 175.469887,
   "basis": "stage 2",
   "refs": [
-   9
+   12
   ]
  },
  "history": [
   {
    "date": "6 June 1996",
-   "text": "New Zealand's first wind farm starts generating with seven turbines of 550 kW.",
+   "text": "New Zealand's first wind farm, Wairarapa Electricity's, starts generating with seven turbines of 550 kW.",
    "refs": [
     2,
-    5
+    5,
+    8
    ],
-   "note": "NZ History says Genesis Energy commissioned it, but Genesis was formed only in 1999; who built stage 1 is still open"
+   "note": "NZ History says Genesis Energy commissioned it, but Genesis was formed only in 1999: Forest and Bird (August 1996) names Wairarapa Electricity as its owner"
+  },
+  {
+   "date": "1 April 1999",
+   "text": "Wairarapa Electricity's generation, Hau Nui included, passes to Genesis Power as the electricity reforms split ECNZ and the power companies.",
+   "refs": [
+    9,
+    11
+   ],
+   "note": "Genesis Power (Genesis Energy from 2013) began business on 1 April 1999 and took Hau Nui and the Kourarau scheme from Wairarapa Electricity"
   },
   {
    "date": "December 2004",
@@ -224,13 +236,34 @@
   },
   {
    "n": 8,
+   "title": "Renewable energy in the Wairarapa (Forest and Bird, issue 281, 1 August 1996, p. 7)",
+   "publisher": "Forest & Bird (Papers Past)",
+   "url": "https://paperspast.natlib.govt.nz/periodicals/FORBI19960801.2.9.6",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 9,
+   "title": "NZ's first wind farm (The Post, 9 June 2018)",
+   "publisher": "The Post (via PressReader)",
+   "url": "https://www.pressreader.com/new-zealand/the-post-1022/20180609/281638190902036",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 10,
    "title": "Network supply points table",
    "publisher": "Electricity Authority",
    "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/MappingsAndGeospatial/NetworkSupplyPointsTable",
    "opened": "2026-11-19"
   },
   {
-   "n": 9,
+   "n": 11,
+   "title": "Genesis Energy Limited",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Genesis_Energy_Limited",
+   "opened": "2026-12-06"
+  },
+  {
+   "n": 12,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

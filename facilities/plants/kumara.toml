@@ -7,9 +7,10 @@ register = ["H028", "H029", "H030"]
 osm = ["relation/12568803"]
 reviewed = ""
 to_check = [
-  "Previous owners (history round, 5 Dec 2026): Westland Power Ltd (registered 8 Jun 1927) took over the Westland Electric Power Board's rights to the government's Kumara water races and sent its first supply on 17 Apr 1928 (Hokitika Guardian, 23 Jun 1927 and 18 Apr 1928, Papers Past); in 1946 the Grey Electric Power Board was negotiating to buy Westland Power's plant (Grey Star, 4 Apr 1946). Trustpower had bought Kumara by March 1999 (wp-manawa-energy). Still to find: whether the Grey board (later the West Coast board, then Westpower) bought it, and who sold it to Trustpower (Westpower's 2000 accounts show a sale of its energy and generation business, Gazette 2000 issue 114, without naming stations). Papers Past refuses automated reads: snippets read through search results.",
+  "Previous owners (history round, batch 7, 6 Dec 2026): how Kumara passed from Westland Power Ltd (1928; the Grey Electric Power Board was negotiating to buy its plant in 1946, Grey Star, 4 Apr 1946) to the West Coast board and Westpower. The 1928 and 1946 dates rest on Papers Past snippets read through search results: cite them once an address can be opened. Westpower's sale to Trustpower (1999) rests on the Waitaha review for DOC (grade B); Westpower's 1999 accounts (Gazette 1999 issue 180) show the sale of its energy and generation business without naming the buyer.",
 ]
 notes = [
+  "History round, batch 7 (6 Dec 2026): previous owners from the Waitaha review for DOC (Westpower owned Kumara, Dillmans and Duffers until 1999) and Westpower's 1999 accounts (Gazette 1999 issue 180: 'Impact of Sale of Energy/Generation', \u2212$6.281m, year to 31 March 1999).",
   "Station points (22 Nov 2026): read from the LINZ aerial by the Elenz team.",
   "H028: 10 MW at KUM0661; the scheme beyond its dispatched unit is also in other embedded generation.",
   "H029: In the Kūmara scheme (metered code kumara_dillmans).",
@@ -99,6 +100,13 @@ value = "The Kūmara scheme on the West Coast links three small power stations t
 source = ["contact-dillmans"]
 grade = "B"
 checked = "2026-11-19"
+
+[facts.previous_owners]
+value = "Westpower, to 1999; Trustpower (Manawa Energy from 2022), 1999\u20132025"
+source = ["doc-waitaha-economics", "wp-manawa-energy", "contact-manawa-2025"]
+grade = "B"
+checked = "2026-12-06"
+note = "Westpower owned Kumara, Dillmans and Duffers until 1999, when it sold its generation (the Waitaha review for DOC); Trustpower had them by March 1999; Contact bought Manawa on 11 July 2025"
 
 [[ratings]]
 value = 11

@@ -6,8 +6,7 @@ name = "Kapuni"
 register = ["T010"]
 reviewed = ""
 to_check = [
-  "Previous owners (history round, 5 Dec 2026): Energy News (energynews-todd-powergen, undated, about 2003–05) calls Kapuni the 25 MW \"BOPE-NGC\" plant: Todd's half was held through Bay of Plenty Energy. Publish previous owners (NGC to 2008, then Vector to 2019–20; Bay of Plenty Energy) once the members today are settled (Owner, below).",
-  "Owner: the joint venture's members today. The Commerce Commission (2003) has NGC and Todd Energy owning it 50:50; Vector (which had NGC's half) announced in December 2019 it would transfer its 50% to Todd Petroleum Mining. Todd Energy's Kapuni page now calls the gas treatment plant Todd's, so the sale went ahead; confirm the joint venture's share went with it before naming Todd as sole owner. The EA register's operator is Nova Energy.",
+  "Previous owners (history round, batch 7, 6 Dec 2026): NGC's and then Vector's half is published, with Vector's sale completed 31 March 2020. Todd's half was held through Bay of Plenty Energy about 2003–05 (energynews-todd-powergen): whether to name that too.",
   "Capacity: Elenz uses the register's 25 MW; Global Energy Monitor gives one 25.3 MW gas turbine (it cites government thermal-plant lists), but no owner or council source for the plant's size was found; the EA register lists four generation units.",
 ]
 notes = [
@@ -88,11 +87,11 @@ grade = "B"
 checked = ""
 
 [facts.owner]
-value = "Kapuni Energy Joint Venture"
-source = ["ea-cogen-register", "comcom-491", "vector-kapuni-2019"]
+value = "Todd Energy"
+source = ["ea-cogen-register", "comcom-491", "vector-kapuni-2019", "vector-ar-2020"]
 grade = "A"
-checked = "2026-11-19"
-note = "a joint venture: in 2003 Todd Energy and NGC each held half; in December 2019 Vector announced the sale of its half to Todd"
+checked = "2026-12-06"
+note = "through the Kapuni Energy Joint Venture, both of whose halves are Todd's: Todd Energy and NGC each held half in 2003, and Vector, which held NGC's half, completed its sale to Todd Petroleum Mining on 31 March 2020 (design decision, 6 Dec 2026)"
 
 [[facts.owner.alt]]
 value = "Nova"
@@ -106,6 +105,13 @@ value = "Kapuni is a gas-fired cogeneration plant at the Kapuni gas treatment pl
 source = ["comcom-491", "trc-kgtp-2022", "vector-kapuni-2019", "ea-register"]
 grade = "A"
 checked = "2026-11-19"
+
+[facts.previous_owners]
+value = "the Natural Gas Corporation (NGC), and then Vector, with half, to 31 March 2020"
+source = ["comcom-491", "vector-kapuni-2019", "vector-ar-2020"]
+grade = "A"
+checked = "2026-12-06"
+note = "Todd Energy and NGC each held half in 2003 (Commerce Commission); Vector, which held NGC's half, sold it with the gas treatment plant to Todd Petroleum Mining, completed 31 March 2020 (Vector's 2020 annual report, note 5)"
 
 [[ratings]]
 value = 25.3
@@ -132,3 +138,11 @@ source = "vector-kapuni-2019"
 grade = "A"
 checked = "2026-12-06"
 note = "Todd Energy's history lists its acquisition of the gas treatment plant in 2019–20"
+
+[[history]]
+date = "2020-03-31"
+kind = "owner"
+value = "Vector completes the sale of its half of the joint venture to Todd Petroleum Mining, with the gas treatment plant."
+source = ["vector-ar-2020", "vector-kapuni-2019"]
+grade = "A"
+checked = "2026-12-06"
