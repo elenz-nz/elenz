@@ -111,3 +111,37 @@ basis = "Meridian: 55 turbines of 1.65 MW"
 source = ["meridian-te-apiti", "wp-te-apiti"]
 grade = "A"
 checked = "2026-11-19"
+
+[[history]]
+date = "2003-11"
+kind = "construction"
+value = "Meridian starts building its first wind farm, north of the Manawatū Gorge."
+source = ["wp-te-apiti", "meridian-te-apiti"]
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2004-07-21"
+kind = "commissioned"
+value = "The farm makes its first metered output, the first in New Zealand connected straight to the national grid."
+mw = 90.75
+source = ["ea-generation-md", "meridian-te-apiti"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2004-12"
+kind = "other"
+value = "All 55 turbines are running."
+source = ["wp-te-apiti", "meridian-te-apiti"]
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2024"
+kind = "other"
+value = "With the turbines at the end of their design life, an end-of-life study leads Meridian to extend their life rather than replace them."
+source = "wp-te-apiti"
+grade = "B"
+checked = "2026-12-06"
+note = "by about 10 years (Wikipedia)"

@@ -25,7 +25,7 @@
  "scheme": null,
  "metered": "The dispatch data has three units, which we show as one plant to match the metered history. It moved from connection HWA1101 to OHG1101 in June 2026.",
  "checking": false,
- "checked": "2026-11-19",
+ "checked": "2026-12-06",
  "about": {
   "text": "Pātea's 82 m earth dam, the fourth highest in New Zealand, holds back Lake Rotorangi, which winds 46 km up the Pātea River valley in South Taranaki and is the country's longest man-made lake. Built between 1980 and 1984 for the Egmont Electric Power Board, it was the first dam made from soft sandstone and siltstone. The station helps eels both ways: a bypass and timed spillway openings for adults heading to sea, and a trap-and-transfer programme for young eels moving upstream.",
   "refs": [
@@ -126,6 +126,55 @@
    10
   ]
  },
+ "history": [
+  {
+   "date": "1980",
+   "text": "The Egmont Electric Power Board begins building the Pātea dam, the first made from soft sandstone and siltstone.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "May 1984",
+   "text": "The station is commissioned, behind the new 82 m dam holding Lake Rotorangi.",
+   "refs": [
+    2,
+    1
+   ],
+   "note": "three 10.5 MW sets and a 0.7 MW auxiliary (Wikipedia)"
+  },
+  {
+   "date": "September 1997",
+   "text": "Powerco buys Egmont Electricity, the power board's successor, and with it Pātea.",
+   "refs": [
+    6
+   ]
+  },
+  {
+   "date": "1999",
+   "text": "Under the electricity reforms, Powerco sells its five hydro stations, Pātea included, to Trustpower, now Manawa Energy.",
+   "refs": [
+    6,
+    2
+   ]
+  },
+  {
+   "date": "11 July 2025",
+   "text": "Contact Energy buys Manawa Energy, and with it Pātea.",
+   "refs": [
+    5,
+    8
+   ],
+   "note": "Trustpower took the name Manawa Energy in 2022"
+  }
+ ],
+ "early": [
+  {
+   "from": "1984-05-01",
+   "date": "1984-05",
+   "mw": 34.5
+  }
+ ],
  "images": [],
  "aerial": [
   {

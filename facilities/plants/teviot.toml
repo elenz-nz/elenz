@@ -15,6 +15,7 @@ osm = [
 reviewed = "2026-11-23"
 to_check = []
 notes = [
+  "History round, batch 6 (6 Dec 2026): the timeline gives no MW (no source gives George's first size, and the stations' own sizes don't add to the register's 22 MW), so the capacity chart's years before 1999 run flat at 22 MW from 1924, as Arapuni's do. If the team wants the build-up shown instead, the commissioned event needs George's 1924 MW.",
   "Station points (22 Nov 2026): read from the LINZ aerial by the Elenz team; the plant point is Bridge and Ellis (about 20 m apart), so one view is named for both (Ellis's own read: -45.538022, 169.322882).",
   "Capacity: Elenz keeps the register's 22 MW (design decision 19 Nov 2026); Wikipedia's list totals 17.7 MW for the six stations (Ellis 7.8, Horseshoe Bend 4.3, Kowhai 1.9, Michelle 1.6, Teviot Bridge 1.1, George 1). Pioneer gives only Horseshoe Bend (4.3), Michelle (1.6) and George (1.0).",
   "Elenz plant Teviot (22 MW register, CYD0331, never dispatched). Wikipedia lists Ellis, George, Horseshoe Bend, Kowhai, Michelle and Teviot Bridge in the scheme, 17.7 MW together.",
@@ -179,3 +180,86 @@ source = "pioneer-teviot"
 grade = "A"
 checked = "2026-11-19"
 commissioned = "2010"
+
+[[history]]
+date = "1924"
+kind = "commissioned"
+value = "George, the Teviot scheme's first power station, opens on the Teviot River."
+source = "pioneer-teviot"
+grade = "A"
+checked = "2026-12-06"
+note = "Pioneer gives George a single 1,000 kW machine since its 2002 refurbishment; its first size isn't given"
+
+[[history]]
+date = "1960"
+kind = "owner"
+value = "The Teviot Power Board joins the Otago Central Electric Power Board."
+source = "pioneer-history"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1972"
+kind = "unit added"
+value = "Bridge, the scheme's second station, is built."
+source = "pioneer-teviot"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1981"
+kind = "unit added"
+value = "Ellis opens beside Bridge, running refurbished 1940s machinery from Dunedin's Waipori Falls station, as a new arch dam raises Lake Onslow."
+source = "pioneer-teviot"
+grade = "A"
+checked = "2026-12-06"
+note = "the Marslin dam also dates from 1981"
+
+[[history]]
+date = "1982"
+kind = "unit added"
+value = "Michelle, a 1.6 MW station fed from the Marslin dam, is added."
+source = "pioneer-teviot"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1993"
+kind = "owner"
+value = "The power board becomes a company, Central Electric."
+source = "pioneer-history"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1999"
+kind = "unit added"
+value = "Horseshoe Bend, a 4.3 MW station near the Clutha, is added."
+source = "pioneer-teviot"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1999"
+kind = "owner"
+value = "Under the electricity reforms, Central Electric keeps its generation as Pioneer Generation, now Pioneer Energy."
+source = "pioneer-history"
+grade = "A"
+checked = "2026-12-06"
+note = "renamed Pioneer Energy in 2016"
+
+[[history]]
+date = "2002"
+kind = "other"
+value = "George is refurbished with a single 1,000 kW machine."
+source = "pioneer-teviot"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2010"
+kind = "unit added"
+value = "Kowhai, the scheme's sixth station, is added."
+source = "pioneer-teviot"
+grade = "A"
+checked = "2026-12-06"

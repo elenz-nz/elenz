@@ -25,7 +25,7 @@
  "scheme": null,
  "metered": "It generates onto two buses (WWD1102 and WWD1103), so it can be split by grid connection. The dispatch data's West Wind 1 and 2 are one wind farm.",
  "checking": false,
- "checked": "2026-11-21",
+ "checked": "2026-12-06",
  "about": {
   "text": "West Wind stands on the coastal hills at Mākara, west of Wellington, where Cook Strait funnels strong, steady winds. Meridian began building it in 2007, bringing the turbine parts in through a temporary wharf at Oteranga Bay and 33 km of new roads to keep them off the city's streets. Its 62 turbines, up to 142.6 MW, were fully running in 2009, and a public recreation area lets visitors walk and bike among them.",
   "refs": [
@@ -104,6 +104,46 @@
    8
   ]
  },
+ "history": [
+  {
+   "date": "2005",
+   "text": "Meridian revives plans for a wind farm at Mākara, first proposed in 1995.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "May 2007",
+   "text": "The Environment Court confirms the consent, granted in December 2006, for up to 66 turbines.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "September 2007",
+   "text": "Building starts, with turbine parts landed at a temporary wharf at Oteranga Bay.",
+   "refs": [
+    2,
+    1
+   ]
+  },
+  {
+   "date": "7 March 2009",
+   "text": "The farm makes its first metered output.",
+   "refs": [
+    3,
+    1
+   ],
+   "note": "62 turbines of 2.3 MW"
+  },
+  {
+   "date": "April 2009",
+   "text": "The Prime Minister, John Key, opens the farm, switching on its first 15 turbines.",
+   "refs": [
+    2
+   ]
+  }
+ ],
  "images": [
   {
    "file": "west-wind.webp",

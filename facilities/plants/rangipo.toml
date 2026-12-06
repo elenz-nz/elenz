@@ -129,3 +129,36 @@ value = "Rangipō was New Zealand's second underground power station: it sits 63
 source = "genesis-tongariro"
 grade = "A"
 checked = "2026-11-18"
+
+[[history]]
+date = "1974"
+kind = "construction"
+value = "Building starts on the Rangipō project, the scheme's last stage: the Rangipō dam, the tunnels and the underground station."
+source = "wp-tongariro"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1983"
+kind = "commissioned"
+value = "The station, 63 m underground, is commissioned with two 60 MW units."
+mw = 120
+source = ["genesis-tongariro", "wp-tongariro"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Rangipō included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1999-04-01"
+kind = "owner"
+value = "ECNZ is split up and Rangipō passes to the new Genesis Power, now Genesis Energy."
+source = ["gazette-1999-37", "gazette-1999-170"]
+grade = "A"
+checked = "2026-12-06"

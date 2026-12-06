@@ -24,7 +24,7 @@
  "scheme": null,
  "metered": "The metered history has Teviot's own meter. It is never dispatched, so in the live week and the weeks since the newest metered month, its output is a calculated estimate from its typical day.",
  "checking": false,
- "checked": "2026-11-22",
+ "checked": "2026-12-06",
  "about": {
   "text": "The Teviot scheme in Central Otago carries water from Lake Onslow, high in the Lammerlaw Range, down the Teviot River through a chain of small dams and six power stations to the Clutha near Roxburgh. The first, George, opened in 1924; Bridge followed in 1972, then Ellis and Michelle in the early 1980s, when a new arch dam raised Lake Onslow, Horseshoe Bend in 1999 and Kowhai in 2010. Irrigation shares the water, and in summer it takes priority at some stations. Ellis runs on refurbished 1940s machinery bought from Dunedin's Waipori Falls station.",
   "refs": [
@@ -120,6 +120,88 @@
    5
   ]
  },
+ "history": [
+  {
+   "date": "1924",
+   "text": "George, the Teviot scheme's first power station, opens on the Teviot River.",
+   "refs": [
+    1
+   ],
+   "note": "Pioneer gives George a single 1,000 kW machine since its 2002 refurbishment; its first size isn't given"
+  },
+  {
+   "date": "1960",
+   "text": "The Teviot Power Board joins the Otago Central Electric Power Board.",
+   "refs": [
+    3
+   ]
+  },
+  {
+   "date": "1972",
+   "text": "Bridge, the scheme's second station, is built.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "1981",
+   "text": "Ellis opens beside Bridge, running refurbished 1940s machinery from Dunedin's Waipori Falls station, as a new arch dam raises Lake Onslow.",
+   "refs": [
+    1
+   ],
+   "note": "the Marslin dam also dates from 1981"
+  },
+  {
+   "date": "1982",
+   "text": "Michelle, a 1.6 MW station fed from the Marslin dam, is added.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "1993",
+   "text": "The power board becomes a company, Central Electric.",
+   "refs": [
+    3
+   ]
+  },
+  {
+   "date": "1999",
+   "text": "Horseshoe Bend, a 4.3 MW station near the Clutha, is added.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "1999",
+   "text": "Under the electricity reforms, Central Electric keeps its generation as Pioneer Generation, now Pioneer Energy.",
+   "refs": [
+    3
+   ],
+   "note": "renamed Pioneer Energy in 2016"
+  },
+  {
+   "date": "2002",
+   "text": "George is refurbished with a single 1,000 kW machine.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "2010",
+   "text": "Kowhai, the scheme's sixth station, is added.",
+   "refs": [
+    1
+   ]
+  }
+ ],
+ "early": [
+  {
+   "from": "1924-01-01",
+   "date": "1924",
+   "mw": 22.0
+  }
+ ],
  "images": [],
  "aerial": [
   {

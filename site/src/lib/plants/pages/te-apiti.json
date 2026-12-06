@@ -25,7 +25,7 @@
  "scheme": null,
  "metered": null,
  "checking": false,
- "checked": "2026-11-21",
+ "checked": "2026-12-06",
  "about": {
   "text": "Te Āpiti stands on farmland just north of the Manawatū Gorge, where the gap between the Ruahine and Tararua ranges funnels the westerly winds. Built from 2003 and fully running in 2004, it was Meridian's first wind farm and the first in New Zealand to connect straight to the national grid, through a 4.5 km line to Transpower's Woodville substation. Its 55 turbines can produce up to 90.75 MW; when they reached the end of their original design life in 2024, Meridian chose to extend their life rather than replace them.",
   "refs": [
@@ -104,6 +104,40 @@
    8
   ]
  },
+ "history": [
+  {
+   "date": "November 2003",
+   "text": "Meridian starts building its first wind farm, north of the Manawatū Gorge.",
+   "refs": [
+    2,
+    1
+   ]
+  },
+  {
+   "date": "21 July 2004",
+   "text": "The farm makes its first metered output, the first in New Zealand connected straight to the national grid.",
+   "refs": [
+    3,
+    1
+   ]
+  },
+  {
+   "date": "December 2004",
+   "text": "All 55 turbines are running.",
+   "refs": [
+    2,
+    1
+   ]
+  },
+  {
+   "date": "2024",
+   "text": "With the turbines at the end of their design life, an end-of-life study leads Meridian to extend their life rather than replace them.",
+   "refs": [
+    2
+   ],
+   "note": "by about 10 years (Wikipedia)"
+  }
+ ],
  "images": [
   {
    "file": "te-apiti.webp",

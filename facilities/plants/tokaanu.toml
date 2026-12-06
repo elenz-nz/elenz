@@ -128,3 +128,36 @@ basis = "Genesis's total capacity"
 source = "genesis-tongariro"
 grade = "A"
 checked = "2026-11-18"
+
+[[history]]
+date = "1966"
+kind = "construction"
+value = "Building starts on the Tokaanu project: the tunnel from Lake Rotoaira and the station."
+source = "wp-tongariro"
+grade = "B"
+checked = "2026-12-06"
+note = "the Tongariro scheme as a whole was built from 1964 to 1983"
+
+[[history]]
+date = "1973"
+kind = "commissioned"
+value = "The station is commissioned, with four 60 MW units."
+source = ["genesis-tongariro", "wp-tongariro"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Tokaanu included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1999-04-01"
+kind = "owner"
+value = "ECNZ is split up and Tokaanu passes to the new Genesis Power, now Genesis Energy."
+source = ["gazette-1999-37", "gazette-1999-170"]
+grade = "A"
+checked = "2026-12-06"

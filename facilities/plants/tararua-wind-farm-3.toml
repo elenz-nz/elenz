@@ -134,3 +134,44 @@ value = "Tararua Wind Farm stands on about 700 hectares of farmland on the Tarar
 source = ["mercury-tararua", "tilt-tararua-2020", "wp-tararua-wind-farm", "tilt-intro-2016"]
 grade = "B"
 checked = "2026-11-19"
+
+[[history]]
+date = "2004-12"
+kind = "other"
+value = "Trustpower announces a third stage of larger, 3 MW turbines."
+source = "wp-tararua-wind-farm"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2007-02-24"
+kind = "commissioned"
+value = "Stage III, 31 turbines of 3 MW, makes its first metered output."
+mw = 93
+source = ["ea-generation-md", "mercury-tararua"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2007-09"
+kind = "other"
+value = "Stage III opens, making Tararua New Zealand's largest wind farm until Turitea in 2023."
+source = ["wp-tararua-wind-farm", "mercury-tararua"]
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2016-10"
+kind = "owner"
+value = "Trustpower's wind farms pass to Tilt Renewables, a new company formed in its demerger."
+source = "tilt-intro-2016"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2021-08-03"
+kind = "owner"
+value = "Mercury buys Tilt Renewables' New Zealand operations, Tararua included."
+source = "nzx-announcements-376610"
+grade = "A"
+checked = "2026-12-06"

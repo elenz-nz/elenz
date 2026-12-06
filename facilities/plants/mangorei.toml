@@ -9,9 +9,9 @@ reviewed = ""
 to_check = [
   "Capacity: Contact 4 MW, Powerco's AMP 4.5; Manawa's consents site (consents.manawaenergy.co.nz) gives four generators and 5 MW at full output. Kept Contact's 4.",
   "Units: four generators (Manawa's consents site); add that page as a source and the units fact once read.",
-  "First output: Contact gives 1904 for the original station, Wikipedia January 1906 for New Plymouth's first electricity. For the history round, with the 1931 rebuild.",
 ]
 notes = [
+  "History round, batch 6 (6 Dec 2026): Wikipedia's article read in full from the shell: first electricity January 1906 from two 45 kW generators; a third (90 kW) December 1907; two 250 kW in 1912 and 1913; a 250 kW replacing the 45 kW pair in 1914; the Mangamahoe dam finished in 1931; 3,750 kW by March 1948. Contact's 1904 for the original station stays in the commissioned event's note.",
   "Station leads round, batch D (28 Nov 2026): lead H019 (Mangorei, 4 MW, Manawa Energy), other embedded at CST0331 (embedded_points.csv, grade B: Manawa's trader, likely Mangorei; now confirmed by Powerco's AMP). Not in the EA register or metered_plants.csv under any code.",
   "Point read from the LINZ aerial and confirmed by the Elenz team, 28 Nov 2026 (Taranaki 0.1m Urban Aerial Photos (2022)): the powerhouse at the foot of the penstock. Wikipedia's point is the Lake Mangamahoe dam, about 1.7 km south-east.",
   "District and region from the point in Stats NZ's boundaries, 28 Nov 2026: New Plymouth District, Taranaki Region; no other district within 2 km.",
@@ -87,3 +87,98 @@ basis = "Powerco's AMP: distributed generation over 1 MW (Table 12.82)"
 source = "powerco-amp-2026"
 grade = "A"
 checked = "2026-11-28"
+
+[[history]]
+date = "1903-07-13"
+kind = "construction"
+value = "New Plymouth Borough Council lets the contract to build its hydro scheme on the Waiwhakaiho River."
+source = "wp-mangorei"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1906-01"
+kind = "commissioned"
+value = "The first electricity reaches New Plymouth, from two 45 kW generators."
+mw = 0.09
+source = ["wp-mangorei", "manawa-consents-mangorei"]
+grade = "B"
+checked = "2026-12-06"
+note = "Contact gives 1904 for the original station"
+
+[[history]]
+date = "1907-12"
+kind = "unit added"
+value = "A third, 90 kW generator enters service."
+mw = 0.09
+source = "wp-mangorei"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1913"
+kind = "unit added"
+value = "Two 250 kW generators enter service."
+mw = 0.5
+source = "wp-mangorei"
+grade = "B"
+checked = "2026-12-06"
+note = "one in 1912 and one in 1913"
+
+[[history]]
+date = "1914"
+kind = "other"
+value = "A new 250 kW generator replaces the two original 45 kW ones."
+source = "wp-mangorei"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1931"
+kind = "other"
+value = "A dam on the Mangamahoe Stream is finished, forming Lake Mangamahoe to store water for the station and the town."
+source = ["contact-mangorei", "wp-mangorei"]
+grade = "A"
+checked = "2026-12-06"
+note = "Contact dates the present station from 1931"
+
+[[history]]
+date = "1948-03"
+kind = "other"
+value = "Changes since the 1930s have taken the station to 3,750 kW."
+source = "wp-mangorei"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1993-05-07"
+kind = "owner"
+value = "The council's electricity business merges with the Taranaki Electric Power Board to form Taranaki Energy."
+source = "wp-mangorei"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1995"
+kind = "owner"
+value = "Taranaki Energy merges with Powerco and takes its name."
+source = ["wp-mangorei", "wp-powerco"]
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1998"
+kind = "owner"
+value = "Under the electricity reforms, Powerco sells its five hydro stations, Mangorei included, to Trustpower, now Manawa Energy."
+source = ["wp-mangorei", "manawa-consents-mangorei", "wp-powerco"]
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2025-07-11"
+kind = "owner"
+value = "Contact Energy buys Manawa Energy, and with it Mangorei."
+source = ["contact-manawa-2025", "nzx-announcements-391276"]
+grade = "A"
+checked = "2026-12-06"
+note = "Trustpower took the name Manawa Energy in 2022"

@@ -25,7 +25,7 @@
  "scheme": null,
  "metered": null,
  "checking": false,
- "checked": "2026-11-21",
+ "checked": "2026-12-06",
  "about": {
   "text": "Tararua Wind Farm stands on about 700 hectares of farmland on the Tararua Range east of Palmerston North, built in three stages. Stage III, 31 Vestas V90 turbines of 3 MW, opened in September 2007 and made Tararua New Zealand's largest wind farm until Turitea was finished in 2023. Unlike the first two stages it connects straight to Transpower's grid, teed off one circuit of the Bunnythorpe to Linton 220 kV line. Trustpower built it; the farm passed to Tilt Renewables in 2016 and to Mercury in 2021.",
   "refs": [
@@ -119,6 +119,45 @@
    10
   ]
  },
+ "history": [
+  {
+   "date": "December 2004",
+   "text": "Trustpower announces a third stage of larger, 3 MW turbines.",
+   "refs": [
+    3
+   ]
+  },
+  {
+   "date": "24 February 2007",
+   "text": "Stage III, 31 turbines of 3 MW, makes its first metered output.",
+   "refs": [
+    5,
+    1
+   ]
+  },
+  {
+   "date": "September 2007",
+   "text": "Stage III opens, making Tararua New Zealand's largest wind farm until Turitea in 2023.",
+   "refs": [
+    3,
+    1
+   ]
+  },
+  {
+   "date": "October 2016",
+   "text": "Trustpower's wind farms pass to Tilt Renewables, a new company formed in its demerger.",
+   "refs": [
+    4
+   ]
+  },
+  {
+   "date": "3 August 2021",
+   "text": "Mercury buys Tilt Renewables' New Zealand operations, Tararua included.",
+   "refs": [
+    8
+   ]
+  }
+ ],
  "images": [
   {
    "file": "tararua-central-1.webp",

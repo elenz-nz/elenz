@@ -8,9 +8,9 @@ wikidata = "Q85814149"
 reviewed = ""
 to_check = [
   "Capacity: Contact and King Country Energy's 2022 submission give 4.3 MW, the same submission's summary and MBIE's list 4.6, The Lines Company's machines add to 4.2 (3.0 and 1.2). Kept 4.3.",
-  "History round: the 2013–14 refurbishment (Wikipedia: three units replaced by one), for the history timeline.",
 ]
 notes = [
+  "History round, batch 6 (6 Dec 2026): timeline from Wikipedia's article (units G1 480 kW 1925, G2 240 kW 1938, G3 825 kW 1952, G4 3 MW 1981, G5 1.2 MW June 2014 after G1–G3 were retired in December 2013). Its description section dates G4 1989; the timeline keeps the history section's 1981 with a note.",
   "Station leads round, batch A (26 Nov 2026): lead H014 (Wairere, 5 MW, King Country Energy). Not in the EA register or metered_plants.csv under any code; other embedded at HTI0331 (embedded_points.csv).",
   "Point given by the Elenz team and confirmed on the powerhouse on the LINZ aerial, 26 Nov 2026 (Waikato 0.3m Rural Aerial Photos (2023-2024)); Wikipedia's point is within a few metres.",
   "District and region from the point in Stats NZ's boundaries, 26 Nov 2026: Waitomo District, Waikato Region; no other district within 2 km.",
@@ -91,3 +91,107 @@ basis = "The Lines Company's AMP: its two machines (3.0 and 1.2 MW)"
 source = "tlc-amp-2026"
 grade = "A"
 checked = "2026-11-26"
+
+[[history]]
+date = "1923-01"
+kind = "other"
+value = "Residents of Aria and Piopio set up the Wairere Electric Power Board to build a station at Wairere Falls."
+source = "wp-wairere"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1925-12"
+kind = "commissioned"
+value = "The station starts supplying Aria, Piopio and the district with one 480 kW unit."
+mw = 0.48
+source = ["wp-wairere", "contact-wairere"]
+grade = "B"
+checked = "2026-12-06"
+note = "opened by the Prime Minister, Gordon Coates, on 27 May 1926"
+
+[[history]]
+date = "1938"
+kind = "unit added"
+value = "The powerhouse is extended for a second, 240 kW unit."
+mw = 0.24
+source = "wp-wairere"
+grade = "B"
+checked = "2026-12-06"
+note = "Wikipedia gives 624 kW in all after it"
+
+[[history]]
+date = "1952-08"
+kind = "unit added"
+value = "A third unit, with an 825 kW generator, is added."
+mw = 0.825
+source = "wp-wairere"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1978"
+kind = "owner"
+value = "The Wairere board merges into the Waitomo Electric Power Board."
+source = "wp-wairere"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1981"
+kind = "unit added"
+value = "A $2 million upgrade adds a fourth unit, a 3 MW Kaplan set."
+mw = 3
+source = "wp-wairere"
+grade = "B"
+checked = "2026-12-06"
+note = "the article's description of the station dates this unit 1989"
+
+[[history]]
+date = "1993"
+kind = "owner"
+value = "The Waitomo board becomes a company, Waitomo Energy Services."
+source = "wp-wairere"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1999-04-01"
+kind = "owner"
+value = "King Country Energy buys Waitomo Energy Services' generation and retail business, Wairere included."
+source = ["wp-wairere", "kce-our-story"]
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2013-12"
+kind = "unit retired"
+value = "The three oldest units are taken out of service."
+source = "wp-wairere"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2014-06"
+kind = "unit added"
+value = "One new 1.2 MW unit replaces them, about 5% more efficient than the three together."
+mw = 1.2
+source = "wp-wairere"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2015"
+kind = "owner"
+value = "Trustpower becomes the majority shareholder of King Country Energy, the station's owner."
+source = "kce-our-story"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2025-07-11"
+kind = "owner"
+value = "Contact Energy buys Manawa Energy and with it 75% of King Country Energy, the station's owner."
+source = ["kce-our-story", "contact-manawa-2025"]
+grade = "A"
+checked = "2026-12-06"

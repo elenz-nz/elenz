@@ -24,7 +24,7 @@
  "scheme": null,
  "metered": "Its one dispatched unit, Kaimai 5, carries the whole scheme, so we show it under the scheme's name.",
  "checking": false,
- "checked": "2026-11-23",
+ "checked": "2026-12-06",
  "about": {
   "text": "The Kaimai scheme gathers water from the Wairoa River and its tributaries on the Bay of Plenty side of the Kaimai Range and runs it through small storage lakes, canals and tunnels to four power stations. It grew out of Tauranga's own electricity undertakings: a joint committee of the city and the power board built Lloyd Mandeno, named after the engineer who brought electricity to the district, in 1972, then Lower Mangapapa in 1979 and Ruahihi in 1981. Releases from the Lake McLaren dam on up to 26 days a year give white-water kayakers and rafters high flows.",
   "refs": [
@@ -129,6 +129,96 @@
    10
   ]
  },
+ "history": [
+  {
+   "date": "1965",
+   "text": "Tauranga's city electricity department and the Tauranga Electric Power Board set up a joint generation committee.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "1972",
+   "text": "Lloyd Mandeno, the scheme's first station, opens.",
+   "refs": [
+    1,
+    2,
+    6
+   ],
+   "note": "MW from Wikipedia's list; its Kaimai article gives 16 MW"
+  },
+  {
+   "date": "April 1979",
+   "text": "Lower Mangapapa is added.",
+   "refs": [
+    2,
+    6
+   ],
+   "note": "MW from Wikipedia's list; its Kaimai article gives 5.6 MW"
+  },
+  {
+   "date": "1981",
+   "text": "Ruahihi, the scheme's largest station, is added.",
+   "refs": [
+    2,
+    6
+   ]
+  },
+  {
+   "date": "1994",
+   "text": "Kaimai 5, a small station, is added.",
+   "refs": [
+    6,
+    8
+   ],
+   "note": "Manawa's page gives the scheme's stations as built between 1972 and 1994"
+  },
+  {
+   "date": "1994",
+   "text": "The Tauranga Electric Power Board's company becomes Trustpower, holding the board's half of the scheme.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "31 October 1997",
+   "text": "Trustpower merges with Tauranga Electricity, the city's company, and owns the whole scheme.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "11 July 2025",
+   "text": "Contact Energy buys Manawa Energy, and with it the Kaimai scheme.",
+   "refs": [
+    4,
+    5
+   ],
+   "note": "Trustpower took the name Manawa Energy in 2022"
+  }
+ ],
+ "early": [
+  {
+   "from": "1972-01-01",
+   "date": "1972",
+   "mw": 15.6
+  },
+  {
+   "from": "1979-04-01",
+   "date": "1979-04",
+   "mw": 21.6
+  },
+  {
+   "from": "1981-01-01",
+   "date": "1981",
+   "mw": 41.6
+  },
+  {
+   "from": "1994-01-01",
+   "date": "1994",
+   "mw": 41.95
+  }
+ ],
  "images": [],
  "aerial": [
   {

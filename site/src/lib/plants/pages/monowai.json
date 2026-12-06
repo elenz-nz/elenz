@@ -12,7 +12,7 @@
  "scheme": null,
  "metered": null,
  "checking": true,
- "checked": "2026-12-05",
+ "checked": "2026-12-06",
  "about": null,
  "facts": [
   {
@@ -105,6 +105,70 @@
    7
   ]
  },
+ "history": [
+  {
+   "date": "1920",
+   "text": "The Southland Electric Power Board starts building the station.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "1 May 1925",
+   "text": "The station is officially opened with two machines, supplying Southland over a new 66 kV line.",
+   "refs": [
+    1,
+    2
+   ],
+   "note": "in service by March 1925 (Wikipedia)"
+  },
+  {
+   "date": "1927",
+   "text": "A third machine is commissioned.",
+   "refs": [
+    1,
+    2
+   ],
+   "note": "in full service by February 1928 (Wikipedia)"
+  },
+  {
+   "date": "1936",
+   "text": "The government takes over the power board, renamed Southland Electrical Power Supply.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "1993",
+   "text": "The station passes to The Power Company, the new company that takes over Southland Electrical Power Supply.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "March 1999",
+   "text": "The Power Company sells the station to Trustpower for $3.75 million under the electricity reforms.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "December 2002",
+   "text": "Trustpower sells the station to Pioneer Generation, now Pioneer Energy.",
+   "refs": [
+    2,
+    1
+   ]
+  },
+  {
+   "date": "2007",
+   "text": "The third of three new turbines and generators, installed one a year from 2005, finishes the refurbishment.",
+   "refs": [
+    2
+   ],
+   "note": "three 2.6 MW units after it (Wikipedia, citing Engineering New Zealand)"
+  }
+ ],
  "images": [],
  "aerial": [
   {
