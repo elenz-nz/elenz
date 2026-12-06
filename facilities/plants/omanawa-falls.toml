@@ -1,0 +1,145 @@
+# Plant page facts for Omanawa Falls. How to check a plant: facilities/PLANTS.md.
+
+slug = "omanawa-falls"
+name = "Omanawa Falls"
+fuel = "hydro"
+register = ["L014"]
+wikidata = "Q62005681"
+reviewed = ""
+to_check = [
+  "Owner: Wikipedia names Omanawa Falls Hydro Limited as operator, on a 35-year lease from Tauranga City Council (2007). The company’s owner and the lease, from the council.",
+  "1921 generator: 650 kW (Wikipedia) or 600 kW (Heritage New Zealand).",
+  "Grid exit point: Powerco’s Kaimai 11 kV feeder (Wikipedia); which GXP feeds it (Tauranga?).",
+  "Location: Wikipedia’s point at the falls’ pool, confirmed on the LINZ aerial (the powerhouse is in the gorge wall beside it, under bush): for the Elenz team to agree.",
+]
+notes = [
+  "History round, the Historic leads (6 Dec 2026): lead L014 (Omanawa Falls, 0.2 MW, MBIE 2020). Under 1 MW, kept as an exception: Heritage New Zealand calls it New Zealand’s first underground hydro generating station (the Elenz team, 6 Dec 2026). Not historic after all: it has been generating again since 2008.",
+  "Wikipedia: H.W. Climie & Son designed it after their 1912 report on Tauranga’s services; ratepayers voted 250 to 98 for a £15,000 loan; a cavern 15 m long was blasted out beside the 35 m falls, with a 250-step access tunnel; Lloyd Mandeno was the borough’s electrical engineer. In 1921 a mine’s new load led the council to raise its output; the 1908 Escher Wyss turbine came from the Karangahake Gorge by horse-drawn wagon. Since 1921 there has been one turbine. In 1985 the generator’s windings failed and were replaced. Its spring-fed river gives an even output, 2.2 to 2.5 GWh a year.",
+  "Wikipedia’s point confirmed on the LINZ aerial (Bay of Plenty West 0.2m Rural Aerial Photos (2024-2025)), 6 Dec 2026: on the pool below the falls; the powerhouse is cut into the gorge beside it, under bush.",
+  "District and region from the point in Stats NZ’s boundaries, 6 Dec 2026: Western Bay of Plenty District, Bay of Plenty Region; no other district within 2 km.",
+]
+
+[location]
+value = [-37.846278, 176.08925]
+basis = "station"
+source = ["wp-omanawa-falls", "linz-aerial"]
+grade = "B"
+checked = "2026-12-06"
+note = "Wikipedia’s point, confirmed on the LINZ aerial (Bay of Plenty West 0.2m Rural Aerial Photos (2024-2025)), 6 Dec 2026: the pool below the falls, beside the powerhouse cut into the gorge"
+
+[facts.commissioned]
+value = "1915"
+source = ["heritage-7358", "wp-omanawa-falls"]
+grade = "A"
+checked = "2026-12-06"
+note = "commissioning began on 28 August 1915; Tauranga’s first electric street lights on 2 October 1915 (Wikipedia)"
+
+[facts.units]
+value = "One turbine: the 1908 Escher Wyss turbine installed in 1921, with a new generator (2008, upgraded in 2020)"
+source = "wp-omanawa-falls"
+grade = "B"
+checked = "2026-12-06"
+
+[facts.river]
+value = "Omanawa River"
+source = "wp-omanawa-falls"
+grade = "B"
+checked = "2026-12-06"
+
+[facts.owner]
+value = "Tauranga City Council, leased to Omanawa Falls Hydro Limited"
+source = "wp-omanawa-falls"
+grade = "B"
+checked = "2026-12-06"
+note = "Trustpower gave the station to the council in 1998; a 35-year lease from 2007"
+
+[facts.previous_owners]
+value = "Tauranga Borough Council, 1915–1992; Tauranga Electricity, 1992–1997; Trustpower, 1997–1998"
+source = "wp-omanawa-falls"
+grade = "B"
+checked = "2026-12-06"
+
+[facts.region]
+value = "Bay of Plenty"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = "2026-12-06"
+
+[facts.territorial_authority]
+value = "Western Bay of Plenty"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = "2026-12-06"
+
+[facts.about]
+value = "Omanawa Falls, built for the Tauranga Borough Council in 1915, was New Zealand’s first underground hydro station: its powerhouse is a cavern blasted out of the rock beside the 35 m falls. It lit Tauranga’s streets from October 1915 and was enlarged in 1921. Trustpower shut it in 1998 and gave it to the city council, and after a restoration under lease it has generated again since 2008."
+source = ["heritage-7358", "wp-omanawa-falls"]
+grade = "A"
+checked = "2026-12-06"
+
+[[ratings]]
+value = 0.33
+basis = "after the 2020 upgrade (Wikipedia)"
+source = "wp-omanawa-falls"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1915-10-02"
+kind = "commissioned"
+value = "Tauranga gets its first electric street lights from the new underground station’s two generators."
+mw = 0.2
+source = ["wp-omanawa-falls", "heritage-7358"]
+grade = "A"
+checked = "2026-12-06"
+note = "commissioning began on 28 August 1915; the two generators gave 200 kW together (Wikipedia)"
+
+[[history]]
+date = "1921"
+kind = "uprated"
+value = "A 650 kW generator and a second-hand Escher Wyss turbine replace the first sets, in an enlarged cavern."
+mw = 0.45
+source = ["wp-omanawa-falls", "heritage-7358"]
+grade = "A"
+checked = "2026-12-06"
+note = "Heritage New Zealand gives the generator as 600 kW"
+
+[[history]]
+date = "1974"
+kind = "other"
+value = "Output is cut to 150–160 kW so the water can go to other stations in the Wairoa catchment."
+source = "wp-omanawa-falls"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1997-10-31"
+kind = "owner"
+value = "Trustpower buys Tauranga Electricity from the city council, and the station with it."
+source = "wp-omanawa-falls"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1998-07-29"
+kind = "other"
+value = "Trustpower decommissions the station and gives it to Tauranga City Council."
+source = "wp-omanawa-falls"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2008-11"
+kind = "returned"
+value = "After a restoration under a lease from the council, with a new generator on the old turbine, the station generates again."
+source = "wp-omanawa-falls"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2020"
+kind = "other"
+value = "An upgrade puts a new direct-drive generator on the original foundation, and output rises to 330 kW."
+source = "wp-omanawa-falls"
+grade = "B"
+checked = "2026-12-06"

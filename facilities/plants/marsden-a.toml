@@ -1,0 +1,153 @@
+# Plant page facts for Marsden A. How to check a plant: facilities/PLANTS.md.
+
+slug = "marsden-a"
+name = "Marsden A"
+fuel = "oil"
+register = ["T018", "T019"]
+wikidata = "Q6773223"
+reviewed = ""
+to_check = [
+  "Location: Wikipedia’s and Wikidata’s point (-35.875474, 174.468041) sits at the north-east corner of Transpower’s Marsden substation; the station was demolished in 2012, and the LINZ aerial (Northland 0.3m Rural Aerial Photos (2023-2025)) shows cleared ground and old foundations just north-east of it. The Elenz team to give the site’s point, so the page can be published; then test district and region.",
+  "Closed: the National Library gives 1997 (largely dismantled by 1998), Wikipedia’s infobox 1994 and Wikidata 1996. The month it last generated, and whether that was before August 1997 (it has no code in Elenz’s data).",
+  "Capacity: two 120 MW sets (Wikipedia, from The Press, 1965; its list gives 240 MW) against its infobox’s 250 MW. An NZED or ECNZ rating.",
+  "Owners before ECNZ (the NZ Electricity Department, then Electricorp from 1987) as owner events.",
+]
+notes = [
+  "History round, the Historic leads (6 Dec 2026): leads T018 (Marsden A) and T019 (Marsden B). Marsden B never generated, so it has no plant file of its own: its story is told on this page (the Elenz team’s design decision, 6 Dec 2026). Not in the EA register or metered_plants.csv under any name or code: it closed as Elenz’s records begin (August 1997).",
+  "The National Library’s record: built 1964–66, commissioned 1967, used infrequently in the 1970s as oil prices rose and demand fell short, closed in 1997 and largely dismantled by 1998. The NZ Herald (2012): what was left gave Transpower voltage support until 2007; Mighty River Power demolished it in 2012.",
+  "Marsden B (Wikipedia; NZ Herald, 2012): 250 MW, built beside Marsden A in the late 1970s and mothballed in 1978 without ever being commissioned; Mighty River Power’s 2004 plan to refire it on coal drew record opposition and was abandoned; sold for $20.4 million in 2012 and shipped to India. The twin chimneys of both stations were felled in 1997.",
+  "Fuel: heavy fuel oil from the refinery next door; the page’s fuel is “oil”, which only stations with no Elenz data use (design decision, 6 Dec 2026).",
+]
+
+[location]
+value = [-35.875474, 174.468041]
+basis = "site"
+source = ["wd-q6773223", "wp-marsden-a"]
+grade = "B"
+checked = ""
+note = "Wikipedia’s and Wikidata’s point, at the corner of Transpower’s Marsden substation: for the Elenz team to place on the cleared station site"
+
+[facts.other_names]
+value = "Marsden Point Power Station"
+source = ["wp-marsden-a", "natlib-marsden-a"]
+grade = "B"
+checked = "2026-12-06"
+
+[facts.commissioned]
+value = "1967"
+source = ["paperspast-press-1967-marsden", "natlib-marsden-a"]
+grade = "B"
+checked = "2026-12-06"
+note = "first power fed into the national grid on 10 May 1967 (The Press)"
+
+[facts.closed]
+value = "1997"
+source = "natlib-marsden-a"
+grade = "B"
+checked = "2026-12-06"
+note = "largely dismantled by 1998; what was left gave Transpower voltage support until 2007 (NZ Herald, 2012)"
+
+[[facts.closed.alt]]
+value = "1994"
+source = "wp-marsden-a"
+grade = "B"
+note = "Wikipedia’s infobox"
+
+[[facts.closed.alt]]
+value = "1996"
+source = "wd-q6773223"
+grade = "B"
+note = "Wikidata’s service retirement"
+
+[facts.units]
+value = "Two 120 MW AEG turbo-generators, with boilers by Babcock & Wilcox and Goldie-McCulloch"
+source = "wp-marsden-a"
+grade = "B"
+checked = "2026-12-06"
+
+[facts.owner]
+value = "Electricity Corporation of New Zealand (ECNZ)"
+source = "nzh-marsden-a-2012"
+grade = "A"
+checked = "2026-12-06"
+note = "the owner when it closed; the site passed to Mighty River Power in 1999 with ECNZ’s division"
+
+[facts.about]
+value = "Marsden A, beside the Marsden Point refinery, was New Zealand’s first oil-fired power station. Its two 120 MW sets began feeding the grid in May 1967 on heavy oil from the refinery, but dearer oil soon left it as a reserve station. It closed in 1997 and was dismantled, though what was left gave Transpower voltage support until 2007. Marsden B, built beside it in the late 1970s, never generated: it was mothballed in 1978 and shipped to India in 2012."
+source = ["wp-marsden-a", "paperspast-press-1967-marsden", "natlib-marsden-a", "nzh-marsden-a-2012", "nzh-marsden-b-2012"]
+grade = "B"
+checked = "2026-12-06"
+
+[[ratings]]
+value = 240.0
+basis = "two 120 MW turbo-generators (Wikipedia, from The Press, 1965)"
+source = "wp-marsden-a"
+grade = "B"
+checked = "2026-12-06"
+
+[[ratings]]
+value = 250.0
+basis = "Wikipedia’s infobox (basis not stated)"
+source = "wp-marsden-a"
+grade = "B"
+checked = ""
+
+[[history]]
+date = "1964"
+kind = "construction"
+value = "The Power Planning Committee proposes an oil-fired station at Marsden Point, and building starts."
+source = "wp-marsden-a"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1967-05-10"
+kind = "commissioned"
+value = "Marsden, the country’s first oil-fired power station, feeds its first power into the national grid."
+mw = 240
+source = ["paperspast-press-1967-marsden", "wp-marsden-a"]
+grade = "B"
+checked = "2026-12-06"
+note = "The Press: output to be brought up gradually to 40 MW at first; the MW is the two sets (Wikipedia)"
+
+[[history]]
+date = "1973-12-03"
+kind = "other"
+value = "The Government orders all oil-fired generation stopped in the oil crisis; Marsden is generating again by February 1974."
+source = "paperspast-press-1974-marsden"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1978"
+kind = "other"
+value = "Marsden B, built beside the station, is mothballed without ever generating."
+source = ["nzh-marsden-b-2012", "wp-marsden-b"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1997"
+kind = "closed"
+value = "ECNZ closes Marsden A, and most of its plant is dismantled by 1998."
+mw = -240
+source = ["natlib-marsden-a", "nzh-marsden-a-2012"]
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1999-04-01"
+kind = "owner"
+value = "The site passes to Mighty River Power as ECNZ is split; what is left of the station gives Transpower voltage support until 2007."
+source = "nzh-marsden-a-2012"
+grade = "A"
+checked = "2026-12-06"
+note = "the NZ Herald says 1999 with ECNZ’s division, which took effect on 1 April 1999"
+
+[[history]]
+date = "2012"
+kind = "other"
+value = "Mighty River Power demolishes Marsden A and sells Marsden B’s plant to a buyer in India."
+source = ["nzh-marsden-a-2012", "nzh-marsden-b-2012"]
+grade = "A"
+checked = "2026-12-06"

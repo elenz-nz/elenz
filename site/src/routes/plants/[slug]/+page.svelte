@@ -367,7 +367,7 @@
 						<div><p class="k">{relatedOwner}</p><div class="chips">{#each p.related.owner as r}<a href="/plants/{r.slug}">{r.name}</a>{/each}</div></div>
 					{/if}
 					{#if p.related.fuel.length}
-						<div><p class="k">Largest other {kinds(p.fuel)} in the {islandName(p.island)}</p><div class="chips">{#each p.related.fuel as r}<a href="/plants/{r.slug}">{r.name}</a>{/each}</div></div>
+						<div><p class="k">Largest other {kinds(p.fuel, p.elenz)} in the {islandName(p.island)}</p><div class="chips">{#each p.related.fuel as r}<a href="/plants/{r.slug}">{r.name}</a>{/each}</div></div>
 					{/if}
 				</section>
 			{/if}

@@ -1,0 +1,108 @@
+# Plant page facts for Evans Bay. How to check a plant: facilities/PLANTS.md.
+
+slug = "evans-bay"
+name = "Evans Bay"
+fuel = "coal"
+register = ["T020"]
+reviewed = ""
+to_check = [
+  "Location: no point yet. Engineering New Zealand and the council’s archives put it on the foreshore at the head of Evans Bay, not far from the north end of Wellington Airport; the land has since been reclaimed. The Elenz team to give the site’s point (old aerial photos: the Turnbull Library’s Whites Aviation views, EP/1956/0226-F), so the page can be published; then test district and region.",
+  "Capacity: Engineering New Zealand’s sets add to 9 MW in 1924 (including the 1 MW DC set) and 24 MW after the 1936 15 MW set; the Evening Post (May 1937) mentions a third new unit of 600 kW; Wikipedia’s list gives 23 MW. A rating from the council’s or the Government’s returns.",
+  "Dates: the 1936–37 extension’s first run (the first Velox boiler was being assembled in May 1937), the 1968 shutdown’s month and the demolition year.",
+]
+notes = [
+  "History round, the Historic leads (6 Dec 2026): lead T020 (Evans Bay, Wellington MED).",
+  "Engineering New Zealand: by 1920 Wellington urgently needed more capacity than the Jervois Quay and Harris Street stations gave, so the City Council built a much larger station at the head of Evans Bay; it was unpopular for its looks and for the smoke and ash from its low chimneys. The changeover of the city’s 80 Hz, 105 V supply to 230 V, 50 Hz ran from 1925 to 1932.",
+  "The council’s archives: £350,000 to build; a diesel generator was later added for emergencies; the Velox boilers were oil-fired. Papers Past: the contract for the powerhouse building was let in June 1922 (New Zealand Times, 29 June 1922); the 15,000 kW set was ordered in 1935 (Hawera Star, 12 September 1935).",
+]
+
+[facts.commissioned]
+value = "1924"
+source = ["engnz-evans-bay", "wcc-archives-evans-bay", "paperspast-ep-1924-evans-bay"]
+grade = "A"
+checked = "2026-12-06"
+note = "first supplied power in earnest on 8 April 1924, for the eastern tram services (Evening Post)"
+
+[facts.closed]
+value = "1968"
+source = ["wcc-archives-evans-bay", "engnz-evans-bay"]
+grade = "A"
+checked = "2026-12-06"
+note = "finally shut down in 1968 and demolished in the late 1960s"
+
+[facts.units]
+value = "At first two 1,500 kW Parsons turbo-alternators moved from Harris Street, a 1,000 kW DC set from Jervois Quay and a new 5,000 kW Parsons set, on coal-fired Babcock & Wilcox boilers; a 15,000 kW turbo-alternator and two Velox boilers added in 1936"
+source = "engnz-evans-bay"
+grade = "A"
+checked = "2026-12-06"
+
+[facts.owner]
+value = "New Zealand Government"
+source = "wcc-archives-evans-bay"
+grade = "A"
+checked = "2026-12-06"
+note = "from 1950, when the City Council transferred it"
+
+[facts.previous_owners]
+value = "Wellington City Council (its Municipal Electricity Department), 1924–1950"
+source = ["wcc-archives-evans-bay", "engnz-evans-bay"]
+grade = "A"
+checked = "2026-12-06"
+
+[facts.about]
+value = "Evans Bay was Wellington’s coal-fired city power station, built by the City Council on the foreshore at the head of Evans Bay and first run in April 1924, just ahead of power from Mangahao. A 15 MW set with fast-starting Velox boilers was added in 1936. It carried much of the city’s load through the wartime shortages, passed to the Government in 1950, was little used once the Waikato stations came in and was shut down in 1968, then demolished."
+source = ["engnz-evans-bay", "wcc-archives-evans-bay", "paperspast-ep-1924-evans-bay"]
+grade = "A"
+checked = "2026-12-06"
+
+[[ratings]]
+value = 23.0
+basis = "Wikipedia’s list (basis not stated); Engineering New Zealand’s sets add to 24 MW after 1936"
+source = ["wp-list", "engnz-evans-bay"]
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1922-06"
+kind = "construction"
+value = "The City Council lets the contract for the powerhouse at Evans Bay."
+source = "engnz-evans-bay"
+grade = "B"
+checked = "2026-12-06"
+note = "the New Zealand Times (29 June 1922) reports the contract, £32,383"
+
+[[history]]
+date = "1924-04-08"
+kind = "commissioned"
+value = "The station first supplies power in earnest, for the eastern districts’ trams, with 9 MW of sets."
+mw = 9.0
+source = ["paperspast-ep-1924-evans-bay", "engnz-evans-bay"]
+grade = "A"
+checked = "2026-12-06"
+note = "the 1924 plant: two 1,500 kW sets from Harris Street, a 1,000 kW DC set from Jervois Quay and a new 5,000 kW set (Engineering New Zealand)"
+
+[[history]]
+date = "1936"
+kind = "unit added"
+value = "A 15,000 kW turbo-alternator and two quick-starting Velox boilers are added."
+mw = 15.0
+source = ["engnz-evans-bay", "wcc-archives-evans-bay"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1950"
+kind = "owner"
+value = "The City Council transfers the station to the Government; it is little used once the Waikato stations come in."
+source = "wcc-archives-evans-bay"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1968"
+kind = "closed"
+value = "The station is shut down for good, and demolished soon after."
+mw = -24.0
+source = ["wcc-archives-evans-bay", "engnz-evans-bay"]
+grade = "A"
+checked = "2026-12-06"

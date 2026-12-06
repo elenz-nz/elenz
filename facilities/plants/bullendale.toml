@@ -1,0 +1,113 @@
+# Plant page facts for Bullendale. How to check a plant: facilities/PLANTS.md.
+
+slug = "bullendale"
+name = "Bullendale"
+fuel = "hydro"
+register = ["H046"]
+wikidata = "Q4996756"
+reviewed = ""
+to_check = [
+  "Location: Wikipedia’s and Wikidata’s point (-44.787754, 168.673869) is the Bullendale settlement; the dynamos stood at the foot of a 60 m cliff in the left branch of Skippers Creek, nearly 2 miles away (DOC). The Elenz team to give the dynamo site’s point (DOC’s survey maps it; Heritage New Zealand’s List entry 5601 has an extent), so the page can be published; then test district and region.",
+  "Capacity: about 50 kW for the two dynamos (Wikipedia, from Reilly 2008); Wikipedia’s list gives 0.04 MW. The DOC survey’s figures from the Mines Inspector’s reports.",
+  "Owner’s name: the Phoenix Company (DOC) or the Phoenix Quartz Mining Company.",
+]
+notes = [
+  "History round, the Historic leads (6 Dec 2026): lead H046 (Bullendale, Phoenix Mine). Under 1 MW, kept as an exception: Heritage New Zealand and DOC call it New Zealand’s first industrial hydro-electric scheme (the Elenz team, 6 Dec 2026).",
+  "DOC: power was carried by No. 8 copper wire over a high ridge to the battery 3 km away, the first transmission of electricity over a distance in New Zealand; the Mines Inspector wrote in 1887 that “very little is yet really known about electricity”. Dynamo Hut, believed to be the station manager’s hut, is DOC’s and can be booked.",
+  "ODT (2019): the dynamos were put back on a replica timber frame for the centenary in 1986.",
+]
+
+[location]
+value = [-44.787754, 168.673869]
+basis = "site"
+source = ["wd-q4996756", "wp-bullendale"]
+grade = "B"
+checked = ""
+note = "Wikipedia’s and Wikidata’s point is the Bullendale settlement, not the dynamo site in Skippers Creek"
+
+[facts.commissioned]
+value = "1886-02"
+source = ["doc-sap237", "heritage-5601"]
+grade = "A"
+checked = "2026-12-06"
+note = "trial run on 3 February 1886"
+
+[facts.closed]
+value = "1901"
+source = "wp-bullendale"
+grade = "B"
+checked = "2026-12-06"
+note = "the dynamos were used for the last time about 1901"
+
+[facts.units]
+value = "Two Brush dynamos driven by Pelton wheels"
+source = ["doc-sap237", "doc-bullendale"]
+grade = "A"
+checked = "2026-12-06"
+
+[facts.river]
+value = "Skippers Creek (left branch)"
+source = ["doc-sap237", "doc-bullendale"]
+grade = "A"
+checked = "2026-12-06"
+
+[facts.owner]
+value = "Phoenix Company (the Phoenix gold mine)"
+source = "doc-sap237"
+grade = "A"
+checked = "2026-12-06"
+
+[facts.about]
+value = "Bullendale, high above the Skippers Canyon, was the site of New Zealand’s first industrial hydro-electric scheme. From February 1886 two Brush dynamos in Skippers Creek, driven by Pelton wheels, sent power over a ridge to the Phoenix mine’s stamper battery about 3 km away, the first transmission of electricity over a distance in the country. A new water race let water drive the battery directly from 1896, and the dynamos were last used about 1901."
+source = ["heritage-5601", "doc-bullendale", "doc-sap237", "wp-bullendale"]
+grade = "A"
+checked = "2026-12-06"
+
+[[ratings]]
+value = 0.05
+basis = "two dynamos, about 50 kW together (Wikipedia, from Reilly 2008)"
+source = "wp-bullendale"
+grade = "B"
+checked = "2026-12-06"
+
+[[ratings]]
+value = 0.04
+basis = "Wikipedia’s list (basis not stated)"
+source = "wp-list"
+grade = "B"
+checked = ""
+
+[[history]]
+date = "1886-02"
+kind = "commissioned"
+value = "Two dynamos in Skippers Creek start driving the Phoenix mine’s battery nearly 2 miles away, New Zealand’s first industrial use of hydro-electricity."
+mw = 0.05
+source = ["doc-sap237", "heritage-5601", "wp-bullendale"]
+grade = "A"
+checked = "2026-12-06"
+note = "the MW is about 50 kW for the two dynamos (Wikipedia)"
+
+[[history]]
+date = "1888"
+kind = "other"
+value = "With better armatures, the dynamos now drive the 30-stamp battery, an air compressor and a stone breaker."
+source = "wp-bullendale"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1896"
+kind = "other"
+value = "A new water race lets water drive the battery directly, and the dynamos become a standby."
+source = "wp-bullendale"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1901"
+kind = "closed"
+value = "The dynamos are used for the last time."
+mw = -0.05
+source = "wp-bullendale"
+grade = "B"
+checked = "2026-12-06"

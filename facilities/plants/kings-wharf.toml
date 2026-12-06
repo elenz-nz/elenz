@@ -1,0 +1,114 @@
+# Plant page facts for Kings Wharf. How to check a plant: facilities/PLANTS.md.
+
+slug = "kings-wharf"
+name = "Kings Wharf"
+fuel = "coal"
+register = ["T043"]
+reviewed = ""
+to_check = [
+  "Location: no point yet. The City Council bought a waterfront site of nearly four acres at King’s Wharf, on Quay Street (1922 handbook); the Elenz team to give the site’s point, so the page can be published; then test district and region.",
+  "Closed: 1968 is Wikipedia’s list only (grade B, not yet published). A primary source for the closing and the demolition (1971 is a blog’s date only).",
+  "Owner: the Government took it over from the Auckland Electric Power Board about 1943 (Auckland Star, 1945): the department and date, and the owner when it closed.",
+  "Capacity: 26 MW in 1930 and 41.6 MW after the 15,000 kW set of 1931 (Papers Past); Wikipedia’s list gives 10.5 MW. Its capacity at closing.",
+]
+notes = [
+  "History round, the Historic leads (6 Dec 2026): added as a new lead straight to a plant file (T043): a closed station of 1 MW or more missing from the leads (the Elenz team, 6 Dec 2026). Not in the EA register: it closed long before 1997.",
+  "Papers Past: Auckland’s main source of power until Arapuni; King’s Wharf was formally closed when Arapuni took the Power Board’s whole load on 6 March 1930, came back when Arapuni failed in June 1930, gained a 15,000 kW set in 1931 and stood by for Arapuni’s troubles through the 1930s (Auckland Star, 1932; New Zealand Herald, 1937).",
+  "Heritage New Zealand (Devonport Power Station): the much larger municipal station at King’s Wharf, opened in 1913, was demolished after being decommissioned.",
+]
+
+[facts.other_names]
+value = "King’s Wharf"
+source = ["wikisource-auckland-handbook-1922", "heritage-4519"]
+grade = "B"
+checked = "2026-12-06"
+
+[facts.commissioned]
+value = "1913-02-19"
+source = ["paperspast-sunak-1930-auckland-power", "wikisource-auckland-handbook-1922"]
+grade = "B"
+checked = "2026-12-06"
+note = "opened by the Mayor, Sir James Parr"
+
+[facts.closed]
+value = "1968"
+source = "wp-list"
+grade = "B"
+checked = ""
+note = "Wikipedia’s list only, until a primary source is found"
+
+[facts.previous_owners]
+value = "Auckland City Council, 1913–1922; Auckland Electric Power Board, 1922 to about 1943"
+source = ["paperspast-sunak-1930-auckland-power", "paperspast-as-1945-kings-wharf"]
+grade = "B"
+checked = "2026-12-06"
+
+[facts.about]
+value = "Kings Wharf was Auckland’s coal-fired city power station, opened on the waterfront by the City Council in February 1913 and run by the Auckland Electric Power Board from 1922. It was meant to stand down when Arapuni’s power arrived in 1929–30, but Arapuni’s troubles kept it busy, and a 15 MW set took it to about 41 MW in 1931. It was later demolished."
+source = ["paperspast-sunak-1930-auckland-power", "paperspast-nzh-1932-kings-wharf", "paperspast-as-1931-kings-wharf", "heritage-4519"]
+grade = "B"
+checked = "2026-12-06"
+
+[[ratings]]
+value = 41.6
+basis = "after the 15,000 kW set of 1931 (Auckland Star, 4 May 1931); the New Zealand Herald (1932) gives 41,000 kW"
+source = ["paperspast-as-1931-kings-wharf", "paperspast-nzh-1932-kings-wharf"]
+grade = "B"
+checked = "2026-12-06"
+
+[[ratings]]
+value = 10.5
+basis = "Wikipedia’s list (basis not stated)"
+source = "wp-list"
+grade = "B"
+checked = ""
+
+[[history]]
+date = "1913-02-19"
+kind = "commissioned"
+value = "The Mayor opens the City Council’s new station on the waterfront at King’s Wharf, and the Freeman’s Bay works close."
+source = ["paperspast-sunak-1930-auckland-power", "wikisource-auckland-handbook-1922"]
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1922"
+kind = "owner"
+value = "The new Auckland Electric Power Board takes over the City Council’s electricity undertaking, King’s Wharf included."
+source = "paperspast-sunak-1930-auckland-power"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1930-03-06"
+kind = "stored"
+value = "The steam plant is formally closed as Arapuni takes over the Power Board’s whole load."
+source = "paperspast-nzh-1932-kings-wharf"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1930-06-10"
+kind = "returned"
+value = "Arapuni fails, and King’s Wharf comes back into full commission at its normal 26 MW."
+source = "paperspast-sunak-1930-kings-wharf"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1931-05"
+kind = "unit added"
+value = "A 15,000 kW set goes into service, taking the station to about 41.6 MW."
+mw = 15.0
+source = ["paperspast-as-1931-kings-wharf", "paperspast-nzh-1932-kings-wharf"]
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1943"
+kind = "owner"
+value = "The Government takes the station over from the Power Board."
+source = "paperspast-as-1945-kings-wharf"
+grade = "B"
+checked = "2026-12-06"
+note = "the Auckland Star (April 1945) says the Works Department had run it for the past two years"
