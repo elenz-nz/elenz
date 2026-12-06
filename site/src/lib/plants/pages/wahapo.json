@@ -14,7 +14,7 @@
  "scheme": null,
  "metered": null,
  "checking": true,
- "checked": "2026-11-27",
+ "checked": "2026-12-06",
  "about": null,
  "facts": [
   {
@@ -103,9 +103,37 @@
   "lon": 170.23428420323168,
   "basis": "station",
   "refs": [
-   8
+   9
   ]
  },
+ "history": [
+  {
+   "date": "1960",
+   "text": "The station, then called Okarito Forks, is commissioned, using Lake Wahapo's natural storage.",
+   "refs": [
+    1,
+    2
+   ]
+  },
+  {
+   "date": "1991",
+   "text": "The redeveloped station goes into service.",
+   "refs": [
+    6,
+    1
+   ],
+   "note": "Westpower's AMP gives 1991 as its year in service; Contact says it was redeveloped in the 1990s"
+  },
+  {
+   "date": "11 July 2025",
+   "text": "Contact Energy buys Manawa Energy, and with it Wahapo.",
+   "refs": [
+    5,
+    8
+   ],
+   "note": "Trustpower took the name Manawa Energy in 2022"
+  }
+ ],
  "images": [],
  "aerial": [
   {
@@ -167,6 +195,13 @@
   },
   {
    "n": 8,
+   "title": "Update on retail sale and Manawa Energy launch (NZX, 2 May 2022)",
+   "publisher": "Trustpower (Manawa Energy)",
+   "url": "https://www.nzx.com/announcements/391276",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 9,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

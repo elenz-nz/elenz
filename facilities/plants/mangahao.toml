@@ -111,3 +111,59 @@ basis = "Contact's maximum capacity (Elenz uses the EA register's 42 MW)"
 source = "contact-mangahao"
 grade = "A"
 checked = "2026-11-19"
+
+[[history]]
+date = "1919"
+kind = "construction"
+value = "Work on the access road and foundation tests begins, after delays from the war."
+source = "wp-mangahao"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1924-11-03"
+kind = "commissioned"
+value = "The Prime Minister, William Massey, opens the government's first North Island station."
+source = ["wp-mangahao", "contact-mangahao", "kce-our-story"]
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Mangahao included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1997"
+kind = "owner"
+value = "King Country Energy and Todd Energy, in a joint venture, buy the station from the government."
+source = "kce-our-story"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2012"
+kind = "owner"
+value = "King Country Energy buys out Todd Energy and owns the station outright."
+source = "kce-our-story"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2015"
+kind = "owner"
+value = "Trustpower becomes the majority shareholder of King Country Energy, the station's owner."
+source = "kce-our-story"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2025-07-11"
+kind = "owner"
+value = "Contact Energy buys Manawa Energy and with it 75% of King Country Energy, the station's owner."
+source = ["kce-our-story", "contact-manawa-2025"]
+grade = "A"
+checked = "2026-12-06"

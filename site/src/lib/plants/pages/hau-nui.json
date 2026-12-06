@@ -13,7 +13,7 @@
  "scheme": null,
  "metered": null,
  "checking": true,
- "checked": "2026-11-28",
+ "checked": "2026-12-06",
  "about": {
   "text": "Hau Nui, about 21 km south-east of Martinborough, was New Zealand's first wind farm: its first seven turbines began generating in June 1996, and eight more were added in 2004, for 15 in all and 8.65 MW. It feeds Powerco's local network rather than the national grid. Genesis sold it to NZ Windfarms in 2024, which Meridian bought in 2025.",
   "refs": [
@@ -113,6 +113,54 @@
   "basis": "stage 2",
   "refs": [
    9
+  ]
+ },
+ "history": [
+  {
+   "date": "6 June 1996",
+   "text": "New Zealand's first wind farm starts generating with seven turbines of 550 kW.",
+   "refs": [
+    2,
+    5
+   ],
+   "note": "NZ History says Genesis Energy commissioned it, but Genesis was formed only in 1999; who built stage 1 is still open"
+  },
+  {
+   "date": "December 2004",
+   "text": "Stage 2 adds eight turbines of 600 kW, about a kilometre south of the first.",
+   "refs": [
+    5,
+    1
+   ]
+  },
+  {
+   "date": "25 October 2024",
+   "text": "Genesis Energy sells Hau Nui to NZ Windfarms.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "30 July 2025",
+   "text": "Meridian Energy buys NZ Windfarms, and with it Hau Nui.",
+   "refs": [
+    4
+   ],
+   "note": "the High Court approved the scheme on 16 July 2025"
+  }
+ ],
+ "built": {
+  "steps": [
+   {
+    "from": "1996-06-06",
+    "date": "1996-06-06",
+    "mw": 3.85
+   },
+   {
+    "from": "2004-12-01",
+    "date": "2004-12",
+    "mw": 8.65
+   }
   ]
  },
  "images": [],

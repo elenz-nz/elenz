@@ -130,3 +130,88 @@ basis = "Wikipedia (basis not stated)"
 source = "wp-list"
 grade = "B"
 checked = ""
+
+[[history]]
+date = "1960"
+kind = "construction"
+value = "The Ministry of Works begins the scheme, with access roads and the Te Mahoe village."
+source = "wp-matahina"
+grade = "B"
+checked = "2026-12-06"
+note = "authorised by an Order in Council of 14 January 1959"
+
+[[history]]
+date = "1967-01-25"
+kind = "commissioned"
+value = "The first of the two generators is commissioned."
+source = ["wp-matahina", "contact-matahina"]
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1967-04"
+kind = "unit added"
+value = "The second generator is commissioned."
+source = "wp-matahina"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1987-04-01"
+kind = "owner"
+value = "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Matahina included."
+source = "gazette-1995-140"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1988"
+kind = "other"
+value = "Repairs to the dam, cracked in the March 1987 Edgecumbe earthquake, are finished."
+source = "wp-matahina"
+grade = "B"
+checked = "2026-12-06"
+note = "December 1987 to mid-1988, $16.5 million"
+
+[[history]]
+date = "1998"
+kind = "other"
+value = "Strengthening of the dam against a large earthquake on the Waiohau fault beneath it is finished."
+source = "wp-matahina"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1998"
+kind = "owner"
+value = "ECNZ sells Matahina to TrustPower, now Manawa Energy, for $115 million."
+source = ["gazette-1999-170", "wp-manawa-energy", "wp-matahina"]
+grade = "A"
+checked = "2026-12-06"
+note = "ECNZ's accounts record the sale in the year to 31 March 1999; Wikipedia's station article gives 1999"
+
+[[history]]
+date = "2024"
+kind = "other"
+value = "The first of the two turbines is overhauled, its first major overhaul since 1967."
+source = "andritz-matahina-2025"
+grade = "A"
+checked = "2026-12-06"
+note = "commissioning and testing finished in mid-2024"
+
+[[history]]
+date = "2025-03"
+kind = "other"
+value = "The second turbine's overhaul is finished, the two now matched to low and high river flows."
+source = "andritz-matahina-2025"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2025-07-11"
+kind = "owner"
+value = "Contact Energy buys Manawa Energy, and with it Matahina."
+source = ["contact-manawa-2025", "nzx-announcements-391276"]
+grade = "A"
+checked = "2026-12-06"
+note = "Trustpower took the name Manawa Energy in 2022"

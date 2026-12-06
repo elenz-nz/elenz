@@ -100,3 +100,70 @@ basis = "Wikipedia's list (basis not stated)"
 source = "wp-list"
 grade = "B"
 checked = ""
+
+[[history]]
+date = "1920"
+kind = "construction"
+value = "The Southland Electric Power Board starts building the station."
+source = "wp-monowai"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1925-05-01"
+kind = "commissioned"
+value = "The station is officially opened with two machines, supplying Southland over a new 66 kV line."
+source = ["pioneer-monowai", "wp-monowai"]
+grade = "A"
+checked = "2026-12-06"
+note = "in service by March 1925 (Wikipedia)"
+
+[[history]]
+date = "1927"
+kind = "unit added"
+value = "A third machine is commissioned."
+source = ["pioneer-monowai", "wp-monowai"]
+grade = "A"
+checked = "2026-12-06"
+note = "in full service by February 1928 (Wikipedia)"
+
+[[history]]
+date = "1936"
+kind = "owner"
+value = "The government takes over the power board, renamed Southland Electrical Power Supply."
+source = "wp-monowai"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1993"
+kind = "owner"
+value = "The station passes to The Power Company, the new company that takes over Southland Electrical Power Supply."
+source = "wp-monowai"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1999-03"
+kind = "owner"
+value = "The Power Company sells the station to Trustpower for $3.75 million under the electricity reforms."
+source = "wp-monowai"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2002-12"
+kind = "owner"
+value = "Trustpower sells the station to Pioneer Generation, now Pioneer Energy."
+source = ["wp-monowai", "pioneer-monowai"]
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2007"
+kind = "other"
+value = "The third of three new turbines and generators, installed one a year from 2005, finishes the refurbishment."
+source = "wp-monowai"
+grade = "B"
+checked = "2026-12-06"
+note = "three 2.6 MW units after it (Wikipedia, citing Engineering New Zealand)"

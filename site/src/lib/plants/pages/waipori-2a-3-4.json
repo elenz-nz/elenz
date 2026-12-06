@@ -25,7 +25,7 @@
  "scheme": "Waipori",
  "metered": null,
  "checking": false,
- "checked": "2026-11-19",
+ "checked": "2026-12-06",
  "about": {
   "text": "The Waipori scheme, in the hills west of Dunedin, began as a private company's plan to power gold dredges. Dunedin City Council bought it while it was being built, in 1904, and power reached the city on 27 April 1907. Lake Mahinerangi, formed by a dam finished in 1931 and raised by 1946, now stores the water, which drops through a steep gorge to four stations. The council sold the scheme to TrustPower in 1998 under the electricity reforms. Elenz's figures for this plant cover Waipori 2A, 3 and 4, as the EA register groups them.",
   "refs": [
@@ -129,9 +129,76 @@
   "lon": 169.985545,
   "basis": "Waipori 2A station",
   "refs": [
-   10
+   11
   ]
  },
+ "history": [
+  {
+   "date": "1903",
+   "text": "The Waipori Falls Hydro-Electric Power Company begins building a scheme to power gold dredges.",
+   "refs": [
+    3,
+    1
+   ]
+  },
+  {
+   "date": "1904",
+   "text": "Dunedin City Council buys the scheme while it is being built, for £31,000.",
+   "refs": [
+    1
+   ]
+  },
+  {
+   "date": "27 April 1907",
+   "text": "The scheme's first station sends power to Dunedin.",
+   "refs": [
+    2,
+    3
+   ],
+   "note": "that station was replaced by Waipori 1A, counted with Deep Stream (Waipori A)"
+  },
+  {
+   "date": "1931",
+   "text": "The Mahinerangi dam is finished, forming Lake Mahinerangi to store the scheme's water.",
+   "refs": [
+    3
+   ],
+   "note": "built from 1927; raised to 33.5 m by 1946"
+  },
+  {
+   "date": "1946",
+   "text": "The Mahinerangi dam is raised to 33.5 m.",
+   "refs": [
+    3
+   ]
+  },
+  {
+   "date": "1963",
+   "text": "The scheme reaches its present four stations, with two more dams and stations built downstream from the 1950s.",
+   "refs": [
+    2,
+    10
+   ],
+   "note": "Contact dates the scheme 1907–1963; the years of 2A, 3 and 4 alone aren't given"
+  },
+  {
+   "date": "1998",
+   "text": "The council sells the scheme to TrustPower, now Manawa Energy, for $70 million under the electricity reforms.",
+   "refs": [
+    1
+   ],
+   "note": "a Transpower report says the council or its companies owned it until 1999"
+  },
+  {
+   "date": "11 July 2025",
+   "text": "Contact Energy buys Manawa Energy, and with it the Waipori scheme.",
+   "refs": [
+    7,
+    8
+   ],
+   "note": "Trustpower took the name Manawa Energy in 2022"
+  }
+ ],
  "images": [],
  "aerial": [
   {
@@ -228,6 +295,13 @@
   },
   {
    "n": 10,
+   "title": "Waipori Falls Hydro-electric Power Scheme",
+   "publisher": "Engineering New Zealand (heritage record)",
+   "url": "https://www.engineeringnz.org/programmes/heritage/heritage-records/waipori-falls-hydro-electric-power-scheme/",
+   "opened": "2026-11-21"
+  },
+  {
+   "n": 11,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

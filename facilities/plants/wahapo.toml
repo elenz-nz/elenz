@@ -7,11 +7,11 @@ register = ["H031"]
 osm = ["relation/12589016"]
 reviewed = ""
 to_check = [
-  "Commissioned: Contact and MBIE give 1960; Westpower's AMP gives 1991 (the 1990s redevelopment). Keep 1960 and say when it was redeveloped, once a year for the redevelopment is found.",
   "Wikidata item.",
   "For the history round: built as Okarito Forks; owners before Trustpower.",
 ]
 notes = [
+  "History round, batch 6 (6 Dec 2026): Commissioned stays 1960 (Contact, MBIE); the timeline gives the redeveloped station's year in service, 1991 (Westpower's AMP), with Contact's '1990s'.",
   "Station leads round, batch B (26 Nov 2026): lead H031 (Wahapo, 3 MW, Manawa Energy). Not in the EA register or metered_plants.csv under any code; other embedded at HKK0661 (embedded_points.csv).",
   "Capacity: Contact 3 MW; Manawa's old page, MBIE's 2020 list, Wikipedia's list and Westpower's AMP 3.1 (3,100 kW).",
   "Westpower: Wahapo, with Amethyst and Fox, can run apart from the grid during outages to supply South Westland.",
@@ -84,3 +84,29 @@ basis = "MBIE's 2020 list; Westpower's AMP (kW generated)"
 source = ["mbie-opportunities-in-new-zealand", "westpower-amp-2026"]
 grade = "A"
 checked = "2026-11-26"
+
+[[history]]
+date = "1960"
+kind = "commissioned"
+value = "The station, then called Okarito Forks, is commissioned, using Lake Wahapo's natural storage."
+source = ["contact-wahapo", "mbie-opportunities-in-new-zealand"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1991"
+kind = "other"
+value = "The redeveloped station goes into service."
+source = ["westpower-amp-2026", "contact-wahapo"]
+grade = "A"
+checked = "2026-12-06"
+note = "Westpower's AMP gives 1991 as its year in service; Contact says it was redeveloped in the 1990s"
+
+[[history]]
+date = "2025-07-11"
+kind = "owner"
+value = "Contact Energy buys Manawa Energy, and with it Wahapo."
+source = ["contact-manawa-2025", "nzx-announcements-391276"]
+grade = "A"
+checked = "2026-12-06"
+note = "Trustpower took the name Manawa Energy in 2022"

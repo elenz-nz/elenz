@@ -83,3 +83,38 @@ basis = "One Enercon E-44 of 900 kW (The Wind Power database); Meridian gives no
 source = ["thewindpower-brooklyn", "ea-guehmt-2026-10"]
 grade = "B"
 checked = "2026-11-30"
+
+[[history]]
+date = "1993-03"
+kind = "commissioned"
+value = "ECNZ puts up a 225 kW trial turbine on Polhill above Wellington, the first in New Zealand."
+mw = 0.225
+source = ["meridian-brooklyn", "scoop-brooklyn-2010", "thewindpower-brooklyn"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1999"
+kind = "owner"
+value = "The turbine passes to Meridian Energy, formed in the split-up of ECNZ."
+source = ["windenergy-brooklyn", "meridian-brooklyn"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2015"
+kind = "unit retired"
+value = "The original turbine is taken down."
+mw = -0.225
+source = "thewindpower-brooklyn"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2016-04"
+kind = "unit added"
+value = "A new 900 kW turbine replaces it."
+mw = 0.9
+source = ["meridian-brooklyn", "thewindpower-brooklyn"]
+grade = "A"
+checked = "2026-12-06"

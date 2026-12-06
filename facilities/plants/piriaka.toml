@@ -10,9 +10,9 @@ reviewed = ""
 to_check = [
   "Two powerhouses (1924 and 1971): the point marks the station buildings beside State Highway 4; is the 1971 powerhouse at the same spot?",
   "Capacity: Contact gives 1 MW, King Country Energy's 2022 submission 1.3, The Lines Company's machines 1.6 (1.0, 0.3 and 0.3). Which is the station's rating?",
-  "Read Wikipedia's Piriaka Power Station article in full (the API refused it on 26 Nov 2026).",
 ]
 notes = [
+  "History round, batch 6 (6 Dec 2026): Wikipedia's article read in full from the shell. It gives two 212 kW units in 1924 (425 kW), the station stopped from October 1939 to May 1940, a 700 kW Kaplan unit in a separate building in February 1971, and the 1989 sale to the King Country board. Its 1924 building holds two 0.25 MW units (G2, G3) and the second the Kaplan, which fits The Lines Company's 1.0, 0.3 and 0.3 MW.",
   "Previous owners (history round, 5 Dec 2026), a lead: Contact says it was built to supply Taumarunui borough; the Taumarunui Borough Council's electricity department merged into the King Country Electric Power Board in 1989 (Gazette 1989, issue 185, p. 5224), whose undertaking vested in King Country Energy on 30 June 1993. Publish once a source says the borough owned Piriaka.",
   "Station leads round, batch A (26 Nov 2026): lead H018 (Piriaka, 1 MW, King Country Energy). Not in the EA register or metered_plants.csv under any code; other embedded at ONG0331 (embedded_points.csv).",
   "Contact: built to supply Taumarunui borough; a second powerhouse with a horizontal Kaplan turbine, built in 1971, doubled its output.",
@@ -87,3 +87,78 @@ basis = "The Lines Company's AMP: its three machines (1.0, 0.3 and 0.3 MW)"
 source = "tlc-amp-2026"
 grade = "A"
 checked = "2026-11-26"
+
+[[history]]
+date = "1922-07"
+kind = "construction"
+value = "Taumarunui Borough Council starts building the station to replace the town's failing gas supply."
+source = "wp-piriaka"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1924-03-21"
+kind = "commissioned"
+value = "The Prime Minister, William Massey, opens the station, with two units giving 425 kW in all."
+mw = 0.425
+source = ["wp-piriaka", "contact-piriaka"]
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1939-10-11"
+kind = "stored"
+value = "The station stops generating once the borough takes a bulk supply from the national grid."
+source = "wp-piriaka"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1940-05"
+kind = "returned"
+value = "The station returns to service at the government's request, to meet wartime demand."
+source = "wp-piriaka"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1971-02"
+kind = "unit added"
+value = "A second powerhouse with a Kaplan turbine and a 700 kW generator is added."
+mw = 0.7
+source = ["wp-piriaka", "contact-piriaka"]
+grade = "B"
+checked = "2026-12-06"
+note = "Contact: it doubled the station's output; by the late 1960s only one 300 kW unit had been running (Wikipedia)"
+
+[[history]]
+date = "1989"
+kind = "owner"
+value = "The borough council sells its electricity business, Piriaka included, to the King Country Electric Power Board for $750,000."
+source = "wp-piriaka"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1993-07-01"
+kind = "owner"
+value = "The power board becomes a company, King Country Energy."
+source = ["wp-piriaka", "kce-our-story"]
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2015"
+kind = "owner"
+value = "Trustpower becomes the majority shareholder of King Country Energy, the station's owner."
+source = "kce-our-story"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2025-07-11"
+kind = "owner"
+value = "Contact Energy buys Manawa Energy and with it 75% of King Country Energy, the station's owner."
+source = ["kce-our-story", "contact-manawa-2025"]
+grade = "A"
+checked = "2026-12-06"

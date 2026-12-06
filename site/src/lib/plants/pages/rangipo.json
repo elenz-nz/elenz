@@ -25,7 +25,7 @@
  "scheme": "Tongariro",
  "metered": null,
  "checking": false,
- "checked": "2026-11-18",
+ "checked": "2026-12-06",
  "about": {
   "text": "Rangipō was New Zealand's second underground power station: it sits 63 m below ground, built there to keep it out of sight of the Tongariro River. Water from the Whangaehu, Moawhango and Tongariro catchments reaches it by tunnel from a head pond at Rangipō Dam, and a 3 km tailrace tunnel returns it to the river. Its two 60 MW units were commissioned in 1983, the second station of Genesis's Tongariro Power Scheme after Tokaanu.",
   "refs": [
@@ -118,9 +118,48 @@
   "lon": 175.834367,
   "basis": "station",
   "refs": [
-   9
+   10
   ]
  },
+ "history": [
+  {
+   "date": "1974",
+   "text": "Building starts on the Rangipō project, the scheme's last stage: the Rangipō dam, the tunnels and the underground station.",
+   "refs": [
+    9
+   ]
+  },
+  {
+   "date": "1983",
+   "text": "The station, 63 m underground, is commissioned with two 60 MW units.",
+   "refs": [
+    1,
+    9
+   ]
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Rangipō included.",
+   "refs": [
+    5
+   ]
+  },
+  {
+   "date": "1 April 1999",
+   "text": "ECNZ is split up and Rangipō passes to the new Genesis Power, now Genesis Energy.",
+   "refs": [
+    6,
+    7
+   ]
+  }
+ ],
+ "early": [
+  {
+   "from": "1983-01-01",
+   "date": "1983",
+   "mw": 120.0
+  }
+ ],
  "images": [],
  "aerial": [
   {
@@ -189,6 +228,13 @@
   },
   {
    "n": 9,
+   "title": "Tongariro Power Scheme",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tongariro_Power_Scheme",
+   "opened": "2026-11-26"
+  },
+  {
+   "n": 10,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

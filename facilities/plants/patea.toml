@@ -130,3 +130,45 @@ basis = "Wikipedia (basis not stated)"
 source = "wp-list"
 grade = "B"
 checked = ""
+
+[[history]]
+date = "1980"
+kind = "construction"
+value = "The Egmont Electric Power Board begins building the Pātea dam, the first made from soft sandstone and siltstone."
+source = "wp-patea-dam"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1984-05"
+kind = "commissioned"
+value = "The station is commissioned, behind the new 82 m dam holding Lake Rotorangi."
+source = ["wp-patea-dam", "contact-patea"]
+grade = "B"
+checked = "2026-12-06"
+note = "three 10.5 MW sets and a 0.7 MW auxiliary (Wikipedia)"
+
+[[history]]
+date = "1997-09"
+kind = "owner"
+value = "Powerco buys Egmont Electricity, the power board's successor, and with it Pātea."
+source = "wp-powerco"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1999"
+kind = "owner"
+value = "Under the electricity reforms, Powerco sells its five hydro stations, Pātea included, to Trustpower, now Manawa Energy."
+source = ["wp-powerco", "wp-patea-dam"]
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2025-07-11"
+kind = "owner"
+value = "Contact Energy buys Manawa Energy, and with it Pātea."
+source = ["contact-manawa-2025", "nzx-announcements-391276"]
+grade = "A"
+checked = "2026-12-06"
+note = "Trustpower took the name Manawa Energy in 2022"

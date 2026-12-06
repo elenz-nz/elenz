@@ -13,7 +13,7 @@
  "scheme": null,
  "metered": null,
  "checking": true,
- "checked": "2026-12-05",
+ "checked": "2026-12-06",
  "about": null,
  "facts": [
   {
@@ -112,7 +112,134 @@
   "lon": 175.0083683111974,
   "basis": "station",
   "refs": [
-   9
+   10
+  ]
+ },
+ "history": [
+  {
+   "date": "January 1923",
+   "text": "Residents of Aria and Piopio set up the Wairere Electric Power Board to build a station at Wairere Falls.",
+   "refs": [
+    7
+   ]
+  },
+  {
+   "date": "December 1925",
+   "text": "The station starts supplying Aria, Piopio and the district with one 480 kW unit.",
+   "refs": [
+    7,
+    1
+   ],
+   "note": "opened by the Prime Minister, Gordon Coates, on 27 May 1926"
+  },
+  {
+   "date": "1938",
+   "text": "The powerhouse is extended for a second, 240 kW unit.",
+   "refs": [
+    7
+   ],
+   "note": "Wikipedia gives 624 kW in all after it"
+  },
+  {
+   "date": "August 1952",
+   "text": "A third unit, with an 825 kW generator, is added.",
+   "refs": [
+    7
+   ]
+  },
+  {
+   "date": "1978",
+   "text": "The Wairere board merges into the Waitomo Electric Power Board.",
+   "refs": [
+    7
+   ]
+  },
+  {
+   "date": "1981",
+   "text": "A $2 million upgrade adds a fourth unit, a 3 MW Kaplan set.",
+   "refs": [
+    7
+   ],
+   "note": "the article's description of the station dates this unit 1989"
+  },
+  {
+   "date": "1993",
+   "text": "The Waitomo board becomes a company, Waitomo Energy Services.",
+   "refs": [
+    7
+   ]
+  },
+  {
+   "date": "1 April 1999",
+   "text": "King Country Energy buys Waitomo Energy Services' generation and retail business, Wairere included.",
+   "refs": [
+    7,
+    6
+   ]
+  },
+  {
+   "date": "December 2013",
+   "text": "The three oldest units are taken out of service.",
+   "refs": [
+    7
+   ],
+   "note": "the three units' sizes as Wikipedia gives them (480, 240 and 825 kW)"
+  },
+  {
+   "date": "June 2014",
+   "text": "One new 1.2 MW unit replaces them, about 5% more efficient than the three together.",
+   "refs": [
+    7
+   ]
+  },
+  {
+   "date": "2015",
+   "text": "Trustpower becomes the majority shareholder of King Country Energy, the station's owner.",
+   "refs": [
+    6
+   ]
+  },
+  {
+   "date": "11 July 2025",
+   "text": "Contact Energy buys Manawa Energy and with it 75% of King Country Energy, the station's owner.",
+   "refs": [
+    6,
+    9
+   ]
+  }
+ ],
+ "built": {
+  "steps": [
+   {
+    "from": "1925-12-01",
+    "date": "1925-12",
+    "mw": 0.48
+   },
+   {
+    "from": "1938-01-01",
+    "date": "1938",
+    "mw": 0.72
+   },
+   {
+    "from": "1952-08-01",
+    "date": "1952-08",
+    "mw": 1.545
+   },
+   {
+    "from": "1981-01-01",
+    "date": "1981",
+    "mw": 4.545
+   },
+   {
+    "from": "2013-12-01",
+    "date": "2013-12",
+    "mw": 3.0
+   },
+   {
+    "from": "2014-06-01",
+    "date": "2014-06",
+    "mw": 4.2
+   }
   ]
  },
  "images": [],
@@ -183,6 +310,13 @@
   },
   {
    "n": 9,
+   "title": "Contact buys Manawa Energy",
+   "publisher": "Contact Energy",
+   "url": "https://contact.co.nz/support/notice/manawa",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 10,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

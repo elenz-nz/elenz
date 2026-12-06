@@ -25,7 +25,7 @@
  "scheme": null,
  "metered": "At this point metered generation is net of local load, about 10% of Mangahao's gross output. Where the embedded generation meter reads more, we add the difference.",
  "checking": false,
- "checked": "2026-11-19",
+ "checked": "2026-12-06",
  "about": {
   "text": "Mangahao, near Shannon in Horowhenua, was the first North Island power station built by the government. Dams in the Tararua Range hold the Mangahao River's water, which runs through tunnels and pipelines to the powerhouse. The Prime Minister, William Massey, opened it in November 1924, after eight men had died building the tunnels, and its lines to Wellington, Palmerston North and Hawke's Bay became the start of the North Island grid. A joint venture of King Country Energy and Todd Energy bought it in 1997, and King Country Energy, now majority-owned by Contact Energy, has owned it outright since 2012.",
   "refs": [
@@ -114,9 +114,70 @@
   "lon": 175.450132,
   "basis": "station",
   "refs": [
-   9
+   10
   ]
  },
+ "history": [
+  {
+   "date": "1919",
+   "text": "Work on the access road and foundation tests begins, after delays from the war.",
+   "refs": [
+    3
+   ]
+  },
+  {
+   "date": "3 November 1924",
+   "text": "The Prime Minister, William Massey, opens the government's first North Island station.",
+   "refs": [
+    3,
+    1,
+    2
+   ]
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Mangahao included.",
+   "refs": [
+    7
+   ]
+  },
+  {
+   "date": "1997",
+   "text": "King Country Energy and Todd Energy, in a joint venture, buy the station from the government.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "2012",
+   "text": "King Country Energy buys out Todd Energy and owns the station outright.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "2015",
+   "text": "Trustpower becomes the majority shareholder of King Country Energy, the station's owner.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "11 July 2025",
+   "text": "Contact Energy buys Manawa Energy and with it 75% of King Country Energy, the station's owner.",
+   "refs": [
+    2,
+    9
+   ]
+  }
+ ],
+ "early": [
+  {
+   "from": "1924-11-03",
+   "date": "1924-11-03",
+   "mw": 42.0
+  }
+ ],
  "images": [
   {
    "file": "mangahao.webp",
@@ -202,6 +263,13 @@
   },
   {
    "n": 9,
+   "title": "Contact buys Manawa Energy",
+   "publisher": "Contact Energy",
+   "url": "https://contact.co.nz/support/notice/manawa",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 10,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

@@ -25,7 +25,7 @@
  "scheme": "Tongariro",
  "metered": null,
  "checking": false,
- "checked": "2026-11-18",
+ "checked": "2026-12-06",
  "about": {
   "text": "Tokaanu is the largest station in the Tongariro Power Scheme, at the foot of Mount Tihia near the southern end of Lake Taupō. Commissioned in 1973, it takes water from all four of the scheme's catchments: gathered in Lake Rotoaira, it runs through a 6.1 km tunnel to the station's four 60 MW units and then down a 3.8 km tailrace into Lake Taupō.",
   "refs": [
@@ -125,9 +125,49 @@
   "lon": 175.768366,
   "basis": "station",
   "refs": [
-   9
+   10
   ]
  },
+ "history": [
+  {
+   "date": "1966",
+   "text": "Building starts on the Tokaanu project: the tunnel from Lake Rotoaira and the station.",
+   "refs": [
+    9
+   ],
+   "note": "the Tongariro scheme as a whole was built from 1964 to 1983"
+  },
+  {
+   "date": "1973",
+   "text": "The station is commissioned, with four 60 MW units.",
+   "refs": [
+    1,
+    9
+   ]
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Tokaanu included.",
+   "refs": [
+    5
+   ]
+  },
+  {
+   "date": "1 April 1999",
+   "text": "ECNZ is split up and Tokaanu passes to the new Genesis Power, now Genesis Energy.",
+   "refs": [
+    6,
+    7
+   ]
+  }
+ ],
+ "early": [
+  {
+   "from": "1973-01-01",
+   "date": "1973",
+   "mw": 242.0
+  }
+ ],
  "images": [
   {
    "file": "tokaanu.webp",
@@ -205,6 +245,13 @@
   },
   {
    "n": 9,
+   "title": "Tongariro Power Scheme",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tongariro_Power_Scheme",
+   "opened": "2026-11-26"
+  },
+  {
+   "n": 10,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

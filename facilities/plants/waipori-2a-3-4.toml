@@ -148,3 +148,72 @@ location = [-45.925228, 170.021095]
 source = "contact-waipori"
 grade = "A"
 checked = "2026-11-19"
+
+[[history]]
+date = "1903"
+kind = "construction"
+value = "The Waipori Falls Hydro-Electric Power Company begins building a scheme to power gold dredges."
+source = ["wp-lake-mahinerangi", "trustpower-waipori-2007"]
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1904"
+kind = "owner"
+value = "Dunedin City Council buys the scheme while it is being built, for £31,000."
+source = "trustpower-waipori-2007"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "1907-04-27"
+kind = "other"
+value = "The scheme's first station sends power to Dunedin."
+source = ["contact-waipori", "wp-lake-mahinerangi"]
+grade = "A"
+checked = "2026-12-06"
+note = "that station was replaced by Waipori 1A, counted with Deep Stream (Waipori A)"
+
+[[history]]
+date = "1931"
+kind = "other"
+value = "The Mahinerangi dam is finished, forming Lake Mahinerangi to store the scheme's water."
+source = "wp-lake-mahinerangi"
+grade = "B"
+checked = "2026-12-06"
+note = "built from 1927; raised to 33.5 m by 1946"
+
+[[history]]
+date = "1946"
+kind = "other"
+value = "The Mahinerangi dam is raised to 33.5 m."
+source = "wp-lake-mahinerangi"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1963"
+kind = "other"
+value = "The scheme reaches its present four stations, with two more dams and stations built downstream from the 1950s."
+source = ["contact-waipori", "engnz-waipori"]
+grade = "A"
+checked = "2026-12-06"
+note = "Contact dates the scheme 1907–1963; the years of 2A, 3 and 4 alone aren't given"
+
+[[history]]
+date = "1998"
+kind = "owner"
+value = "The council sells the scheme to TrustPower, now Manawa Energy, for $70 million under the electricity reforms."
+source = "trustpower-waipori-2007"
+grade = "A"
+checked = "2026-12-06"
+note = "a Transpower report says the council or its companies owned it until 1999"
+
+[[history]]
+date = "2025-07-11"
+kind = "owner"
+value = "Contact Energy buys Manawa Energy, and with it the Waipori scheme."
+source = ["contact-manawa-2025", "nzx-announcements-391276"]
+grade = "A"
+checked = "2026-12-06"
+note = "Trustpower took the name Manawa Energy in 2022"

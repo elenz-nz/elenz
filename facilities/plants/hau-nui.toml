@@ -95,3 +95,39 @@ basis = "Powerco's 2026 AMP: 3.85 MW at 11 kV and 5 MW at 33 kV, rounded"
 source = "powerco-amp-2026"
 grade = "A"
 checked = "2026-11-28"
+
+[[history]]
+date = "1996-06-06"
+kind = "commissioned"
+value = "New Zealand's first wind farm starts generating with seven turbines of 550 kW."
+mw = 3.85
+source = ["nzhistory-hau-nui", "windenergy-hau-nui"]
+grade = "A"
+checked = "2026-12-06"
+note = "NZ History says Genesis Energy commissioned it, but Genesis was formed only in 1999; who built stage 1 is still open"
+
+[[history]]
+date = "2004-12"
+kind = "unit added"
+value = "Stage 2 adds eight turbines of 600 kW, about a kilometre south of the first."
+mw = 4.8
+source = ["windenergy-hau-nui", "nzx-nwf-hau-nui-2024"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2024-10-25"
+kind = "owner"
+value = "Genesis Energy sells Hau Nui to NZ Windfarms."
+source = "nzx-nwf-hau-nui-2024"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2025-07-30"
+kind = "owner"
+value = "Meridian Energy buys NZ Windfarms, and with it Hau Nui."
+source = "meridian-nzwf-2025"
+grade = "A"
+checked = "2026-12-06"
+note = "the High Court approved the scheme on 16 July 2025"

@@ -13,7 +13,7 @@
  "scheme": null,
  "metered": null,
  "checking": true,
- "checked": "2026-11-26",
+ "checked": "2026-12-06",
  "about": null,
  "facts": [
   {
@@ -100,7 +100,91 @@
   "lon": 175.34284104763495,
   "basis": "station",
   "refs": [
-   9
+   11
+  ]
+ },
+ "history": [
+  {
+   "date": "July 1922",
+   "text": "Taumarunui Borough Council starts building the station to replace the town's failing gas supply.",
+   "refs": [
+    9
+   ]
+  },
+  {
+   "date": "21 March 1924",
+   "text": "The Prime Minister, William Massey, opens the station, with two units giving 425 kW in all.",
+   "refs": [
+    9,
+    1
+   ]
+  },
+  {
+   "date": "11 October 1939",
+   "text": "The station stops generating once the borough takes a bulk supply from the national grid.",
+   "refs": [
+    9
+   ]
+  },
+  {
+   "date": "May 1940",
+   "text": "The station returns to service at the government's request, to meet wartime demand.",
+   "refs": [
+    9
+   ]
+  },
+  {
+   "date": "February 1971",
+   "text": "A second powerhouse with a Kaplan turbine and a 700 kW generator is added.",
+   "refs": [
+    9,
+    1
+   ],
+   "note": "Contact: it doubled the station's output; by the late 1960s only one 300 kW unit had been running (Wikipedia)"
+  },
+  {
+   "date": "1989",
+   "text": "The borough council sells its electricity business, Piriaka included, to the King Country Electric Power Board for $750,000.",
+   "refs": [
+    9
+   ]
+  },
+  {
+   "date": "1 July 1993",
+   "text": "The power board becomes a company, King Country Energy.",
+   "refs": [
+    9,
+    7
+   ]
+  },
+  {
+   "date": "2015",
+   "text": "Trustpower becomes the majority shareholder of King Country Energy, the station's owner.",
+   "refs": [
+    7
+   ]
+  },
+  {
+   "date": "11 July 2025",
+   "text": "Contact Energy buys Manawa Energy and with it 75% of King Country Energy, the station's owner.",
+   "refs": [
+    7,
+    10
+   ]
+  }
+ ],
+ "built": {
+  "steps": [
+   {
+    "from": "1924-03-21",
+    "date": "1924-03-21",
+    "mw": 0.425
+   },
+   {
+    "from": "1971-02-01",
+    "date": "1971-02",
+    "mw": 1.125
+   }
   ]
  },
  "images": [],
@@ -171,6 +255,20 @@
   },
   {
    "n": 9,
+   "title": "Piriaka Power Station",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Piriaka_Power_Station",
+   "opened": "2026-11-26"
+  },
+  {
+   "n": 10,
+   "title": "Contact buys Manawa Energy",
+   "publisher": "Contact Energy",
+   "url": "https://contact.co.nz/support/notice/manawa",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 11,
    "title": "LINZ aerial imagery (LINZ Basemaps)",
    "publisher": "Toitū Te Whenua LINZ",
    "url": "https://basemaps.linz.govt.nz/",

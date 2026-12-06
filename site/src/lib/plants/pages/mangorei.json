@@ -13,7 +13,7 @@
  "scheme": null,
  "metered": null,
  "checking": true,
- "checked": "2026-12-05",
+ "checked": "2026-12-06",
  "about": null,
  "facts": [
   {
@@ -107,6 +107,95 @@
    11
   ]
  },
+ "history": [
+  {
+   "date": "13 July 1903",
+   "text": "New Plymouth Borough Council lets the contract to build its hydro scheme on the Waiwhakaiho River.",
+   "refs": [
+    5
+   ]
+  },
+  {
+   "date": "January 1906",
+   "text": "The first electricity reaches New Plymouth, from two 45 kW generators.",
+   "refs": [
+    5,
+    6
+   ],
+   "note": "Contact gives 1904 for the original station"
+  },
+  {
+   "date": "December 1907",
+   "text": "A third, 90 kW generator enters service.",
+   "refs": [
+    5
+   ]
+  },
+  {
+   "date": "1913",
+   "text": "Two 250 kW generators enter service.",
+   "refs": [
+    5
+   ],
+   "note": "one in 1912 and one in 1913"
+  },
+  {
+   "date": "1914",
+   "text": "A new 250 kW generator replaces the two original 45 kW ones.",
+   "refs": [
+    5
+   ]
+  },
+  {
+   "date": "1931",
+   "text": "A dam on the Mangamahoe Stream is finished, forming Lake Mangamahoe to store water for the station and the town.",
+   "refs": [
+    1,
+    5
+   ],
+   "note": "Contact dates the present station from 1931"
+  },
+  {
+   "date": "March 1948",
+   "text": "Changes since the 1930s have taken the station to 3,750 kW.",
+   "refs": [
+    5
+   ]
+  },
+  {
+   "date": "7 May 1993",
+   "text": "The council's electricity business merges with the Taranaki Electric Power Board to form Taranaki Energy.",
+   "refs": [
+    5
+   ]
+  },
+  {
+   "date": "1995",
+   "text": "Taranaki Energy merges with Powerco and takes its name.",
+   "refs": [
+    5,
+    7
+   ]
+  },
+  {
+   "date": "1998",
+   "text": "Under the electricity reforms, Powerco sells its five hydro stations, Mangorei included, to Trustpower, now Manawa Energy.",
+   "refs": [
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "date": "11 July 2025",
+   "text": "Contact Energy buys Manawa Energy, and with it Mangorei.",
+   "refs": [
+    4,
+    8
+   ],
+   "note": "Trustpower took the name Manawa Energy in 2022"
+  }
+ ],
  "images": [],
  "aerial": [
   {

@@ -25,7 +25,7 @@
  "scheme": null,
  "metered": null,
  "checking": false,
- "checked": "2026-11-19",
+ "checked": "2026-12-06",
  "about": {
   "text": "Tararua Wind Farm stands on about 700 hectares of farmland on the Tararua Range east of Palmerston North, built in three stages. Stage I, 48 Vestas V47 turbines of 660 kW on 40 m lattice towers, reached commercial operation on 24 December 1999, when it was the largest wind farm in the southern hemisphere, and its turbines have kept running well past their 20-year design life. Trustpower owned it from then until its wind farms passed to Tilt Renewables in 2016; Mercury bought it in 2021.",
   "refs": [
@@ -126,6 +126,59 @@
    9
   ]
  },
+ "history": [
+  {
+   "date": "February 1996",
+   "text": "CentralPower, Manawatū's power company, wins consent for a wind farm of up to 137 turbines on the Tararua Range.",
+   "refs": [
+    3
+   ]
+  },
+  {
+   "date": "1998",
+   "text": "Building starts on a first stage of 48 turbines.",
+   "refs": [
+    3
+   ]
+  },
+  {
+   "date": "24 December 1999",
+   "text": "Stage I, 48 turbines of 660 kW, starts commercial operation, then the largest wind farm in the southern hemisphere.",
+   "refs": [
+    2
+   ],
+   "note": "Wikipedia says the farm opened in June 1999"
+  },
+  {
+   "date": "24 December 1999",
+   "text": "Trustpower takes ownership, CentralPower having had to sell under the electricity reforms.",
+   "refs": [
+    2,
+    3
+   ]
+  },
+  {
+   "date": "October 2016",
+   "text": "Trustpower's wind farms pass to Tilt Renewables, a new company formed in its demerger.",
+   "refs": [
+    7
+   ]
+  },
+  {
+   "date": "February 2020",
+   "text": "Tilt Renewables announces plans to repower stages I and II, replacing their 103 turbines with about 40 larger ones.",
+   "refs": [
+    3
+   ]
+  },
+  {
+   "date": "3 August 2021",
+   "text": "Mercury buys Tilt Renewables' New Zealand operations, Tararua included.",
+   "refs": [
+    6
+   ]
+  }
+ ],
  "images": [
   {
    "file": "tararua-1.webp",

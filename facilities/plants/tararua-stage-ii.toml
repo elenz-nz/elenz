@@ -133,3 +133,45 @@ basis = "55 turbines of 660 kW (Tilt Renewables gives 103 V47 turbines for stage
 source = "tilt-tararua-2020"
 grade = "A"
 checked = "2026-11-19"
+
+[[history]]
+date = "2003-07"
+kind = "construction"
+value = "Trustpower starts building a second stage of 55 turbines, approved that May."
+source = "wp-tararua-wind-farm"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2004"
+kind = "commissioned"
+value = "Stage II, 55 more turbines of 660 kW, is commissioned, the first wind farm built by Trustpower's own team."
+mw = 36.3
+source = ["mercury-tararua", "tilt-tararua-2020"]
+grade = "A"
+checked = "2026-12-06"
+note = "Wikipedia: generating from December 2003, officially opened in May 2004"
+
+[[history]]
+date = "2016-10"
+kind = "owner"
+value = "Trustpower's wind farms pass to Tilt Renewables, a new company formed in its demerger."
+source = "tilt-intro-2016"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2020-02"
+kind = "other"
+value = "Tilt Renewables announces plans to repower stages I and II, replacing their 103 turbines with about 40 larger ones."
+source = "wp-tararua-wind-farm"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2021-08-03"
+kind = "owner"
+value = "Mercury buys Tilt Renewables' New Zealand operations, Tararua included."
+source = "nzx-announcements-376610"
+grade = "A"
+checked = "2026-12-06"

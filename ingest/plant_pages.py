@@ -246,6 +246,36 @@ def early_steps(p, rs):
     return out if all(x['mw'] > 0 for x in out) else None
 
 
+def timeline_steps(p, headline):
+    """For a page with no Elenz data: its installed MW over time from its timeline alone (design decision, 6 Dec 2026),
+    forward from a published commissioned event that gives its MW, through each later published event with an MW change.
+    Only where no step falls below 0 (one at 0 is a gap between units), the last before any closing event is above 0, and the last step is within TIMELINE_FIT of the page's
+    headline MW (a timeline whose MW don't add up to the plant's rating would draw a wrong line, so it gets no chart).
+    [{from, date, mw}] oldest first, with 'end' (the closing date) where the plant closed; or None."""
+    hist = [e for e in p.get('history', []) if pf.published(e)]
+    start = next((e for e in hist if e.get('kind') == 'commissioned'), None)
+    if not start or not start.get('mw'):
+        return None
+    a = iso(start['date'])
+    mw, out, end = 0.0, [], None
+    for e in [start] + [e for e in hist if e is not start and (e.get('mw') or e.get('kind') == 'closed') and iso(e['date']) >= a]:
+        mw += e.get('mw') or 0
+        d = iso(e['date'])
+        if e.get('kind') == 'closed':
+            end = str(e['date'])
+            break
+        if out and out[-1]['from'] == d:
+            out[-1]['mw'] = round(mw, 3)
+        else:
+            out.append({'from': d, 'date': str(e['date']), 'mw': round(mw, 3)})
+    if not out or out[-1]['mw'] <= 0 or min(x['mw'] for x in out) < 0 or (headline and abs(out[-1]['mw'] - headline) > TIMELINE_FIT * headline):
+        return None
+    return {'steps': out, **({'end': end} if end else {})}
+
+
+TIMELINE_FIT = 0.15   # how far a timeline's last MW may be from the page's headline MW and still be drawn
+
+
 def other_names(e):
     """A published other_names fact as a list: its value is a list, or one string with names split by '; '."""
     if not e or not pf.published(e):
@@ -341,6 +371,7 @@ def page(s, p, cap, meta, srcs, images, aerials, chosen):
         'location': location,
         **({'history': history} if history else {}),
         **({'early': early} if (early := early_steps(p, rs)) else {}),
+        **({'built': built} if not elenz and (built := timeline_steps(p, mw)) else {}),
         'images': [{**{k: r[k] for k in ('file', 'title', 'author', 'source_url', 'licence', 'licence_url')},
                     **({'focus': r['focus']} if r['focus'] else {})} for r in imgs],
         'aerial': aerial,

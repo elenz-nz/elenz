@@ -25,7 +25,7 @@
  "scheme": null,
  "metered": null,
  "checking": false,
- "checked": "2026-11-19",
+ "checked": "2026-12-06",
  "about": {
   "text": "Tararua Wind Farm stands on about 700 hectares of farmland on the Tararua Range east of Palmerston North, built in three stages. Stage II added 55 more Vestas V47 turbines of 660 kW in 2004, the first wind farm Trustpower's own team built, bringing stages I and II to 103 turbines and 68 MW; they feed Powerco's Palmerston North network through twin 33 kV lines. The farm passed from Trustpower to Tilt Renewables in 2016 and to Mercury in 2021.",
   "refs": [
@@ -125,6 +125,45 @@
    9
   ]
  },
+ "history": [
+  {
+   "date": "July 2003",
+   "text": "Trustpower starts building a second stage of 55 turbines, approved that May.",
+   "refs": [
+    3
+   ]
+  },
+  {
+   "date": "2004",
+   "text": "Stage II, 55 more turbines of 660 kW, is commissioned, the first wind farm built by Trustpower's own team.",
+   "refs": [
+    1,
+    2
+   ],
+   "note": "Wikipedia: generating from December 2003, officially opened in May 2004"
+  },
+  {
+   "date": "October 2016",
+   "text": "Trustpower's wind farms pass to Tilt Renewables, a new company formed in its demerger.",
+   "refs": [
+    7
+   ]
+  },
+  {
+   "date": "February 2020",
+   "text": "Tilt Renewables announces plans to repower stages I and II, replacing their 103 turbines with about 40 larger ones.",
+   "refs": [
+    3
+   ]
+  },
+  {
+   "date": "3 August 2021",
+   "text": "Mercury buys Tilt Renewables' New Zealand operations, Tararua included.",
+   "refs": [
+    6
+   ]
+  }
+ ],
  "images": [
   {
    "file": "tararua-3.webp",

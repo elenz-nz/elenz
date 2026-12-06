@@ -158,3 +158,75 @@ grade = "B"
 checked = "2026-11-22"
 commissioned = "1994"
 note = "named as one of the scheme's four stations on Manawa Energy's Kaimai page and in Wikipedia's list (0.35 MW, 1994); neither the page nor Contact's gives it a date or size of its own; it is also the register's dispatched unit"
+
+[[history]]
+date = "1965"
+kind = "other"
+value = "Tauranga's city electricity department and the Tauranga Electric Power Board set up a joint generation committee."
+source = "wp-manawa-energy"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1972"
+kind = "commissioned"
+value = "Lloyd Mandeno, the scheme's first station, opens."
+mw = 15.6
+source = ["contact-kaimai", "wp-manawa-energy", "wp-list"]
+grade = "B"
+checked = "2026-12-06"
+note = "MW from Wikipedia's list; its Kaimai article gives 16 MW"
+
+[[history]]
+date = "1979-04"
+kind = "unit added"
+value = "Lower Mangapapa is added."
+mw = 6.0
+source = ["wp-manawa-energy", "wp-list"]
+grade = "B"
+checked = "2026-12-06"
+note = "MW from Wikipedia's list; its Kaimai article gives 5.6 MW"
+
+[[history]]
+date = "1981"
+kind = "unit added"
+value = "Ruahihi, the scheme's largest station, is added."
+mw = 20
+source = ["wp-manawa-energy", "wp-list"]
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1994"
+kind = "unit added"
+value = "Kaimai 5, a small station, is added."
+mw = 0.35
+source = ["wp-list", "manawa-kaimai-scheme"]
+grade = "B"
+checked = "2026-12-06"
+note = "Manawa's page gives the scheme's stations as built between 1972 and 1994"
+
+[[history]]
+date = "1994"
+kind = "owner"
+value = "The Tauranga Electric Power Board's company becomes Trustpower, holding the board's half of the scheme."
+source = "wp-manawa-energy"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1997-10-31"
+kind = "owner"
+value = "Trustpower merges with Tauranga Electricity, the city's company, and owns the whole scheme."
+source = "wp-manawa-energy"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2025-07-11"
+kind = "owner"
+value = "Contact Energy buys Manawa Energy, and with it the Kaimai scheme."
+source = ["contact-manawa-2025", "nzx-announcements-391276"]
+grade = "A"
+checked = "2026-12-06"
+note = "Trustpower took the name Manawa Energy in 2022"

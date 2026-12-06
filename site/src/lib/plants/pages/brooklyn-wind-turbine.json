@@ -14,7 +14,7 @@
  "scheme": null,
  "metered": null,
  "checking": true,
- "checked": "2026-11-30",
+ "checked": "2026-12-06",
  "about": {
   "text": "The Brooklyn Wind Turbine stands on Polhill above Wellington, one of the city's best-known landmarks. The first turbine on the site, installed in 1993 as a trial, was New Zealand's first wind turbine and helped show that wind generation could work here. Meridian replaced it with a larger 900 kW turbine in 2016, and its output feeds Wellington's local network.",
   "refs": [
@@ -104,6 +104,59 @@
   "basis": "station",
   "refs": [
    8
+  ]
+ },
+ "history": [
+  {
+   "date": "March 1993",
+   "text": "ECNZ puts up a 225 kW trial turbine on Polhill above Wellington, the first in New Zealand.",
+   "refs": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "date": "1999",
+   "text": "The turbine passes to Meridian Energy, formed in the split-up of ECNZ.",
+   "refs": [
+    3,
+    1
+   ]
+  },
+  {
+   "date": "2015",
+   "text": "The original turbine is taken down.",
+   "refs": [
+    4
+   ]
+  },
+  {
+   "date": "April 2016",
+   "text": "A new 900 kW turbine replaces it.",
+   "refs": [
+    1,
+    4
+   ]
+  }
+ ],
+ "built": {
+  "steps": [
+   {
+    "from": "1993-03-01",
+    "date": "1993-03",
+    "mw": 0.225
+   },
+   {
+    "from": "2015-01-01",
+    "date": "2015",
+    "mw": 0.0
+   },
+   {
+    "from": "2016-04-01",
+    "date": "2016-04",
+    "mw": 0.9
+   }
   ]
  },
  "images": [],

@@ -25,7 +25,7 @@
  "scheme": null,
  "metered": "At this point metered generation is net of local load, about 35% of Cobb's gross output. Where the embedded generation meter reads more, we add the difference.",
  "checking": false,
- "checked": "2026-11-19",
+ "checked": "2026-12-06",
  "about": {
   "text": "Cobb stands where the Cobb River meets the Tākaka, on the edge of Kahurangi National Park in Golden Bay. Its water falls almost 600 m from the storage lake to the powerhouse, the greatest head of any power station in New Zealand, so a small flow makes a lot of power. A private company planned the scheme in the 1930s but could not raise the money; the government took it over, first power came in 1944, and a storage dam was finished in 1954. Until 1955, when a line from Stoke joined the region to the South Island grid, Cobb supplied Nelson and Tasman on its own.",
   "refs": [
@@ -127,6 +127,97 @@
    11
   ]
  },
+ "history": [
+  {
+   "date": "July 1935",
+   "text": "The Hume Pipe Company is granted a licence to build a station on the Cobb River, but cannot raise the money.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "1940",
+   "text": "The government takes over the scheme.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "June 1944",
+   "text": "The station makes its first power, running on the river's flow without storage.",
+   "refs": [
+    2,
+    1
+   ],
+   "note": "Contact gives 1944"
+  },
+  {
+   "date": "1954",
+   "text": "The storage dam is finished, then the largest earth dam in New Zealand.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "1955",
+   "text": "A line from Stoke joins Nelson and Tasman to the South Island grid, ending Cobb's isolated supply.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "1 April 1987",
+   "text": "The new Electricity Corporation of New Zealand (ECNZ) takes over the Crown's generation, Cobb included.",
+   "refs": [
+    6
+   ]
+  },
+  {
+   "date": "1 April 1999",
+   "text": "ECNZ is split up and Cobb passes to the new South Island company, now Meridian Energy.",
+   "refs": [
+    7
+   ]
+  },
+  {
+   "date": "1999",
+   "text": "TransAlta, a Canadian company, buys Cobb.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "2000",
+   "text": "The Natural Gas Corporation (NGC) buys TransAlta New Zealand, and with it Cobb.",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "date": "March 2003",
+   "text": "NGC sells Cobb by tender to TrustPower, now Manawa Energy, for $92.5 million.",
+   "refs": [
+    8,
+    2
+   ]
+  },
+  {
+   "date": "11 July 2025",
+   "text": "Contact Energy buys Manawa Energy, and with it Cobb.",
+   "refs": [
+    5,
+    9
+   ],
+   "note": "Trustpower took the name Manawa Energy in 2022"
+  }
+ ],
+ "early": [
+  {
+   "from": "1944-06-01",
+   "date": "1944-06",
+   "mw": 32.0
+  }
+ ],
  "images": [
   {
    "file": "cobb.webp",

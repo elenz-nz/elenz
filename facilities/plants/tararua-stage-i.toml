@@ -133,3 +133,61 @@ basis = "Tilt Renewables: 48 turbines of 660 kW"
 source = "tilt-tararua-2020"
 grade = "A"
 checked = "2026-11-19"
+
+[[history]]
+date = "1996-02"
+kind = "other"
+value = "CentralPower, Manawatū's power company, wins consent for a wind farm of up to 137 turbines on the Tararua Range."
+source = "wp-tararua-wind-farm"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1998"
+kind = "construction"
+value = "Building starts on a first stage of 48 turbines."
+source = "wp-tararua-wind-farm"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1999-12-24"
+kind = "commissioned"
+value = "Stage I, 48 turbines of 660 kW, starts commercial operation, then the largest wind farm in the southern hemisphere."
+mw = 31.7
+source = "tilt-tararua-2020"
+grade = "A"
+checked = "2026-12-06"
+note = "Wikipedia says the farm opened in June 1999"
+
+[[history]]
+date = "1999-12-24"
+kind = "owner"
+value = "Trustpower takes ownership, CentralPower having had to sell under the electricity reforms."
+source = ["tilt-tararua-2020", "wp-tararua-wind-farm"]
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2016-10"
+kind = "owner"
+value = "Trustpower's wind farms pass to Tilt Renewables, a new company formed in its demerger."
+source = "tilt-intro-2016"
+grade = "A"
+checked = "2026-12-06"
+
+[[history]]
+date = "2020-02"
+kind = "other"
+value = "Tilt Renewables announces plans to repower stages I and II, replacing their 103 turbines with about 40 larger ones."
+source = "wp-tararua-wind-farm"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2021-08-03"
+kind = "owner"
+value = "Mercury buys Tilt Renewables' New Zealand operations, Tararua included."
+source = "nzx-announcements-376610"
+grade = "A"
+checked = "2026-12-06"

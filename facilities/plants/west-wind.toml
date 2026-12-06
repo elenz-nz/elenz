@@ -111,3 +111,45 @@ basis = "The EA register's nameplate: two rows of 80 MW, one for each grid conne
 source = "ea-register"
 grade = "A"
 checked = "2026-11-19"
+
+[[history]]
+date = "2005"
+kind = "other"
+value = "Meridian revives plans for a wind farm at Mākara, first proposed in 1995."
+source = "wp-west-wind"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2007-05"
+kind = "other"
+value = "The Environment Court confirms the consent, granted in December 2006, for up to 66 turbines."
+source = "wp-west-wind"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2007-09"
+kind = "construction"
+value = "Building starts, with turbine parts landed at a temporary wharf at Oteranga Bay."
+source = ["wp-west-wind", "meridian-west-wind"]
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "2009-03-07"
+kind = "commissioned"
+value = "The farm makes its first metered output."
+mw = 142.6
+source = ["ea-generation-md", "meridian-west-wind"]
+grade = "A"
+checked = "2026-12-06"
+note = "62 turbines of 2.3 MW"
+
+[[history]]
+date = "2009-04"
+kind = "other"
+value = "The Prime Minister, John Key, opens the farm, switching on its first 15 turbines."
+source = "wp-west-wind"
+grade = "B"
+checked = "2026-12-06"
