@@ -58,7 +58,7 @@ MW_UP, MW_DOWN = {'commissioned', 'unit added', 'uprated'}, {'derated', 'unit re
 # `fuels_also` (any plant): the site's other fuels, beyond its main one (the Chatham Islands' wind and battery beside
 # their diesel; solar farms with batteries to come). The plants index lists the plant under each of them when a fuel is
 # filtered, shown in that fuel's colour (design decision, 4 Dec 2026).
-NO_DATA_FUELS = {'hydro', 'geo', 'wind', 'solar', 'gas', 'coal', 'diesel', 'batt', 'bio', 'waste', 'cogen'}
+NO_DATA_FUELS = {'hydro', 'geo', 'wind', 'solar', 'gas', 'coal', 'diesel', 'oil', 'batt', 'bio', 'waste', 'cogen'}
 SUPPLY = {'off-grid'}
 GRADES = {'A', 'B', 'C'}
 SOURCE_KINDS = {'public', 'research'}   # research: never cited by a published fact (our own register, OpenStreetMap)

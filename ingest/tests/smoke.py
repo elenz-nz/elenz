@@ -167,6 +167,15 @@ check(plant_pages.early_steps({'history': [ce('1999', 'commissioned', mw=55)]}, 
       'plant capacity before the records: none in the year the records start')
 check(plant_pages.early_steps({'history': [ce('1989', 'commissioned', mw=2.4, checked='')]}, [rw('1999-01-01', '6')]) is None,
       'plant capacity before the records: only from a checked commissioned event')
+# where a station with no Elenz data shows up (plant_pages.output_line): a closed station's note by when it closed
+ol = lambda st, y, **x: plant_pages.output_line({'name': 'X', 'fuel': 'gas', **x}, st, y)['text']  # noqa: E731
+check(ol('closed', '1991') == 'X closed in 1991, before Elenz’s records begin in 1997.', 'plant output note: closed before the records')
+check('no output in Elenz’s records, which begin in August 1997' in ol('closed', '1997'), 'plant output note: a grid station closed in 1997')
+gc = {'value': [-45.85, 170.47], 'code': 'HWB0331 HALFWAY BUSH', 'source': 'wd', 'grade': 'A', 'checked': '2026-12-06'}
+check(ol('closed', '2025', grid_connection=gc).startswith('X was on a local network') and 'Until it closed in 2025' in ol('closed', '2025', grid_connection=gc)
+      and 'reached the grid at Halfway Bush (HWB0331), where it was counted' in ol('closed', '2025', grid_connection=gc),
+      'plant output note: an embedded station closed since the records began, in the past tense')
+check(ol('operating', None).startswith('X is on a local network'), 'plant output note: an operating embedded station')
 # a plant's [[history]] (plant_files.history_problems): oldest first, known kinds, mw signed by kind, every capacity step
 # named by an event, a Closed fact matched by a closed event
 import plant_files  # noqa: E402

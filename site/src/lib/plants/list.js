@@ -7,7 +7,7 @@ import { withOemb } from '#lib/tracker/oemb.js';
 
 export const OTHER = 'Other generators';
 // the fuels in the index's filter order (the mock-up's), then any other
-const FUEL_ORDER = ['hydro', 'geo', 'wind', 'solar', 'gas', 'batt', 'coal', 'waste', 'bio', 'diesel', 'cogen'];
+const FUEL_ORDER = ['hydro', 'geo', 'wind', 'solar', 'gas', 'batt', 'coal', 'waste', 'bio', 'diesel', 'oil', 'cogen'];
 export const SORTS = { mw: 'Installed', now: 'Now', name: 'Plant', fuel: 'Fuel', island: 'Island', owner: 'Owner', commissioned: 'Commissioned' };
 const TEXT_SORT = new Set(['name', 'fuel', 'island', 'owner']);   // A to Z first; numbers start largest first
 

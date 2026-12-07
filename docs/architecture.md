@@ -178,12 +178,15 @@ file leaves out a plant with no output. A part year (hatched) has fewer than 12 
 
 Stations with no Elenz data (design decision, 30 Nov 2026): a plant file without `plant` gets a page once its location
 is checked, unless it says `page = false` (network backup plant). Its JSON has `elenz: false` and an `output` line
-({text, href, link}, `output_line()` in `plant_pages.py`): off the grid, closed before 1997, in the embedded solar
-estimate, or in other embedded generation at its grid exit point. The page leaves out the Now panel, the history and the
+({text, href, link}, `output_line()` in `plant_pages.py`): off the grid, closed before 1997, closed in 1997 with no
+output in the records (a grid station, Marsden A), in the embedded solar estimate, or in other embedded generation at
+its grid exit point, in the past tense for one that has closed since (design decision, 6 Dec 2026). The page leaves out the Now panel, the history and the
 capacity chart (it fetches neither tracker.json nor the history) and shows that line as "In Elenz's data" instead. Its
 header comes from the file (`fuel`, the region's island, status from a Closed fact) and its MW from its first published
 rating, shown as the Capacity fact; `fmtCap` in `history.js` keeps two significant figures under 1 MW. `cogen`
-(cogeneration of unknown fuel) is a fuel only these pages use (`EXTRA` in `registry.js`, muted colour). The index's
+(cogeneration of unknown fuel) and `oil` (Marsden A's heavy fuel oil, in diesel's colour) are fuels only these pages
+use (`EXTRA` in `registry.js`); `coal` on such a page reads "Coal-fired station" (`COAL_ONLY`: a closed coal-only
+station), not the Huntly Rankines' "Coal and gas station" (design decision, 6 Dec 2026). The index's
 Output filter ("Tracked by Elenz", "Not tracked"; `data` in `list.js`, `?data=facts|elenz`, keys kept from its old
 name, Data) shows or hides them, and it has no Now figure for them; the table carries no tag for them (test report,
 4 Dec 2026: the filter does that job, and "Facts only" read badly). Not "dispatched": metered embedded plants are

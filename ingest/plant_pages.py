@@ -182,19 +182,32 @@ def output_line(p, status, closed_year):
             name = f'The {name}’ own supply'
         return {'text': f'{name} isn’t connected to the national grid, so its output isn’t in the Electricity Authority’s '
                         'data that Elenz is built on.', 'href': '/methods/plants#limitations', 'link': 'What plant pages cover'}
-    if status == 'closed' and closed_year and int(closed_year) < 1997:
+    closed = status == 'closed' and closed_year
+    if closed and int(closed_year) < 1997:
         return {'text': f'{name} closed in {closed_year}, before Elenz’s records begin in 1997.',
+                'href': '/methods/plants#limitations', 'link': 'What plant pages cover'}
+    if closed and int(closed_year) == 1997 and not p.get('grid_connection'):
+        # a grid station that closed as the records begin (Marsden A): it has no code in them (design decision, 6 Dec 2026)
+        return {'text': f'{name} closed in 1997, and it has no output in Elenz’s records, which begin in August 1997.',
                 'href': '/methods/plants#limitations', 'link': 'What plant pages cover'}
     if p.get('fuel') == 'solar':
         return {'text': f'{name} is on a local network, and the market’s dispatch data doesn’t show it. Solar on local '
                         'networks, small solar farms like this one included, is part of Elenz’s embedded solar estimate, '
                         'so its output isn’t shown on its own.', 'href': '/methods/embedded-solar', 'link': 'How embedded solar is estimated'}
     g = p.get('grid_connection')
+    # a station on a local network that has closed since the records began (Ravensbourne, 2025) is told in the past
+    # tense (design decision, 6 Dec 2026)
+    was = 'was' if closed else 'is'
     if g and pf.published(g) and g.get('code'):
         code, _, nsp = g['code'].partition(' ')
-        where = f'reaches the grid at {nsp.title()} ({code}), where it is counted in Elenz’s other embedded generation, an estimate for all such plants there together'
+        reach = 'reached' if closed else 'reaches'
+        where = f'{reach} the grid at {nsp.title()} ({code}), where it {was} counted in Elenz’s other embedded generation, an estimate for all such plants there together'
     else:
-        where = 'is counted in Elenz’s other embedded generation, an estimate for all such plants together'
+        where = f'{was} counted in Elenz’s other embedded generation, an estimate for all such plants together'
+    if closed:
+        return {'text': f'{name} was on a local network, and the market’s dispatch data didn’t show it. Until it closed in '
+                        f'{closed_year}, what it sent into the network {where}, so its output isn’t shown on its own.',
+                'href': '/methods/other-embedded', 'link': 'How other embedded generation is estimated'}
     return {'text': f'{name} is on a local network, and the market’s dispatch data doesn’t show it. What it sends into '
                     f'the network {where}, so its output isn’t shown on its own.',
             'href': '/methods/other-embedded', 'link': 'How other embedded generation is estimated'}
@@ -478,7 +491,7 @@ def point(p, srcs):
 # how the overview names each fuel's plants (registry.js's KIND, lower case), and the regions that take "the"
 KIND = {'hydro': 'hydro station', 'geo': 'geothermal station', 'wind': 'wind farm', 'solar': 'solar farm',
         'gas': 'gas-fired station', 'coal': 'coal and gas station', 'diesel': 'diesel station', 'batt': 'battery',
-        'bio': 'bioenergy plant', 'waste': 'waste heat plant', 'cogen': 'cogeneration plant'}
+        'bio': 'bioenergy plant', 'waste': 'waste heat plant', 'cogen': 'cogeneration plant', 'oil': 'oil-fired station'}
 ISLAND_IN = {'SI': 'in the South Island', 'NI': 'in the North Island', 'CI': 'in the Chatham Islands'}
 REGION_IN = {'Bay of Plenty': 'in the Bay of Plenty', 'West Coast': 'on the West Coast'}
 
@@ -491,7 +504,8 @@ def overview(pg, closed_year=None):
     year in Closed (else the year its last capacity row ended)."""
     f = {x['k']: x['value'] for x in pg['facts']}
     mw = f"{text(round(pg['mw'], 1)) if pg['mw'] >= 1 else mw_text(pg['mw'])} MW " if pg['mw'] else ''
-    what = KIND.get(pg['fuel'], 'power station')
+    # coal with no Elenz data is a closed coal-only station, not a Huntly Rankine (registry.js COAL_ONLY)
+    what = 'coal-fired station' if pg['fuel'] == 'coal' and pg.get('elenz') is False else KIND.get(pg['fuel'], 'power station')
     on = ''
     head = re.split(r'[,(;]', f.get('river', ''))[0].strip()
     if pg['fuel'] == 'hydro' and re.fullmatch(r"[^ ].* River", head) and ' and ' not in head:

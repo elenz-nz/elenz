@@ -1,0 +1,120 @@
+# Plant page facts for Meremere. How to check a plant: facilities/PLANTS.md.
+
+slug = "meremere"
+name = "Meremere"
+fuel = "coal"
+register = ["T042"]
+wikidata = "Q6819028"
+reviewed = ""
+to_check = [
+  "Location: read from the LINZ aerial (the station’s big hall, now a storage shed, north of the switchyard): for the Elenz team to confirm.",
+  "Dates: the six 1958 units’ own dates; a primary source for closing (the Electricity Commission’s Thermal Power Station Advice report, 2009, which Wikipedia cites, didn’t open).",
+  "Owners before ECNZ (the NZ Electricity Department, then Electricorp from 1987) as owner events.",
+]
+notes = [
+  "History round, the Historic leads (6 Dec 2026): added as a new lead straight to a plant file (T042): a closed station of 1 MW or more missing from the leads (the Elenz team, 6 Dec 2026). Not in the EA register or metered_plants.csv: it closed in 1991.",
+  "Wikipedia: the first major coal-fired station in New Zealand, built to meet post-war demand, especially Auckland’s; with Atiamuri it let post-war power restrictions end in December 1958. Two-thirds of its 800,000 tonnes of coal a year came from the Maramarua field by twin aerial ropeway, the rest by rail.",
+  "Point read from the LINZ aerial (Waikato 0.075m Urban Aerial Photos (2025-2026)), 6 Dec 2026: on the station’s big hall beside State Highway 1, about 60 m north of Wikipedia’s point (-37.314167, 175.068333), which is on the switchyard.",
+  "District and region from the point in Stats NZ’s boundaries, 6 Dec 2026: Waikato District, Waikato Region; no other district within 2 km.",
+]
+
+[location]
+value = [-37.313655, 175.068011]
+basis = "station"
+source = "linz-aerial"
+grade = "B"
+checked = "2026-12-06"
+note = "read from the LINZ aerial (Waikato 0.075m Urban Aerial Photos (2025-2026)), 6 Dec 2026: the station’s big hall, north of its switchyard"
+
+[facts.commissioned]
+value = "1958"
+source = "wp-meremere"
+grade = "B"
+checked = "2026-12-06"
+note = "six 30 MW units in 1958, a seventh in April 1967"
+
+[facts.closed]
+value = "1991-03"
+source = "wp-meremere"
+grade = "B"
+checked = "2026-12-06"
+note = "last produced power in December 1990"
+
+[facts.units]
+value = "Seven 30 MW coal-fired sets: six from 1958, the seventh from April 1967"
+source = "wp-meremere"
+grade = "B"
+checked = "2026-12-06"
+
+[facts.river]
+value = "Waikato River"
+source = "wp-meremere"
+grade = "B"
+checked = "2026-12-06"
+
+[facts.owner]
+value = "Electricity Corporation of New Zealand (ECNZ)"
+source = "wp-meremere"
+grade = "B"
+checked = "2026-12-06"
+note = "the owner when it closed"
+
+[facts.region]
+value = "Waikato"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = "2026-12-06"
+
+[facts.territorial_authority]
+value = "Waikato"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = "2026-12-06"
+
+[facts.about]
+value = "Meremere, on the Waikato River south of Auckland, was New Zealand’s first large coal-fired power station. Its first six 30 MW units came in during 1958, helping end the post-war power restrictions that December, and a seventh followed in 1967. Most of its coal came from the Maramarua field by aerial ropeway. It last generated in December 1990 and was decommissioned in March 1991."
+source = "wp-meremere"
+grade = "B"
+checked = "2026-12-06"
+
+[[ratings]]
+value = 210.0
+basis = "seven 30 MW sets (Wikipedia)"
+source = "wp-meremere"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1958"
+kind = "commissioned"
+value = "The first six 30 MW units are commissioned; with Atiamuri, they let the post-war power restrictions end in December."
+mw = 180.0
+source = "wp-meremere"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1967-04"
+kind = "unit added"
+value = "A seventh 30 MW unit is commissioned."
+mw = 30.0
+source = "wp-meremere"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1990-12"
+kind = "other"
+value = "Meremere produces power for the last time."
+source = "wp-meremere"
+grade = "B"
+checked = "2026-12-06"
+
+[[history]]
+date = "1991-03"
+kind = "closed"
+value = "The station is decommissioned after 33 years."
+mw = -210.0
+source = "wp-meremere"
+grade = "B"
+checked = "2026-12-06"

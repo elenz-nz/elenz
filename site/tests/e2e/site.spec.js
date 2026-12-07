@@ -523,8 +523,16 @@ test.describe('plant pages', () => {
     await expect(row.locator('.c-name')).toContainText('Stratford');
     await expect(row.locator('.aka')).toContainText('Taranaki Combined Cycle');
     await page.goto('/plants?data=facts&closed=only');
-    await expect(page.locator('.tbl tbody tr')).toHaveCount(1);   // Ōkere Falls, closed 1939
-    await expect(page.locator('.tbl tbody tr')).toContainText('Closed 1939');
+    await expect(page.locator('.tbl tbody tr')).toHaveCount(3);   // Ōkere Falls (closed 1939), Meremere and Ravensbourne
+    await expect(page.locator('.tbl tbody')).toContainText('Closed 1939');
+  });
+
+  test('a closed coal station with no Elenz data is coal-fired, and an embedded one closed since 1997 is told in the past', async ({ page }) => {
+    await page.goto('/plants/meremere');
+    await expect(page.locator('.sub')).toHaveText('Closed coal-fired station in the North Island');   // not Huntly's "coal and gas"
+    await expect(page.getByText('Meremere closed in 1991, before Elenz’s records begin in 1997.')).toBeVisible();
+    await page.goto('/plants/ravensbourne');
+    await expect(page.getByText(/^Ravensbourne was on a local network.*Until it closed in 2025, what it sent into the network reached the grid at Halfway Bush \(HWB0331\)/)).toBeVisible();
   });
 
   test('a closed plant has no live panel', async ({ page }) => {
@@ -744,7 +752,7 @@ test.describe('plant index', () => {
     await expect(page.locator('.intro .sub')).toHaveText(/^\d+ generating stations, .* Elenz tracks \d+ of them \(\d+ operating, \d+ closed\).* The other \d+ don’t show/);
     await expect(page.locator('.tbl tbody tr')).toHaveCount(20);
     await page.getByRole('button', { name: /^Show all \d+$/ }).click();
-    await expect(page.locator('.tbl tbody tr')).toHaveCount(177);   // closed plants wait for "Show closed" (101 tracker plants, 76 facts-only pages)
+    await expect(page.locator('.tbl tbody tr')).toHaveCount(179);   // closed plants wait for "Show closed" (101 tracker plants, 78 facts-only pages)
     await page.locator('.fuels').getByRole('button', { name: /^Geothermal/ }).click();
     await page.getByRole('group', { name: 'Island' }).getByRole('button', { name: 'North Island' }).click();
     await expect(page).toHaveURL(/fuel=geo/);
@@ -796,7 +804,7 @@ test.describe('plant index', () => {
     await expect(page.locator('.tbl tbody tr')).toHaveCount(2);
     await expect(page.locator('.tbl tbody')).toContainText('Closed 2015');
     await page.goto('/plants?closed=only');
-    await expect(page.locator('.tbl tbody tr')).toHaveCount(10);   // 9 tracker plants and Ōkere Falls (facts only)
+    await expect(page.locator('.tbl tbody tr')).toHaveCount(12);   // 9 tracker plants, and Ōkere Falls, Meremere and Ravensbourne (facts only)
     await expect(page.locator('select').filter({ hasText: 'Closed only' })).toHaveValue('only');
   });
 });

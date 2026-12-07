@@ -2224,6 +2224,32 @@
    "overview": "A 100 MW gas-fired station in Taranaki, generating since 2012."
   },
   {
+   "slug": "meremere",
+   "name": "Meremere",
+   "plant": "",
+   "fuel": "coal",
+   "island": "NI",
+   "status": "closed",
+   "mw": 210.0,
+   "owner": "Other generators",
+   "commissioned": "1958",
+   "closed": "1991",
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -37.313655,
+    "lon": 175.068011,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/meremere-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 210 MW coal-fired station in Waikato, generating from 1958 to 1991; now closed."
+  },
+  {
    "slug": "mill-creek",
    "name": "Mill Creek",
    "plant": "Mill Creek",
@@ -2695,6 +2721,32 @@
    "overview": "A 0.1 MW hydro station on the Kaituna River in the Bay of Plenty, generating from 1901 to 1939; now closed."
   },
   {
+   "slug": "omanawa-falls",
+   "name": "Omanawa Falls",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "NI",
+   "status": "operating",
+   "mw": 0.33,
+   "owner": "Other generators",
+   "commissioned": "1915",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -37.846278,
+    "lon": 176.08925,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/omanawa-falls-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A 0.33 MW hydro station on the Omanawa River in the Bay of Plenty, generating since 1915."
+  },
+  {
    "slug": "omeheu-solar-farm",
    "name": "Omeheu Solar Farm",
    "plant": "Omeheu Solar Farm",
@@ -3092,6 +3144,35 @@
    "overview": "A 9.9 MW solar farm in Marlborough, generating since 2026."
   },
   {
+   "slug": "ravensbourne",
+   "name": "Ravensbourne",
+   "plant": "",
+   "fuel": "waste",
+   "island": "SI",
+   "status": "closed",
+   "mw": 3.0,
+   "owner": "Other generators",
+   "commissioned": null,
+   "closed": "2025",
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -45.868859,
+    "lon": 170.542837,
+    "basis": "works",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/ravensbourne-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "aka": [
+    "Ravensdown Dunedin Works"
+   ],
+   "overview": "A 3 MW waste heat plant in Otago, closed in 2025."
+  },
+  {
    "slug": "redvale-landfill-gas",
    "name": "Redvale Landfill Gas",
    "plant": "",
@@ -3119,6 +3200,32 @@
     "Redvale Landfill & Energy Park"
    ],
    "overview": "A 9 MW bioenergy plant in Auckland."
+  },
+  {
+   "slug": "reefton-power-station",
+   "name": "Reefton Power Station",
+   "plant": "",
+   "fuel": "hydro",
+   "island": "SI",
+   "status": "operating",
+   "mw": null,
+   "owner": "Other generators",
+   "commissioned": "1888",
+   "closed": null,
+   "reviewed": false,
+   "elenz": false,
+   "pt": {
+    "lat": -42.121398,
+    "lon": 171.871062,
+    "basis": "station",
+    "checked": true
+   },
+   "thumb": {
+    "kind": "aerial",
+    "file": "aerial/reefton-power-station-close.webp",
+    "credit": "Aerial: Toitū Te Whenua LINZ, CC BY 4.0"
+   },
+   "overview": "A hydro station on the Inangahua River on the West Coast, generating since 1888."
   },
   {
    "slug": "reefton-solar-farm",

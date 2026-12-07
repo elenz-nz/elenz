@@ -5,7 +5,7 @@ import { fuelOf } from './registry.js';
 import { slug } from '#lib/site/viewurl.js';
 
 export const OTHER = 'Other generators';
-const FUEL_ORDER = ['hydro', 'geo', 'wind', 'solar', 'gas', 'batt', 'coal', 'waste', 'bio', 'diesel'];
+const FUEL_ORDER = ['hydro', 'geo', 'wind', 'solar', 'gas', 'batt', 'coal', 'waste', 'bio', 'diesel', 'oil', 'cogen'];
 
 /** What still needs work, for the "Needs" filter: [key, label, test]. */
 export const NEEDS = /** @type {[string, string, (p: any) => boolean][]} */ ([
