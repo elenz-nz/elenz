@@ -37,6 +37,10 @@
 	// null: no notice. A string: show the notice, with this as its second sentence (empty if the time can't be read)
 	let delayed = $state<string | null>(null);
 	let overlay = $state(false);
+	// in the browser's full screen only the full-screen element shows, so the notice moves into it for as long as it lasts
+	let fsEl = $state.raw<Element | null>(null);
+	let statusEl = $state<HTMLElement>();
+	let bannerEl = $state<HTMLElement>();
 
 	function figuresFrom(iso: string) {
 		const t = Date.parse(iso);
@@ -65,6 +69,15 @@
 		document.addEventListener('visibilitychange', seen);
 		return () => { clearInterval(timer); document.removeEventListener('visibilitychange', seen); };
 	});
+	$effect(() => {
+		const sync = () => { fsEl = document.fullscreenElement; };
+		document.addEventListener('fullscreenchange', sync);
+		sync();
+		return () => document.removeEventListener('fullscreenchange', sync);
+	});
+	$effect(() => {
+		if (bannerEl) (fsEl ?? statusEl)?.appendChild(bannerEl);
+	});
 </script>
 
 <svelte:head>
@@ -79,9 +92,9 @@
 </svelte:head>
 
 <!-- the status region is always on the page and only its contents come and go, so screen readers announce the change -->
-<div role="status">
+<div role="status" bind:this={statusEl}>
 	{#if delayed !== null}
-		<div class="delay-banner" class:overlay>
+		<div class="delay-banner" class:overlay={overlay || !!fsEl} bind:this={bannerEl}>
 			<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z M12 10v5 M12 18v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg>
 			<p><strong>Live data is delayed.</strong>{#if delayed} {delayed}{/if}</p>
 		</div>
@@ -93,7 +106,8 @@
 <style>
 	.delay-banner { display: flex; align-items: center; justify-content: center; gap: 8px; padding: max(8px, env(safe-area-inset-top, 0px)) 14px 8px;
 		background: var(--warn-bg); color: var(--warn-ink); border-bottom: 1px solid var(--line); font-size: 0.85rem; line-height: 1.35; }
-	.delay-banner.overlay { position: fixed; top: 0; left: 0; right: 0; z-index: 300; }
+		/* clicks pass through to the page's own buttons (Exit full screen sits at the top right); the side padding keeps the words clear of them */
+	.delay-banner.overlay { position: fixed; top: 0; left: 0; right: 0; z-index: 300; pointer-events: none; padding-left: 60px; padding-right: 60px; }
 	.delay-banner svg { flex: none; }
 	.delay-banner p { margin: 0; }
 </style>
