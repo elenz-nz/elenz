@@ -24,6 +24,46 @@
 		set();
 		return () => ro.disconnect();
 	});
+
+	// A notice on every page when the live data is more than an hour old (design decision, 10 Dec 2026), the same limit
+	// as /data/health. It reads the live data feed (/data/now.json) when a page opens and every 5 minutes after, keeps
+	// the last figures on the page and says when they are from, and takes itself away when new data arrives. If a check
+	// fails, the notice stays as it was; before any check has worked, nothing shows. Not shown on a wall-screen view
+	// (?kiosk=1) or in a page that another site has framed.
+	const DELAYED_MINUTES = 60;
+	const FEED_CHECK_MS = 5 * 60 * 1000;
+	const NZ_CLOCK = new Intl.DateTimeFormat('en-NZ', { timeZone: 'Pacific/Auckland', hour: 'numeric', minute: '2-digit', hour12: true });
+	const NZ_DAY = new Intl.DateTimeFormat('en-NZ', { timeZone: 'Pacific/Auckland', weekday: 'short', day: 'numeric', month: 'short' });
+	// null: no notice. A string: show the notice, with this as its second sentence (empty if the time can't be read)
+	let delayed = $state<string | null>(null);
+
+	function figuresFrom(iso: string) {
+		const t = Date.parse(iso);
+		if (!Number.isFinite(t)) return '';
+		const p = Object.fromEntries(NZ_CLOCK.formatToParts(new Date(t)).map((x) => [x.type, x.value]));
+		const clock = `${p.hour}:${p.minute} ${String(p.dayPeriod).toLowerCase()}`;
+		const day = NZ_DAY.format(t) === NZ_DAY.format(Date.now()) ? '' : ` on ${NZ_DAY.format(t)}`;
+		return `The figures shown are from ${clock} NZ time${day}.`;
+	}
+
+	$effect(() => {
+		let framed = false;
+		try { framed = window.top !== window.self; } catch { framed = true; }
+		if (framed || new URLSearchParams(location.search).get('kiosk') === '1') return;
+		async function check() {
+			try {
+				const r = await fetch('/data/now.json', { cache: 'no-cache' });
+				if (!r.ok) return;
+				const f = await r.json();
+				delayed = f.status === 'delayed' && Number.isFinite(f.age_minutes) && f.age_minutes >= DELAYED_MINUTES ? figuresFrom(f.time) : null;
+			} catch { /* leave the notice as it was */ }
+		}
+		const seen = () => { if (document.visibilityState === 'visible') check(); };
+		check();
+		const timer = setInterval(seen, FEED_CHECK_MS);
+		document.addEventListener('visibilitychange', seen);
+		return () => { clearInterval(timer); document.removeEventListener('visibilitychange', seen); };
+	});
 </script>
 
 <svelte:head>
@@ -37,4 +77,21 @@
 	<link rel="canonical" href={SITE_URL + page.url.pathname} />
 </svelte:head>
 
+<!-- the status region is always on the page and only its contents come and go, so screen readers announce the change -->
+<div role="status">
+	{#if delayed !== null}
+		<div class="delay-banner">
+			<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z M12 10v5 M12 18v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg>
+			<p><strong>Live data is delayed.</strong>{#if delayed} {delayed}{/if}</p>
+		</div>
+	{/if}
+</div>
+
 {@render children()}
+
+<style>
+	.delay-banner { display: flex; align-items: center; justify-content: center; gap: 8px; padding: max(8px, env(safe-area-inset-top, 0px)) 14px 8px;
+		background: var(--warn-bg); color: var(--warn-ink); border-bottom: 1px solid var(--line); font-size: 0.85rem; line-height: 1.35; }
+	.delay-banner svg { flex: none; }
+	.delay-banner p { margin: 0; }
+</style>
