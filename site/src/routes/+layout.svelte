@@ -96,7 +96,13 @@
 	{#if delayed !== null}
 		<div class="delay-banner" class:overlay={overlay || !!fsEl} bind:this={bannerEl}>
 			<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z M12 10v5 M12 18v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg>
-			<p><strong>Live data is delayed.</strong>{#if delayed} {delayed}{/if}</p>
+						<div class="delay-text">
+			<p><strong>Live data is delayed.</strong>{#if delayed}{' '}{delayed}{/if}</p>
+				<details>
+					<summary>More info</summary>
+					<p>Our live data feed from the Electricity Authority has stopped updating. Everything earlier, including history and records, can be used as usual. Until it is fixed, <a href="https://www.em6.co.nz" target="_blank" rel="noopener">em6</a> has live figures.</p>
+				</details>
+			</div>
 		</div>
 	{/if}
 </div>
@@ -104,10 +110,19 @@
 {@render children()}
 
 <style>
-	.delay-banner { display: flex; align-items: center; justify-content: center; gap: 8px; padding: max(8px, env(safe-area-inset-top, 0px)) 14px 8px;
+	.delay-banner { display: flex; align-items: flex-start; justify-content: center; gap: 8px; padding: max(8px, env(safe-area-inset-top, 0px)) 14px 8px;
 		background: var(--warn-bg); color: var(--warn-ink); border-bottom: 1px solid var(--line); font-size: 0.85rem; line-height: 1.35; }
 		/* clicks pass through to the page's own buttons (Exit full screen sits at the top right); the side padding keeps the words clear of them */
 	.delay-banner.overlay { position: fixed; top: 0; left: 0; right: 0; z-index: 300; pointer-events: none; padding-left: 60px; padding-right: 60px; }
 	.delay-banner svg { flex: none; }
 	.delay-banner p { margin: 0; }
+	.delay-banner svg { margin-top: 1px; }
+	.delay-text { min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+	.delay-banner details[open] { flex-basis: 100%; }
+	.delay-banner summary { display: inline-block; cursor: pointer; font-weight: 600; text-decoration: underline; padding: 2px 0; }
+	.delay-banner details p { margin: 4px 0 0; }
+	.delay-banner a { color: inherit; text-decoration: underline; }
+	.delay-banner summary:focus-visible, .delay-banner a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+	/* the strip on wall screens and in full screen lets clicks through to the page; the dropdown still opens */
+	.delay-banner.overlay details { pointer-events: auto; }
 </style>
