@@ -660,5 +660,18 @@ check(history.metered_months(_st, {}, _mons) == {f'2026-{m:02d}' for m in range(
 check(history.metered_months(_st, {'metered': ['2026-10']}, _mons) == {'2026-10'},
       "history: metered months kept from the job's own record once it has one")
 
+# ---------- part-published dispatch days (history.day_counts, history.pick_days) ----------
+_pidx = pd.date_range('2026-12-09 11:00', periods=48, freq='30min', tz='UTC')   # 10 Dec NZDT, 00:00 to 23:30
+_pday = lambda n: pd.DataFrame({'n': n}, index=_pidx)   # noqa: E731
+_p10 = _date(2026, 12, 10)
+check(history.day_counts(_pday(6)) == {_p10: 288}, 'refetch: a day\'s 5-minute intervals counted by NZ date')
+_pf, _pn = history.pick_days({_p10: 140}, [(_p10, _pday(6))])
+check(len(_pf) == 1 and len(_pn) == 1, 'refetch: a part-published day is replaced by a fuller file')
+_pf, _ = history.pick_days({_p10: 288}, [(_p10, _pday(5))])
+check(_pf == [], 'refetch: a fuller stored day is kept')
+_pf, _pn = history.pick_days({}, [(_p10, _pday(3))])
+check(len(_pf) == 1 and _pn == [], 'refetch: a day not stored yet is stored (not reported as replaced)')
+_pf, _ = history.pick_days({_p10: 140}, [(_p10, None)])
+check(_pf == [], 'refetch: a file that is not published yet changes nothing')
 print(f'\n{len(failures)} failed' if failures else '\nall passed')
 sys.exit(1 if failures else 0)
