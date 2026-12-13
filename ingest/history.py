@@ -767,7 +767,7 @@ def main(budget_min=300, rebuild=False, start=None, log=print):
         s = load_state(store, key)
         nxt = date(m.year + (m.month == 12), m.month % 12 + 1, 1)
         month_last = min(nxt - timedelta(days=1), yesterday)
-       counts = day_counts(s)
+        counts = day_counts(s)
         days = list(month_days(m, yesterday))
         todo = [d for d in days if d not in counts]
         # days already stored: the recent ones, and any that look short, are fetched again; a fetched copy only
