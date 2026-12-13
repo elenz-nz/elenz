@@ -95,7 +95,7 @@ warnings.simplefilter("ignore", pd.errors.PerformanceWarning)  # wide monthly fr
 FINAL = 'Datasets/Wholesale/DispatchAndPricing/FinalEnergyPrices'
 HVDC_FLOWS = 'Datasets/Wholesale/Metered_data/HVDC_Flows'
 
-BUILD = 13                   # bump to rebuild every month's JSON after changing how it is built (2: final prices, 3: peak generation,
+BUILD = 14                   # bump to rebuild every month's JSON after changing how it is built (2: final prices, 3: peak generation,
                              # 4: satellite rooftop solar model by point, metered HVDC; 5: more price nodes, daily price
                              # spread and revenue by fuel, bioenergy and waste heat; 6: metered history back to Aug 1997,
                              # metered generation wherever published, plant groups; 7: Generation_MD's clock-numbered
@@ -103,7 +103,8 @@ BUILD = 13                   # bump to rebuild every month's JSON after changing
                              # 8: Tekapo A and B's names, Huntly in September 2020; 9: Kawerau (Onepu), geothermal
                              # from 2013; 10: other embedded generation from 2009 (embedded.py), in its own block;
                              # 11: Ngā Awa Pūrua's name, Opuha's source; 12: Southdown's metered code as the battery
-                             # from 2016, MW series to one decimal below 10 MW (enc_mw); 13: Rangipō's name)
+                             # from 2016, MW series to one decimal below 10 MW (enc_mw); 13: Rangipō's name;
+                             # 14: a part-published dispatch day is fetched again and replaced by a fuller file)
 GEN_FUELS = ('geo', 'bio', 'waste', 'coal', 'gas', 'diesel', 'hydro', 'wind', 'solar', 'roof', 'batt')
 DISPATCHABLE = ('hydro', 'gas', 'coal', 'diesel', 'batt')   # as DISPATCHABLE in site/src/lib/tracker/series.js
 WRITE_BUDGET = 3000          # KV writes a day (UTC) for this job; a full rebuild needs ~800. Free plan: 280 (see above)
@@ -114,6 +115,9 @@ METERED_WAIT = 100           # days after a month ends before its metered data m
 IRR_MONTHS_PER_RUN = 20      # months of missing satellite irradiance fetched per run (~100 Open-Meteo calls each)
 IRR_FC_DAYS = 90             # satellite gaps this recent are filled from the forecast service's past (it keeps 92 days)
 IRR_FC_AFTER = pd.Timedelta(hours=3)   # ...once they are this old (the satellite normally lags ~45 minutes)
+REFETCH_DAYS = 10            # stored days this recent are fetched again (the EA can complete a day after first publishing it)
+FULL_DAY = 250               # a day with fewer 5-minute intervals than this (of 288) looks part-published
+SHORT_ACCEPT_DAYS = 30       # a short day blocks its month being done until it is this old, then it is the EA's own file
 STEP = pd.Timedelta(minutes=30)
 WORKERS = 6
 
@@ -583,6 +587,32 @@ def dispatch_days(s):
     return set(s.index[s['n'].fillna(0) > 0].tz_convert(NZ).date)
 
 
+def day_counts(s):
+    """5-minute intervals of dispatch data stored for each NZ date in a month's state (dates with none are left out)."""
+    if s is None or 'n' not in s:
+        return {}
+    n = s['n'].fillna(0)
+    tot = n.groupby(n.index.tz_convert(NZ).date).sum()
+    return {d: int(v) for d, v in tot.items() if v > 0}
+
+
+def pick_days(counts, fetched):
+    """Which fetched day files to store: a day not stored yet, or one with more 5-minute intervals than the stored
+    copy (a day never gets worse). fetched: (date, frame or None) pairs. Returns the frames and a note for each
+    replaced day."""
+    frames, notes = [], []
+    for d, f in fetched:
+        if f is None:
+            continue
+        if d in counts:
+            got = int(f.loc[f.index.tz_convert(NZ).date == d, 'n'].sum())
+            if got <= counts[d]:
+                continue
+            notes.append(f'{d} {counts[d]} -> {got} intervals')
+        frames.append(f)
+    return frames, notes
+
+
 METERED_COLS = ('M|', 'E|', 'X|', 'I|', 'J|', 'Q|')
 
 
@@ -712,6 +742,7 @@ def main(budget_min=300, rebuild=False, start=None, log=print):
     y0 = yesterday.year * 12 + yesterday.month - 1 - emb.REVISION_MONTHS
     rev_from = f'{y0 // 12}-{y0 % 12 + 1:02d}'
     onames, orefetch = {}, set()
+    refetch_from = yesterday - timedelta(days=REFETCH_DAYS - 1)   # stored days this recent are fetched again
 
     for m in months_between(start or FIRST_MONTH, yesterday):
         month = f'{m:%Y-%m}'
@@ -736,18 +767,27 @@ def main(budget_min=300, rebuild=False, start=None, log=print):
         s = load_state(store, key)
         nxt = date(m.year + (m.month == 12), m.month % 12 + 1, 1)
         month_last = min(nxt - timedelta(days=1), yesterday)
-        have_days = dispatch_days(s)
-        todo = [d for d in month_days(m, yesterday) if d not in have_days]
-        new = []
-        if todo:
+       counts = day_counts(s)
+        days = list(month_days(m, yesterday))
+        todo = [d for d in days if d not in counts]
+        # days already stored: the recent ones, and any that look short, are fetched again; a fetched copy only
+        # replaces the stored one if it has more 5-minute intervals
+        again = [d for d in days if d in counts and (d >= refetch_from or counts[d] < FULL_DAY)]
+        fetched = []
+        if todo or again:
             with ThreadPoolExecutor(WORKERS) as ex:
-                new = [x for x in ex.map(fetch_day, todo) if x is not None]
+                fetched = list(zip(todo + again, ex.map(fetch_day, todo + again)))
+        new, replaced = pick_days(counts, fetched)
+        n_new = len(new) - len(replaced)
         if new:
             add = pd.concat(new).sort_index()
             add = add.join(irradiance(add.index.min(), add.index.max()))
             if s is not None:
                 keep = [c for c in s.columns if c not in add.columns]   # metered columns stay with their rows
                 add = add.join(s.loc[s.index.isin(add.index), keep])
+                have = [c for c in icols if c in s.columns]   # a replaced day keeps the irradiance already stored for it
+                if have:
+                    add[have] = s.reindex(add.index)[have].combine_first(add[have])
             s = add if s is None else pd.concat([s[~s.index.isin(add.index)], add]).sort_index()
         # metered data (Generation_MD and friends), once the EA publishes the month; fetched again until complete
         got_m = False
@@ -801,7 +841,8 @@ def main(budget_min=300, rebuild=False, start=None, log=print):
             store.put(key, dump_state(s))
             missing_r = len(irr_missing(s, icols))
             unpriced = int((s['F|NI'].isna() | (s['fi'] == 1)).sum())
-            log(f'{month}: +{len(new)} days ({len(todo) - len(new)} not published yet), {len(dispatch_days(s))} days of dispatch data'
+            log(f'{month}: +{n_new} days ({len(todo) - n_new} not published yet), {len(dispatch_days(s))} days of dispatch data'
+                + (f'; refetched and replaced: {", ".join(replaced)}' if replaced else '')
                 + ('; metered data' + (' (complete)' if mt.complete(s, m) else ' (part published)') if 'mg' in s else '')
                 + (f'; irradiance missing for {missing_r} trading periods' if missing_r else '')
                 + (f'; forecast irradiance for {int((s["irf"] == 1).sum())} trading periods'
@@ -812,6 +853,11 @@ def main(budget_min=300, rebuild=False, start=None, log=print):
         hv_missing = s[['H|BEN', 'H|HAY']].isna().any().any()
         irr_n = len(irr_missing(s, icols))
         irr_fc = len(irr_missing(s, icols, satellite=True)) - irr_n   # periods still on the forecast
+        counts = day_counts(s)
+        short_open = sorted(d for d, c in counts.items()
+                            if c < FULL_DAY and d >= yesterday - timedelta(days=SHORT_ACCEPT_DAYS))
+        if short_open:
+            log(f'{month}: short days waiting for a fuller file: ' + ', '.join(f'{d} ({counts[d]})' for d in short_open))
         met_ok = mt.complete(s, m) or month_last < yesterday - timedelta(days=METERED_WAIT)
         if (month_last < yesterday - timedelta(days=14)
                 and (irr_n == 0 or (not recent and irr_n <= 3 * 48)) and (irr_fc == 0 or not recent)
@@ -819,6 +865,7 @@ def main(budget_min=300, rebuild=False, start=None, log=print):
                 and (not hv_missing or month_last < yesterday - timedelta(days=90))
                 and met_ok
                 and (month < emb.LAYER_FROM or emb.has_recon(s) or month_last < yesterday - timedelta(days=METERED_WAIT))
+                and not short_open
                 and len(dispatch_days(s)) == len(list(month_days(m, yesterday)))):
             done.add(month)  # every day stored, metering, irradiance, final prices and HVDC complete, and the month long over
         # wait for irradiance before rebuilding a month with days of it missing (except the newest two days)
