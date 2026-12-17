@@ -249,6 +249,10 @@
 "Pukenui Solar Farm":{
 "owner":"Other generators"
 },
+"Puna Komaru Solar Farm":{
+"owner":"Other generators",
+"metered":"It isn't in the EA's plant register yet, so we add it from its dispatched unit (MPE1101 PNK0)."
+},
 "Pāmu Rā ki Whitianga Solar Farm":{
 "owner":"Other generators",
 "aka":[

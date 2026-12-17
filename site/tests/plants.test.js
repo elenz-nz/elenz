@@ -173,7 +173,7 @@ test('the index keeps its settings in the address, and ignores what it does not 
 
 test('the index file: every plant, each point in New Zealand', () => {
   // the tracker's plants, and the stations with no Elenz data that have a page (design decision, 30 Nov 2026)
-  assert.equal(INDEX.plants.filter((p) => p.elenz).length, 110);
+  assert.equal(INDEX.plants.filter((p) => p.elenz).length, 111);
   assert.ok(INDEX.plants.filter((p) => p.elenz === false).length >= 70);
   for (const p of INDEX.plants) {
     assert.ok(p.slug && p.name && p.fuel && p.island && p.status && typeof p.elenz === 'boolean', p.slug);

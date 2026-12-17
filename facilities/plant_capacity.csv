@@ -153,3 +153,4 @@ White Hill,wind,SI,2007-06-01,,58.0,register,EA plant register (DispatchedGenera
 Ōhau C,hydro,SI,,2026-07-29,212,register,EA plant register (DispatchedGenerationPlant.csv),
 Ōhau C,hydro,SI,2026-07-30,,220,override,https://www.energyglobal.com/other-renewables/31072026/meridian-energy-increases-generation-capacity-at-waitaki-hydropower-stations/,
 Ruakākā Solar Farm,solar,NI,,,120,pending,https://en.wikipedia.org/wiki/List_of_power_stations_in_New_Zealand,"under construction (fixed mounting); not generating yet: give it a start date, basis override, once it appears in the dispatch data"
+Puna Komaru Solar Farm,solar,NI,,,18,pending,https://northpower.nz/case-study/puna-komaru-solar-farm/,"18 MW (Northpower; EA register). Dispatching from Dec 2026: give it a start date (first dispatch output), basis override"

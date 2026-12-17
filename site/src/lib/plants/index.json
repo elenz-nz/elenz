@@ -3040,6 +3040,28 @@
    "overview": "A 17.2 MW solar farm in Northland, generating since 2025."
   },
   {
+   "slug": "puna-komaru-solar-farm",
+   "name": "Puna Komaru Solar Farm",
+   "plant": "Puna Komaru Solar Farm",
+   "fuel": "solar",
+   "island": "NI",
+   "status": "pending",
+   "mw": 18.0,
+   "owner": "Other generators",
+   "commissioned": null,
+   "closed": null,
+   "reviewed": false,
+   "elenz": true,
+   "pt": {
+    "lat": -35.76637,
+    "lon": 174.20718,
+    "basis": "grid connection",
+    "checked": false
+   },
+   "thumb": null,
+   "overview": "An 18 MW solar farm in Northland, not generating yet."
+  },
+  {
    "slug": "rangimarie-solar-farm",
    "name": "Rangimārie Solar Farm",
    "plant": "",
