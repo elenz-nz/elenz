@@ -9,6 +9,7 @@
 "MPE1101 KWK0" = { fuel = "wind",  plant = "Kaiwaikawe Wind Farm" }
 "ISL0661 KPS0" = { fuel = "solar", plant = "Kōwhai Park Solar Farm" }
 "BRB0331 RUS0" = { fuel = "solar", plant = "Ruakākā Solar Farm" }
+"MPE1101 PNK0" = { fuel = "solar", plant = "Puna Komaru Solar Farm" }
 # Fuel corrections (Oct 2026). Kinleith is Oji Fibre Solutions' wood-waste cogeneration, not gas (the register says
 # Gas). Glenbrook runs on waste gas and heat
 # from NZ Steel's ironmaking, not pipeline gas: "waste" (waste heat), zero emissions by convention (UN CDM
@@ -60,6 +61,7 @@ HLY91 = "HLY11"  # Huntly battery
 
 # Several register entries that are one station.
 [plant_names]
+"Puna Komaru solar farm" = "Puna Komaru Solar Farm"   # the register's casing, for its next refresh
 "Patea unit 1" = "Pātea"
 "Patea unit 2" = "Pātea"
 "Patea unit 3" = "Pātea"
@@ -121,6 +123,7 @@ tiwai = "TWI2201"
 "Ruakākā Solar Farm" = "Meridian"
 "Kaiwaikawe Wind Farm" = "Mercury"
 "Kōwhai Park Solar Farm" = "Contact"
+"Puna Komaru Solar Farm" = "Other generators"   # Northpower
 "Mangahao" = "Contact"                    # King Country Energy, part of Manawa
 "Kinleith" = "Oji Fibre Solutions"        # the register says Manawa; Oji owns it (MBIE 2020 stack report). Counts under Other generators in By owner
 # Wind farms whose register operator buys the output rather than owning the plant (plant files, wind batch 1, 19 Nov 2026)
@@ -202,6 +205,7 @@ Waipori = ["Deep Stream (Waipori A)", "Waipori (2A/3/4)"]
 "Kinleith" = "The register lists it as gas. We show it as bioenergy: Oji Fibre Solutions' cogeneration runs on wood waste and black liquor, with natural gas as a secondary fuel."
 "Kaiwaikawe Wind Farm" = "It isn't in the EA's plant register yet, so we add it from its dispatched unit (MPE1101 KWK0)."
 "Kōwhai Park Solar Farm" = "It isn't in the EA's plant register yet, so we add it from its dispatched unit (ISL0661 KPS0)."
+"Puna Komaru Solar Farm" = "It isn't in the EA's plant register yet, so we add it from its dispatched unit (MPE1101 PNK0)."
 "Ruakākā Solar Farm" = "It isn't in the EA's plant register yet, so we add it from its dispatched unit (BRB0331 RUS0)."
 "Pātea" = "The dispatch data has three units, which we show as one plant to match the metered history. It moved from connection HWA1101 to OHG1101 in June 2026."
 "Kaimai" = "Its one dispatched unit, Kaimai 5, carries the whole scheme, so we show it under the scheme's name."

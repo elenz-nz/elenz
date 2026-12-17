@@ -1,0 +1,139 @@
+{
+ "slug": "puna-komaru-solar-farm",
+ "name": "Puna Komaru Solar Farm",
+ "plant": "Puna Komaru Solar Farm",
+ "other_names": [],
+ "fuel": "solar",
+ "island": "NI",
+ "status": "pending",
+ "mw": 18.0,
+ "steps": [],
+ "owner": null,
+ "scheme": null,
+ "metered": "It isn't in the EA's plant register yet, so we add it from its dispatched unit (MPE1101 PNK0).",
+ "checking": true,
+ "checked": "2026-12-17",
+ "about": {
+  "text": "Puna Komaru is Northpower's second solar farm, at Maungatapere near Whangārei. Construction began in 2026, and it is expected to generate about 27 GWh a year. Te Parawhau gifted the name, which means the source of solar energy.",
+  "refs": [
+   1,
+   2
+  ]
+ },
+ "facts": [
+  {
+   "k": "region",
+   "label": "Region",
+   "value": "Northland",
+   "refs": [
+    3
+   ],
+   "note": "from the grid connection point (no station point yet)"
+  },
+  {
+   "k": "territorial_authority",
+   "label": "District",
+   "value": "Whangārei",
+   "refs": [
+    4
+   ],
+   "note": "the grid connection point only"
+  },
+  {
+   "k": "owner",
+   "label": "Owner",
+   "value": "Northpower",
+   "refs": [
+    2
+   ]
+  },
+  {
+   "k": "ratings",
+   "label": "Other ratings",
+   "refs": [
+    2
+   ],
+   "value": "18 MW (Northpower's figure; it also gives about 20 MWdc)"
+  },
+  {
+   "k": "grid_connection",
+   "label": "Connection point",
+   "value": "Maungatapere (MPE1101)",
+   "refs": [
+    5
+   ]
+  }
+ ],
+ "location": null,
+ "images": [],
+ "aerial": null,
+ "sources": [
+  {
+   "n": 1,
+   "title": "Puna Komaru solar farm (renewables page)",
+   "publisher": "Northpower",
+   "url": "https://northpower.nz/renewables/puna-komaru/",
+   "opened": "2026-12-17"
+  },
+  {
+   "n": 2,
+   "title": "Puna Komaru solar farm (case study)",
+   "publisher": "Northpower",
+   "url": "https://northpower.nz/case-study/puna-komaru-solar-farm/",
+   "opened": "2026-12-17"
+  },
+  {
+   "n": 3,
+   "title": "Regional Council 2025 (boundaries)",
+   "publisher": "Stats NZ",
+   "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Regional_Council_2025/FeatureServer",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 4,
+   "title": "Territorial Authority 2026 (boundaries)",
+   "publisher": "Stats NZ",
+   "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Territorial_Authority_2026/FeatureServer",
+   "opened": "2026-11-19"
+  },
+  {
+   "n": 5,
+   "title": "Network supply points table",
+   "publisher": "Electricity Authority",
+   "url": "https://www.emi.ea.govt.nz/Wholesale/Datasets/MappingsAndGeospatial/NetworkSupplyPointsTable",
+   "opened": "2026-11-19"
+  }
+ ],
+ "elenz": true,
+ "related": {
+  "owner": [],
+  "owner_all": true,
+  "scheme": [],
+  "fuel": [
+   {
+    "slug": "tauhei-solar-farm",
+    "name": "Tauhei Solar Farm"
+   },
+   {
+    "slug": "te-herenga-o-te-ra-solar-farm",
+    "name": "Te Herenga o Te Rā Solar Farm"
+   },
+   {
+    "slug": "omeheu-solar-farm",
+    "name": "Omeheu Solar Farm"
+   },
+   {
+    "slug": "kohira-solar-farm",
+    "name": "Kohirā Solar Farm"
+   },
+   {
+    "slug": "rangitaiki-solar-farm",
+    "name": "Rangitaiki Solar Farm"
+   },
+   {
+    "slug": "twin-rivers-solar-farm",
+    "name": "Twin Rivers Solar Farm"
+   }
+  ]
+ }
+}

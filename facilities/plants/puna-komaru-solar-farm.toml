@@ -1,0 +1,55 @@
+# Plant page facts for Puna Komaru Solar Farm. How to check a plant: facilities/PLANTS.md.
+
+slug = "puna-komaru-solar-farm"
+plant = "Puna Komaru Solar Farm"
+name = "Puna Komaru Solar Farm"
+register = ["S040"]
+reviewed = ""
+to_check = [
+  "Location: no station point yet; give one, then add the aerial view (plant_aerial_choice.csv, plant_aerials.py).",
+  "Commissioned: add the date once a public source or the EA's data gives first output, and give the capacity row its start date.",
+]
+notes = [
+  "Added 17 Dec 2026 as it started dispatching, ahead of the EA register refresh (overrides.toml [units]).",
+]
+
+[grid_connection]
+value = [-35.76637, 174.20718]
+code = "MPE1101 MAUNGATAPERE"
+source = "ea-nsp"
+grade = "A"
+checked = "2026-12-17"
+note = "point as used for Wairua and Kaiwaikawe, from the EA's network supply points table"
+
+[facts.region]
+value = "Northland"
+source = "statsnz-regc-2025"
+grade = "A"
+checked = "2026-12-17"
+note = "from the grid connection point (no station point yet)"
+
+[facts.territorial_authority]
+value = "Whangārei"
+source = "statsnz-ta-2026"
+grade = "A"
+checked = "2026-12-17"
+note = "the grid connection point only"
+
+[facts.owner]
+value = "Northpower"
+source = "northpower-puna-komaru-case"
+grade = "A"
+checked = "2026-12-17"
+
+[facts.about]
+value = "Puna Komaru is Northpower's second solar farm, at Maungatapere near Whangārei. Construction began in 2026, and it is expected to generate about 27 GWh a year. Te Parawhau gifted the name, which means the source of solar energy."
+source = ["northpower-puna-komaru", "northpower-puna-komaru-case"]
+grade = "A"
+checked = "2026-12-17"
+
+[[ratings]]
+value = 18.0
+basis = "Northpower's figure; it also gives about 20 MWdc"
+source = "northpower-puna-komaru-case"
+grade = "A"
+checked = "2026-12-17"
