@@ -3,9 +3,7 @@
 Spring is 1 September to 30 November. Spring 2026 is compared with every spring since our records began in 1997;
 "spring 2025" etc. mean the same three months of that year. All figures are half-hourly (trading periods).
 
-Provisional: September and October 2026 are the EA's metered data; November 2026 is dispatch data with final prices,
-and its HVDC transfer is the history's island-balance estimate until metered flows arrive. Rerun this once November's
-metered data is in the history (mid-January 2027) and update the article's figures and its `updated` date.
+All three months are the EA's metered data, with metered HVDC flows (rerun 22 December 2026).
 
 Inputs (downloaded into data/articles/hist/hh/ if missing): the site's half-hourly history
 (https://elenz.co.nz/data/history/hh/YYYY-MM.json), and records.json for the records table.
