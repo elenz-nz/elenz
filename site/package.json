@@ -15,18 +15,18 @@
 		"check:previews": "node scripts/check-previews.js && node scripts/check-css.js && node scripts/check-methods.js && node scripts/check-reviewed.js"
 	},
 	"devDependencies": {
-		"@fontsource/fredoka": "^5.3.0",
-		"@fontsource/ibm-plex-mono": "^5.3.0",
-		"@fontsource/schibsted-grotesk": "^5.3.0",
+		"@fontsource/fredoka": "^5.3.1",
+		"@fontsource/ibm-plex-mono": "^5.3.2",
+		"@fontsource/schibsted-grotesk": "^5.3.1",
 		"@playwright/test": "1.63.0",
-		"@sveltejs/adapter-static": "^4.0.1",
-		"@sveltejs/kit": "^3.1.1",
-		"@sveltejs/vite-plugin-svelte": "^7.2.0",
-		"maplibre-gl": "^6.19.0",
-		"svelte": "^5.57.3",
-		"svelte-check": "^4.7.8",
+		"@sveltejs/adapter-static": "^4.0.2",
+		"@sveltejs/kit": "^3.7.0",
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
+		"maplibre-gl": "^6.23.1",
+		"svelte": "^5.63.0",
+		"svelte-check": "^4.8.2",
 		"typescript": "^6.0.3",
-		"vite": "^8.3.6"
+		"vite": "^8.4.6"
 	},
 	"imports": {
 		"#lib": "./src/lib/index.js",
